@@ -69,7 +69,7 @@ ROOM_TRIGGERS = {"enter", "random"}
 ACTIONS = {
     "say", "emote", "echo", "give", "heal", "teleport", "drop_chance", "give_mission_points", "give_ryo", "set_rank",
     "take", "give_xp", "learn_skill", "require_item", "remember_keyword", "min_level", "max_level",
-    "wear_message", "iruka_graduation_check", "min_rank",
+    "wear_message", "iruka_graduation_check", "min_rank", "min_reputation",
 }
 
 RANDOM_TRIGGER_CHANCE_PCT = 15  # per pulse, for any 'random' program
@@ -84,6 +84,26 @@ def _canonical_gate_rank(rank: str) -> str:
         "special_jonin": "special jonin",
     }.get(rank.strip().lower(), rank.strip().lower())
 
+
+
+def _parse_reputation_gate(args: str):
+    """Return normalized direction, village key, threshold and optional speech."""
+    import world
+    import data_villages
+    tokens = args.strip().split(None, 3)
+    if len(tokens) < 3:
+        return None
+    direction = world.normalize_direction(tokens[0])
+    village = tokens[1].lower()
+    if not direction or (village != "home" and village not in data_villages.VILLAGES):
+        return None
+    if not tokens[2].isascii() or not tokens[2].isdigit():
+        return None
+    try:
+        minimum = int(tokens[2])
+    except ValueError:
+        return None
+    return direction, village, minimum, tokens[3].strip() if len(tokens) == 4 else ""
 
 
 def validate_program(trigger: str, action: str, args: str, valid_triggers: set, keyword: str = None):
@@ -126,6 +146,12 @@ def validate_program(trigger: str, action: str, args: str, valid_triggers: set, 
                           "e.g. 'south genin Pass the Genin Exam first.'")
         if trigger != "move":
             errors.append("'min_rank' must use a mob 'move' trigger.")
+    if action == "min_reputation":
+        if _parse_reputation_gate(args) is None:
+            errors.append("'min_reputation' needs '<direction> <village key or home> <nonnegative reputation> [message]', "
+                          "e.g. 'north leaf 250 Earn our trust first.'")
+        if trigger != "move" or valid_triggers != MOB_TRIGGERS:
+            errors.append("'min_reputation' must use a mob 'move' trigger.")
     if action == "set_rank":
         import kage
         rank_arg = args.strip().lower()
@@ -286,7 +312,7 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
             names = remembered.setdefault(keyword, [])
             if player.name not in names:
                 names.append(player.name)
-    elif action in ("min_level", "max_level", "min_rank"):
+    elif action in ("min_level", "max_level", "min_rank", "min_reputation"):
         # Genuinely a real no-op here (per direct confirmation,
         # Section 142) -- these are checked directly by cmd_move via
         # programs.check_level_gate, on the "move" trigger only,
@@ -364,7 +390,23 @@ def check_level_gate(session, mob_programs: list, direction: str, speaker_name: 
             continue
         action = prog.get("action")
         args = (prog.get("args") or "").strip()
-        if action not in ("min_level", "max_level", "min_rank"):
+        if action not in ("min_level", "max_level", "min_rank", "min_reputation"):
+            continue
+        if action == "min_reputation":
+            gate = _parse_reputation_gate(args)
+            if gate is None:
+                continue
+            gate_direction, village, minimum, custom_message = gate
+            if gate_direction != direction:
+                continue
+            village = player.village if village == "home" else village
+            actual = getattr(player, "village_reputation", {}).get(village, 0)
+            if actual < minimum:
+                import data_villages
+                name = data_villages.VILLAGES.get(village, {}).get("village_name", village)
+                message = custom_message or f"You need {minimum} reputation with {name} to enter. You have {actual}."
+                session.send(f'{speaker_name} blocks your way. "{message}"')
+                return True
             continue
         try:
             prog_direction, rest = args.split(None, 1)

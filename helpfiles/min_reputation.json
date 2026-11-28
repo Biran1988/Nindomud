@@ -1,0 +1,13 @@
+{
+  "primary_keyword": "min_reputation",
+  "keywords": [
+    "min_reputation",
+    "reputation gate",
+    "min reputation"
+  ],
+  "title": "Minimum Reputation Mob Gate",
+  "body": "Syntax: mset addprogram <mob vnum> move min_reputation <direction> <village key|home> <minimum> [guard dialogue]\n\nExample: mset addprogram 785 move min_reputation north leaf 250 Earn our trust first.\nPlace the guard in the room before the exit. Players below the minimum reputation with the named village cannot use that direction; HOME checks their own village. Other directions and staff movement are unaffected. Use mstat to see the program index and mset removeprogram <vnum> <index> to remove it. Save the mob/area normally. Reputation is not spent.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}

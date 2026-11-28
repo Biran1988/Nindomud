@@ -41,17 +41,17 @@ EFFECT_DEFS = {
         "message": "Chakra sharpens {target}'s sword.",
     },
     "barrier": {
-        "display_name": "Barrier", "duration": 180,
+        "display_name": "Barrier", "duration": 1, "room_bound": True,
         "message": "A chakra barrier surrounds {target}.",
         "damage_reduction_pct": 25,
     },
     "reinforced_barrier": {
-        "display_name": "Reinforced Barrier", "duration": 240,
+        "display_name": "Reinforced Barrier", "duration": 1, "room_bound": True,
         "message": "A layered chakra barrier surrounds {target}.",
         "damage_reduction_pct": 35,
     },
     "fortress_barrier": {
-        "display_name": "Fortress Barrier", "duration": 300,
+        "display_name": "Fortress Barrier", "duration": 1, "room_bound": True,
         "message": "A dense fortress of chakra surrounds {target}.",
         "damage_reduction_pct": 45,
     },
@@ -257,7 +257,8 @@ def effect_stack_count(state: dict) -> int:
 def apply_effect(effects: Dict[str, dict], name: str, source: str = "",
                  duration_override: int = None, *, genjutsu: bool = False) -> None:
     defn = EFFECT_DEFS[name]
-    duration = duration_override if duration_override is not None else defn["duration"]
+    duration = (1 if defn.get("room_bound") else
+                duration_override if duration_override is not None else defn["duration"])
     previous = effects.get(name, {})
     if genjutsu and is_stackable_genjutsu(name):
         stacks = []
@@ -303,6 +304,10 @@ def tick_effects(effects: Dict[str, dict]) -> list:
     """Tick timed effects; toggles stay on until explicitly removed."""
     expired = []
     for name in list(effects.keys()):
+        if EFFECT_DEFS.get(name, {}).get("room_bound"):
+            # Migrate already-active legacy barriers without any countdown.
+            effects[name]["duration"] = 1
+            continue
         if (EFFECT_DEFS.get(name, {}).get("toggled")
                 and effects[name].get("duration", 0) > 0):
             continue
