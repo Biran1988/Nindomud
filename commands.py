@@ -6266,6 +6266,13 @@ def cmd_list(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     if shopkeeper and shopkeeper.player_shop_owner:
         lines = [f"&W{shopkeeper.name.capitalize()} offers for sale:&x"]
         stock = playershops.stock_for_display(shopkeeper)
@@ -6568,6 +6575,13 @@ def cmd_buy(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     if shopkeeper and shopkeeper.player_shop_owner:
         if not args:
             session.send("Buy what?")
@@ -6703,6 +6717,13 @@ def _buy_multiple(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     shop = None if shopkeeper else content.SHOPS.get(player.room_vnum)
     if not shopkeeper and not shop:
         session.send("There is nothing to buy here.")
@@ -6959,6 +6980,13 @@ def cmd_sell(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     if shopkeeper:
         if not args:
             session.send("Sell what?")
@@ -7069,6 +7097,13 @@ def _sell_multiple(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     shop = None if shopkeeper else content.SHOPS.get(player.room_vnum)
     if not shopkeeper and not shop:
         session.send("There is nowhere to sell that here.")
