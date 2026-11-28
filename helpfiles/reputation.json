@@ -1,0 +1,13 @@
+{
+  "primary_keyword": "reputation",
+  "keywords": [
+    "reputation",
+    "village reputation",
+    "loyalty"
+  ],
+  "title": "Village Reputation",
+  "body": "Syntax: reputation\n\nComplete missions to earn five reputation with your own village. Existing reputation is preserved. At 25/100/250/500 reputation, earn +5/10/15/20% mission XP and Ryo and 2/5/10/15% discounts at ordinary home village NPC merchants. Discounts do not apply to player shops, pawnshops, Kage mission-point purchases or merchants outside your village. Mission reward bonuses combine with existing village perks; rank caps and mission cooldowns remain. SCORE shows your current rank and benefits.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
