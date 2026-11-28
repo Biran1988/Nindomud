@@ -5627,7 +5627,7 @@ def cmd_signature(session, args: List[str]) -> None:
                  "Its +25% signature effect activates at 150%.")
 
 
-def _skill_unlock_level(skill_name: str) -> Optional[int]:
+def _skill_unlock_level(skill_name: str, player=None) -> Optional[int]:
     """The level a given entry in player.learned_skills was actually
     obtained at, per direct request ("make skills list the level that
     that jutsu is obtained before the name"). Checked across every
@@ -5645,9 +5645,9 @@ def _skill_unlock_level(skill_name: str) -> Optional[int]:
     for a consistent, honest display rather than left blank. Returns
     None only for something with no real "unlock level" concept at
     all (there currently isn't one, but this stays defensive)."""
-    for name,level in data_crafting.FORGE_SKILLS.values():
+    for kind,(name,level) in data_crafting.FORGE_SKILLS.items():
         if skill_name == name:
-            return level
+            return data_crafting.forge_level(player,kind) if player is not None else level
     jutsu = data_jutsu.JUTSU.get(skill_name.lower().replace(":", ""))
     if jutsu:
         return jutsu["level_requirement"]
@@ -5822,7 +5822,7 @@ def cmd_skills(session, args: List[str]) -> None:
     lines = ["Skills and jutsu:"]
     ordered_skills = sorted(
         player.learned_skills,
-        key=lambda name: (_skill_unlock_level(name) is None, _skill_unlock_level(name) or 0),
+        key=lambda name: (_skill_unlock_level(name, player) is None, _skill_unlock_level(name, player) or 0),
     )
     for skill in ordered_skills:
         spec = jutsu_by_name.get(skill.lower())
@@ -5830,7 +5830,7 @@ def cmd_skills(session, args: List[str]) -> None:
             continue
         if skill.lower() == "sharingan genjutsu":
             continue  # old saved characters may still contain the retired skill
-        level = _skill_unlock_level(skill)
+        level = _skill_unlock_level(skill, player)
         prefix = f"[Level {level}] " if level is not None else ""
         color = PRAC_CATEGORY_COLOR[_category_for_skill(skill)]
         lines.append(f"  {prefix}{color}{skill}&x")
@@ -6073,6 +6073,7 @@ def _skill_catalog_for_category(category: str) -> list:
         entries.append(("Handsigns", data_handsigns.HANDSIGNS_MIN_LEVEL))
         entries.append(("Anki", 1))  # confirmed directly: no real level requirement at all, shown as level 1 like every other level-1-effectively skill (matches how UNIVERSAL_STARTING_SKILLS is handled elsewhere)
         entries.append(("Chakra Charge", data_jutsu.CHAKRA_CHARGE_LEVEL))
+        entries.extend(data_crafting.FORGE_SKILLS.values())
         # Second/Third Attack are universal automatic skills (25/75).
         # Fourth/Fifth Attack remain Bukijutsu-only scroll skills.
         for skill_name, level_req, required_class in data_jutsu.MULTI_ATTACK_SKILLS:
