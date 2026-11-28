@@ -1860,6 +1860,10 @@ def dismiss_summon(player) -> int:
         if removed_here:
             MOBS_BY_ROOM[room_vnum] = still_here
             removed += removed_here
+    if removed:
+        import summon_combat
+        summon_combat.delay_replacement(player)
+        reset_summon_round_state(player)
     return removed
 
 
@@ -3253,6 +3257,9 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
         jutsu_colors.send(session, "You don't have enough stamina.")
         return
 
+    if jutsu.get("requires_weapon") and not player.equipment.get("wielded"):
+        jutsu_colors.send(session, "You must wield a weapon to use that technique.")
+        return
     if jutsu.get("requires_item"):
         held_items = [item for item in player.inventory if jutsu["requires_item"] in item.lower()]
         if len(held_items) < jutsu.get("requires_item_count", 1):
@@ -3404,6 +3411,11 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
             splash = status_effects.reduce_incoming_damage(other.active_status_effects,splash)
             other.health -= splash
             jutsu_colors.send(session, f"{jutsu['display_name']} also strikes {other.name} for {damage_messages.describe_damage(splash, player)} damage!")
+            if other.health > 0 and jutsu.get("area_splash_percent") and jutsu.get("effect") and random.randint(1,100) <= jutsu_balance.effect_chance(player,jutsu):
+                effect = jutsu["effect"]
+                duration = status_effects.genjutsu_duration(effect) if jutsu["class_requirement"]=="genjutsu" else status_effects.EFFECT_DEFS[effect]["duration"]
+                duration = signature_moves.duration(player,jutsu,jutsu_balance.boosted_duration(player,jutsu,duration,effect=effect))
+                status_effects.apply_effect(other.active_status_effects,effect,source=jutsu_key,duration_override=duration,genjutsu=jutsu["class_requirement"]=="genjutsu")
             if other.health <= 0:
                 handle_mob_defeat(session, other)
                 if player.room_vnum==cast_room and mob.health>0 and session.combat_target is None:
@@ -3502,6 +3514,9 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
         jutsu_colors.send(session, "You don't have enough stamina.")
         return
 
+    if jutsu.get("requires_weapon") and not player.equipment.get("wielded"):
+        jutsu_colors.send(session, "You must wield a weapon to use that technique.")
+        return
     if jutsu.get("requires_item"):
         held_items = [item for item in player.inventory if jutsu["requires_item"] in item.lower()]
         if len(held_items) < jutsu.get("requires_item_count", 1):
