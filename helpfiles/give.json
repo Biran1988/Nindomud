@@ -4,8 +4,9 @@
     "give"
   ],
   "title": "Give",
-  "body": "Syntax: give <item> <player>\n\nDescription: Hands an item from your inventory to another player in the same room. Refuses if their inventory has no room for it.\n\nDate: 2026-08-17",
+  "body": "Syntax: give <item> <player>\n\nDescription: Hands an item from your inventory to another player in the same room. Refuses if their inventory has no room for it.\n\nDate: 2026-08-17\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

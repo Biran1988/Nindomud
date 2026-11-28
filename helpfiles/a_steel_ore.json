@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "a steel ore",
+  "keywords": [
+    "a steel ore"
+  ],
+  "title": "A Steel Ore",
+  "body": "Found through Mining at job level 20 or higher, with a suitable tool and location. Base table weight 30; grants 40 base job XP on a successful find. Use MINE to gather it. Tool tiers can modify drop weights and impose further requirements.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

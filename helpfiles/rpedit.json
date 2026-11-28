@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "rpedit",
+  "keywords": [
+    "rpedit"
+  ],
+  "title": "Rpedit",
+  "body": "Syntax: rpedit <trigger> | rpedit #<index>\n\nDescription: Builder+. Open the multiline room-program editor. Room programs can react to enter and random triggers. RPEDIT always edits the room you are currently in. Use RPSTAT for script indices, /s to save and /a to abort. See HELP PROGRAMS.\n\nDate: 2026-11-10\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -4,8 +4,9 @@
     "kekkei no me"
   ],
   "title": "Kekkei no Me",
-  "body": "Syntax: perform kekkei no me\n\nDescription: Transforms the current room for 90 seconds. Matching-element jutsu from the caster gain 50% damage; others in the room lose Chakra and Stamina over time. Requires an active Sharingan and this Mangekyo eye technique assigned; authenticated immortals can test every Mangekyo technique without those gates. It is not a normal level unlock. Costs 50 Chakra and 0 Stamina; 120 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform kekkei no me\n\nDescription: Transforms the current room for 90 seconds. Matching-element jutsu from the caster gain 50% damage; others in the room lose Chakra and Stamina over time. Requires an active Sharingan and this Mangekyo eye technique assigned; authenticated immortals can test every Mangekyo technique without those gates. It is not a normal level unlock. Costs 50 Chakra and 0 Stamina; 120 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 1\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 5 | Nature: None\nCatalog base cost: 50 Chakra, 0 Stamina | Individual cooldown: 120s.\nShortcut: KEK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

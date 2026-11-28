@@ -4,8 +4,9 @@
     "sanchin dachi"
   ],
   "title": "Sanchin Dachi",
-  "body": "Syntax: sanchin dachi\n\nDescription: A stance granting +4 damage roll. Only one stance can be active; switch or leave it outside combat. Using the current stance again ends it. The stance persists through reconnects. Taijutsu unlocks at level 30. Costs 0 Chakra and 14 Stamina; 0 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: sanchin dachi\n\nDescription: A stance granting +4 damage roll. Only one stance can be active; switch or leave it outside combat. Using the current stance again ends it. The stance persists through reconnects. Taijutsu unlocks at level 30. Costs 0 Chakra and 14 Stamina; 0 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 14 Stamina | Individual cooldown: 0s.\nShortcut: SAN\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

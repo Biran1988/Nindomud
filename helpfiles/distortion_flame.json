@@ -4,8 +4,9 @@
     "distortion flame"
   ],
   "title": "Distortion Flame",
-  "body": "Syntax: perform distortion flame <target>\n\nDescription: An illusion that deals mental damage.  Usable with any chakra nature. Base damage: 6-7. Unlocks at level 8. Costs 14 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform distortion flame <target>\n\nDescription: An illusion that deals mental damage.  Usable with any chakra nature. Base damage: 6-7. Unlocks at level 8. Costs 14 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 8\nDamage type: Mental\nBase damage: 6-7\nCategory: Genjutsu | Tier: 1 | Nature: None\nCatalog base cost: 14 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: DIST\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -4,8 +4,9 @@
     "dynamic entry"
   ],
   "title": "Dynamic Entry",
-  "body": "Syntax: dynamic entry <target>\n\nDescription: A Taijutsu jutsu, part of every character's starting kit. Used by typing its name directly -- no 'perform' needed for Taijutsu/Bukijutsu. 2-3 physical damage, costs 5 Stamina, 2 second cooldown.\n\nDate: 2026-08-17",
+  "body": "Syntax: dynamic entry <target>\n\nDescription: A Taijutsu jutsu, part of every character's starting kit. Used by typing its name directly -- no 'perform' needed for Taijutsu/Bukijutsu. 2-3 physical damage, costs 5 Stamina, 2 second cooldown.\n\nDate: 2026-08-17\n\nCurrent technique reference:\nLevel gained: 1\nDamage type: Physical\nBase damage: 2-3\nCategory: Taijutsu | Tier: 1 | Nature: None\nCatalog base cost: 0 Chakra, 6 Stamina | Individual cooldown: 2s.\nShortcut: DYN\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "practice",
+  "keywords": [
+    "practice"
+  ],
+  "title": "Practice",
+  "body": "Syntax: practice <learned skill or jutsu>  (alias: prac <name>)\n\nDescription: Spend one practice session with a teacher who teaches that skill's actual category. You must already know it. Practice raises proficiency to its teacher cap (usually 50%); using the technique raises it further. Ordinary newly unlocked jutsu must be practiced once before use; scroll-taught arts waive this first lesson, even if learned from another class. Passives train through combat rather than teacher sessions. PRAc without arguments shows your learned skills.\n\nDate: 2026-11-10\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

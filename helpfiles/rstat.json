@@ -4,8 +4,9 @@
     "rstat"
   ],
   "title": "Rstat (staff)",
-  "body": "Syntax: rstat [vnum]\n\nDescription: Shows a room's full stat block -- the room you're standing in by default, or a specific vnum.\n\n&D(Staff only.)&x\n\nDate: 2026-08-17",
+  "body": "Syntax: rstat [vnum]\n\nDescription: Shows a room's full stat block -- the room you're standing in by default, or a specific vnum.\n\n&D(Staff only.)&x\n\nDate: 2026-08-17\n\nRelated help: HELP BUILDING HELP | HELP FLAGS | HELP SAVE WORLD.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "board",
+  "keywords": [
+    "board"
+  ],
+  "title": "Board",
+  "body": "Syntax: board boat\n\nOwn a boat and return to the registered harbor where it is berthed. Boarding moves you to its helm cabin. Buy a boat at a harbor using BUY BOAT. Use BOAT for status, COURSE to sail and DISEMBARK at a dock.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

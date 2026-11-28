@@ -1,0 +1,16 @@
+{
+  "primary_keyword": "inactive characters",
+  "keywords": [
+    "inactive characters",
+    "player retention",
+    "inactive purge",
+    "account deletion",
+    "pfile purge"
+  ],
+  "title": "Inactive Character and Account Cleanup",
+  "body": "Characters are automatically removed after a long period with no successful login: levels 1-49 after 6 calendar months, levels 50-99 after 9 months, and levels 100-249 after 12 months. Level 250 and above is permanently exempt, as are staff accounts. The server checks on startup and once per day. Currently connected players and linkdead sessions are never purged. When a character expires, both its saved character file and its matching login account are deleted. The timer resets on each successful login, not from autosaves or training. Existing older accounts without a recorded last login are protected using the saved file's modification time.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

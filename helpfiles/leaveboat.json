@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "leaveboat",
+  "keywords": [
+    "leaveboat"
+  ],
+  "title": "Leaveboat",
+  "body": "Syntax: leaveboat | disembark\n\nLeave your own boat at its current registered dock. You cannot step directly into the open ocean. Use DOCK to berth first.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

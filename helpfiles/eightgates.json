@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "eightgates",
+  "keywords": [
+    "eightgates",
+    "gate",
+    "gates"
+  ],
+  "title": "Eightgates",
+  "body": "Syntax: gates [status|safe|off|1..8 [confirm]]\n\nDescription: Alias of GATES. Taijutsu shinobi must unlock and practice each Gate. SAFE selects the highest currently learned safe Gate (1-7); OFF closes a closable Gate. The Eighth Gate requires explicit confirmation, cannot be closed, and ends in defeat. See HELP EIGHT GATES.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -5,8 +5,9 @@
     "study"
   ],
   "title": "Read",
-  "body": "Syntax: read <scroll>  (alias: study)\n\nAn inscribed jutsu scroll can teach ordinary Ninjutsu, Taijutsu, Genjutsu or Bukijutsu to a character of a different primary class. For example, a Taijutsu user may learn Narakumi by reading its Genjutsu scroll. It does not change your class or grant that class's automatic level-up jutsu. Bloodline, clan, village, gate, and special class-passive abilities cannot cross classes this way. Chakra nature, item, and other casting requirements still apply. A successfully read scroll is consumed; failed, blank and already-known scrolls are preserved. Scroll-learned jutsu do not need first teacher practice.",
+  "body": "Syntax: read <scroll>  (alias: study)\n\nDescription: Learn the jutsu inscribed on a scroll. Ordinary Ninjutsu, Taijutsu, Genjutsu and Bukijutsu arts may be learned by a different primary class this way (for example, a Taijutsu shinobi can learn Narakumi from a Genjutsu scroll). Your primary class does not change, and other-class techniques do not unlock automatically through leveling. Bloodline/KKGK, clan, village and special class passive or gate techniques cannot cross classes by scroll. Elemental nature and other casting requirements still apply. Successful reading consumes the scroll; failed, blank and already-known scrolls are not consumed. Scroll learning does not require a first teacher practice.\n\nDate: 2026-08-17\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "area attacks",
+  "keywords": [
+    "area attacks"
+  ],
+  "title": "Area Attacks",
+  "body": "Syntax: jutsu all | jutsu shorts | perform <technique> [enemy]\n\nEvery class has two non-elemental area arts, unlocked at levels 35 and 125. The primary target takes ordinary technique damage; eligible other mobs receive 65% splash damage. Friendly/protected summons, teachers, merchants and protected NPCs are excluded. Direct player PvP remains single-target and follows normal authorization. Individual resource costs and cooldowns apply.\n\nNinjutsu level 35: Chakra Shockwave (nshock)\nNinjutsu level 125: Chakra Burst Field (nbfield)\nTaijutsu level 35: Sweeping Roundhouse (tsweep)\nTaijutsu level 125: Whirlwind Assault (twhirl)\nGenjutsu level 35: Illusion of Dread (gdread)\nGenjutsu level 125: Phantom Terror Field (gterror)\nBukijutsu level 35: Kunai Storm (bkstorm)\nBukijutsu level 125: Blade Storm Technique (bbstorm)\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

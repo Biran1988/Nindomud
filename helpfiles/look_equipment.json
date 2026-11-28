@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "look equipment",
+  "keywords": [
+    "look equipment",
+    "inspect gear",
+    "worn equipment",
+    "look player"
+  ],
+  "title": "Viewing Other Players' Equipment",
+  "body": "Syntax: look <player>\n        look self\n        look <mob>\n\nLOOK shows what a visible character is wearing and holding: armor, accessories, wielded weapons, off-hand weapons and tools. It does not reveal the contents of their inventory or bypass invisibility and concealment.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

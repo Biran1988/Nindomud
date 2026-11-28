@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "ocreate",
+  "keywords": [
+    "ocreate"
+  ],
+  "title": "Ocreate",
+  "body": "Syntax: ocreate <vnum> <item name>\n\nDescription: Builder+. Create an object prototype with the chosen number and name, then set its properties with OSET. OCREATE is a convenience alias for OSET CREATE.\n\nDate: 2026-11-10\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

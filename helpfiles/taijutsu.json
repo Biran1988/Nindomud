@@ -4,8 +4,9 @@
     "taijutsu"
   ],
   "title": "Taijutsu",
-  "body": "Syntax: <jutsu name> <target>\n\nDescription: One of the four primary classes (see 'help classes'). Basic Taijutsu uses Stamina with no hand signs or casting delay. Elemental KKGK Taijutsu uses mostly Stamina plus some Chakra while still dealing physical contact damage. Used directly by name rather than through 'perform'.\n\nBeyond Dynamic Entry, Taijutsu unlocks Choku Zuki, Mae Geri, Oi Zuki, Sokuto, Empi, Kumade, Nidan Kyten Geri, and Tamashiwara, plus Kihon, Neko Ashi, and Sanchin stances. Taijutsu characters with a qualifying elemental Kekkei Genkai gain three physical chakra-infused attacks for their release at levels 25, 45 and 70 (Dust Release at level 100), with 33 new attacks in total. These unlock automatically and use the matching elemental release requirements. See 'help elemental taijutsu' and 'help <technique name>' for costs and effects.\n\nDate: 2026-08-26",
+  "body": "Syntax: <jutsu name> <target>\n\nDescription: One of the four primary classes (see 'help classes'). Basic Taijutsu is physical combat fueled by Stamina, without hand signs or casting delay. Elemental KKGK Taijutsu also uses some Chakra while remaining a hand-to-hand physical strike. Used directly by name rather than through 'perform'.\n\nBeyond Dynamic Entry, Taijutsu unlocks Choku Zuki, Mae Geri, Oi Zuki, Sokuto, Empi, Kumade, Nidan Kyten Geri, and Tamashiwara, plus Kihon, Neko Ashi, and Sanchin stances. Taijutsu characters with a nature-based elemental Kekkei Genkai also unlock three dedicated physical chakra-infused strikes at levels 25, 45, and 70 for their release (Dust Release at level 100), for 33 additional arts across all releases. See 'help elemental taijutsu'. See 'help <technique name>' for individual damage, costs, and effects.\n\nDate: 2026-08-26\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Successful active casts share a two-second recovery timer. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

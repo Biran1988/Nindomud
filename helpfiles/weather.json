@@ -7,8 +7,9 @@
     "night"
   ],
   "title": "Weather",
-  "body": "Syntax: weather\n\nDescription: Reports the current world-wide weather (clear/rain/storm/snow/fog) and time of day (day/night). Both change periodically on their own schedule, not per-room.\n\nThese aren't just flavor text: Rain/Storm improve the odds at every gathering job (Fishing/Mining/Lumberjack/Farming/Cooking); Snow worsens them; Storm/Fog reduce combat accuracy for everyone, player and mob alike; and Night gives players a small Dodge Chance boost.\n\nDate: 2026-08-17",
+  "body": "Syntax: weather | time\n\nDescription: WEATHER reports clear/rain/storm/snow/fog plus the current shinobi clock hour. TIME shows a 24-hour day/night schedule that continues across server restarts. Each in-game hour is 75 real seconds; the sun rises at 6 AM and sets at 6 PM.\n\nThese aren't just flavor text: Rain/Storm improve the odds at every gathering job (Fishing/Mining/Lumberjack/Farming/Cooking); Snow worsens them; Storm/Fog reduce combat accuracy for everyone, player and mob alike; and Night gives players a small Dodge Chance boost.\n\nDate: 2026-08-17\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

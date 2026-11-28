@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "mcreate",
+  "keywords": [
+    "mcreate"
+  ],
+  "title": "Mcreate",
+  "body": "Syntax: mcreate <vnum> <mob name>\n\nDescription: Builder+. Create a new mob prototype with the specified number and name; edit it with MSET. MCREATE is a convenience alias for MSET CREATE.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

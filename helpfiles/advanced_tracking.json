@@ -5,8 +5,9 @@
     "advanced track"
   ],
   "title": "Advanced Tracking",
-  "body": "Advanced Tracking is a scroll-only passive available at level 20. READ an Advanced Tracking Scroll, then use the ordinary PERFORM TRACK <mob or player> command; it now follows connected routes across area borders. Advanced Tracking by itself cannot follow hidden exits. The separate level-50 Hidden Tracking passive unlocks hidden passage routes. Closed doors, missing exits and unreachable destinations remain blocked. Movement is one room per pulse, pauses during combat and costs the regular Track Chakra upkeep.",
+  "body": "Scroll-only upgrade, level 20 minimum. READ an Advanced Tracking Scroll, then keep using PERFORM TRACK <mob or player>. This passive upgrade removes area borders but not closed doors or hidden passages. Hidden Tracking at level 50 independently unlocks secret passages. Upkeep remains 5 Chakra per pulse.\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 0 Stamina | Individual cooldown: 0s.\nAccess: teaching scroll required; normal restrictions apply.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

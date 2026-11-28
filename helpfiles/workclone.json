@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "workclone",
+  "keywords": [
+    "workclone",
+    "workclones",
+    "working shadow clone"
+  ],
+  "title": "Workclone - Task Commands",
+  "body": "PERFORM ADVANCED SHADOW CLONE JUTSU controls your one Advanced Shadow Clone workforce worker. You must first be level 75+ and learn Advanced Shadow Clone Jutsu from its scroll (HELP ADVANCED SHADOW CLONE JUTSU). You cannot summon another worker while one is active.\n\nSyntax:\n  PERFORM ADVANCED SHADOW CLONE JUTSU MINE|CHOP|FISH|FARM <chakra> [WITH <tool>]\n  PERFORM ADVANCED SHADOW CLONE JUTSU TRAIN <known attack jutsu> <chakra>\n  PERFORM ADVANCED SHADOW CLONE JUTSU STATUS\n  PERFORM ADVANCED SHADOW CLONE JUTSU RETURN\n\nExamples:\n  perform advanced shadow clone jutsu mine 500\n  perform advanced shadow clone jutsu chop 500 with steel axe\n  perform advanced shadow clone jutsu fish 100\n  perform advanced shadow clone jutsu train Fireball Jutsu 500\n  perform advanced shadow clone jutsu status\n  perform advanced shadow clone jutsu return\n\nSummon at a compatible gathering location or beside a training dummy (vnum 6) for jutsu practice. Minimum investment is 100 Chakra; 500 Chakra pays for 30 minutes. Workers gather with virtual basic tools unless you lend them a real improved tool. If that tool breaks, basic gathering continues. Only collecting and training are allowed, never crafting. One worker at a time.\n\nSTATUS displays the active job, site, paid Chakra, pending items and remaining time. RETURN recalls the clone early; accrued rewards are delivered at return. With an owned apartment, materials are dropped there; without one, they enter your inventory and overflow drops in your current room. Unbroken loaned tools return with the haul. Saved progress persists on reconnect.\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -6,8 +6,9 @@
     "scroll message"
   ],
   "title": "Write on a Scroll",
-  "body": "Syntax: write <scroll name>\n\nWrite your own multi-line message on an Info Scroll from a village general store. Jutsu-learning scrolls cannot be written on. The familiar room-description editor opens. Type text and use '.' or '/s' to save, '/a' to abort, '/c' to clear, '/l' to list. Maximum 2,500 characters or 35 lines. Each physical written scroll keeps its own message through giving, dropping, trading and restarts. Anyone can read the message with 'examine <scroll>', regardless of their Examine skill. A technique scroll still teaches its jutsu via 'read <scroll>', which consumes it on successful learning.",
+  "body": "Syntax: write <scroll name>\n\nOpens the same multi-line editor used for room descriptions. Type text, then '.' or '/s' to save; '/a' aborts, '/c' clears, '/l' lists. Messages have a 2,500-character/35-line limit. Only Info Scrolls you carry can be written on; jutsu-learning scrolls are not writable. Each written scroll has its own message, which follows the scroll through trades, drops, backpacks and server restarts. Other players can use 'examine <scroll>' to read the message without needing Examine training. This is separate from learning a jutsu with 'read <scroll>'.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

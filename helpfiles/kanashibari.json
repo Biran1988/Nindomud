@@ -4,8 +4,9 @@
     "kanashibari"
   ],
   "title": "Kanashibari",
-  "body": "Syntax: perform kanashibari <target>\n\nDescription: A binding illusion that can briefly paralyze the target.  Its paralysis can block actions briefly. Usable with any chakra nature. Base damage: 62-71. 50% chance to inflict paralyzed. The effect lasts 10 seconds before resistance. Unlocks at level 28. Costs 26 Chakra and 0 Stamina; 8 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform kanashibari <target>\n\nDescription: A binding illusion that can briefly paralyze the target.  Its paralysis can block actions briefly. Usable with any chakra nature. Base damage: 62-71. 50% chance to inflict paralyzed. The effect lasts 10 seconds before resistance. Unlocks at level 28. Costs 26 Chakra and 0 Stamina; 8 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 28\nDamage type: Mental\nBase damage: 62-71\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 26 Chakra, 0 Stamina | Individual cooldown: 8s.\nShortcut: KAN\nBase effect chance: 50% (paralyzed).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -4,8 +4,9 @@
     "nidan kyten geri"
   ],
   "title": "Nidan Kyten Geri",
-  "body": "Syntax: nidan kyten geri <target>\n\nDescription: A two-stage kick. Base damage: 62-71. Taijutsu unlocks at level 30. Costs 0 Chakra and 16 Stamina; 5.5 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: nidan kyten geri <target>\n\nDescription: A two-stage kick. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Base damage: 62-71. Taijutsu unlocks at level 30. Costs 0 Chakra and 16 Stamina; 5.5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Physical\nBase damage: 62-71\nCategory: Taijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 16 Stamina | Individual cooldown: 5.5s.\nShortcut: NID\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

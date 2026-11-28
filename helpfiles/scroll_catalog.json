@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "scroll catalog",
+  "keywords": [
+    "scroll catalog"
+  ],
+  "title": "Scroll Catalog",
+  "body": "Syntax: read <scroll> | jutsu all | olist all 31501 32000 (staff)\n\nTeaching scrolls occupy the reserved builder catalog from VNUM 31501. Existing assigned VNUMs remain stable. A scroll prototype does not imply it is stocked or that every player can learn it. READ checks level, class, nature, bloodline and other restrictions. Second and Third Attack are automatic shared skills; retired scrolls do not teach them. Fourth and Fifth Attack remain Bukijutsu scroll skills. No cross-class unlock for the new class-exclusive healing and area arts.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

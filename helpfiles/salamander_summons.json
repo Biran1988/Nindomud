@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "salamander summons",
+  "keywords": [
+    "salamander summons"
+  ],
+  "title": "Salamander Summons",
+  "body": "Syntax: summon salamander [1-5] | summon list\nRequires the matching signed contract. See HELP SUMMON COMBAT for living summon rules.\nTier  Level  Summon\n   1     20  a Young Salamander \u2014 combat partner\n   2     65  a Venomous Salamander \u2014 combat partner\n   3    125  a Black Salamander \u2014 combat partner\n   4    185  a Giant Salamander \u2014 combat partner\n   5    250  Ibuse \u2014 poison/mist support\n\nRelated help: HELP SUMMON | HELP SUMMON COMBAT | HELP ORDER.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

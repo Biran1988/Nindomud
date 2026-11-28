@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "rfind",
+  "keywords": [
+    "rfind"
+  ],
+  "title": "Rfind",
+  "body": "Syntax: rfind <room name or description text>\n\nDescription: Builder+. Search live room names/descriptions for text and list matching VNUMs. Use GOTO <vnum> or RSTAT <vnum> for details.\n\nDate: 2026-11-10\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

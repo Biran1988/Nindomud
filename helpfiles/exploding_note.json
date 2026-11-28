@@ -4,8 +4,9 @@
     "exploding note"
   ],
   "title": "Exploding Note",
-  "body": "Syntax: exploding note <target>\n\nDescription: Attaches a consumed Exploding Note to a target. It detonates after two combat pulses for 28-46 damage unless disabled. Requires a carried exploding note. Bukijutsu unlocks at level 25. Costs 25 Chakra and 12 Stamina; 6 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: exploding note <target>\n\nDescription: Attaches a consumed Exploding Note to a target. It detonates after two combat pulses for 28-46 damage unless disabled. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Requires a carried exploding note. Bukijutsu unlocks at level 25. Costs 25 Chakra and 12 Stamina; 6 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 25 Chakra, 12 Stamina | Individual cooldown: 6s.\nShortcut: EN\nRequired item: exploding note (quantity 1).\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

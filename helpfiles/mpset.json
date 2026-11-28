@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "mpset",
+  "keywords": [
+    "mpset"
+  ],
+  "title": "Mpset",
+  "body": "Syntax: mpset <mob vnum> <script index> <chance 1-100>\n\nDescription: Builder+. Set an existing mob script's trigger chance. Obtain its zero-based script index using MPSTAT. The selected entry must be a multiline script rather than a legacy single action.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

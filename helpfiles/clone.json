@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "clone",
+  "keywords": [
+    "clone"
+  ],
+  "title": "Clone",
+  "body": "Syntax: clone status | clone control | clone disperse\n\nDescription: Manage an elemental clone after summoning it. STATUS shows the connection. CONTROL transfers your viewpoint into an eligible clone if you are not in combat or busy; DISPERSE ends the control/clone. Clone control ends on defeat and does not permit normal player actions while scouting. See HELP SHADOW CLONE JUTSU.\n\nDate: 2026-11-10\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

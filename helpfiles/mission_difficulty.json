@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "mission difficulty",
+  "keywords": [
+    "mission difficulty",
+    "dynamic mission ranks",
+    "mission levels",
+    "mission hunt"
+  ],
+  "title": "Relative Mission Ranks",
+  "body": "Syntax: mission request <D|C|B|A|S>\n        mission info\n\nHunt mission ranks depend on the difference between your current level and the target mob's level, not on the mob's permanent rank. D-Rank covers weaker mobs through five levels above you; C-Rank is +6 to +20, B-Rank +21 to +40, A-Rank +41 to +70, and S-Rank +71 or higher. As you level up, the same mob can move into a lower mission rank. A hunt needs exactly ONE kill of its assigned Mission-tagged mob, has a 30-minute timer, and only works with mobs explicitly designated as current mission targets. The old built-in village mission mobs are retired.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

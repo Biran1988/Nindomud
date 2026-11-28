@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "job gemcutter",
+  "keywords": [
+    "job gemcutter"
+  ],
+  "title": "Gemcutter Profession",
+  "body": "Gemcutter is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 2 to Max Health; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\nExisting raw gems remain cuttable; new mining gem drops are disabled.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

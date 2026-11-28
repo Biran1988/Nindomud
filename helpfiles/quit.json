@@ -4,8 +4,9 @@
     "quit"
   ],
   "title": "Quit",
-  "body": "Syntax: quit\n\nDescription: Saves your character and disconnects.\n\nDate: 2026-08-17",
+  "body": "Syntax: quit\n\nDescription: Saves your character and disconnects.\n\nDate: 2026-08-17\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

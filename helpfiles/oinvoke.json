@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "oinvoke",
+  "keywords": [
+    "oinvoke"
+  ],
+  "title": "Oinvoke",
+  "body": "Syntax: oinvoke <object vnum> [room vnum]\n\nDescription: Builder+. Place an instance of an existing object prototype on the ground in your current room, or the specified existing room. Use OSET LOAD as another current-room method.\n\nDate: 2026-11-10\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

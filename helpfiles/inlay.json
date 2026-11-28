@@ -1,13 +1,12 @@
 {
   "primary_keyword": "inlay",
   "keywords": [
-    "inlay",
-    "gem inlay",
-    "gemstone inlay"
+    "inlay"
   ],
-  "title": "Gemstone Inlays",
-  "body": "Syntax: inlay <tool> with <cut diamond>\n\nNew gemstone inlays on weapons and armor are disabled pending a Naruto-themed enhancement system. Existing installed gems and items are retained. Legacy Cut Diamond may still be inlaid into a genuine gathering tool, using a valid chisel, appropriate Gemcutter level, stamina and time. It doubles remaining and maximum uses once per tool. No other gems may be installed.",
+  "title": "Inlay",
+  "body": "Syntax: inlay <tool> with <cut diamond>\n\nDescription: New weapon and armor gem inlays are suspended. A carried gathering/crafting tool can still receive one Cut Diamond, requiring Gemcutter 80 and a suitable held chisel. A Diamond changes only that individual tool, doubling remaining and maximum uses. Existing legacy inlays are retained; a second Diamond cannot stack. Use EXAMINE to inspect the result.\n\nDate: 2026-11-28\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

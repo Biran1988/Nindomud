@@ -1,25 +1,12 @@
 {
   "primary_keyword": "craft",
   "keywords": [
-    "craft",
-    "makearmor",
-    "makesword",
-    "makekunai",
-    "makeshuriken",
-    "makeblunt",
-    "makepolearm",
-    "makeexotic",
-    "make armor",
-    "make sword",
-    "make kunai",
-    "make shuriken",
-    "make blunt weapon",
-    "make polearm",
-    "make exotic weapon"
+    "craft"
   ],
   "title": "Craft",
-  "body": "Equipment forging: MAKEARMOR <name> (defaults to body), MAKEARMOR <slot> <name>, MAKESWORD <name>, MAKEKUNAI <name>, MAKESHURIKEN <name>, MAKEBLUNT <name>, MAKEPOLEARM <name>, MAKEEXOTIC <name>. Bukijutsu unlocks these at 25, 30, 35, 40, 45, 50, 55 respectively; other classes at 100, 105, 110, 115, 120, 125, 130. Practice each skill once with a teacher. The old CRAFT WEAPON <type> <name> and CRAFT ARMOR <slot> <name> use the same skill gates. Choose iron, steel or chakra steel at the prompt; other classes can only forge iron. Requires two matching ingots and stamina; takes 20 seconds. Successful crafting trains the individual skill. Armor slots include aura/ca. Names can repeat, but each forged item gets its own VNUM and provenance. No gem inlays on weapons or armor.\n\nJob tools and backpacks: CRAFT TOOL <rod|axe|pickaxe|hoe|pot|chisel> <iron|steel|chakra>; CRAFT BACKPACK <iron|steel|chakra>. Existing material recipes and level gates remain. CRAFT PILL <antidote|medicine> <level> remains Bukijutsu-only. Existing cut diamonds can still enhance genuine gathering tools.",
+  "body": "Syntax: makearmor [slot] <name> | makesword <name> | makekunai <name> | makeshuriken <name> | makeblunt <name> | makepolearm <name> | makeexotic <name>\nAlso: craft weapon <type> <name> | craft armor <slot> <name> | craft tool <rod|axe|pickaxe|hoe|pot|chisel> <iron|steel|chakra> | craft backpack <iron|steel|chakra> | craft pill <antidote|medicine> <level>\n\nEach equipment family is a separately learned and practiced skill. Legacy CRAFT paths enforce the same skill gates. Select Iron, Steel or Chakra Steel at the prompt. Two matching ingots, no wood, are used for equipment. Only Bukijutsu may forge Steel or Chakra Steel; other eligible classes use Iron. Armor defaults to body with MAKEARMOR; choose aura, ca or chakra aura for a chakra aura slot. Identical custom names are allowed; VNUM identity remains separate. Use 2.<keyword> to select another copy. Job tools/backpacks retain wood and ingot recipes. No new weapon/armor gem inlays. A Cut Diamond on a tool doubles remaining and maximum uses; see HELP FORGING and HELP INLAY.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP INLAY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

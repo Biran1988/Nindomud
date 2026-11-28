@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "mfind",
+  "keywords": [
+    "mfind"
+  ],
+  "title": "Mfind",
+  "body": "Syntax: mfind <name or keyword>\n\nDescription: Builder+. Find mob prototypes by a case-insensitive name or keyword and see their VNUMs. Use MSTAT <vnum> for details.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

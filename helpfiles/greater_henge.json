@@ -4,8 +4,9 @@
     "greater henge"
   ],
   "title": "Greater Henge",
-  "body": "Syntax: perform greater henge <target>\n\nDescription: A longer-lasting disguise as a person in the room; casting without a target removes it. Take the appearance of a person in this room. Use without a target to release your disguise; higher Henge tiers last longer. Usable with any chakra nature. Illusion lasts 25 pulses. Unlocks at level 25. Costs 25 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform greater henge <target>\n\nDescription: A longer-lasting disguise as a person in the room; casting without a target removes it. Take the appearance of a person in this room. Use without a target to release your disguise; higher Henge tiers last longer. Usable with any chakra nature. Illusion lasts 25 pulses. Unlocks at level 25. Costs 25 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 25 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: GHENGE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

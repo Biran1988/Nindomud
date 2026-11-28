@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "unfollow",
+  "keywords": [
+    "unfollow"
+  ],
+  "title": "Unfollow",
+  "body": "Syntax: unfollow  (equivalent to: follow off)\n\nDescription: Stop following your current leader. Leaving a follow relationship is separate from leaving an active combat GROUP; use GROUP LEAVE if you also want to exit that party.\n\nDate: 2026-11-10\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

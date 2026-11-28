@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "ninken summons",
+  "keywords": [
+    "ninken summons"
+  ],
+  "title": "Ninken Summons",
+  "body": "Syntax: summon ninken [1-5] | summon list\nRequires the matching signed contract. See HELP SUMMON COMBAT for living summon rules.\nTier  Level  Summon\n   1     20  Pakkun \u2014 combat partner\n   2     65  Shiba \u2014 combat partner\n   3    125  Urushi \u2014 combat partner\n   4    185  Bull \u2014 combat partner\n   5    250  the Eight Ninja Hounds \u2014 tracking and flee control\n\nRelated help: HELP SUMMON | HELP SUMMON COMBAT | HELP ORDER.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

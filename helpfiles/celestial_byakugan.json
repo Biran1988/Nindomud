@@ -6,8 +6,9 @@
     "cbyak"
   ],
   "title": "Celestial Byakugan",
-  "body": "Syntax: perform celestial byakugan [on|off]\n\nMinimum level 100, Byakugan mastery 90% and inherited Potential 95 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.",
+  "body": "Syntax: perform celestial byakugan [on|off]\n\nMinimum level 215, Byakugan mastery 90% and inherited Potential 95 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.\n\nCurrent technique reference:\nLevel gained: 215\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 5 | Nature: None\nCatalog base cost: 95 Chakra, 20 Stamina | Individual cooldown: 30s.\nShortcut: CBYAK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

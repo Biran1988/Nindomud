@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "weapon type exotic",
+  "keywords": [
+    "weapon type exotic"
+  ],
+  "title": "Exotic Weapons",
+  "body": "Weapon family: Exotic. Associated proficiency: Exotic Weapon. Wield a matching item to improve the weapon skill in combat. Base type damage bonus: 3. Dedicated forging: MAKEEXOTIC <name>. See HELP FORGING for gates and materials.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

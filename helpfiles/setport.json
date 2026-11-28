@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "setport",
+  "keywords": [
+    "port setup",
+    "immortal port",
+    "set port"
+  ],
+  "title": "Immortal SETPORT",
+  "body": "Syntax: SETPORT <x> <z> <port name> | SETPORT LIST | SETPORT REMOVE <port name>\n\nStaff only. Stand in the actual coastal land room to anchor a port there, then SETPORT X Z Name to place it in the ocean's separate 20,000 x 20,000 coordinate layer. Use LIST to see every registered port and its room vnum; REMOVE deletes one. Port records persist under data/ocean_ports.json. This does not allocate ocean rooms or change the land room's exits.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "where",
+  "keywords": [
+    "where"
+  ],
+  "title": "Where",
+  "body": "Syntax: where\n\nShows the current room name and its registered area, if any. Use MAP for visible neighboring rooms and SURVEY to locate nearby gathering opportunities.\n\nRelated help: HELP LOOK | HELP MAP.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

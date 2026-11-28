@@ -1,0 +1,17 @@
+{
+  "primary_keyword": "swordstyle",
+  "keywords": [
+    "swordstyle",
+    "sword style",
+    "sword schools",
+    "japanese sword styles",
+    "sstyle",
+    "style"
+  ],
+  "title": "Bukijutsu Sword Schools",
+  "body": "Syntax: swordstyle list | swordstyle <school name> | swordstyle off\\n\\nBukijutsu unlocks Japanese sword schools automatically at level 85, 110, 140, 175, 215, and 250. Only one school may be active. You must wield a sword; Niten Ichi Ryu additionally requires a second sword in the offhand. Ordinary landed sword strikes use stamina and can improve the active school's mastery up to 100% after its initial practice lesson. Higher mastery strengthens each school's accuracy/damage bonuses. Schools are saved between logins; the most aggressive is Jigen Ryu at level 250.\\n\\nLevel 85 - Iaijutsu: +8% damage, +8 accuracy, 2 Stamina/hit. A fast draw-and-cut school emphasizing an accurate opening.\\nLevel 110 - Katori Shinto Ryu: +12% damage, +10 accuracy, 3 Stamina/hit. Disciplined all-round swordsmanship with balanced strikes.\\nLevel 140 - Niten Ichi Ryu: +18% damage, +7 accuracy, 4 Stamina/hit. Two-sword fighting; requires a sword in each hand.\\nLevel 175 - Yagyu Shinkage Ryu: +16% damage, +16 accuracy, 4 Stamina/hit. Measured, precise counter-cutting and tight blade control.\\nLevel 215 - Ono-ha Itto Ryu: +28% damage, +8 accuracy, 6 Stamina/hit. Decisive centerline cuts with powerful single-strike force.\\nLevel 250 - Jigen Ryu: +45% damage, -8 accuracy, 10 Stamina/hit. The most aggressive school: overwhelming cuts, high cost, less precision.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -4,8 +4,9 @@
     "exploding clay"
   ],
   "title": "Exploding Clay",
-  "body": "Syntax: exploding clay <target>\n\nDescription: Attaches a consumed Wad of Exploding Clay. After two combat pulses it detonates for 45-70 damage unless disabled. Requires a carried exploding clay. Bukijutsu unlocks at level 50. Costs 50 Chakra and 20 Stamina; 9 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: exploding clay <target>\n\nDescription: Attaches a consumed Wad of Exploding Clay. After two combat pulses it detonates for 45-70 damage unless disabled. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Requires a carried exploding clay. Bukijutsu unlocks at level 50. Costs 50 Chakra and 20 Stamina; 9 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 50\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 3 | Nature: None\nCatalog base cost: 50 Chakra, 20 Stamina | Individual cooldown: 9s.\nShortcut: EC\nRequired item: exploding clay (quantity 1).\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

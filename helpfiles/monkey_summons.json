@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "monkey summons",
+  "keywords": [
+    "monkey summons"
+  ],
+  "title": "Monkey Summons",
+  "body": "Syntax: summon monkey [1-5] | summon list\nRequires the matching signed contract. See HELP SUMMON COMBAT for living summon rules.\nTier  Level  Summon\n   1     20  a Young Monkey \u2014 combat partner\n   2     65  a Battle Monkey \u2014 combat partner\n   3    125  Enra \u2014 combat partner\n   4    185  an Adamantine Monkey Guardian \u2014 combat partner\n   5    250  Monkey King Enma \u2014 weapon enhancement\n\nRelated help: HELP SUMMON | HELP SUMMON COMBAT | HELP ORDER.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

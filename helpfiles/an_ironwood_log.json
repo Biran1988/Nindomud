@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "an ironwood log",
+  "keywords": [
+    "an ironwood log"
+  ],
+  "title": "An Ironwood Log",
+  "body": "Found through Lumberjack at job level 35 or higher, with a suitable tool and location. Base table weight 15; grants 60 base job XP on a successful find. Use CHOP to gather it. Tool tiers can modify drop weights and impose further requirements.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

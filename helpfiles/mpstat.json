@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "mpstat",
+  "keywords": [
+    "mpstat"
+  ],
+  "title": "Mpstat",
+  "body": "Syntax: mpstat <mob vnum>\n\nDescription: Builder+. Show all programs attached to this mob prototype, their zero-based indices, triggers, chance and script lines. Edit with MPEDIT or MSET ADDPROGRAM; change execution chance with MPSET.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

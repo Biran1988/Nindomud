@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "anime arts",
+  "keywords": [
+    "anime arts",
+    "new jutsu",
+    "anime jutsu"
+  ],
+  "title": "Anime-Inspired Combat Arts",
+  "body": "Syntax: help anime arts\n\nSixteen original anime-inspired combat arts. Your primary class learns its four at levels 25, 50, 75 and 100; scrolls can teach another class's ordinary techniques under existing rules.\nAll attacks use the standard combat engine. Ninjutsu and Genjutsu use PERFORM; Taijutsu and Bukijutsu use bare technique names.\nFirst practice with a teacher unless a scroll expressly grants the art.\nEach move has its own help topic and cooldown.\n\nNinjutsu:\n  Level 25 - Dragonfire Pulse\n  Level 50 - Spirit Cannon\n  Level 75 - Lightning Dragon Cascade\n  Level 100 - Celestial Nova Sphere\n\nTaijutsu:\n  Level 25 - Flashstep Palm\n  Level 50 - Breathing Rhythm Rush\n  Level 75 - Titanbreaker Fist\n  Level 100 - Meteor Drive Combo\n\nGenjutsu:\n  Level 25 - Phantom Floor Maze\n  Level 50 - Mirrored Guild Hall\n  Level 75 - Endless Void Stage\n  Level 100 - Refracted Memory Prison\n\nBukijutsu:\n  Level 25 - Starstream Sword Dance\n  Level 50 - Moonfang Draw\n  Level 75 - Ember Breathing Cut\n  Level 100 - Comet Blade Finale\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

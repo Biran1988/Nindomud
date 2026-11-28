@@ -6,8 +6,9 @@
     "summonfamily"
   ],
   "title": "Summon Elder (builder)",
-  "body": "Syntax: mset <vnum> flags SummonElder | mset <vnum> summonfamily <toad|snake|slug|ninken|monkey>\nDescription: Place the mob in the chosen family's hideout with 'mset spawn <vnum> <room vnum>' or add a spawn point. Both the flag and a valid family are required. The elder must be alive and in the same room for signing contracts and Sage Mode training. Summon Elders cannot be attacked. Mstat shows their configured family.\n\nDate: 2026-09-27",
+  "body": "Syntax: mset <vnum> flags SummonElder | mset <vnum> summonfamily <toad|snake|slug|ninken|monkey|salamander>\n\nBuilder: configure both flag and family, then place the living elder at the intended location. Signing and Sage training require the appropriate elder in the same room. Elders cannot be attacked. Use MSTAT to inspect family and SPAWNPOINT to configure persistent spawns.\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -4,8 +4,9 @@
     "lava release"
   ],
   "title": "Lava Release",
-  "body": "Lava Release forms from Earth + Fire. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Molten Pebbles (help molten pebbles)\nLevel 45: Lava Snare (help lava snare)\nLevel 70: Magma Torrent (help magma torrent)",
+  "body": "Lava Release forms from Earth + Fire. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Molten Pebbles (help molten pebbles)\nLevel 45: Lava Snare (help lava snare)\nLevel 70: Magma Torrent (help magma torrent)\nLevel 25: Cinder Heel (help cinder heel)\nLevel 45: Magma Hammer Fist (help magma hammer fist)\nLevel 70: Volcanic Axe Kick (help volcanic axe kick)\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

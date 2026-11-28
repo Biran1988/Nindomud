@@ -6,8 +6,9 @@
     "hrot"
   ],
   "title": "Eight Trigrams Palms Revolving Heaven",
-  "body": "Syntax: perform eight trigrams palms revolving heaven [on|off]\n\nMinimum level 70, Byakugan mastery 30% and inherited Potential 0 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.",
+  "body": "Syntax: perform eight trigrams palms revolving heaven [on|off]\n\nMinimum level 90, Byakugan mastery 30% and inherited Potential 0 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.\n\nCurrent technique reference:\nLevel gained: 90\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 3 | Nature: None\nCatalog base cost: 42 Chakra, 26 Stamina | Individual cooldown: 30s.\nShortcut: HROT\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

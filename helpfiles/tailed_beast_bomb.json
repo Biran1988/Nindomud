@@ -4,8 +4,9 @@
     "tailed beast bomb"
   ],
   "title": "Tailed Beast Bomb",
-  "body": "Syntax: perform tailed beast bomb <target>\n\nDescription: A devastating signature technique, usable only while Beastmode is active. Deals real, heavy damage scaled by which specific beast you carry -- a higher-tailed beast's Bomb hits noticeably harder. Works on a mob or another player. Has a real cooldown between casts.\n\nDate: 2026-09-05",
+  "body": "Syntax: perform tailed beast bomb <target>\n\nDescription: Exclusive to jinchuriki who have sealed a Tailed Beast and reached 100% jinchuriki mastery. Tailed Beast Bomb cannot be learned from leveling, a teacher, or a scroll. It is granted when you fully master your beast, removed if that beast is extracted, and requires active Beastmode to cast. Deals real, heavy damage scaled by which specific beast you carry -- a higher-tailed beast's Bomb hits noticeably harder. Works on a mob or another player. Has a real cooldown between casts.\n\nDate: 2026-09-05\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 5 | Nature: None\nCatalog base cost: 150 Chakra, 0 Stamina | Individual cooldown: 30s.\nShortcut: TBB\nAccess: teaching scroll required; normal restrictions apply.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

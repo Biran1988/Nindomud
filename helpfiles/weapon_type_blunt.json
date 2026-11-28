@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "weapon type blunt",
+  "keywords": [
+    "weapon type blunt"
+  ],
+  "title": "Blunt Weapons",
+  "body": "Weapon family: Blunt. Associated proficiency: Blunt Weapon. Wield a matching item to improve the weapon skill in combat. Base type damage bonus: 2. Dedicated forging: MAKEBLUNT <name>. See HELP FORGING for gates and materials.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

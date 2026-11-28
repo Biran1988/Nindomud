@@ -5,8 +5,9 @@
     "lightning strike"
   ],
   "title": "Lightning Strike Jutsu",
-  "body": "Syntax: perform lightning strike jutsu <target>\n\nDescription: A Ninjutsu jutsu, unlocked at level 20. 24-29 damage, with a 30% chance to also Paralyze the target -- completely unable to act for their next couple of rounds. Costs 22 Chakra, 6 second cooldown.\n\nRequires your own chakra nature (primary or secondary) to genuinely be Lightning -- this jutsu cannot be cast at all otherwise, even if it shows up in your learned skills.\n\nDate: 2026-08-24",
+  "body": "Syntax: perform lightning strike jutsu <target>\n\nDescription: A Ninjutsu jutsu, unlocked at level 20. 24-29 damage, with a 30% chance to also Paralyze the target -- completely unable to act for their next couple of rounds. Costs 22 Chakra, 6 second cooldown.\n\nRequires your own chakra nature (primary or secondary) to genuinely be Lightning -- this jutsu cannot be cast at all otherwise, even if it shows up in your learned skills.\n\nDate: 2026-08-24\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: Chakra (Lightning element)\nBase damage: 24-29\nCategory: Ninjutsu | Tier: 2 | Nature: Lightning\nCatalog base cost: 28 Chakra, 0 Stamina | Individual cooldown: 6s.\nShortcut: LSJ\nBase effect chance: 30% (paralyzed).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

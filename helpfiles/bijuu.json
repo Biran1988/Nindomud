@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "bijuu",
+  "keywords": [
+    "bijuu",
+    "bijuu chakra",
+    "jinchuriki chakra",
+    "bijuu mind"
+  ],
+  "title": "Tailed Beast Chakra and Mindscape",
+  "body": "Syntax: bijuu [status|mind|commune|train|draw <amount>|heal <hp>|leak|cloak|tails <n>|link|avatar|release|share <player> <amount>]\n\nA sealed Beast has an independent replenishing chakra reserve. Bond, control and mastery unlock chakra cloaks, tails, cooperation, chakra sharing and full avatar form. Bijuu Heal (35% control, 15% mastery) converts 2 sealed chakra into 1 HP up to one-quarter max HP per use, with a 30-second cooldown. Forms require continual upkeep. Use PERFORM TAILED BEAST BOMB to attack.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

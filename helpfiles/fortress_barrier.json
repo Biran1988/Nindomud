@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "fortress barrier",
+  "keywords": [
+    "fortress barrier"
+  ],
+  "title": "Fortress Barrier (General, level 150)",
+  "body": "Syntax: perform fortress barrier\n\nUniversal level 150 defensive technique. Reduces incoming damage by 45% with no countdown or upkeep. Leaving the room removes it. Replaces weaker room barriers; personal Sanctuary can still provide the stronger 50% reduction. Reductions never add or multiply.\n\nCurrent technique reference:\nLevel gained: 150\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 4 | Nature: None\nCatalog base cost: 120 Chakra, 0 Stamina | Individual cooldown: 25s.\nShortcut: FBAR\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

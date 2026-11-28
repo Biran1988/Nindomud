@@ -7,8 +7,9 @@
     "graduation exam"
   ],
   "title": "Iruka's Genin Graduation Exam",
-  "body": "Syntax: say Start Genin exam\nAnswer: A, B, C, or D (also 1-4 or 'answer B').\nType cancel to quit an active attempt.\n\nReach level 10 as a Student. Master these five techniques to 100%: Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken, and Strong Fist Style. Strong Fist Style improves through combat, not regular practice.\n\nFind Iruka (mob VNUM 11) in person. Each attempt randomly selects 10 different questions from 20 Naruto-anime trivia questions. The four possible answers are independently shuffled A-D every time. All 10 answers must be correct; a single error fails that attempt. Successful students are awarded Genin rank, the Genin headband, 50 mission points, and a global promotion announcement.",
+  "body": "Syntax: say Start Genin exam\nAnswer: A, B, C or D, or answer A / answer B / answer C / answer D.\nType cancel to abandon an active exam.\n\nTo qualify: be a Student at level 10 or higher and master all five fundamentals to 100%: Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken, and Strong Fist Style. Strong Fist Style grows through combat, not normal practice.\n\nIruka (mob VNUM 11) must be present. Each try chooses a fresh set of 10 questions from 20 canonical Naruto anime questions; the four answer positions are shuffled independently. All 10 must be answered correctly. One wrong answer fails the attempt, without rewards. You may retry while qualified. Passing earns Genin rank, the Genin headband, 50 mission points and the global rank-up announcement.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

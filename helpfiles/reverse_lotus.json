@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "reverse lotus",
+  "keywords": [
+    "reverse lotus"
+  ],
+  "title": "Reverse Lotus",
+  "body": "Syntax: reverse lotus [target]\n\nDescription: Class/category: Taijutsu. Unlocks at level 75. Tier 3. Cooldown 12 seconds. Base Chakra 0, Stamina 42 before level scaling. Base physical damage 120-165 before the power boost. Can inflict off balance. Technique kind: gate strike.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 75\nDamage type: Physical\nBase damage: 120-165\nCategory: Taijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 42 Stamina | Individual cooldown: 12s.\nShortcut: RLOTUS\nBase effect chance: 35% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -5,8 +5,9 @@
     "herbs"
   ],
   "title": "Medicinal Herbs",
-  "body": "Syntax: craft pill medicine <level>  |  craft pill antidote <level>\n\nDescription: Buy Medicinal Herbs from a village general store. Bukijutsu at level 25 or higher consumes one herb to craft either pill at a chosen level no higher than the crafter's level. See 'help medicinal pill' and 'help antidote pill'.\n\nDate: 2026-09-27",
+  "body": "Syntax: craft pill medicine <level>  |  craft pill antidote <level>\n\nDescription: Buy Medicinal Herbs from a village general store. Bukijutsu at level 25 or higher consumes one herb to craft either pill at a chosen level no higher than the crafter's level (max 250). See 'help medicinal pill' and 'help antidote pill'.\n\nDate: 2026-09-27\n\nRestorative medicine and cooked meat cannot be started during combat. A second restorative medicine cannot be stacked while treatment is active. Cure-only antidotes may be used in combat. See HELP RECOVERY.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

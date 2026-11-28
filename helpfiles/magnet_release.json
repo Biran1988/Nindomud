@@ -4,8 +4,9 @@
     "magnet release"
   ],
   "title": "Magnet Release",
-  "body": "Magnet Release forms from Earth + Wind. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Iron Sand Volley (help iron sand volley)\nLevel 45: Magnetic Bind (help magnetic bind)\nLevel 70: Iron Sand Maelstrom (help iron sand maelstrom)",
+  "body": "Magnet Release forms from Earth + Wind. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Iron Sand Volley (help iron sand volley)\nLevel 45: Magnetic Bind (help magnetic bind)\nLevel 70: Iron Sand Maelstrom (help iron sand maelstrom)\nLevel 25: Iron Sand Knuckle (help iron sand knuckle)\nLevel 45: Polar Lock Grip (help polar lock grip)\nLevel 70: Magnetic Cyclone Kick (help magnetic cyclone kick)\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

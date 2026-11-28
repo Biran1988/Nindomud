@@ -6,8 +6,9 @@
     "immortal spy"
   ],
   "title": "Spy (administrator)",
-  "body": "Syntax: spy <online player> | spy off | spy status\n\nOnly administrators and Implementors can observe a regular player's live commands, output and prompt from any room. Login/password entries and sensitive account commands are not shown. Monitoring ends on disconnect. Start/stop events are audited, not captured content.",
+  "body": "Syntax: spy <online player> | spy off | spy status\\n\\nOnly administrators and Implementors can observe a regular player's live commands, output and prompt from any room. Login/password entries and sensitive account commands are not shown. Sessions are never saved; monitoring ends on disconnect. Start/stop events are recorded in the staff audit log, not captured content.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

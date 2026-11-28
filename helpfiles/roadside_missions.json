@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "roadside missions",
+  "keywords": [
+    "roadside missions",
+    "item missions",
+    "mission request item",
+    "lost jutsu scroll"
+  ],
+  "title": "Roadside Item Recovery Missions",
+  "body": "Syntax: mission request item <D|C|B|A|S>\n        mission info\n        mission fail\n\nAn item-recovery mission places one special lost item at a random reachable mainland road location or roadside inn. It never appears inside any of the five main villages. No enemy kill is needed: find and GET the assigned item before the 30-minute real-time deadline. Recoveries may involve a lost jutsu scroll, strange personal items, and other humorous errands. The item is bound to your active mission and disappears if it ends unsuccessfully.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

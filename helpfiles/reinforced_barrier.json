@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "reinforced barrier",
+  "keywords": [
+    "reinforced barrier"
+  ],
+  "title": "Reinforced Barrier (General, level 70)",
+  "body": "Syntax: perform reinforced barrier\n\nUniversal level 70 defensive technique. Reduces incoming damage by 35% with no countdown or upkeep. Remains until you leave the room or it is replaced/removed. Replaces a weaker barrier but cannot replace a stronger one. Does not stack damage reduction with Sanctuary, Elemental Shield or Fortress Barrier.\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 3 | Nature: None\nCatalog base cost: 65 Chakra, 0 Stamina | Individual cooldown: 18s.\nShortcut: RBAR\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

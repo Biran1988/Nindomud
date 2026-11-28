@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "course",
+  "keywords": [
+    "vector",
+    "steer",
+    "helm",
+    "anchor"
+  ],
+  "title": "Course and Vector Navigation",
+  "body": "Syntax: COURSE <x> <z> | VECTOR <x> <z> | ANCHOR\n\nUse these commands inside your single-room boat cabin. X and Z are target coordinates on a 0 to 20,000 ocean square; no Y axis. The boat sails automatically at 25 units per second as the server pulses. COURSE does not warp the vessel: it steers toward the requested point. ANCHOR cancels the course. Boundary contact automatically turns the boat around and steers 500 units back into the sea.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

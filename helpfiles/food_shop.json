@@ -3,12 +3,12 @@
   "keywords": [
     "food shop",
     "food shops",
-    "food vendor",
-    "food merchant"
+    "specialty food shop"
   ],
-  "title": "Food Shop",
-  "body": "Syntax: sell <food item>  |  list\n\nFood Shops buy cooked fish dishes, uncooked fish catches, fresh farm produce, and other food items for Ryo at the full specialty price. General stores accept the same items at half their specialty rate. Use 'sell <item>' while standing with a food shopkeeper; the food is removed from your inventory when the Ryo is paid.\n\nBuilder setup: mset <mob vnum> flags ShopFood\n               mset spawn <mob vnum> <room vnum>\nOptional: mset additem <mob vnum> <object vnum> to stock food for players to buy. ShopFood is the merchant's authoritative specialty flag; custom buy categories cannot override it. Builder-made object prototypes with itemtype food also qualify.\n\nDate: 2026-10-21",
+  "title": "Food Shops",
+  "body": "Food specialty shops buy raw fish, cooked fish and crops for their full specialty prices. General shops pay the usual reduced resale price. Use LIST at the shopkeeper to see stock, BUY <item> to purchase, and SELL <item> to sell.\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

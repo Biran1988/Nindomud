@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "getting started",
+  "keywords": [
+    "getting started"
+  ],
+  "title": "Getting Started",
+  "body": "Syntax: look | where | map | score | skills | prac | train | consider <enemy>\n\nStart as a Student. Explore safe village rooms, use LOOK to inspect exits, learn basic skills from teachers, and train attributes with trainers. Fights run automatically after ATTACK. Rest between encounters. Level 10 is the Student cap; pass the Genin exam to advance. Read HELP PROMOTION for the complete progression and HELP MELEE COMBAT for equipment and combat basics.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

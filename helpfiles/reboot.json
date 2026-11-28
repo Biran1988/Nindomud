@@ -4,8 +4,9 @@
     "reboot"
   ],
   "title": "Reboot (staff)",
-  "body": "Syntax: reboot\n\nDescription: Saves every connected player, warns everyone, and restarts the whole server in place.\n\n&D(Staff only -- requires Implementor access, the single highest staff tier, given how disruptive this is.)&x\n\nDate: 2026-08-17",
+  "body": "Syntax: reboot\n\nDescription: Saves every connected player, warns everyone, and restarts the whole server in place.\n\n&D(Staff only -- requires Implementor access, the single highest staff tier, given how disruptive this is.)&x\n\nDate: 2026-08-17\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

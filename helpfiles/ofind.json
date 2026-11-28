@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "ofind",
+  "keywords": [
+    "ofind"
+  ],
+  "title": "Ofind",
+  "body": "Syntax: ofind <name or keyword>\n\nDescription: Builder+. Search object prototype names/keywords and return VNUMs. Use OSTAT <vnum> for details.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

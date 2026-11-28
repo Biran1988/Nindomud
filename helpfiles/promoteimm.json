@@ -5,8 +5,9 @@
     "immortal ranks"
   ],
   "title": "Promote Immortal (Implementor)",
-  "body": "Syntax: promoteimm <account> <builder|area leader|administrator>\n\nDescription: Raises an existing immortal account to a higher staff rank and saves the change immediately. Use makeimm <account> first for a player account. Only Biran's Implementor account can use this command. It cannot demote staff or grant Implementor.\n\nExamples: promoteimm Kakashi builder; promoteimm Kakashi area leader; promoteimm Kakashi administrator\n\nDate: 2026-09-29",
+  "body": "Syntax: promoteimm <account> <builder|area leader|administrator>\n\nDescription: Raises an existing immortal account to a higher staff rank and saves the change immediately. Use makeimm <account> first for a player account. Only Biran's Implementor account can use this command. It cannot demote staff or grant Implementor.\n\nExamples: promoteimm Kakashi builder; promoteimm Kakashi area leader; promoteimm Kakashi administrator\n\nDate: 2026-09-29\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

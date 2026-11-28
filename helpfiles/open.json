@@ -4,8 +4,9 @@
     "open"
   ],
   "title": "Open",
-  "body": "Syntax: open <direction>\n\nDescription: Opens a closed door on one of the room's exits. Refuses if that exit isn't a door, or if the door is locked -- unlock it first.\n\nDate: 2026-08-17",
+  "body": "Syntax: open <direction>\n\nDescription: Opens a closed door on one of the room's exits. Refuses if that exit isn't a door, or if the door is locked -- unlock it first.\n\nDate: 2026-08-17\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

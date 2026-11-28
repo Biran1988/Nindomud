@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "olist",
+  "keywords": [
+    "olist"
+  ],
+  "title": "Olist",
+  "body": "Syntax: olist [all] [low_vnum high_vnum]\n\nDescription: Builder+. List object prototypes belonging to the current area by actual spawns/shop stock. ALL lists all object prototypes; an optional VNUM pair filters the listing.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

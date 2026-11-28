@@ -4,8 +4,9 @@
     "scorching mirage"
   ],
   "title": "Scorching Mirage",
-  "body": "Syntax: perform scorching mirage <target>\n\nDescription: A Scorch Release attack that strikes one target. Blindness reduces the target's accuracy.  Requires Scorch Release and its revealed chakra natures, without a clan bloodline. Base damage: 203-235. 45% chance to inflict blinded. Unlocks at level 45. Costs 42 Chakra and 0 Stamina; 14 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform scorching mirage <target>\n\nDescription: A Scorch Release attack that strikes one target. Blindness reduces the target's accuracy.  Requires Scorch Release and its revealed chakra natures, without a clan bloodline. Base damage: 203-235. 45% chance to inflict blinded. Unlocks at level 45. Costs 42 Chakra and 0 Stamina; 14 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 45\nDamage type: Chakra\nBase damage: 203-235\nCategory: Ninjutsu | Tier: 3 | Nature: None\nCatalog base cost: 42 Chakra, 0 Stamina | Individual cooldown: 14s.\nShortcut: SCORC\nBase effect chance: 45% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

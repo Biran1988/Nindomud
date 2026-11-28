@@ -4,8 +4,9 @@
     "slots"
   ],
   "title": "Slots",
-  "body": "Syntax: slots [tier]\n\nDescription: With no argument, shows the slot machine's wager tiers and current jackpots. With a tier, pulls the lever -- wagers are in ryo, and each tier has its own progressive jackpot that grows from every pull across all players.\n\nDate: 2026-08-17",
+  "body": "Syntax: slots [tier]\n\nDescription: With no argument, shows the slot machine's wager tiers and current jackpots. With a tier, pulls the lever -- wagers are in ryo, and each tier has its own progressive jackpot that grows from every pull across all players.\n\nDate: 2026-08-17\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

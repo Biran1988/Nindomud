@@ -4,8 +4,9 @@
     "disenchantment"
   ],
   "title": "Disenchantment",
-  "body": "Syntax: disenchantment <weapon> | examine <weapon>\n\nBukijutsu level 45, 30 Chakra, 12 Stamina, 7-second cooldown (before level-based scaling). Removes the weapon's current bound poison, conventional art, or elemental property, even while the weapon is wielded. The weapon is not consumed, its durability is unchanged, and permanent gem inlays remain attached. This frees its one Ninja Art property slot so a new TOXIN BINDING or WEAPON ENCHANTMENT may be applied. EXAMINE displays the current enchantment and durability; regular item names remain free of suffixes. See HELP ENCHANTMENTS.",
+  "body": "Syntax: disenchantment <weapon>\n\nDescription: Bukijutsu level 45 removes one bound poison, conventional or elemental enchantment from a carried or wielded weapon, preserving the weapon, its durability and any permanent gem inlay. The item can then be re-enchanted. EXAMINE shows remaining properties and durability. No suffixes appear in visible item names. Bukijutsu unlocks at level 45. Costs 30 Chakra and 12 Stamina; 7 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 45\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 30 Chakra, 12 Stamina | Individual cooldown: 7s.\nShortcut: DISE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

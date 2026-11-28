@@ -7,8 +7,9 @@
     "staff roster"
   ],
   "title": "Immortals",
-  "body": "Syntax: imms | immortal | immortals\n\nDescription: Lists every staff account by name and rank, including Helper, Builder, Area Leader, Administrator, and Implementor. Shows whether each account is currently online.\n\nDate: 2026-09-27",
+  "body": "Syntax: imms | immortal | immortals\n\nDescription: Lists every staff account by name and rank, including Helper, Builder, Area Leader, Administrator, and Implementor. Shows whether each account is currently online.\n\nDate: 2026-09-27\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

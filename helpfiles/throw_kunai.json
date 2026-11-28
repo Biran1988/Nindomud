@@ -4,8 +4,9 @@
     "throw kunai"
   ],
   "title": "Throw Kunai",
-  "body": "Syntax: throw kunai <target>\n\nDescription: A Bukijutsu jutsu, unlocked at level 15. Used by typing its name directly. 24-29 physical damage, costs 8 Stamina, 2.5 second cooldown.\n\nRequires an actual kunai in your inventory -- it's genuinely thrown, not just a flavor name. The kunai is consumed and lands on the ground where you're standing, whether the throw hits or misses, so you (or anyone else) can pick it back up with 'get'.\n\nDate: 2026-08-23",
+  "body": "Syntax: throw kunai <target>\n\nDescription: A Bukijutsu jutsu, unlocked at level 15. Used by typing its name directly. 24-29 physical damage, costs 8 Stamina, 2.5 second cooldown.\n\nRequires an actual kunai in your inventory -- it's genuinely thrown, not just a flavor name. The kunai is consumed and lands on the ground where you're standing, whether the throw hits or misses, so you (or anyone else) can pick it back up with 'get'.\n\nDate: 2026-08-23\n\nCurrent technique reference:\nLevel gained: 15\nDamage type: Physical\nBase damage: 24-29\nCategory: Bukijutsu | Tier: 1 | Nature: None\nCatalog base cost: 0 Chakra, 10 Stamina | Individual cooldown: 2.5s.\nShortcut: TKUN\nRequired item: kunai (quantity 1).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

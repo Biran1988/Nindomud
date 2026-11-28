@@ -4,8 +4,9 @@
     "unlock"
   ],
   "title": "Unlock",
-  "body": "Syntax: unlock <direction> [passcode]\n\nDescription: Unlocks a locked door. If the door requires a specific key item, you need it in your inventory. If it requires a passcode, type it as the second word.\n\nDate: 2026-08-17",
+  "body": "Syntax: unlock <direction> [passcode]\n\nDescription: Unlocks a locked door. If the door requires a specific key item, you need it in your inventory. If it requires a passcode, type it as the second word.\n\nDate: 2026-08-17\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

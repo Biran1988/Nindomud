@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "dock",
+  "keywords": [
+    "docking",
+    "dock boat",
+    "harbor",
+    "ports"
+  ],
+  "title": "Docking and Port Discovery",
+  "body": "Syntax: DOCK | DOCK <port name> | DISEMBARK | BOARD BOAT\n\nDOCK detects registered harbors within 100 X/Z units of your current position. When within 50 units, use DOCK <port name> to moor. You stay in the ship cabin until DISEMBARK transfers you into the actual port room. Only nearby ports appear on the DOCK scan. Your discovered port names are stored on your boat. BUY BOAT and BOARD BOAT are only usable while in a registered port's room.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

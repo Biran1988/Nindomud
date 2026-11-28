@@ -5,8 +5,9 @@
     "bkstorm"
   ],
   "title": "Kunai Storm",
-  "body": "Syntax: bkstorm [enemy]\n\nBukijutsu level 35. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. Consumes three kunai. Uses normal mastery, resource, cooldown and PvE damage budget rules.",
+  "body": "Syntax: bkstorm [enemy]\n\nBukijutsu level 35. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. Consumes three kunai. Uses normal mastery, resource, cooldown and PvE damage budget rules.\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: Physical\nBase damage: 91-107\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 32 Stamina | Individual cooldown: 9s.\nShortcut: BKSTORM\nAccess: class-exclusive; cross-class scroll learning is blocked.\nRequired item: kunai (quantity 3).\nSecondary mob damage: 65% of the primary hit.\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0,
+  "reviewed_revision": "15.539"
 }

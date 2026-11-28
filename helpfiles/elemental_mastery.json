@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "elemental mastery",
+  "keywords": [
+    "elemental mastery",
+    "chakra affinity",
+    "nature mastery",
+    "elemental affinity"
+  ],
+  "title": "Elemental Affinity and Mastery",
+  "body": "Syntax: ELEMENTS (or MASTERY ELEMENTS)\n\nEach of your own chakra natures has 100% INNATE affinity once revealed with Chakra Paper. Affinity represents belonging to that element; it does NOT grant a free +100% damage bonus.\n\nA separate ELEMENTAL MASTERY meter starts at 0% for each native element and can climb to 100% through successful use of matching elemental jutsu. Progress becomes harder near 100%, similar to Sharingan training. Elemental mastery is saved independently for Fire, Water, Wind, Earth and Lightning. Successful qualifying attack-jutsu practice by an Advanced Shadow Clone may also train that element.\n\nMatching elemental jutsu damage scales from +0% at 0 mastery to up to +15% at 100 mastery. For example, 50% mastery gives +7.5% elemental damage. This is a bonus to qualifying jutsu damage, not every elemental status effect or non-elemental attack. Individual jutsu proficiency and normal restrictions still apply.\n\nELEMENTS shows only natures you have genuinely revealed; hidden/unrevealed natures do not show. You must have the nature to build its mastery: using another element cannot unlock or train an off-element affinity. Chakra Paper still controls reveal and progression to additional elements.\n\nSee HELP ELEMENTS for chakra nature selection and HELP ADVANCED SHADOW CLONE JUTSU for working clone training.\n\nRelated help: HELP ELEMENTS | HELP CHANNEL | HELP JUTSU.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

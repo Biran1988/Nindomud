@@ -4,8 +4,9 @@
     "lock"
   ],
   "title": "Lock",
-  "body": "Syntax: lock <direction>\n\nDescription: Locks a door. The door must already be closed. Anyone can lock a door they're standing at -- there's no key requirement to lock, only to unlock one that needs a specific key item or passcode.\n\nDate: 2026-08-17",
+  "body": "Syntax: lock <direction>\n\nDescription: Locks a door. The door must already be closed. Anyone can lock a door they're standing at -- there's no key requirement to lock, only to unlock one that needs a specific key item or passcode.\n\nDate: 2026-08-17\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

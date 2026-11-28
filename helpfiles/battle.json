@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "battle",
+  "keywords": [
+    "battle",
+    "battleready",
+    "bready"
+  ],
+  "title": "Battle",
+  "body": "Syntax: battle ready | battle ready config | battle ready status | battle ready <name> on|off\n\nDescription: Alias of BATTLE READY (also BREADY). Activate selected known combat preparations without re-casting ones already on. Each ability retains its own requirements, resource costs, cooldowns and first-practice gate. Configure which are included; off-class scroll-learned preparations can be included when otherwise eligible. See HELP BATTLE READY.\n\nDate: 2026-11-10\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

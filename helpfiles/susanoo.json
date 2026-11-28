@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "susanoo",
+  "keywords": [
+    "susanoo",
+    "susanoo on",
+    "susanoo off",
+    "susanoo chakra"
+  ],
+  "title": "Susanoo (Mangekyo)",
+  "body": "Syntax: susanoo | susanoo on | susanoo off | set susanoo\\n\\nEvery Mangekyo Sharingan holder automatically has Susanoo, in addition to their two independently rolled Mangekyo eyes. SUSANOO ON summons a towering chakra guardian for 40 Chakra, draining 18 Chakra per combat round or 8 Chakra per idle upkeep. Running short of chakra ends the form.\\n\\nUse SET SUSANOO to see the menu, then SET SUSANOO COLOR <color>, SET SUSANOO STYLE <offensive|defensive|balanced>, and SET SUSANOO WEAPON <weapon>. Choices save immediately and survive logout, reboot and Mangekyo OFF/ON rerolls. The appearance color is cosmetic; style and weapon give the current bonuses to ordinary melee damage, accuracy and/or incoming damage reduction. Offensive: +25% damage and 5% protection; defensive: +5% damage and 25% protection; balanced: +12% damage and 15% protection. Sword: +10% damage; Bow: +12 accuracy; Shield: +10% protection; Dagger: +5% damage/+8 accuracy; Spear: +8% damage/+6 accuracy; Axe: +15% damage/-3 accuracy; Staff: +5% damage/+3 accuracy/+5% protection; Mace: +12% damage/-2 accuracy. Active combat style/weapon changes are unavailable in combat. This ability is universal to Mangekyo, and is not an eye roll.\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

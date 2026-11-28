@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "order",
+  "keywords": [
+    "order",
+    "order summon",
+    "summon orders"
+  ],
+  "title": "Summon Orders",
+  "body": "Syntax: order summon <follow me|stay|guard|sleep|wake|rest|sit|stand|attack enemy|assist|stop|status|help>\n\nOrders apply to your living summon. A Toad Stomach is a barrier, not a movable animal; use summon dismiss to collapse it.\n\nOrdinary melee and summoned combat follow the revised PvE balance; see HELP COMBAT SCALING and HELP SUMMON COMBAT.\n\nRelated help: HELP SUMMON | HELP SAGE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

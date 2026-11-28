@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "detonation rising knee",
+  "keywords": [
+    "detonation rising knee"
+  ],
+  "title": "Detonation Rising Knee",
+  "body": "Syntax: detonation rising knee <target>  (or use during combat without a target)\n\nDescription: A close-range Explosion Release Taijutsu strike. An explosive knee strike blinds with its flash. Uses physical damage and no hand signs. Blindness reduces the target's accuracy.  Requires Explosion Release and its revealed chakra natures, without a clan bloodline. Taijutsu class only; learned automatically at the listed level. No scroll or hand signs. Base damage: 203-235. 45% chance to inflict blinded. Unlocks at level 45. Costs 10 Chakra and 36 Stamina; 10.5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 45\nDamage type: Physical\nBase damage: 203-235\nCategory: Taijutsu | Tier: 3 | Nature: None\nCatalog base cost: 10 Chakra, 36 Stamina | Individual cooldown: 10.5s.\nShortcut: TEXPL2\nBase effect chance: 45% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

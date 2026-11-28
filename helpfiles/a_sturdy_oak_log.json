@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "a sturdy oak log",
+  "keywords": [
+    "a sturdy oak log"
+  ],
+  "title": "A Sturdy Oak Log",
+  "body": "Found through Lumberjack at job level 15 or higher, with a suitable tool and location. Base table weight 25; grants 25 base job XP on a successful find. Use CHOP to gather it. Tool tiers can modify drop weights and impose further requirements.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

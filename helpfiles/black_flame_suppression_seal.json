@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "black flame suppression seal",
+  "keywords": [
+    "black flame suppression seal"
+  ],
+  "title": "Black Flame Suppression Seal",
+  "body": "Syntax: black flame suppression seal <target>\n\nDescription: An advanced secret sealing technique (level 120; 95 Chakra; 90-second cooldown). Syntax: perform black flame suppression seal <self|player|room|all>. Clears attached Amaterasu on yourself or a named player in your room, extinguishes the local room fire, or uses all to extinguish both the room fire and burning players present. Cannot target remote rooms, remove other status effects, or extinguish mob flames. Requires learned and practiced technique for normal players; authenticated immortals can test it from any village or clan. During combat, omitting the target uses your current opponent, including an NPC that attacked you. General unlocks at level 120. Costs 95 Chakra and 0 Stamina; 90 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 120\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 4 | Nature: None\nCatalog base cost: 95 Chakra, 0 Stamina | Individual cooldown: 90s.\nShortcut: BFS\n\nRelated help: HELP JUTSU | HELP PRAC.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

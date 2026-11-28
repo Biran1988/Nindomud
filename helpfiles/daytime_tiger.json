@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "daytime tiger",
+  "keywords": [
+    "daytime tiger"
+  ],
+  "title": "Daytime Tiger",
+  "body": "Syntax: daytime tiger [target]\n\nDescription: Class/category: Taijutsu. Unlocks at level 205. Tier 5. Cooldown 24 seconds. Base Chakra 0, Stamina 120 before level scaling. Base physical damage 465-620 before the power boost. Can inflict stunned. Technique kind: gate strike.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 205\nDamage type: Physical\nBase damage: 465-620\nCategory: Taijutsu | Tier: 5 | Nature: None\nCatalog base cost: 0 Chakra, 120 Stamina | Individual cooldown: 24s.\nShortcut: DTIGER\nBase effect chance: 20% (stunned).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

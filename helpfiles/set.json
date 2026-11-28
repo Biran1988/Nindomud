@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "set",
+  "keywords": [
+    "set",
+    "set susanoo",
+    "susanoo settings",
+    "susanoo customization"
+  ],
+  "title": "Set Susanoo",
+  "body": "Syntax: set susanoo | set susanoo colors | set susanoo color <name> | set susanoo style <offensive|defensive|balanced> | set susanoo weapons | set susanoo weapon <sword|bow|shield|dagger|spear|axe|staff|mace>\\n\\nSET SUSANOO opens a compact menu with your current color, combat style, weapon and active status. Color options: red, blue, purple, green, gold, white, black, cyan, pink, orange. Style and weapon options affect combat, color changes appearance only. Requires Mangekyo Sharingan. Preferences save immediately. Activate separately with SUSANOO ON.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

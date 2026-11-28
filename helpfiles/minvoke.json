@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "minvoke",
+  "keywords": [
+    "minvoke"
+  ],
+  "title": "Minvoke",
+  "body": "Syntax: minvoke <mob vnum> [room vnum]\n\nDescription: Builder+. Spawn one live instance of an existing mob prototype into the current room, or the specified existing room. This does not create a new prototype or permanently change spawn points.\n\nDate: 2026-11-10\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

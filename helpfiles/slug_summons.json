@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "slug summons",
+  "keywords": [
+    "slug summons"
+  ],
+  "title": "Slug Summons",
+  "body": "Syntax: summon slug [1-5] | summon list\nRequires the matching signed contract. See HELP SUMMON COMBAT for living summon rules.\nTier  Level  Summon\n   1     20  a Katsuyu Fragment \u2014 healing support\n   2     65  Small Katsuyu \u2014 healing support\n   3    125  a Lesser Katsuyu Division \u2014 healing support\n   4    185  a Greater Katsuyu Division \u2014 healing support\n   5    250  Giant Katsuyu \u2014 healing support and one-time rescue\n\nRelated help: HELP SUMMON | HELP SUMMON COMBAT | HELP ORDER.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

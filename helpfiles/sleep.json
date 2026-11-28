@@ -4,8 +4,9 @@
     "sleep"
   ],
   "title": "Sleep",
-  "body": "Syntax: sleep\n\nDescription: Lies down to recover even faster than resting. Same auto-wake behavior as resting.\n\nDate: 2026-08-17",
+  "body": "Syntax: sleep\n\nDescription: Lies down to recover even faster than resting. Same auto-wake behavior as resting.\n\nDate: 2026-08-17\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

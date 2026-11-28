@@ -4,8 +4,9 @@
     "loot"
   ],
   "title": "Loot",
-  "body": "Syntax: loot [corpse]\n\nDescription: Takes the ryo and items off a corpse in the room. If your inventory can't fit everything, takes what it can and leaves the rest on the corpse.\n\nDate: 2026-08-17",
+  "body": "Syntax: loot [corpse]\n\nDescription: Takes the ryo and items off a corpse in the room. If your inventory can't fit everything, takes what it can and leaves the rest on the corpse.\n\nDate: 2026-08-17\n\nDropped equipment may carry one persistent bonus (HELP LOOT BONUSES). New weapon/armor gem inlays are suspended; existing gear is preserved.\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

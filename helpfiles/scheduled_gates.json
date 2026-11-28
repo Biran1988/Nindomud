@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "scheduled gates",
+  "keywords": [
+    "scheduled gates",
+    "gate hours",
+    "shop hours",
+    "gate guards"
+  ],
+  "title": "Shop Hours and Gate Schedules",
+  "body": "Staff setup: mset <mob vnum> shopopen <hour> / shopclose <hour>\n             mset <mob vnum> gate <room vnum> <direction>\n             mset <mob vnum> gateopen <hour> / gateclose <hour>\n\nA configured NPC can open or close a real linked gate depending on the 24-hour game clock, and merchants can close their shops. Door states are synchronized in both directions; unscheduled NPCs and doors are left alone. Use TIME to inspect the current hour.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

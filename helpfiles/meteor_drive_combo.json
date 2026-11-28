@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "meteor drive combo",
+  "keywords": [
+    "meteor drive combo"
+  ],
+  "title": "Meteor Drive Combo",
+  "body": "Syntax: meteor drive combo <target>\n\nA decisive sequence of fast blows that may briefly stun the opponent.\n\nTaijutsu art. Automatically learned at level 100 by Taijutsu characters; other classes may learn it from a legitimate technique scroll under the normal scroll rules. Returning eligible characters receive it on login. Practice it with a class teacher once before first use.\n\nBase Stamina cost: 76. Cooldown: 17 seconds. Scaled base damage: 10300-10700. 20% chance to inflict stunned on a successful hit. The displayed base cost increases with level under standard jutsu scaling.\n\nOmit <target> during combat to attack your current opponent.\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: Physical\nBase damage: 10,300-10,700\nCategory: Taijutsu | Tier: 4 | Nature: None\nCatalog base cost: 0 Chakra, 76 Stamina | Individual cooldown: 17s.\nShortcut: MDCOMBO\nBase effect chance: 20% (stunned).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

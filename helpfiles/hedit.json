@@ -4,8 +4,9 @@
     "hedit"
   ],
   "title": "Hedit (staff)",
-  "body": "Syntax: hedit create <keyword>  |  hedit <keyword>\n\nDescription: Creates or edits an in-game helpfile -- title, keywords, and body text via the same interactive editor 'rset desc' uses.\n\n&D(Staff only.)&x\n\nDate: 2026-08-17",
+  "body": "Syntax: hedit create [keyword] | hedit edit <keyword> | hedit list | hedit show <keyword> | hedit delete <keyword>\n\nDescription: Helper rank and higher can create, edit, inspect, list, and delete live in-game help pages. CREATE/EDIT guide you through keywords, title and multiline body; SHOW prints the complete page; LIST shows every topic. Use the editor's /s to save or /a to cancel. Staff-authored pages survive automated help updates and server restarts.\n\n&D(Staff only.)&x\n\nDate: 2026-08-17\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

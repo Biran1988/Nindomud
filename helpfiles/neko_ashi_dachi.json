@@ -4,8 +4,9 @@
     "neko ashi dachi"
   ],
   "title": "Neko Ashi Dachi",
-  "body": "Syntax: neko ashi dachi\n\nDescription: A stance granting +2 hit roll and 4 points of Armor Class protection. Only one stance can be active; switch or leave it outside combat. Using the current stance again ends it. The stance persists through reconnects. Taijutsu unlocks at level 15. Costs 0 Chakra and 12 Stamina; 0 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: neko ashi dachi\n\nDescription: A stance granting +2 hit roll and 4 points of Armor Class protection. Only one stance can be active; switch or leave it outside combat. Using the current stance again ends it. The stance persists through reconnects. Taijutsu unlocks at level 15. Costs 0 Chakra and 12 Stamina; 0 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 15\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 12 Stamina | Individual cooldown: 0s.\nShortcut: NEK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

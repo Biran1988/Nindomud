@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "starstream sword dance",
+  "keywords": [
+    "starstream sword dance"
+  ],
+  "title": "Starstream Sword Dance",
+  "body": "Syntax: starstream sword dance <target>\n\nA flowing series of cuts with a wielded sword.\n\nBukijutsu art. Automatically learned at level 25 by Bukijutsu characters; other classes may learn it from a legitimate technique scroll under the normal scroll rules. Returning eligible characters receive it on login. Practice it with a class teacher once before first use.\n\nBase Stamina cost: 21. Cooldown: 7 seconds. Scaled base damage: 40-48. 30% chance to inflict bleeding on a successful hit. Requires a wielded sword. The displayed base cost increases with level under standard jutsu scaling.\n\nOmit <target> during combat to attack your current opponent.\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: Physical\nBase damage: 40-48\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 21 Stamina | Individual cooldown: 7s.\nShortcut: SSDANCE\nWeapon requirement: sword\nBase effect chance: 30% (bleeding).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

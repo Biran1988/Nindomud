@@ -1,0 +1,17 @@
+{
+  "primary_keyword": "eight gates",
+  "keywords": [
+    "eight gates",
+    "gates",
+    "gate",
+    "inner gates",
+    "eight inner gates",
+    "gate of death"
+  ],
+  "title": "The Eight Inner Gates",
+  "body": "Syntax: gates [status|safe|off|1..8 [confirm]]\\n        perform gate of opening | perform gate of death confirm\\n        perform front lotus <target> (and the other gate attacks)\\n\\nEight learnable, Taijutsu-only Inner Gates unlock at levels 20, 40, 65, 90, 120, 155, 195 and 240. Learn and practice each with a teacher first. The Gates increase physical melee and Taijutsu damage and accuracy, not unrelated Ninjutsu. They consume Stamina every three real seconds. Gates 6 and 7 also damage their own user. The Eighth Gate dramatically increases power, drains Health, and inevitably defeats the caster after 30 real seconds with normal defeat penalties; it CANNOT be closed. 'gates 8 confirm' is always required to open it. Ordinary Gates can be closed but impose exhaustion cooldowns. The six follow-up attacks are Front Lotus (Gate 1), Reverse Lotus (Gate 3), Morning Peacock (Gate 6), Daytime Tiger (Gate 7), Evening Elephant (Gate 8), and Night Guy (Gate 8, level 250). Gates also work in PvP. BATTLE READY CONFIG allows Eight Gates as an OFF-by-default option, which opens only the highest learned safe Gate (1-7), never the Eighth Gate.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

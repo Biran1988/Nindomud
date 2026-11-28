@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "map",
+  "keywords": [
+    "map"
+  ],
+  "title": "Map",
+  "body": "Syntax: map\n\nShows your current room and visible adjacent rooms by direction. Hidden exits and disabled rooms are omitted. A visible exit can still be locked or restricted by village access. Use WHERE for the area and SURVEY for resources.\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

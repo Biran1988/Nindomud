@@ -1,0 +1,13 @@
+{
+  "primary_keyword": "building help",
+  "keywords": [
+    "building help"
+  ],
+  "title": "Building Help",
+  "body": "Syntax: help immortal commands\n\nBuilder reference: use RSET, MSET and OSET with no valid field to view field choices. FLAGS lists valid flag names and current flags. RSTAT, MSTAT and OSTAT inspect before editing. MLIST, OLIST and RLIST locate prototypes; SPAWNPOINT creates persistent spawns. Use MOBSCALE and ITEMSCALE only with appropriate permissions. Test exits and prototype flags before opening an area. SAVE WORLD persists edits. Runtime data is not overwritten by a release ZIP.\n\nRelated help: HELP FLAGS | HELP SAVE WORLD.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "staff_only": true,
+  "reviewed_revision": "15.539"
+}

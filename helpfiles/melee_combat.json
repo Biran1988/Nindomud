@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "melee combat",
+  "keywords": [
+    "melee combat"
+  ],
+  "title": "Melee Combat",
+  "body": "Syntax: attack <enemy> | consider <enemy> | flee\n\nOrdinary PvE is balanced around basic melee with suitable level, trained attributes, weapon and armor. Active jutsu provide tactical advantages but are not required for standard mobs. Combat continues automatically each round. Second Attack (25) and Third Attack (75) are shared passive skills; Bukijutsu can learn further attacks from scrolls. Recover between difficult fights. Custom bosses and player combat use different rules.\n\nRelated help: HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "job cooking",
+  "keywords": [
+    "job cooking"
+  ],
+  "title": "Cooking Profession",
+  "body": "Cooking is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Chakra; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

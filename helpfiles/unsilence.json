@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "unsilence",
+  "keywords": [
+    "unsilence"
+  ],
+  "title": "Unsilence",
+  "body": "Syntax: unsilence <player name>\n\nDescription: Administrator+. Remove an active staff silence from the named player before its timer expires.\n\nDate: 2026-11-10\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

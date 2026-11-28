@@ -5,8 +5,9 @@
     "fireball"
   ],
   "title": "Fireball Jutsu",
-  "body": "Syntax: perform fireball jutsu <target>\n\nDescription: A Ninjutsu jutsu, unlocked at level 20. 24-29 damage, with a 40% chance to also set the target Burning -- steady damage each round for a few rounds. Costs 20 Chakra, 5 second cooldown.\n\nRequires your own chakra nature (primary or secondary) to genuinely be Fire -- this jutsu cannot be cast at all otherwise, even if it shows up in your learned skills. See 'help channel' for how to discover your chakra nature.\n\nDate: 2026-08-24",
+  "body": "Syntax: perform fireball jutsu <target>\n\nDescription: A Ninjutsu jutsu, unlocked at level 20. 24-29 damage, with a 40% chance to also set the target Burning -- steady damage each round for a few rounds. Costs 20 Chakra, 5 second cooldown.\n\nRequires your own chakra nature (primary or secondary) to genuinely be Fire -- this jutsu cannot be cast at all otherwise, even if it shows up in your learned skills. See 'help channel' for how to discover your chakra nature.\n\nDate: 2026-08-24\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: Chakra (Fire element)\nBase damage: 24-29\nCategory: Ninjutsu | Tier: 2 | Nature: Fire\nCatalog base cost: 25 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: FIREB\nBase effect chance: 40% (burning).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

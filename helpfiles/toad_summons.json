@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "toad summons",
+  "keywords": [
+    "toad summons"
+  ],
+  "title": "Toad Summons",
+  "body": "Syntax: summon toad [1-5] | summon list\nRequires the matching signed contract. See HELP SUMMON COMBAT for living summon rules.\nTier  Level  Summon\n   1     20  Gamatatsu \u2014 combat partner\n   2     65  Gamakichi \u2014 combat partner\n   3    125  Gamahiro \u2014 combat partner\n   4    185  Gamaken \u2014 combat partner\n   5    250  Gamabunta \u2014 combat partner\nAt level 250, SUMMON TOAD STOMACH <enemy> is a separate maintained barrier.\n\nRelated help: HELP SUMMON | HELP SUMMON COMBAT | HELP ORDER.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

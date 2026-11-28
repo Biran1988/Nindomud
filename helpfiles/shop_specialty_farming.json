@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "shop specialty farming",
+  "keywords": [
+    "shop specialty farming"
+  ],
+  "title": "Farm Produce Buyer",
+  "body": "Farm Produce Buyer. Builder: MSET <mob vnum> FLAGS ShopFarming. Buys: food, misc. NPC resale multiplier: 1.5x. Use LIST, BUY <number or item>, and SELL <item>. Ordinary stock prices may change with the village market; individual specialty buying restrictions still apply.\n\nRelated help: HELP LIST | HELP BUY | HELP SELL.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

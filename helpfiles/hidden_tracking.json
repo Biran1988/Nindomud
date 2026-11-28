@@ -6,8 +6,9 @@
     "track hidden exits"
   ],
   "title": "Hidden Tracking",
-  "body": "Automatic level-50 passive general skill for all ninja classes. Once learned, the usual PERFORM TRACK <mob or player> command can follow hidden exits, whether or not those passages have doors. Hidden Tracking does not expose exits through LOOK or SCAN, open closed doors, or grant worldwide range to ordinary Track. The separate scroll-only Advanced Tracking upgrade permits cross-area routes; having both permits hidden-exit routing across areas. No separate activation, scroll, or additional upkeep is required.",
+  "body": "Automatic level-50 passive for all classes. PERFORM TRACK <mob or player> can follow routes through hidden exits, even without doors. The upgrade does not reveal them through LOOK or SCAN, open closed doors, or remove normal Track's area limit. Learn Advanced Tracking from a scroll to also cross area borders. There is no separate command or upkeep cost.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

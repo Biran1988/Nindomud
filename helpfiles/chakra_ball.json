@@ -4,8 +4,9 @@
     "chakra ball"
   ],
   "title": "Chakra Ball",
-  "body": "Syntax: perform chakra ball <target>\n\nDescription: Forms a compact ball of chakra for a direct hit.  Usable with any chakra nature. Base damage: 2-3. Unlocks at level 3. Costs 9 Chakra and 0 Stamina; 2.5 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform chakra ball <target>\n\nDescription: Forms a compact ball of chakra for a direct hit.  Usable with any chakra nature. Base damage: 2-3. Unlocks at level 3. Costs 9 Chakra and 0 Stamina; 2.5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 3\nDamage type: Chakra\nBase damage: 2-3\nCategory: Ninjutsu | Tier: 1 | Nature: None\nCatalog base cost: 9 Chakra, 0 Stamina | Individual cooldown: 2.5s.\nShortcut: CBALL\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

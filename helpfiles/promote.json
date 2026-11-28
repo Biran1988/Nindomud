@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "promote",
+  "keywords": [
+    "promote player",
+    "promote ninja rank",
+    "next rank"
+  ],
+  "title": "Promote Ninja Rank (Immortal)",
+  "body": "Syntax: PROMOTE <playername>\n\nAdvances an online or offline character exactly ONE rank in the normal ninja ladder: Student -> Genin -> Chunin -> Special Jonin -> Jonin. Changes save immediately, update the rank headband, and are announced globally. Student -> Genin also awards 50 mission points.\n\nJonin is the last standard rank, and level 250 is its maximum. Kage cannot be reached using PROMOTE; an Implementor must use SETKAGE instead. PROMOTEIMM is the unrelated staff-rank promotion command.\n\nDate: 2026-11-12\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

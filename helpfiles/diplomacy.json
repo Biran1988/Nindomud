@@ -3,9 +3,10 @@
   "keywords": [
     "diplomacy"
   ],
-  "title": "Village Diplomacy",
-  "body": "Syntax: diplomacy | diplomacy set <village> <village> <allied|neutral|hostile> (administrator)\n\nRelations are mutual and saved. Villages begin neutral unless existing village configuration defines an alliance or hostility. Only home villagers and designated allies may enter a village. Wanted foreign criminals cannot enter even when allied. Staff retain access. Walking, fleeing, recall and scripted transfers check entry; the server escorts unauthorized occupants home. Existing rank and reputation gate requirements still apply. Allied NPC stock receives a 5% price discount.\n\nAppointed Kage control their own village's diplomacy: DIPLOMACY PROPOSE <village> sends an alliance offer; DIPLOMACY ACCEPT <village> accepts an incoming offer; DIPLOMACY DECLINE <village> rejects it. DIPLOMACY NEUTRAL or HOSTILE <village> immediately ends an alliance or changes relations. DIPLOMACY shows incoming/outgoing proposals. Offers are saved and cleared when relations change. Admin SET remains available.",
+  "title": "Diplomacy",
+  "body": "Syntax: diplomacy | diplomacy propose|accept|decline|neutral|hostile <village>\nStaff: diplomacy set <village> <village> <allied|neutral|hostile>\n\nVillage relations are mutual and persistent. Only appointed Kage negotiate; an alliance requires the other Kage to accept. Neutrality or hostility can end an alliance unilaterally. Home and allied shinobi can enter village areas, subject to criminal restrictions for visitors. Allied ordinary NPC purchases receive a 5% discount after the daily market adjustment. Village diplomacy does not itself grant unrestricted PvP. Admins can override relations.\n\nRelated help: HELP VILLAGE RELATIONS | HELP CRIMINAL | HELP MARKET.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

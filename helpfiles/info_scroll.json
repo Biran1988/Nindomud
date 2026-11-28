@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "info scroll",
+  "keywords": [
+    "info scroll",
+    "written scroll",
+    "write scroll",
+    "message scroll"
+  ],
+  "title": "Player-Written Info Scrolls",
+  "body": "Syntax: write info scroll\n        examine <info scroll>\n\nBuy a blank Info Scroll at a village general store. Writing opens a multiline text editor; finish to store your message on that specific scroll, which retains its author and text through dropping, trading and server restarts. Examine reads the message even without the Examine skill. Info Scrolls are different from jutsu-learning scrolls.\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

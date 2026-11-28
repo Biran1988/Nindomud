@@ -2,14 +2,14 @@
   "primary_keyword": "title",
   "keywords": [
     "title",
-    "who title",
     "player title",
     "title color",
     "custom title"
   ],
-  "title": "WHO List Title",
-  "body": "Syntax: title <text> | title color <name|0-255> | title clear\n\nTitles appear ONLY after your character's name on WHO. No brackets are added automatically. They are grey by default, unless you explicitly choose another color using TITLE COLOR, or use inline MUD color codes.\n\nExamples:\n title Shadow of Konoha       -> grey Shadow of Konoha\n title [Shadow of Konoha]     -> grey [Shadow of Konoha]\n title &RFlame &CIce           -> multicolor Flame Ice\n title color gold             -> sets your fallback title color\n\nTITLE <new text> replaces an existing title immediately, no CLEAR required. Brackets count toward the 40-visible-character limit. Up to 16 valid inline color codes may be used. WHO titles never appear in CHATLOG, OOC, emotes, SCORE, LOOK, WHOIS, or other names. No raw terminal escapes are accepted.\n\nExisting manually selected title colors are retained. New characters begin with grey. Settings persist through quit and reboot.\nDate: 2026-11-02",
+  "title": "Custom Colored Character Title",
+  "body": "Syntax: title <words> | title set <words> | title color <name|0-255> | title clear\n\nAdd a colored cosmetic title after your character name ONLY on the WHO list. Not shown in OOC, CHATLOG, WHOIS, SCORE, LOOK, emotes or other character displays.\n\nTyping TITLE <words> instantly REPLACES your previous title without requiring TITLE CLEAR. TITLE CLEAR is only for removing the title entirely.\nTitles have NO automatic brackets and default to gray (use TITLE COLOR to override). Type your own brackets if you want them, e.g. TITLE [Shadow Ninja]. Inline MUD colors still work: TITLE &RFlame &CIce &YMaster or TITLE &[208]Orange &[39]Blue.\nThe title can contain 1-40 visible characters and up to 16 valid inline color codes. No raw escape/control sequences. TITLE previews your WHO-list display. Your actual account name and command targeting remain unchanged. Settings save immediately and persist through quit/reboot.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

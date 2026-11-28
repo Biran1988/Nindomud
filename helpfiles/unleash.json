@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "unleash",
+  "keywords": [
+    "unleash"
+  ],
+  "title": "Unleash",
+  "body": "Syntax: unleash beast [tail number 1-9]\n\nDescription: Builder+. Spawn a real roaming Tailed Beast, randomly from available beasts or by requested tail count. Cannot release an already sealed beast. Does not erase the current holder's seal. See HELP UNSEAL for staff extraction.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

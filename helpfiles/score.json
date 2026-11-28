@@ -5,8 +5,9 @@
     "sc"
   ],
   "title": "Score",
-  "body": "Syntax: score  (alias: sc)\n\nDescription: Shows your full character sheet: identity, combat stats, attributes, and mission info. See 'help scoresheet', 'help attributes', and 'help combatstats' for what each field means.\n\nDate: 2026-08-17",
+  "body": "Syntax: score  (alias: sc)\n\nDescription: Shows your full character sheet: identity, combat stats, attributes, and mission info. See 'help scoresheet', 'help attributes', and 'help combatstats' for what each field means.\n\nDate: 2026-08-17\n\nSee HELP REPUTATION for current village mission bonuses and HELP CRIMINAL for separate criminal standing.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

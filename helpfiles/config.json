@@ -4,8 +4,9 @@
     "config"
   ],
   "title": "Config",
-  "body": "Syntax: config [setting] [on|off]\n        config battle ready [<jutsu name> on|off]\n        battle ready config\n\nRun CONFIG to see and change your saved personal preferences for automatically looting ryo and gear, auto-sacrificing corpses and displaying tips. Settings persist on your character across logins and server restarts.\n\nBattle Ready has its own saved per-jutsu on/off list: CONFIG BATTLE READY opens the menu, and CONFIG BATTLE READY SAMURAI SABRE ON (for example) enables that ability in the one-command combat preparation. Enabling a selection does not grant the technique: you still need to learn it and pay its normal costs. See HELP BATTLE READY.\n\nStaff have separate options: HELP STAFFCONFIG.\n\nAdditional available Battle Ready selections include Taijutsu stances (Kihon, Neko Ashi, Sanchin), Hidden Mist Jutsu, Celestial Byakugan, Tenseigan Chakra Mode, Six Paths Mode, Tailed Beast Mode, Bijuu Cloak and Kamui Intangibility. These are OFF by default and obey their real level, bloodline, nature, practice, cooldown and cost gates. Only one Taijutsu stance may be active, and hand-sign casts may require a second BATTLE READY after completion.",
+  "body": "Syntax: config [setting] [on|off]\n\nDescription: Shows or changes your personal settings, such as auto-looting ryo/gear from corpses, auto-sacrificing them, or the periodic tip-of-the-day broadcast. Run 'config' alone to see every available setting and its current state. Every setting defaults on for a brand-new character. Your on/off choices are saved immediately and remain unchanged after quit/login, disconnects and server reboots.\n\nBattle Ready has per-jutsu saved selections: 'config battle ready' displays them, and 'config battle ready samurai sabre on' enables that specific preparation. Run 'battle ready' to activate selected learned buffs while paying their normal costs. See 'help battle ready'.\n\nStaff have their own, separate set -- see 'help staffconfig'.\n\nDate: 2026-08-17\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

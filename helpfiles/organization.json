@@ -1,0 +1,18 @@
+{
+  "primary_keyword": "organization",
+  "keywords": [
+    "organization",
+    "org",
+    "pvp",
+    "pvp organizations",
+    "anbu",
+    "root",
+    "akatsuki"
+  ],
+  "title": "PvP Organizations",
+  "body": "Syntax: organization list | status | members [org] | invite <player> | accept | decline | leave | hideout\n\nEvery PvP organization has one immortal-appointed leader. Only its leader may invite online players. Invites last 48 hours and must be accepted by the invitee; direct joining is disabled. An immortal can use 'organization appoint <org> <player>' to appoint or replace leadership, 'organization unappoint <org>' to dismiss, and 'organization sethideout <org> <existing-room-vnum|none>' to reserve a future hideout.\n\nOrganization membership enables combat with rival organizations only; nonmembers and members of your own organization are protected. Safe zones remain protected. Consensual arena duels remain available to everyone regardless of organization. You must wait 24 hours to leave or change affiliations and leaders must first be replaced or dismissed by an immortal. Clan, village rank and class are unchanged. Hideouts are assignments only until rooms and access rules have been built.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

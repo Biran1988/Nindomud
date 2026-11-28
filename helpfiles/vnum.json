@@ -4,8 +4,9 @@
     "vnum"
   ],
   "title": "Vnum (staff)",
-  "body": "Syntax: vnum <mob|room|item> <vnum> <on|off>\n\nDescription: Globally enables or disables a prototype. Disabled mobs stop spawning; disabled rooms are closed to ordinary players.\n\n&D(Staff only.)&x\n\nDate: 2026-08-17",
+  "body": "Syntax: vnum <mob|room|item> <vnum> <on|off>\n\nDescription: Globally enables or disables a prototype. Disabled mobs stop spawning; disabled rooms are closed to ordinary players.\n\n&D(Staff only.)&x\n\nDate: 2026-08-17\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

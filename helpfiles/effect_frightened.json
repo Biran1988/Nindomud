@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "effect frightened",
+  "keywords": [
+    "effect frightened"
+  ],
+  "title": "Frightened Effect",
+  "body": "Status effect: Frightened.\nBase duration: 2 pulses; the applying technique may change this.\nOutgoing damage penalty (%): 20\nUse AFFECTS to inspect your current effects. Individual techniques and PvP rules can modify duration or potency.\n\nRelated help: HELP AFF | HELP COMBAT | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

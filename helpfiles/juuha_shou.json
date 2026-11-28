@@ -4,8 +4,9 @@
     "juuha shou"
   ],
   "title": "Juuha Shou",
-  "body": "Syntax: perform juuha shou <target>\n\nDescription: A slicing Wind attack that can knock a target off balance.  Requires Wind chakra nature. Base damage: 62-71. 25% chance to inflict off balance. Unlocks at level 30. Costs 28 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform juuha shou <target>\n\nDescription: A slicing Wind attack that can knock a target off balance.  Requires Wind chakra nature. Base damage: 62-71. 25% chance to inflict off balance. Unlocks at level 30. Costs 28 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Chakra (Wind element)\nBase damage: 62-71\nCategory: Ninjutsu | Tier: 2 | Nature: Wind\nCatalog base cost: 28 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: JUU\nBase effect chance: 25% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

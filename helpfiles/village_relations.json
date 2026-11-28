@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "village relations",
+  "keywords": [
+    "village relations"
+  ],
+  "title": "Village Relations",
+  "body": "Syntax: diplomacy | reputation | criminal | market\n\nDiplomacy determines mutual relations and visiting rights. Personal loyalty gives home mission rewards and shop discounts. Criminal records can block entry and reduce loyalty. Daily market prices are independent by village and ordinary NPC item; allied visitors receive a separate discount. See each command for the exact rules.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

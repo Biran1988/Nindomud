@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "opstat",
+  "keywords": [
+    "opstat"
+  ],
+  "title": "Opstat",
+  "body": "Syntax: opstat <object vnum>\n\nDescription: Builder+. List programs on the selected object prototype, including triggers, indices and script lines. See OPEDIT and OSET ADDPROGRAM.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

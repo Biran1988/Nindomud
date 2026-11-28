@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "rlist",
+  "keywords": [
+    "rlist"
+  ],
+  "title": "Rlist",
+  "body": "Syntax: rlist [all] [low_vnum high_vnum]\n\nDescription: Builder+. List all rooms in the current area. ALL includes the whole world. Optionally filter by a lower and upper room VNUM.\n\nDate: 2026-11-10\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

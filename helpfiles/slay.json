@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "slay",
+  "keywords": [
+    "slay character",
+    "permanent deletion",
+    "implementor slay"
+  ],
+  "title": "Slay Character (Implementor Only)",
+  "body": "Syntax: SLAY <playername>\\nThen enter 1212 as your next command within 60 seconds.\\n\\nThis permanently removes an ordinary player's character file and their matching login account. The character may be offline. Connected sessions are closed before deletion, preventing an autosave from recreating the deleted character. Any reply other than 1212 cancels the action. The primary Implementor account and every staff account are protected. Deletion cannot be undone.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

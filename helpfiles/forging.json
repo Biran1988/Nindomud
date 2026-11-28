@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "forging",
+  "keywords": [
+    "forging"
+  ],
+  "title": "Forging",
+  "body": "Syntax: makearmor [slot] <name> | makesword <name> | makekunai <name> | makeshuriken <name> | makeblunt <name> | makepolearm <name> | makeexotic <name>\n\nPractice the specific forging skill with a teacher. Bukijutsu learns the seven skills five levels apart from 25 to 55; other classes unlock them 75 levels later and may forge only Iron. Choose a metal at the prompt; two matching ingots are required. Metal strength sets weapon Hitroll/Damroll or armor protection. Custom names can repeat without merging VNUM identity. Old CRAFT syntax follows the same checks. No new gemstone inlays on weapons or armor.\n\nMake Armor: Bukijutsu 25; other classes 100.\nMake Sword: Bukijutsu 30; other classes 105.\nMake Kunai: Bukijutsu 35; other classes 110.\nMake Shuriken: Bukijutsu 40; other classes 115.\nMake Blunt Weapon: Bukijutsu 45; other classes 120.\nMake Polearm: Bukijutsu 50; other classes 125.\nMake Exotic Weapon: Bukijutsu 55; other classes 130.\n\nRelated help: HELP MATERIALS | HELP JOBS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

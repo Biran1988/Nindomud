@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "survey",
+  "keywords": [
+    "survey"
+  ],
+  "title": "Survey",
+  "body": "Syntax: survey\n\nLists available mining, fishing, lumberjacking and farming terrain and living country wildlife in your current room and visible adjacent rooms. SURVEY does not gather anything; equip the appropriate tool and travel there first.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

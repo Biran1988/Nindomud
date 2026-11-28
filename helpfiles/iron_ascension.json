@@ -1,0 +1,16 @@
+{
+  "primary_keyword": "iron ascension",
+  "keywords": [
+    "iron ascension",
+    "ascension",
+    "iron kage",
+    "iron resolve",
+    "heart of the iron kage"
+  ],
+  "title": "Iron Ascension - 250 Floor Tower",
+  "body": "Iron Ascension is an isolated 250-floor solo PvE gauntlet in room vnums 30501-30750 (reserved area 30501-31500). No door or road connects it to the rest of the world; staff must teleport you in. Each floor has one auto-balanced ninja, level 1 through 250. Defeat a guardian to be transferred instantly to the next sealed arena. There are no UP/DOWN exits and no saved floor checkpoint; logging back in while inside restarts the attempt at floor 1.\n\nDefeat the Iron Kage on floor 250 after clearing floors 1-249 to receive 25 mission points, the top-tier Heart of the Iron Kage, and the Scroll of Iron Resolve. Rewards are one-time and soulbound. The Heart is worn in the neck slot at level 250. It grants +25 hitroll, +25 damroll, +500 HP, +500 chakra, +250 stamina, 5% incoming damage reduction and a 5% Iron Will negate chance.\n\nREAD SCROLL OF IRON RESOLVE teaches the permanent passive skill. Once per fight, on an attack that drops health to 20% or below, Iron Resolve reduces incoming mob damage by 25% for 20 seconds. After the final guardian falls and ordinary kill rewards are processed, you are transferred back to floor 1 to prevent camping the final encounter. Repeating the tower does not reissue the unique items or 25 mission points. Use ASCENSION for tower status and ASCENSION CLAIM to collect any reward that did not fit in your inventory.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "help topics",
+  "keywords": [
+    "help topics"
+  ],
+  "title": "Help Topics",
+  "body": "Syntax: help <topic> | help\n\nBrowse HELP GETTING STARTED, HELP CLASSES, HELP EXPERIENCE, HELP MELEE COMBAT, HELP JUTSU COOLDOWNS, HELP AREA ATTACKS, HELP RECOVERY, HELP SUMMON COMBAT, HELP FORGING, HELP LOOT BONUSES, HELP VILLAGE RELATIONS and HELP JOBS. HELP <technique> or its known shortcut opens the technique's individual page. Staff-only references are access-gated.\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

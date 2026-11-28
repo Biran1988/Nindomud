@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "follow",
+  "keywords": [
+    "follow",
+    "unfollow",
+    "auto follow",
+    "group follow"
+  ],
+  "title": "Follow a Player",
+  "body": "Syntax: follow <player> | follow leader | follow off | unfollow\n\nStand in the same room and type 'follow <player>' to follow them, whether or not either of you is already in a group. Following is your consent to be recruited when that player types 'group all'. You also automatically walk through the same exit when they move, paying your own Stamina and obeying all combat, door and movement restrictions. Catch up to resume if separated. 'follow off' or 'unfollow' stops following without leaving any group. See 'help group' for group combat and shared experience.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

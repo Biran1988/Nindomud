@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "mlist",
+  "keywords": [
+    "mlist"
+  ],
+  "title": "Mlist",
+  "body": "Syntax: mlist [all] [low_vnum high_vnum]\n\nDescription: Builder+. List mob prototypes associated with the area you are standing in. ALL lists prototypes across registered areas; an optional inclusive VNUM range filters results. An area's mobs are identified by actual placements, not by requiring their prototype VNUM to fall in its room range.\n\nDate: 2026-11-10\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

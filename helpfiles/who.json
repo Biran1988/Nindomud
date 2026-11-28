@@ -4,8 +4,9 @@
     "who"
   ],
   "title": "Who",
-  "body": "Syntax: who\n\nDescription: Lists everyone currently online in one flat list, with village, rank, level, and clan shown for each.\n\nDate: 2026-09-08",
+  "body": "Syntax: who\n\nDescription: Lists everyone currently online in one flat list, with village, rank, level, and clan shown for each.\n\nDate: 2026-09-08\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

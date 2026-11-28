@@ -4,8 +4,9 @@
     "toxin binding"
   ],
   "title": "Toxin Binding",
-  "body": "Syntax: toxin binding <weapon> | examine <weapon>\n\nBukijutsu level 30, 45 Chakra, 15 Stamina, 8-second cooldown (before normal level-based cost scaling). Permanently binds poison to one carried or wielded weapon. Each successful damaging weapon hit has a 30% chance to apply Poisoned to the actual mob or player struck, dealing damage over its normal status duration. The game displays a brief message when it takes effect. Poison uses no charges. A weapon may have only one bound Ninja Art property; remove it using DISENCHANTMENT before applying another. The binding survives saves and transfers, but is lost when the item breaks. The visible item name never displays poison or property markers. EXAMINE shows the bound poison and remaining durability. See HELP POISON and HELP ENCHANTMENTS.",
+  "body": "Syntax: toxin binding <weapon>\n\nDescription: Permanently binds Poison to a carried or wielded weapon (including during PvP). On a landed damaging hit, the weapon has a 30% chance to apply Poisoned to the actual target, with a short combat message when it succeeds. Poison persists on the individual weapon until DISENCHANTMENT or the item breaks; it has no limited charges. Only one bound weapon property may be active. EXAMINE reveals Poison and durability; no poison label is added to the displayed weapon name. See HELP POISON and HELP ENCHANTMENTS. Bukijutsu unlocks at level 30. Costs 45 Chakra and 15 Stamina; 8 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 45 Chakra, 15 Stamina | Individual cooldown: 8s.\nShortcut: TOX\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -5,8 +5,9 @@
     "eq"
   ],
   "title": "Equipment",
-  "body": "Syntax: equipment (alias: eq)\n\nLists all available wearable slots and currently equipped items, including both fingers, ears and wrists, the necklace, nose and existing piercing slot. Empty slots are shown. Jewelry bonuses apply per equipped piece.\n\nDate: 2026-11-15",
+  "body": "Syntax: equipment (alias: eq)\n\nLists all available wearable slots and currently equipped items, including both fingers, ears and wrists, the necklace, nose and existing piercing slot. Empty slots are shown. Jewelry bonuses apply per equipped piece.\n\nDate: 2026-11-15\n\nDropped equipment may carry one persistent bonus (HELP LOOT BONUSES). New weapon/armor gem inlays are suspended; existing gear is preserved.\n\nRelated help: HELP INVENTORY | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

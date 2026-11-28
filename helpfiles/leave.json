@@ -4,9 +4,10 @@
     "leave",
     "leave exam"
   ],
-  "title": "Leave (Chuunin Exam)",
-  "body": "Syntax: leave confirm\n\nDescription: Forfeits the current Chuunin Exam and all carried Heaven/Earth scrolls. Returns you to your village. To retry from the beginning, type EXAM. No progress or scrolls are preserved after forfeiture.\n\nDate: 2026-11-03",
+  "title": "Leave (Chunin Exam)",
+  "body": "Syntax: leave confirm\n\nDescription: Forfeits your current Chunin Exam, surrendering all Heaven/Earth scrolls and resetting the final opponent. Returns you to your village. You must start over with EXAM.\n\nDate: 2026-08-17\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

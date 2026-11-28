@@ -5,8 +5,9 @@
     "sensory"
   ],
   "title": "Sensory Detect (General Skill, level 20)",
-  "body": "Syntax: sensory detect [on|off] | perform sensory detect [on|off]\nAll classes learn this skill at level 20; teacher practice is required first. Activation costs 20 Chakra; cooldown 15 seconds. Duration is 60 seconds plus mastery percent. While active, you can see, scan, track and target camouflaged ninja, and notice their silent walking. Costs 1 Chakra per second and ends when upkeep cannot be paid. This is an automatic counter while active: repeating look does not reroll detection. It does not reveal immortal invisibility or negate Hidden Mist. Use aff for its remaining duration.",
+  "body": "Syntax: sensory detect [on|off] | perform sensory detect [on|off]\nAll classes learn this skill at level 20; teacher practice is required first. Activation costs 20 Chakra; cooldown 15 seconds. Duration is 60 seconds plus mastery percent. While active, you can see, scan, track and target camouflaged ninja, and notice their silent walking. Costs 1 Chakra per second and ends when upkeep cannot be paid. This is an automatic counter while active: repeating look does not reroll detection. It does not reveal immortal invisibility or negate Hidden Mist. Use aff for its remaining duration.\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 1 | Nature: None\nCatalog base cost: 20 Chakra, 0 Stamina | Individual cooldown: 15s.\nShortcut: SDETECT\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

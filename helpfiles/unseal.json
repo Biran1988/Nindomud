@@ -2,12 +2,13 @@
   "primary_keyword": "unseal",
   "keywords": [
     "unseal",
-    "immortal unseal",
-    "unseal mob"
+    "unseal mob",
+    "immortal unseal"
   ],
   "title": "Unseal (Immortal Tailed Beast Extraction)",
-  "body": "Syntax: unseal list\n        unseal <player name>\n        unseal player <player name>\n        unseal mob <beast name or tail number 1-9>\n        unseal beast <beast name or tail number 1-9>\n\nImmortal-only. Free a sealed Tailed Beast from its jinchuriki, online or offline, without defeating the host. Example: unseal mob Kurama; unseal mob 9; unseal Biran. The freed Beast is spawned into the world as a real roaming aggressive mob and announced to the entire MUD. The former holder loses the Beast, its mastery, active Beast Mode and rampage. Saved immediately, including offline characters. Respects the one-roaming-beast limit and will not duplicate a beast. Use unseal list to see current sealed beasts and their holders. This command affects captured Tailed Beasts only.",
+  "body": "Syntax: unseal list | unseal <player> | unseal player <player> | unseal mob <beast name or tail number 1-9>\\n\\nDescription: Immortal-only. Removes a sealed Tailed Beast from an online or offline jinchuriki, clearing mastery, Beast Mode and rampage, and immediately saves the character. It releases the beast as a real roaming mob, with a global announcement. Only one Tailed Beast may roam at a time. Examples: unseal list; unseal Biran; unseal mob Kurama; unseal mob 9. This command only affects captured Tailed Beasts.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

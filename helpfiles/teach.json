@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "teach",
+  "keywords": [
+    "teach",
+    "player teaching",
+    "player lesson"
+  ],
+  "title": "Teach a Fellow Ninja",
+  "body": "Syntax: teach <player> <skill or jutsu>\n\nTwo players of the SAME primary combat class must be together and out of combat. The teacher must know the skill at 100% or better. The student must have already unlocked that skill and know it at 0-5%. The lesson grants 45% proficiency immediately, uses NO practice points, and satisfies the normal first-teacher-practice requirement. Only unlocked, level-eligible techniques can be taught. You cannot teach another class's techniques.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

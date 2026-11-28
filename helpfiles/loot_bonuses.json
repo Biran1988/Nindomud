@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "loot bonuses",
+  "keywords": [
+    "loot bonuses"
+  ],
+  "title": "Loot Bonuses",
+  "body": "Syntax: loot [corpse] | examine <item>\n\nOrdinary dropped weapons and armor have a 15% chance of a single independently rolled, persistent bonus. Weapons may gain Keen (Hitroll) or Forceful (Damroll); armor may gain Guardian (protection). The value scales with item level, up to +10. Crafted gear is excluded from this drop roll. EXAMINE shows the actual bonus. Loot bonuses are distinct from item enchantments and rarity.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

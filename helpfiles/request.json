@@ -5,8 +5,9 @@
     "request mission"
   ],
   "title": "Request",
-  "body": "Syntax: mission request <d|c|b|a|s>\n\nThe legacy request <rank> alias still works. Only Mission-tagged mobs can be assigned. Each mob belongs to one rank for your current ninja level: D = <=5 levels above or weaker; C = 6-20 above; B = 21-40 above; A = 41-70 above; S = 71+ above. Targets automatically move to lower mission ranks as you level. Your chosen mission remains assigned when you gain levels. All hunts expire after 30 real-time minutes. Use mission info and mission fail.",
+  "body": "Syntax: mission request <d|c|b|a|s> (preferred), request <rank> (legacy)\n\nDescription: Request D, C, B, A, or S rank hunts anywhere using 'mission request <rank>'. Only Mission-flagged mobs are chosen. Each one belongs to exactly one difficulty rank relative to your current ninja level: D <=+5 (including all weaker enemies), C +6..20, B +21..40, A +41..70, S +71 or higher. A mob moves to lower ranks as you become stronger, never appearing in two ranks at once. D-Rank gathering jobs stay on village mission boards.\n\nMinimum levels: D 1, C 10, B 25, A 50, S 80. A mission expires after 30 real-time minutes, even offline. 'mission info' shows your target, progress and remaining time; 'mission fail' abandons a mission. If no suitable Mission-tagged mob exists, no mission is assigned.\n\nDate: 2026-08-17\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

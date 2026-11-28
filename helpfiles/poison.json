@@ -1,0 +1,16 @@
+{
+  "primary_keyword": "poison",
+  "keywords": [
+    "poison",
+    "toxins",
+    "poison weapons",
+    "poisoned weapons",
+    "toxin"
+  ],
+  "title": "Weapon Poison and Toxins",
+  "body": "Syntax: toxin binding <weapon> | poison gas bomb <target> | disenchantment <weapon> | examine <weapon>\n\nBukijutsu level 30 can permanently bind poison to one owned weapon using TOXIN BINDING (45 Chakra, 15 Stamina, 8-second cooldown). A successful damaging strike has a 30% chance to poison its target, dealing damage over subsequent pulses. Poison works on mobs and players, and sends combat feedback when it activates. The poison is not consumed on hit. Only one item property can be bound; DISENCHANTMENT removes it. Bukijutsu level 40 can use POISON GAS BOMB to attach a two-pulse delayed toxic trap using a consumed bomb item. Craft and USE an Antidote Pill to clear Poisoned. EXAMINE shows a weapon's poison property and durability; the item name never displays poison or enchantment suffixes.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

@@ -1,0 +1,16 @@
+{
+  "primary_keyword": "sixdesc",
+  "keywords": [
+    "six paths descendant",
+    "descendant",
+    "appoint descendant",
+    "indra",
+    "ashura"
+  ],
+  "title": "Six Paths Descendant Appointment (Administrator+)",
+  "body": "Syntax: sixdesc <player> <indra|ashura|none>\\nAlias: descendant <player> <indra|ashura|none>\\n\\nAdministrators and Implementors can appoint an online or offline character as a Descendant of the Six Paths. At level 75, Indra unlocks Six Paths Rinnegan and its arts, while Ashura unlocks Six Paths Sage Mode and its arts. NONE withdraws the staff appointment. This never changes the birth reincarnation, level, or reincarnation resource bonuses. The change is saved immediately.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

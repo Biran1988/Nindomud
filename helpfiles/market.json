@@ -3,9 +3,10 @@
   "keywords": [
     "market"
   ],
-  "title": "Village Market",
-  "body": "Syntax: market | list | buy <item or number> | buy <quantity> <item>\n\nAt midnight UTC each real day, each village independently selects roughly 10% of stocked NPC items for a 10–20% price reduction and another 10% for a 10–20% increase. Prices remain stable throughout the day and across reboots. LIST shows market changes; normal and bulk BUY use the same prices. Home reputation discounts and allied discounts apply after market adjustments. Player shops, pawnshop stock, Kage rewards, and NPC resale payouts are unchanged. MARKET displays the time until rotation.",
+  "title": "Market",
+  "body": "Syntax: market | list\n\nOrdinary NPC stock prices vary independently by village and UTC day. About 10% of stock is 10-20% cheaper and 10% is 10-20% more expensive; other prices stay at the base. LIST shows actual prices. The market rotates at the next UTC midnight and remains stable through reboots. Allied-village discounts and home loyalty discounts are applied separately; NPC resale payouts are unchanged.\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

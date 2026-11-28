@@ -5,8 +5,9 @@
     "unleash"
   ],
   "title": "Unleash Beast (staff)",
-  "body": "Syntax: unleash beast\n\nDescription: (Staff only.) Releases a random Tailed Beast into the world -- picked from whichever of the 9 real beasts (Shukaku through Kurama) isn't currently sealed into some player, online or offline. A released beast spawns somewhere random (never in a safe room), roams on its own every 10-15 minutes, attacks any player it encounters, and despawns after 2 hours if nobody defeats or seals it. Announces globally which beast was released, so every player knows one is loose.\n\nOnly one Tailed Beast can be loose in the world at a time -- refuses if a beast is already out there, and also refuses if every single beast is already held by a player.\n\nDate: 2026-09-06",
+  "body": "Syntax: unleash beast [1-9]\n\nDescription: (Staff only.) Releases a random Tailed Beast into the world -- picked from whichever of the 9 real beasts (Shukaku through Kurama) isn't currently sealed into some player, online or offline. A released beast spawns somewhere random (never in a safe room), roams on its own every 10-15 minutes, attacks any player it encounters, and despawns after 2 hours if nobody defeats or seals it. Announces globally which beast was released, so every player knows one is loose.\nAdd a tail count to choose the beast: unleash beast 2 releases Matatabi, the Two-Tails. Valid numbers are 1 through 9. Without a number, selection stays random. A selected beast must still be unsealed, and the one-roaming-beast limit still applies.\n\nOnly one Tailed Beast can be loose in the world at a time -- refuses if a beast is already out there, and also refuses if every single beast is already held by a player.\n\nDate: 2026-09-06\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

@@ -4,8 +4,9 @@
     "water"
   ],
   "title": "Water",
-  "body": "Syntax: (no command of its own -- a personal trait revealed by channeling a Chakra Paper, see 'help channel')\n\nDescription: One of the five chakra natures (see 'help elements'). Water Dragon Jutsu (Ninjutsu, level 20) requires Water to cast at all, and carries a real chance to inflict Drained -- steadily sapping the target's own chakra each round for a few rounds.\n\nBoosted near open water (ocean, river, lake) and in swamps. Weakened in the desert.\n\nDate: 2026-08-26\n\nSecond nature choices at level 25:\nWater + Fire: Boil Release (help boil release)\nWater + Wind: Ice Release (help ice release)\nWater + Earth: Wood Release (help wood release)\nWater + Lightning: Storm Release (help storm release)",
+  "body": "Syntax: (no command of its own -- a personal trait revealed by channeling a Chakra Paper, see 'help channel')\n\nDescription: One of the five chakra natures (see 'help elements'). Water Dragon Jutsu (Ninjutsu, level 20) requires Water to cast at all, and carries a real chance to inflict Drained -- steadily sapping the target's own chakra each round for a few rounds.\n\nBoosted near open water (ocean, river, lake) and in swamps. Weakened in the desert.\n\nDate: 2026-08-26\n\nSecond nature choices at level 25:\nWater + Fire: Boil Release (help boil release)\nWater + Wind: Ice Release (help ice release)\nWater + Earth: Wood Release (help wood release)\nWater + Lightning: Storm Release (help storm release)\n\nRelated help: HELP ELEMENTS | HELP CHANNEL | HELP JUTSU.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

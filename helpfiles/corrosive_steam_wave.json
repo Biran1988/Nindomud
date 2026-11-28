@@ -4,8 +4,9 @@
     "corrosive steam wave"
   ],
   "title": "Corrosive Steam Wave",
-  "body": "Syntax: perform corrosive steam wave <target>\n\nDescription: A Boil Release attack that strikes one target. A weakened target deals 15% less damage.  Requires Boil Release and its revealed chakra natures, without a clan bloodline. Base damage: 1509-1789. 35% chance to inflict weakened. Unlocks at level 70. Costs 78 Chakra and 0 Stamina; 24 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform corrosive steam wave <target>\n\nDescription: A Boil Release attack that strikes one target. A weakened target deals 15% less damage.  Requires Boil Release and its revealed chakra natures, without a clan bloodline. Base damage: 1509-1789. 35% chance to inflict weakened. Unlocks at level 70. Costs 78 Chakra and 0 Stamina; 24 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: Chakra\nBase damage: 1,509-1,789\nCategory: Ninjutsu | Tier: 5 | Nature: None\nCatalog base cost: 78 Chakra, 0 Stamina | Individual cooldown: 24s.\nShortcut: COR\nBase effect chance: 35% (weakened).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

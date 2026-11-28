@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "gate of view",
+  "keywords": [
+    "gate of view"
+  ],
+  "title": "Gate of View",
+  "body": "Syntax: gates <number> [confirm]  |  gate of view [confirm]\n\nDescription: Class/category: Taijutsu. Unlocks at level 155. Tier 3. Cooldown 0 seconds. Base Chakra 0, Stamina 80 before level scaling. Technique kind: eight gate.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 155\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 80 Stamina | Individual cooldown: 0s.\nShortcut: GVIEW\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

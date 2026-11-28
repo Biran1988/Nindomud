@@ -4,8 +4,9 @@
     "tempest release"
   ],
   "title": "Tempest Release",
-  "body": "Tempest Release forms from Lightning + Wind. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Gale Spark (help gale spark)\nLevel 45: Thunderhead Bind (help thunderhead bind)\nLevel 70: Tempest Lance (help tempest lance)",
+  "body": "Tempest Release forms from Lightning + Wind. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Gale Spark (help gale spark)\nLevel 45: Thunderhead Bind (help thunderhead bind)\nLevel 70: Tempest Lance (help tempest lance)\nLevel 25: Gale Spark Step (help gale spark step)\nLevel 45: Thunderwind Heel (help thunderwind heel)\nLevel 70: Tempest Spiral Rush (help tempest spiral rush)\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

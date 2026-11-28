@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "drop.all",
+  "keywords": [
+    "drop.all"
+  ],
+  "title": "Drop.All",
+  "body": "Syntax: drop.all  (equivalent to: drop all)\n\nDescription: Drop all eligible items carried in your inventory into the current room. Normal binding, restricted-item and room checks still apply. Use DROP <item> to drop one object instead.\n\nDate: 2026-11-10\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

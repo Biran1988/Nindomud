@@ -4,8 +4,9 @@
     "recall"
   ],
   "title": "Recall",
-  "body": "Syntax: recall\n\nDescription: Teleports you back to your home village's square.\n\nDate: 2026-08-17",
+  "body": "Syntax: recall\n\nDescription: Teleports you back to your home village's square.\n\nDate: 2026-08-17\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

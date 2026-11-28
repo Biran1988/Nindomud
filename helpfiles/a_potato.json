@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "a potato",
+  "keywords": [
+    "a potato"
+  ],
+  "title": "A Potato",
+  "body": "Found through Farming at job level 1 or higher, with a suitable tool and location. Base table weight 50; grants 5 base job XP on a successful find. Use FARM to gather it. Tool tiers can modify drop weights and impose further requirements.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

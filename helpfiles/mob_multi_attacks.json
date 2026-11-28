@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "mob multi attacks",
+  "keywords": [
+    "mob multi attacks",
+    "mob attacks",
+    "npc extra attacks"
+  ],
+  "title": "NPC Level-Based Multi Attacks",
+  "body": "Level 1-99 mobs normally have one melee attack per combat round. Level 100-200 mobs have at least two, and level 201+ mobs at least three. Builder-set higher ATTACKS values are retained; the immortal training dummy remains harmless. A mob choosing to cast jutsu for the round does not also gain free melee attacks. These NPC attacks are not player Second/Third/Fourth Attack skills and require no PRAC. Builders can inspect with MSTAT and adjust with MSET ATTACKS.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

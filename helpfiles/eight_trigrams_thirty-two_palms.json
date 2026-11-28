@@ -6,8 +6,9 @@
     "h32"
   ],
   "title": "Eight Trigrams Thirty-Two Palms",
-  "body": "Syntax: perform eight trigrams thirty-two palms [target]\n\nMinimum level 60, Byakugan mastery 12% and inherited Potential 0 or higher. This is a clan-exclusive Gentle Fist technique, dealing damage to the opponent and targeting chakra/stamina pathways. Successful hits may seal tenketsu briefly, stopping jutsu use. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.",
+  "body": "Syntax: perform eight trigrams thirty-two palms [target]\n\nMinimum level 65, Byakugan mastery 12% and inherited Potential 0 or higher. This is a clan-exclusive Gentle Fist technique, dealing damage to the opponent and targeting chakra/stamina pathways. Successful hits may seal tenketsu briefly, stopping jutsu use. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.\n\nCurrent technique reference:\nLevel gained: 65\nDamage type: Physical\nBase damage: 471-706\nCategory: General | Tier: 3 | Nature: None\nCatalog base cost: 32 Chakra, 22 Stamina | Individual cooldown: 7s.\nShortcut: H32\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

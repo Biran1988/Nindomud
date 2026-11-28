@@ -4,8 +4,9 @@
     "flashfire release"
   ],
   "title": "Flashfire Release",
-  "body": "Flashfire Release forms from Fire + Lightning. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Flash Spark (help flash spark)\nLevel 45: Blazing Pulse (help blazing pulse)\nLevel 70: Flashfire Storm (help flashfire storm)",
+  "body": "Flashfire Release forms from Fire + Lightning. Choose a second nature at level 25 after revealing your first at level 10; Dust Release additionally requires a third nature revealed at level 100. Clan Kekkei Genkai holders cannot gain an elemental release.\n\nTechniques:\nLevel 25: Flash Spark (help flash spark)\nLevel 45: Blazing Pulse (help blazing pulse)\nLevel 70: Flashfire Storm (help flashfire storm)\nLevel 25: Flash Ember Jab (help flash ember jab)\nLevel 45: Blazing Flash Kick (help blazing flash kick)\nLevel 70: Nova Impact Palm (help nova impact palm)\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

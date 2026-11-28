@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "jutsu cooldowns",
+  "keywords": [
+    "jutsu cooldowns"
+  ],
+  "title": "Jutsu Cooldowns",
+  "body": "Syntax: jutsu shorts | perform <technique> [target]\n\nSuccessful active casts start a shared two-second recovery timer in addition to the technique's own cooldown. Invalid or rejected attempts do not spend the shared timer. Passive skills, designated utilities, maintenance and toggle actions are exempt. Full names, PERFORM and direct shortcuts share the same cast path.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

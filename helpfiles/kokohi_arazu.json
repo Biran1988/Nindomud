@@ -4,8 +4,9 @@
     "kokohi arazu"
   ],
   "title": "Kokohi Arazu",
-  "body": "Syntax: perform kokohi arazu <carried item> as <apparent name>\n\nDescription: Change the visible name of a carried item without altering the real item. Change how a carried item looks to other players who examine you; its real identity and properties stay intact. Usable with any chakra nature. Illusion lasts 20 pulses. Unlocks at level 18. Costs 20 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform kokohi arazu <carried item> as <apparent name>\n\nDescription: Change the visible name of a carried item without altering the real item. Change how a carried item looks to other players who examine you; its real identity and properties stay intact. Usable with any chakra nature. Illusion lasts 20 pulses. Unlocks at level 18. Costs 20 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 18\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 1 | Nature: None\nCatalog base cost: 20 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: KOKO\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

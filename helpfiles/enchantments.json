@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "enchantments",
+  "keywords": [
+    "enchantments",
+    "weapon enchantments",
+    "enchantment effects",
+    "enchanted weapons"
+  ],
+  "title": "Weapon Enchantments and Effects",
+  "body": "Syntax: weapon enchantment <weapon> <property> | toxin binding <weapon> | disenchantment <weapon> | examine <weapon>\n\nBukijutsu level 55 can apply one permanent property to a carried or wielded weapon. Traditional properties: FLAMING (25% burning), FROST (25% off balance), SHOCKING (20% stunned), LIFE (heal up to 10% of damage dealt), SHARP (+10% damage) or VORPAL (approximately +16.7% damage). Toxin Binding applies POISON (30% chance to poison) from level 30. Properties activate on successful damaging weapon strikes, including PvP. Colored combat text appears only when an effect activates.\n\nFire, Water, Wind, Lightning and Earth elemental enchantments require a genuinely Chakra Steel-forged weapon and the enchanter's revealed chakra nature. A matching Bukijutsu wielder gains +50% weapon damage and the element's combat effect. Samurai Sabre can stack on swords, adding +5% at level 35, increasing by 5% per passive tier to +25% at level 250. DISENCHANTMENT removes a weapon's current property. EXAMINE shows it, not the visible item name. Durability and permanent gem inlays remain separate.\n\nDropped equipment may carry one persistent bonus (HELP LOOT BONUSES). New weapon/armor gem inlays are suspended; existing gear is preserved.\n\nRelated help: HELP ELEMENTS | HELP CHANNEL | HELP JUTSU.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

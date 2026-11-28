@@ -5,8 +5,9 @@
     "healing channel"
   ],
   "title": "Healing channel",
-  "body": "Syntax: heal [Chakra amount] | heal stop\n\nNinjutsu and Genjutsu learn their own healing techniques at level 35. Practice first. Outside combat only: spend 2 Chakra per 1 HP restored over 20 seconds. See HELP MYSTICAL PALM TECHNIQUE or HELP RESTORATIVE MEDITATION.",
+  "body": "Syntax: heal [Chakra amount] | heal stop\n\nNinjutsu and Genjutsu learn their own healing techniques at level 35. Practice first. Outside combat only: spend 2 Chakra per 1 HP restored over 20 seconds. See HELP MYSTICAL PALM TECHNIQUE or HELP RESTORATIVE MEDITATION.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0,
+  "reviewed_revision": "15.539"
 }

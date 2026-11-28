@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "day night cycle",
+  "keywords": [
+    "day night cycle",
+    "day and night",
+    "nighttime",
+    "npc schedules"
+  ],
+  "title": "Day, Night and NPC Schedules",
+  "body": "Syntax: time\n\nThe world follows a repeating 24-hour clock with one game day lasting 30 real minutes. Sunrise is 6 AM and sunset is 6 PM. Certain NPCs can react to the hour: merchants with configured SHOP/MSET opening and closing times stop trading after hours, and scheduled guards can close or reopen their linked gates. Most ordinary merchants and gates remain unchanged unless staff give them a schedule.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

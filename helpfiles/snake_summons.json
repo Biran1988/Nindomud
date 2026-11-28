@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "snake summons",
+  "keywords": [
+    "snake summons"
+  ],
+  "title": "Snake Summons",
+  "body": "Syntax: summon snake [1-5] | summon list\nRequires the matching signed contract. See HELP SUMMON COMBAT for living summon rules.\nTier  Level  Summon\n   1     20  a Small Snake \u2014 combat partner\n   2     65  a Giant Snake \u2014 combat partner\n   3    125  Aoda \u2014 combat partner\n   4    185  Manda \u2014 combat partner\n   5    250  Manda II \u2014 combat partner\n\nRelated help: HELP SUMMON | HELP SUMMON COMBAT | HELP ORDER.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

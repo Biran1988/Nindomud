@@ -1,0 +1,14 @@
+{
+  "primary_keyword": "time",
+  "keywords": [
+    "time",
+    "world clock",
+    "shinobi clock"
+  ],
+  "title": "Shinobi World Clock",
+  "body": "Syntax: time\n\nA full shinobi day lasts 30 real minutes. Sunrise is 6 AM and sunset 6 PM. NPC shops can close at night, and configured gate guards open and close door exits. TIME and WEATHER show the same shared clock, which never resets on reboot.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

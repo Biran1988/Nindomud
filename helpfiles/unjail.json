@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "unjail",
+  "keywords": [
+    "unjail"
+  ],
+  "title": "Unjail",
+  "body": "Syntax: unjail <player name>\n\nDescription: Administrator+. Release the named jailed player early using the same return-to-village process as a naturally expiring jail timer. The player must currently have an active jail sentence.\n\nDate: 2026-11-10\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

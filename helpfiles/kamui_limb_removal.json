@@ -4,8 +4,9 @@
     "kamui limb removal"
   ],
   "title": "Kamui: Limb Removal",
-  "body": "Syntax: perform kamui limb removal <target>\n\nDescription: An interruptible 6-8 second Kamui cast that deals a major single burst if it completes. Requires an active Sharingan and this Mangekyo eye technique assigned; authenticated immortals can test every Mangekyo technique without those gates. It is not a normal level unlock. The target must be in your room; moving away before a delayed cast resolves makes it fizzle. Costs 80 Chakra and 0 Stamina; 45 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform kamui limb removal <target>\n\nDescription: An interruptible 6-8 second Kamui cast that deals a major single burst if it completes. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Requires an active Sharingan and this Mangekyo eye technique assigned; authenticated immortals can test every Mangekyo technique without those gates. It is not a normal level unlock. The target must be in your room; moving away before a delayed cast resolves makes it fizzle. Costs 80 Chakra and 0 Stamina; 45 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 1\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Ninjutsu | Tier: 5 | Nature: None\nCatalog base cost: 80 Chakra, 0 Stamina | Individual cooldown: 45s.\nShortcut: KCUT\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

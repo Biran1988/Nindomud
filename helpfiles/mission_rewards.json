@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "mission rewards",
+  "keywords": [
+    "mission rewards",
+    "mission fallback",
+    "mission points",
+    "automatic mission"
+  ],
+  "title": "Mission Points and Automatic Fallbacks",
+  "body": "Every completed mission, including hunts, gathering, lost-item recovery, and courier delivery, awards rank-scaled random mission points: D 1-5, C 4-9, B 7-13, A 11-17, S 15-20. These ranges intentionally overlap, with a maximum of 20 points. The rolled amount counts toward your current spendable balance and lifetime total. XP and Ryo still scale with mission rank.\\n\\nWhen MISSION REQUEST <rank> cannot find a Mission-flagged enemy in your rank's level band, it automatically chooses a roadside lost-item recovery or courier delivery mission at that rank. If the first option is unavailable, it tries the other. Posted D-Rank hunts have the same fallback. Item recovery takes place on mainland roads or roadside inns and is completed by GET; deliveries give you a sealed parcel for a real reachable NPC. Mission deadlines, minimum levels, and cooldowns still apply.\n\nSee HELP REPUTATION for current village mission bonuses and HELP CRIMINAL for separate criminal standing.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

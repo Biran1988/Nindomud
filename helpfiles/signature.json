@@ -6,8 +6,9 @@
     "signature skill"
   ],
   "title": "Signature Move",
-  "body": "Syntax: signature | signature <skill name> | signature clear\n\nChoose any learned skill at 100% proficiency as your signature, including later-unlocked class techniques, bloodlines, sword schools, weapon skills, multi-attacks and passive abilities. Only one signature can be active. Train it from 100% to 150% by successful use, upkeep or passive combat participation; teacher practice cannot raise it past 100%. At 150%, supported effects gain 25% damage, effect strength or duration, including specific passive combat bonuses, not an uncapped activation chance. Switching or clearing resets the old signature to 100%. Normal skills remain capped at 100%.\n\nDate: 2026-11-09",
+  "body": "Syntax: signature | signature <skill name> | signature clear\n\nChoose any learned skill once it reaches 100% mastery: late-game class moves, passive skills, weapon training, multi-attacks, sword schools, bloodlines and scroll techniques all qualify. Train the single selected signature to 150% through successful use, upkeep or passive combat experience, not teacher practice. At 150%, signature techniques gain 25% damage or effect potency/duration where applicable, and passive combat effects gain their own 25% boost. Switching or clearing drops the old skill back to 100%.\n\nDate: 2026-11-09\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

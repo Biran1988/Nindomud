@@ -4,8 +4,9 @@
     "no"
   ],
   "title": "No",
-  "body": "Syntax: no\n\nDescription: A direct answer to a real, active choice in front of you right now. Outside of that specific moment, this does nothing.\n\nDate: 2026-09-02",
+  "body": "Syntax: no\n\nDescription: A direct answer to a real, active choice in front of you right now. Outside of that specific moment, this does nothing.\n\nDate: 2026-09-02\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

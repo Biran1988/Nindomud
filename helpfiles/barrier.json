@@ -4,8 +4,9 @@
     "barrier"
   ],
   "title": "Barrier (General Defensive Jutsu)",
-  "body": "Syntax: perform barrier\n\nA room-bound chakra guard learned by everyone at level 35. Reduces incoming damage by 25% until you leave the room (no timer or upkeep). Any room change removes the effect immediately, including teleportation and staff transfers. Costs 30 Chakra before level scaling and has a 12-second cooldown.\n\nAdvanced room-bound defenses:\n  Reinforced Barrier (level 70): 35% reduction, until room change, 65 Chakra.\n  Fortress Barrier (level 150): 45% reduction, until room change, 120 Chakra.\n\nUse PERFORM REINFORCED BARRIER or PERFORM FORTRESS BARRIER. They replace weaker room-bound barriers; reductions never stack.\n\nPlayer-bound toggles (work while moving):\n  Sanctuary (level 90): 50% less damage, 5 Chakra upkeep per 5 seconds.\n  Elemental Shield (level 100): 30% less damage, +5 accuracy, +15% own-nature jutsu damage; 6 Chakra upkeep per 5 seconds.\n\nThe strongest active reduction always wins; you never become invulnerable by combining shields. Normal practice requirements apply.",
+  "body": "Syntax: perform barrier\n\nUniversal level 35 defensive technique. Practice before use. Reduces incoming damage by 25% while you remain in the room, with no countdown or upkeep. Any room change removes it. Reinforced Barrier (level 70) reduces 35%; Fortress Barrier (150) reduces 45%. Room-bound tiers replace weaker barriers; personal Sanctuary and Elemental Shield may coexist but only the strongest damage reduction applies.\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 30 Chakra, 0 Stamina | Individual cooldown: 12s.\nShortcut: BAR\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

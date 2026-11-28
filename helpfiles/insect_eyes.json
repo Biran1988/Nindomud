@@ -4,8 +4,9 @@
     "insect eyes"
   ],
   "title": "Insect Eyes",
-  "body": "Syntax: perform insect eyes <target>\n\nDescription: Reflects the victim's own normal attack sequence as mental damage, including extra strikes. Mental damage scales with the opponent's own offensive strength. Usable with any chakra nature. Base damage: 301-357. Unlocks at level 50. Costs 43 Chakra and 0 Stamina; 9 second cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: perform insect eyes <target>\n\nDescription: Reflects the victim's own normal attack sequence as mental damage, including extra strikes. Mental damage scales with the opponent's own offensive strength. Usable with any chakra nature. Base damage: 301-357. Unlocks at level 50. Costs 43 Chakra and 0 Stamina; 9 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 50\nDamage type: Mental\nBase damage: 301-357\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 43 Chakra, 0 Stamina | Individual cooldown: 9s.\nShortcut: INSEC\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

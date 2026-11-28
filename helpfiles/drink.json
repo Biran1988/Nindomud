@@ -4,8 +4,9 @@
     "drink"
   ],
   "title": "Drink",
-  "body": "Syntax: drink <item>\n\nDescription: Drinks a beverage item for an immediate effect (typically restoring Chakra). Only accepts drink-category items.\n\nDate: 2026-08-17",
+  "body": "Syntax: drink <item>\n\nDescription: Drinks a beverage item for an immediate effect (typically restoring Chakra). Only accepts drink-category items.\n\nDate: 2026-08-17\n\nRestorative medicine and cooked meat cannot be started during combat. A second restorative medicine cannot be stacked while treatment is active. Cure-only antidotes may be used in combat. See HELP RECOVERY.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

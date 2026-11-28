@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "a salmon",
+  "keywords": [
+    "a salmon"
+  ],
+  "title": "A Salmon",
+  "body": "Found through Fishing at job level 40 or higher, with a suitable tool and location. Base table weight 12; grants 60 base job XP on a successful find. Use FISH to gather it. Tool tiers can modify drop weights and impose further requirements.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

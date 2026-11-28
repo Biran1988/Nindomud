@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "dragonfire pulse",
+  "keywords": [
+    "dragonfire pulse"
+  ],
+  "title": "Dragonfire Pulse",
+  "body": "Syntax: perform dragonfire pulse <target>\n\nA narrow dragon-shaped burst of fire that leaves lingering flames.\n\nNinjutsu art. Automatically learned at level 25 by Ninjutsu characters; other classes may learn it from a legitimate technique scroll under the normal scroll rules. Returning eligible characters receive it on login. Practice it with a class teacher once before first use.\n\nBase Chakra cost: 34. Cooldown: 7 seconds. Scaled base damage: 40-48. 30% chance to inflict burning on a successful hit. Requires your own Fire chakra nature. The displayed base cost increases with level under standard jutsu scaling.\n\nOmit <target> during combat to attack your current opponent.\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: Chakra (Fire element)\nBase damage: 40-48\nCategory: Ninjutsu | Tier: 2 | Nature: Fire\nCatalog base cost: 34 Chakra, 0 Stamina | Individual cooldown: 7s.\nShortcut: DFPULSE\nBase effect chance: 30% (burning).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

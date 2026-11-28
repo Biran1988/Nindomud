@@ -4,8 +4,9 @@
     "commands"
   ],
   "title": "Commands",
-  "body": "Syntax: commands\n\nDescription: Lists every command verb the game recognizes, player and staff commands together, in one combined list.\n\nDate: 2026-08-17",
+  "body": "Syntax: commands\n\nDescription: Lists every command verb the game recognizes, player and staff commands together, in one combined list.\n\nDate: 2026-08-17\n\nRelated help: HELP HELP TOPICS | HELP GETTING STARTED.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

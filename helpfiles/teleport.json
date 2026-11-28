@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "teleport",
+  "keywords": [
+    "teleport"
+  ],
+  "title": "Teleport",
+  "body": "Syntax: teleport halloween | teleport return\n\nDescription: Use the Halloween portal while the event is active and you are not in combat or jailed. RETURN takes you out of the event. This command cannot enter arbitrary rooms. See HELP HALLOWEEN.\n\nDate: 2026-11-10\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

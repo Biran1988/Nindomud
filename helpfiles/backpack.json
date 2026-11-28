@@ -3,11 +3,10 @@
   "keywords": [
     "backpacks",
     "bag",
-    "craft backpack"
+    "craft backpack",
+    "storage backpack"
   ],
   "title": "Craftable Backpacks",
-  "body": "CRAFT BACKPACK IRON (15 items: Sturdy Oak Log + Iron Ingot) | STEEL (30 items: Ironwood Log + Steel Ingot) | CHAKRA (50 items: Ancient Heartwood Log + Chakra Steel Ingot). Bukijutsu level 25+ may craft all three; other classes level 100+ may craft Iron only. PUT <item> IN BACKPACK and GET <item> FROM BACKPACK to store/retrieve; BACKPACK <name> inspects contents, BACKPACK lists capacity. Empty your backpack before transferring or dropping it. Nested containers are disallowed.",
-  "created_by": "System",
-  "updated_by": "System",
-  "updated_at": 0
+  "body": "Craft backpack iron | craft backpack steel | craft backpack chakra\nIron Backpack: 15 items; 1 Sturdy Oak Log + 1 Iron Ingot. Steel Backpack: 30 items; 1 Ironwood Log + 1 Steel Ingot. Chakra Steel Backpack: 50 items; 1 Ancient Heartwood Log + 1 Chakra Steel Ingot.\n\nBukijutsu level 25+ crafts all tiers. Other classes level 100+ can make iron only. Backpacks remain in your ordinary inventory but store items in separate slots: PUT <item> IN BACKPACK, GET <item> FROM BACKPACK. Type BACKPACK or BACKPACK <name> to view contents and capacity. Use 2.BACKPACK to pick a second container. Up to 50 individual items fit in the Chakra Steel version; they do not increase your normal 20 inventory slots. Nested containers are forbidden. Empty a backpack before dropping, giving, trading, selling or auctioning it.\n\nGem mining and new weapon/armor inlays are suspended. Existing gems and legacy equipment are retained.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "reviewed_revision": "15.539"
 }

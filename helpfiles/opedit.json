@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "opedit",
+  "keywords": [
+    "opedit"
+  ],
+  "title": "Opedit",
+  "body": "Syntax: opedit <object vnum> <trigger> | opedit <object vnum> #<index>\n\nDescription: Builder+. Edit or create an object script using the multiline editor. Object triggers include wear and get; consult OPSTAT for indices. Use /s to save or /a to abort.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

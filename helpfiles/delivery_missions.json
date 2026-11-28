@@ -1,0 +1,16 @@
+{
+  "primary_keyword": "delivery missions",
+  "keywords": [
+    "delivery missions",
+    "courier missions",
+    "courier",
+    "parcel delivery",
+    "mission delivery"
+  ],
+  "title": "Sealed Courier Delivery Missions",
+  "body": "Syntax: mission request delivery <d|c|b|a|s>\\n        mission info\\n        deliver\\n        give parcel <npc>\\n        mission fail [rank]\\n\\nYou receive a unique sealed parcel immediately when the mission is assigned. Bring it to the specified LIVE village NPC in the destination room shown by MISSION INFO. DELIVER while standing beside them, or GIVE PARCEL <NPC>. Courier parcels cannot be traded, sold, auctioned, dropped or put in a backpack. The mission and parcel expire after 30 real minutes, including offline time; abandonment removes the parcel without reward. Completing a delivery pays rank-scaled XP and Ryo, randomly rolled 1-5 mission points and village reputation. These missions are independent of hunts, roadside item recovery and weed delivery.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}

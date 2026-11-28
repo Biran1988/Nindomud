@@ -4,8 +4,9 @@
     "train"
   ],
   "title": "Train",
-  "body": "Syntax: train <attribute|str|wis|con|int|dex|luk|per|wil|cc>\n\nA living Trainer-flagged mob must be in your current room. Each attempt takes 15 real seconds; success increases the stat by one (maximum 75) and costs one training point, while failure costs no points. Stay with the NPC, standing and out of combat. Higher stat values are harder to train. Chakra Control begins with tree walking and progresses to walking on water and chakra shaping; other stats have matching ninja drills. Success at Chakra Control still permanently grants +10 maximum Chakra. Staff can place a trainer template using spawnpoint add mob <vnum> <room>. Date: 2026-11-01.",
+  "body": "Syntax: train <attribute|str|wis|con|int|dex|luk|per|wil|cc>\n\nFind a stat trainer NPC in the same room first. Attribute training takes 15 real seconds and can succeed or fail; failure costs time but no training points. Success spends 1 training point and raises the selected stat by 1, up to 75. You must remain with the trainer and out of combat for the whole exercise. Training while busy, casting, or sleeping is not possible. Difficulty increases with your attribute level. Chakra Control starts with tree walking, then advances to water walking and chakra shaping. Strength uses training posts, Wisdom leaf meditation, Perception blindfolded target spotting, and other attributes get their own shinobi drills. Chakra Control success still grants +10 permanent maximum Chakra. Builders: mset <mob vnum> flags Trainer; spawnpoint add mob <mob vnum> <room vnum>.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
 }

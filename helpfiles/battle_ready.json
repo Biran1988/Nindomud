@@ -1,0 +1,16 @@
+{
+  "primary_keyword": "battle ready",
+  "keywords": [
+    "battle ready",
+    "battleready",
+    "bready",
+    "combat preparations",
+    "battle readiness"
+  ],
+  "title": "Battle Ready \u2014 Personal Combat Preparations",
+  "body": "Syntax: battle ready\\n        battle ready config\\n        battle ready <jutsu name> on|off\\n        battle ready status\\n        config battle ready [<jutsu name> on|off]\\n        bready [config|status]\\n\\nBattle Ready activates your selected known preparation abilities in one command, with no extra macro cost. Each ability pays its own normal Chakra/Stamina, obeys cooldown and first teacher-practice requirements, and must be available to your level/class/bloodline. Unlearned or locked jutsu are skipped. An already-active buff is NEVER re-cast or toggled off. The macro does not override silenced, stunned, pending casts or other combat restrictions.\\n\\nInitially enabled: Barrier, Focused Mind, Sensory Detect and Samurai Sabre (only if you qualify and wield a sword). You can separately enable Sharingan, Byakugan, Sage Mode, Susanoo, Silent Movement, Camouflage and Chisei, plus additional existing learned techniques: Sanchin Dachi, Neko Ashi Dachi, Kihon Dachi, Celestial Byakugan, Tenseigan Chakra Mode, Six Paths Mode, Tailed Beast Mode, Bijuu Cloak, Eight Gates, Kamui Intangibility and Hidden Mist Jutsu. These additional selections begin OFF and never grant an unlearned ability. Eight Gates automatically selects the best practiced Gate from 1-7; it NEVER opens the irreversible Eighth Gate. Taijutsu stances never overwrite an active stance; higher Byakugan forms require their prerequisite eyes. Sage Mode and Six Paths Mode cannot be combined. An existing stronger Bijuu transformation is never downgraded. Camouflage cannot activate during combat; delayed hand-sign jutsu are processed last, one at a time. Reuse BATTLE READY after a pending cast completes to activate the next preparation. Every selection is saved on your individual character. Use BATTLE READY CONFIG to see which options are enabled, active, learned or locked; selecting a locked option in advance does not unlock it. Example: battle ready samurai sabre on. See HELP BARRIER, HELP SAMURAI SABRE and HELP FOCUSED MIND.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.539"
+}
