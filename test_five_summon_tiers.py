@@ -50,7 +50,7 @@ class SummonTierTests(unittest.TestCase):
             self.assertFalse(combat._summon_signature(session,summon,mob,"stunned",3,"uses mist",25))
 
     def test_tier_selection_cannot_bypass_level_or_contract(self):
-        player=NS(level=65,chakra=100,signed_summoning_contracts=["toad"])
+        player=NS(level=65,chakra=100,health=100,active_status_effects={},signed_summoning_contracts=["toad"])
         session=NS(player=player,combat_target=None,pvp_target=None,send=Mock())
         with patch("whirlpool_fuinjutsu.blocks_summoning",return_value=False), patch("combat.dismiss_summon"), patch("combat.spawn_summon",return_value=NS(name="a small toad")) as spawn:
             sage_mode.summon_command(session,["toad","5"])
