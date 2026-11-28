@@ -39,15 +39,15 @@ class MobBalanceTests(unittest.TestCase):
         else:
             combat.MOBS_BY_ROOM[self.room] = self.original_room
 
-    def test_default_mob_hp_is_five_times_old_curve_without_damage_increase(self):
+    def test_default_mob_hp_is_melee_first_curve(self):
         for level in (1, 15, 50, 100, 250):
-            old_hp = 80 + 20 * level + 2 * level * level
-            self.assertEqual(mob_balance.hp_for_level(level), old_hp * 5)
+            expected = 65 + 28 * level + level * level // 50 + min(900, max(0, level - 25) * 12)
+            self.assertEqual(mob_balance.hp_for_level(level), expected)
             self.template["level"] = level
             self.assertEqual(combat.spawn_mob(self.vnum, self.room).max_health,
                              mob_balance.hp_for_level(level))
         self.assertEqual(mob_balance.target_damage_for_level(50),
-                         round(3 + 0.65 * 50 + 0.0075 * 50 * 50))
+                         48)
 
     def test_same_level_means_same_baseline_regardless_of_legacy_dice(self):
         first = combat.spawn_mob(self.vnum, self.room)
@@ -75,14 +75,14 @@ class MobBalanceTests(unittest.TestCase):
                 self.assertEqual(mob.dexterity, expected + 10)
                 self.assertEqual(derived_stats.hit_roll(mob), expected)
                 self.assertEqual(mob.attacks, combat.mob_attacks_at_level(level))
-        self.assertEqual(mob_balance.hit_roll_for_level(100), 60)
-        self.assertEqual(mob_balance.hit_roll_for_level(250), 150)
+        self.assertEqual(mob_balance.hit_roll_for_level(100), 142)
+        self.assertEqual(mob_balance.hit_roll_for_level(250), 240)
 
     def test_manual_hitroll_and_autobalance_off_are_respected(self):
         self.template["level"] = 250
-        self.template["hit_roll"] = 220
+        self.template["hit_roll"] = 280
         stronger = combat.spawn_mob(self.vnum, self.room)
-        self.assertEqual(stronger.hit_roll, 220)
+        self.assertEqual(stronger.hit_roll, 280)
         self.template["hit_roll"] = 5
         standard = combat.spawn_mob(self.vnum, self.room)
         self.assertEqual(standard.hit_roll, mob_balance.hit_roll_for_level(250))
@@ -96,9 +96,9 @@ class MobBalanceTests(unittest.TestCase):
         self.assertEqual(mob_balance.settings()["hitroll_percent"], 150)
         self.template["level"] = 100
         mob = combat.spawn_mob(self.vnum, self.room)
-        self.assertEqual(mob.hit_roll, 90)
+        self.assertEqual(mob.hit_roll, 213)
         mob_balance.cmd_mobscale(session, ["preview", "100"])
-        self.assertIn("+90 hitroll", session.send.call_args.args[0])
+        self.assertIn("+213 hitroll", session.send.call_args.args[0])
 
     def test_mset_manual_override_respects_existing_dice(self):
         self.template.update({"auto_balance": False, "hit_dice": "1d1+39",
@@ -121,7 +121,7 @@ class MobBalanceTests(unittest.TestCase):
         self.assertEqual(mob_balance.settings()["hp_percent"], 150)
         self.assertTrue(os.path.isfile(os.path.join(self.temp.name, "mob_balance.json")))
         self.assertEqual(combat.spawn_mob(self.vnum, self.room).max_health,
-                         (80 + 20 * 50 + 2 * 50 * 50) * 5 * 150 // 100)
+                         mob_balance.base_hp(50) * 150 // 100)
         mob_balance.cmd_mobscale(session, ["preview", "50"])
         self.assertIn("Level 50", session.send.call_args.args[0])
 
@@ -161,7 +161,7 @@ class MobBalanceTests(unittest.TestCase):
                                  dict(hp_percent=hp, damage_percent=damage, hitroll_percent=hit))
                 self.template["level"] = level
                 mob = combat.spawn_mob(self.vnum, self.room)
-                self.assertEqual(mob.max_health, (80 + 20*level + 2*level*level)*5*hp//100)
+                self.assertEqual(mob.max_health, mob_balance.base_hp(level)*hp//100)
                 self.assertEqual(mob.hit_roll, mob_balance.hit_roll_for_level(level))
                 self.assertEqual(mob.damage_dice, mob_balance.damage_dice_for_level(level))
         # Invalid settings must not change this bracket or any other band.
@@ -174,6 +174,30 @@ class MobBalanceTests(unittest.TestCase):
             self.assertEqual(mob_balance.settings(rank=rank)["damage_percent"], 125)
         self.assertEqual(mob_balance.settings(11)["hp_percent"], 75)
         self.assertEqual(mob_balance.settings(66)["hitroll_percent"], 160)
+
+    def test_accuracy_does_not_inflate_standard_mob_armor(self):
+        import derived_stats
+        self.template["level"] = 250
+        mob = combat.spawn_mob(self.vnum, self.room)
+        self.assertEqual(derived_stats.armor_class(mob), -90)
+        mob_balance.set_percent("hitroll_percent", 200, rank="jonin")
+        stronger = combat.spawn_mob(self.vnum, self.room)
+        self.assertEqual(derived_stats.armor_class(stronger), -90)
+        self.assertGreater(stronger.hit_roll, mob.hit_roll)
+        self.template.update(auto_balance=False, hit_roll=20)
+        custom = combat.spawn_mob(self.vnum, self.room)
+        self.assertIsNone(custom.balanced_defense_dexterity)
+        self.assertEqual(derived_stats.armor_class(custom), 10 - 2 * custom.dexterity)
+
+    def test_hp_can_be_tuned_below_25_percent(self):
+        mob_balance.set_percent("hp_percent", 1, rank="jonin")
+        self.assertEqual(mob_balance.hp_for_level(250), 92)
+        with self.assertRaises(ValueError):
+            mob_balance.set_percent("hp_percent", 0)
+        with self.assertRaises(ValueError):
+            mob_balance.set_percent("damage_percent", 1)
+        with self.assertRaises(ValueError):
+            mob_balance.set_percent("hitroll_percent", 1)
 
     def test_existing_mob_unchanged_and_custom_mobs_exempt(self):
         self.template["level"] = 25
