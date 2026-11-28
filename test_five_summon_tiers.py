@@ -21,6 +21,34 @@ class SummonTierTests(unittest.TestCase):
                 self.assertIs(d.tier_by_key(t["key"]),t)
             self.assertIsNone(d.tier_for_number(family,6))
 
+    def test_revised_names_and_separate_stomach(self):
+        names = {
+            "toad": ["Gamatatsu","Gamakichi","Gamahiro","Gamaken","Gamabunta"],
+            "snake": ["a Small Snake","a Giant Snake","Aoda","Manda","Manda II"],
+            "slug": ["a Katsuyu Fragment","Small Katsuyu","a Lesser Katsuyu Division","a Greater Katsuyu Division","Giant Katsuyu"],
+            "ninken": ["Pakkun","Shiba","Urushi","Bull","the Eight Ninja Hounds"],
+            "monkey": ["a Young Monkey","a Battle Monkey","Enra","an Adamantine Monkey Guardian","Monkey King Enma"],
+            "salamander": ["a Young Salamander","a Venomous Salamander","a Black Salamander","a Giant Salamander","Ibuse"],
+        }
+        for family, expected in names.items():
+            self.assertEqual([tier["display_name"] for tier in d.CONTRACT_TIERS[family]],expected)
+        self.assertEqual(d.best_available_tier("toad",250)["mechanic"],"fighter")
+        self.assertEqual(d.TOAD_STOMACH["mechanic"],"trap")
+        self.assertEqual(d.TOAD_STOMACH["unlock_level"],250)
+        self.assertNotIn(d.TOAD_STOMACH,d.CONTRACT_TIERS["toad"])
+        self.assertIs(d.tier_by_key(d.TOAD_STOMACH["key"]),d.TOAD_STOMACH)
+
+    def test_legendary_signature_cooldown(self):
+        import combat
+        summon=NS(name="Ibuse")
+        mob=NS(active_status_effects={})
+        session=NS(send=Mock())
+        with patch("combat.time.time",return_value=100),patch("combat.random.randint",return_value=1):
+            self.assertTrue(combat._summon_signature(session,summon,mob,"stunned",3,"uses mist",25))
+            self.assertEqual(mob.active_status_effects["stunned"]["duration"],3)
+            mob.active_status_effects.clear()
+            self.assertFalse(combat._summon_signature(session,summon,mob,"stunned",3,"uses mist",25))
+
     def test_tier_selection_cannot_bypass_level_or_contract(self):
         player=NS(level=65,chakra=100,signed_summoning_contracts=["toad"])
         session=NS(player=player,combat_target=None,pvp_target=None,send=Mock())
