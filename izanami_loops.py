@@ -16,7 +16,7 @@ WRONG_DAMAGE_PERCENT = data_mangekyo.IZANAMI_WRONG_GUESS_HEALTH_DAMAGE_PCT
 ALLOWED_COMMANDS = frozenset({
     "guess", "look", "l", "help", "who", "score", "level", "uptime",
     "jinchuriki", "mastery", "jutsu", "inventory", "inv", "skills",
-    "prac", "say", "ooc", "quit", "save", "aff",
+    "prac", "say", "ooc", "quit", "save", "aff", "affects", "effects", "add",
 })
 
 
