@@ -422,6 +422,12 @@ def cmd_move(session, direction: str) -> None:
             if t and t.get("mob_programs") and programs.check_level_gate(session, t["mob_programs"], direction, speaker_name=mob.name.capitalize()):
                 return
 
+    import village_diplomacy
+    denial = village_diplomacy.entry_denial(session, room.exits[direction])
+    if denial:
+        session.send(denial)
+        return
+
     import country_runtime
     if country_runtime.blocks_border(session, room, direction):
         return
@@ -782,8 +788,9 @@ def cmd_flee(session, args: List[str]) -> None:
     is_staff = session.account is not None and session.account.staff_level != "player"
     valid_exits = [
         (direction, dest_vnum) for direction, dest_vnum in room.exits.items()
-        if is_staff or "door" not in room.exit_flags.get(direction, [])
-        or room.exit_door_open.get(direction, False)
+        if (is_staff or "door" not in room.exit_flags.get(direction, [])
+            or room.exit_door_open.get(direction, False))
+        and not __import__("village_diplomacy").entry_denial(session, dest_vnum)
     ]
     if not valid_exits:
         session.send("There's nowhere to flee to!")
@@ -2881,6 +2888,10 @@ def cmd_recall(session, args: List[str]) -> None:
     if not room or not room.apartment or room.owner != player.name:
         session.send("Something's wrong with your apartment's deed -- contact a builder.")
         return
+    denial = __import__("village_diplomacy").entry_denial(session, room.vnum)
+    if denial:
+        session.send(denial)
+        return
     old_room_vnum = player.room_vnum
     player.room_vnum = room.vnum
     combat.follow_owner_summon(player, old_room_vnum, room.vnum)
@@ -2938,6 +2949,10 @@ def cmd_anki(session, args: List[str]) -> None:
         session.send("Something's wrong with your village's Kage room -- contact a builder.")
         return
     player.cooldowns["anki"] = now + ANKI_COOLDOWN_SECONDS
+    denial = __import__("village_diplomacy").entry_denial(session, room.vnum)
+    if denial:
+        session.send(denial)
+        return
     old_room_vnum = player.room_vnum
     player.room_vnum = room.vnum
     combat.follow_owner_summon(player, old_room_vnum, room.vnum)
@@ -6251,6 +6266,13 @@ def cmd_list(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     if shopkeeper and shopkeeper.player_shop_owner:
         lines = [f"&W{shopkeeper.name.capitalize()} offers for sale:&x"]
         stock = playershops.stock_for_display(shopkeeper)
@@ -6287,12 +6309,14 @@ def cmd_list(session, args: List[str]) -> None:
         shop_items = combat.mob_shop_items(shopkeeper)
         buys_categories = combat.mob_shop_buys_categories(shopkeeper)
         lines = [f"&W{shopkeeper.name.capitalize()} offers for sale:&x"]
-        listed_items = [olc.OBJECT_TEMPLATES[vnum] for vnum in shop_items
+        listed_items = [(vnum, olc.OBJECT_TEMPLATES[vnum]) for vnum in shop_items
                         if vnum in olc.OBJECT_TEMPLATES]
-        for number, obj in enumerate(listed_items, start=1):
+        import village_economy
+        for number, (vnum, obj) in enumerate(listed_items, start=1):
             level_text = _shop_list_level_label(obj)
             import item_balance
-            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {__import__('village_reputation').shop_price(player, item_balance.effective_cost(obj))} ryo{level_text}")
+            price = village_economy.price(player, item_balance.effective_cost(obj), vnum)
+            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {price} ryo{level_text}{village_economy.label(player, vnum)}")
         if not listed_items:
             lines.append("  (nothing in stock right now)")
         else:
@@ -6551,6 +6575,13 @@ def cmd_buy(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     if shopkeeper and shopkeeper.player_shop_owner:
         if not args:
             session.send("Buy what?")
@@ -6602,7 +6633,7 @@ def cmd_buy(session, args: List[str]) -> None:
             session.send(level_error)
             return
         import item_balance
-        item_price = __import__("village_reputation").shop_price(player, item_balance.effective_cost(obj))
+        item_price = __import__("village_economy").price(player, item_balance.effective_cost(obj), obj_vnum)
         if player.ryo < item_price:
             session.send("You can't afford that.")
             return
@@ -6686,6 +6717,13 @@ def _buy_multiple(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     shop = None if shopkeeper else content.SHOPS.get(player.room_vnum)
     if not shopkeeper and not shop:
         session.send("There is nothing to buy here.")
@@ -6747,7 +6785,7 @@ def _buy_multiple(session, args: List[str]) -> None:
                 return
             obj = olc.OBJECT_TEMPLATES[obj_vnum]
             import item_balance
-            name, cost, proto = obj["short_desc"], __import__("village_reputation").shop_price(player, item_balance.effective_cost(obj)), obj
+            name, cost, proto = obj["short_desc"], __import__("village_economy").price(player, item_balance.effective_cost(obj), obj_vnum), obj
         else:
             entry = next((
                 item for item in shop["items"]
@@ -6942,6 +6980,13 @@ def cmd_sell(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     if shopkeeper:
         if not args:
             session.send("Sell what?")
@@ -7052,6 +7097,13 @@ def _sell_multiple(session, args: List[str]) -> None:
     if shopkeeper and not npc_schedules.shop_is_open(shopkeeper):
         session.send(npc_schedules.shop_closed_message(shopkeeper))
         return
+    if shopkeeper and not getattr(shopkeeper,"player_shop_owner",None):
+        import village_diplomacy, criminal_reputation
+        village = village_diplomacy.village_at(player.room_vnum)
+        if village and not village_diplomacy.staff(session) and criminal_reputation.points(player,village) >= 250:
+            session.send("The merchant recognizes you as wanted here and refuses to trade.")
+            return
+
     shop = None if shopkeeper else content.SHOPS.get(player.room_vnum)
     if not shopkeeper and not shop:
         session.send("There is nowhere to sell that here.")
@@ -10208,6 +10260,10 @@ def build_score_lines(p, fighting_name: str, target_staff_level: Optional[str] =
     label, bonus, discount = village_reputation.tier(p)
     lines.append(f" &WReputation with {village_full_name}:&x {rep_color}{rep}&x ({label})")
     lines.append(f" &WReputation benefits:&x +{bonus}% mission XP/Ryo, {discount}% home shop discount")
+    import criminal_reputation
+    crimes = criminal_reputation.points(p,p.village)
+    lines.append(f" &WCriminal reputation:&x {crimes} ({criminal_reputation.standing(crimes)})")
+    lines.append(f" &WRoleplay points:&x {getattr(p,'roleplay_points',0)}")
     lines.append(f"&W{'=' * width}&x")
     return lines
 
@@ -11115,6 +11171,11 @@ COMMANDS = {
     "effects": cmd_aff,
     "add": cmd_aff,
     "reputation": __import__("village_reputation").command,
+    "diplomacy": __import__("village_diplomacy").command,
+    "criminal": __import__("criminal_reputation").command,
+    "market": __import__("village_economy").command,
+    "roleplay": __import__("roleplay").command,
+    "rp": __import__("roleplay").command,
     "afk": cmd_afk,
     "recall": cmd_recall,
     "teleport": __import__("halloween_event").command_teleport,
