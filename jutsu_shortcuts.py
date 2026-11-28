@@ -264,6 +264,14 @@ JUTSU_SHORTCUTS = {
     'night guy': 'nguy',
     'mystical palm technique': 'mpalm',
     'restorative meditation': 'rmed',
+    'chakra shockwave': 'nshock',
+    'chakra burst field': 'nbfield',
+    'sweeping roundhouse': 'tsweep',
+    'whirlwind assault': 'twhirl',
+    'illusion of dread': 'gdread',
+    'phantom terror field': 'gterror',
+    'kunai storm': 'bkstorm',
+    'blade storm technique': 'bbstorm',
 }
 
 SHORTCUT_JUTSU = {short: key for key, short in JUTSU_SHORTCUTS.items()}

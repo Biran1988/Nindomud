@@ -223,10 +223,8 @@ def command(session, args):
 
 def summon_command(session, args):
     player = session.player
+    import summon_combat
     if args and args[0].lower() == "dismiss":
-        if session.combat_target or session.pvp_target:
-            session.send("You cannot dismiss a summon while fighting.")
-            return
         if combat.dismiss_summon(player):
             session.send("You dismiss your summon.")
         else:
@@ -244,7 +242,7 @@ def summon_command(session, args):
         if not chosen:
             session.send("Sign a summoning contract with its elder at level 20 to view your family's tiers.")
             return
-        lines = [f"{chosen.title()} contract:"]
+        lines = [f"{chosen.title()} contract:", f"Summoning cooldown: {summon_combat.remaining(player):.0f}s"]
         for t in data_summons.CONTRACT_TIERS[chosen]:
             state = "Available" if player.level >= t["unlock_level"] else "Locked"
             lines.append(f"  {t['tier_number']}. Level {t['unlock_level']:3} - {t['display_name']} [{state}]")
@@ -280,8 +278,14 @@ def summon_command(session, args):
     if player.level < tier["unlock_level"]:
         session.send(f"{tier['display_name']} requires level {tier['unlock_level']}.")
         return
-    if (session.combat_target or session.pvp_target) and tier.get("mechanic") != "trap":
-        session.send("You cannot change living summons while fighting.")
+    if summon_combat.remaining(player) > 0:
+        session.send(f"Your summoning contract is recovering ({summon_combat.remaining(player):.1f}s).")
+        return
+    if combat._is_action_blocked(player) or getattr(player,"reaper_seal_id",None) or player.health<=0:
+        session.send("You cannot summon while incapacitated.")
+        return
+    if getattr(session,"pending_cast",None) or getattr(session,"chakra_charge",None) or getattr(session,"pending_action",None):
+        session.send("Finish your current action before summoning.")
         return
     stomach_target = None
     if tier.get("mechanic") == "trap":
@@ -299,12 +303,13 @@ def summon_command(session, args):
     if player.chakra < SUMMON_COST:
         session.send(f"You need {SUMMON_COST} chakra to summon this family.")
         return
-    player.chakra -= SUMMON_COST
     combat.dismiss_summon(player)
     summon = combat.spawn_summon(player, tier)
     if summon is None:
         session.send("The summoning seal fails to form.")
         return
+    player.chakra -= SUMMON_COST
+    summon_combat.delay_replacement(player)
     if stomach_target is not None:
         summon.stomach_target_instance_id = stomach_target.instance_id
     if getattr(summon, "is_toad_stomach_barrier", False):

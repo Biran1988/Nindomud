@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "sweeping roundhouse",
+  "keywords": [
+    "sweeping roundhouse",
+    "tsweep"
+  ],
+  "title": "Sweeping Roundhouse",
+  "body": "Syntax: tsweep [enemy]\n\nTaijutsu level 35. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. Uses normal mastery, resource, cooldown and PvE damage budget rules.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}

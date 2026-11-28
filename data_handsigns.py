@@ -129,6 +129,12 @@ JUTSU_HANDSIGNS = {
 
 import elemental_release_arts
 JUTSU_HANDSIGNS.update(elemental_release_arts.handsigns())
+JUTSU_HANDSIGNS.update({
+    "chakra shockwave": ["Ram","Tiger","Hare"],
+    "chakra burst field": ["Ram","Tiger","Dragon","Hare"],
+    "illusion of dread": ["Rat","Snake","Ram"],
+    "phantom terror field": ["Rat","Snake","Ram","Tiger"],
+})
 
 
 def has_handsigns(jutsu: dict) -> bool:

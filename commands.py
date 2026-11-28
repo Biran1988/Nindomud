@@ -3468,6 +3468,9 @@ def cmd_attack(session, args: List[str]) -> None:
         return
     mob = combat.find_mob(player.room_vnum, " ".join(args))
     if mob:
+        import summon_combat
+        if not summon_combat.can_attack(session,mob,notify=True):
+            return
         if (getattr(mob, "chunin_exam_owner", "")
                 and (not player.in_chunin_exam or mob.chunin_exam_owner != player.name)):
             session.send("That exam shadow is bound to another candidate.")
@@ -4311,15 +4314,17 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         jutsu_colors.send(session, f"{jutsu_data['display_name']} is a passive ability -- it triggers automatically, you don't use it directly.")
         return
     if jutsu_data.get("jutsu_type") == "area" and not target_words and session.combat_target is None:
+        import summon_combat
         mob = next((m for m in combat.mobs_in_room(player.room_vnum)
-                    if m.health > 0 and not combat.is_shadow_clone(m)
-                    and not (combat.is_shopkeeper(m) or combat.is_gambler(m)
-                             or combat.is_teacher(m) or combat.is_immortal_mob(m))), None)
+                    if summon_combat.area_target(session,m)),None)
     elif target_words:
         mob = None if implicit_player else combat.find_mob(player.room_vnum, " ".join(target_words))
     else:
         mob = session.combat_target
     if mob:
+        import summon_combat
+        if not summon_combat.can_attack(session,mob,notify=True):
+            return
         if jutsu_data.get("jutsu_type") == "ambush" and mob.health < mob.max_health:
             jutsu_colors.send(session, f"{mob.name} is hurt and alert; you cannot sneak up on them.")
             return

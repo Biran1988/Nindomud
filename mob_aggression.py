@@ -15,6 +15,7 @@ import time
 AGGRESSION_FLAGS = {"aggressive_village", "aggressive_clan", "aggressive_everyone"}
 CLONE_ATTACK_SECONDS = 5.0
 _clone_attack_due = {}
+_summon_attack_due = {}
 
 
 def targets_player(template, player, mob_level=None):
@@ -127,3 +128,33 @@ def process_aggression(now=None):
         for key in list(_clone_attack_due):
             if key not in live_ids:
                 del _clone_attack_due[key]
+
+    # Aggressive NPCs may also attack unattended or nearby living summons.
+    # Busy NPCs already use the normal retaliation redirect, never both.
+    import summon_combat
+    live_summon_ids=set()
+    for owner in connected:
+        player=getattr(owner,"player",None)
+        if not player or getattr(getattr(owner,"state",None),"name","")!="PLAYING":
+            continue
+        summon=combat.active_summon(player)
+        if not summon or getattr(summon,"is_toad_stomach_barrier",False) or summon.health<=0:
+            continue
+        room=world.WORLD.get(summon.room_vnum)
+        for mob in list(combat.mobs_in_room(summon.room_vnum)):
+            if mob is summon or not _valid_attacker(mob,room) or combat._mob_is_being_fought(mob):
+                continue
+            template=combat.MOB_TEMPLATES.get(mob.template_vnum,{})
+            if not targets_player(template,player,mob.level):
+                continue
+            key=mob.instance_id
+            live_summon_ids.add(key)
+            if now < _summon_attack_due.get(key,0):
+                continue
+            _summon_attack_due[key]=now+5.0
+            summon_combat.npc_attack(mob,summon,owner)
+            if summon.health<=0:
+                break
+    for key in list(_summon_attack_due):
+        if key not in live_summon_ids:
+            del _summon_attack_due[key]
