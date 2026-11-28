@@ -25,7 +25,8 @@ def marked(item: str) -> bool:
 
 def display(item: str) -> str:
     """Strip only the internal forged identifier for all player displays."""
-    return _MARKER.sub('', item) if isinstance(item, str) else item
+    import loot_bonuses
+    return loot_bonuses.base(_MARKER.sub('', item)) if isinstance(item, str) else item
 
 
 def encode(name: str, item_vnum: int) -> str:
