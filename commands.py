@@ -422,6 +422,12 @@ def cmd_move(session, direction: str) -> None:
             if t and t.get("mob_programs") and programs.check_level_gate(session, t["mob_programs"], direction, speaker_name=mob.name.capitalize()):
                 return
 
+    import village_diplomacy
+    denial = village_diplomacy.entry_denial(session, room.exits[direction])
+    if denial:
+        session.send(denial)
+        return
+
     import country_runtime
     if country_runtime.blocks_border(session, room, direction):
         return
@@ -782,8 +788,9 @@ def cmd_flee(session, args: List[str]) -> None:
     is_staff = session.account is not None and session.account.staff_level != "player"
     valid_exits = [
         (direction, dest_vnum) for direction, dest_vnum in room.exits.items()
-        if is_staff or "door" not in room.exit_flags.get(direction, [])
-        or room.exit_door_open.get(direction, False)
+        if (is_staff or "door" not in room.exit_flags.get(direction, [])
+            or room.exit_door_open.get(direction, False))
+        and not __import__("village_diplomacy").entry_denial(session, dest_vnum)
     ]
     if not valid_exits:
         session.send("There's nowhere to flee to!")
@@ -2881,6 +2888,10 @@ def cmd_recall(session, args: List[str]) -> None:
     if not room or not room.apartment or room.owner != player.name:
         session.send("Something's wrong with your apartment's deed -- contact a builder.")
         return
+    denial = __import__("village_diplomacy").entry_denial(session, room.vnum)
+    if denial:
+        session.send(denial)
+        return
     old_room_vnum = player.room_vnum
     player.room_vnum = room.vnum
     combat.follow_owner_summon(player, old_room_vnum, room.vnum)
@@ -2938,6 +2949,10 @@ def cmd_anki(session, args: List[str]) -> None:
         session.send("Something's wrong with your village's Kage room -- contact a builder.")
         return
     player.cooldowns["anki"] = now + ANKI_COOLDOWN_SECONDS
+    denial = __import__("village_diplomacy").entry_denial(session, room.vnum)
+    if denial:
+        session.send(denial)
+        return
     old_room_vnum = player.room_vnum
     player.room_vnum = room.vnum
     combat.follow_owner_summon(player, old_room_vnum, room.vnum)
@@ -6292,7 +6307,7 @@ def cmd_list(session, args: List[str]) -> None:
         for number, obj in enumerate(listed_items, start=1):
             level_text = _shop_list_level_label(obj)
             import item_balance
-            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {__import__('village_reputation').shop_price(player, item_balance.effective_cost(obj))} ryo{level_text}")
+            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {__import__('village_economy').price(player, item_balance.effective_cost(obj), shop_items[number-1] if len(shop_items)==len(listed_items) else [v for v in shop_items if v in olc.OBJECT_TEMPLATES][number-1])} ryo{level_text}{__import__('village_economy').label(player, [v for v in shop_items if v in olc.OBJECT_TEMPLATES][number-1])}")
         if not listed_items:
             lines.append("  (nothing in stock right now)")
         else:
@@ -6602,7 +6617,7 @@ def cmd_buy(session, args: List[str]) -> None:
             session.send(level_error)
             return
         import item_balance
-        item_price = __import__("village_reputation").shop_price(player, item_balance.effective_cost(obj))
+        item_price = __import__("village_economy").price(player, item_balance.effective_cost(obj), obj_vnum)
         if player.ryo < item_price:
             session.send("You can't afford that.")
             return
@@ -6747,7 +6762,7 @@ def _buy_multiple(session, args: List[str]) -> None:
                 return
             obj = olc.OBJECT_TEMPLATES[obj_vnum]
             import item_balance
-            name, cost, proto = obj["short_desc"], __import__("village_reputation").shop_price(player, item_balance.effective_cost(obj)), obj
+            name, cost, proto = obj["short_desc"], __import__("village_economy").price(player, item_balance.effective_cost(obj), obj_vnum), obj
         else:
             entry = next((
                 item for item in shop["items"]
@@ -10208,6 +10223,10 @@ def build_score_lines(p, fighting_name: str, target_staff_level: Optional[str] =
     label, bonus, discount = village_reputation.tier(p)
     lines.append(f" &WReputation with {village_full_name}:&x {rep_color}{rep}&x ({label})")
     lines.append(f" &WReputation benefits:&x +{bonus}% mission XP/Ryo, {discount}% home shop discount")
+    import criminal_reputation
+    crimes = criminal_reputation.points(p,p.village)
+    lines.append(f" &WCriminal reputation:&x {crimes} ({criminal_reputation.standing(crimes)})")
+    lines.append(f" &WRoleplay points:&x {getattr(p,'roleplay_points',0)}")
     lines.append(f"&W{'=' * width}&x")
     return lines
 
@@ -11115,6 +11134,11 @@ COMMANDS = {
     "effects": cmd_aff,
     "add": cmd_aff,
     "reputation": __import__("village_reputation").command,
+    "diplomacy": __import__("village_diplomacy").command,
+    "criminal": __import__("criminal_reputation").command,
+    "market": __import__("village_economy").command,
+    "roleplay": __import__("roleplay").command,
+    "rp": __import__("roleplay").command,
     "afk": cmd_afk,
     "recall": cmd_recall,
     "teleport": __import__("halloween_event").command_teleport,
