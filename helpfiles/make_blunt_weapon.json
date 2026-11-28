@@ -4,7 +4,7 @@
     "make blunt weapon"
   ],
   "title": "Make Blunt Weapon",
-  "body": "Syntax: makeblunt <custom name>\n\nSkill: Make Blunt Weapon. Bukijutsu level 45; other classes level 120. Learn and practice the skill first. The first eligible matching pair in inventory order is consumed on success. Weapons use ingots; non-Bukijutsu may use Iron only. Legacy CRAFT syntax has the same requirements. Proficiency determines workmanship and recipe discovery. See HELP CRAFTING QUALITY and HELP CRAFTING RECIPES.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "body": "Syntax: makeblunt <custom name>\n\nSkill: Make Blunt Weapon. Bukijutsu level 45; other classes level 120. Learn and practice the skill first. The first eligible matching pair in inventory order is consumed on success. Weapons use ingots; non-Bukijutsu may use Iron only. Legacy CRAFT syntax has the same requirements. Proficiency determines workmanship. See HELP CRAFTING QUALITY and HELP CRAFTING RECIPES.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,

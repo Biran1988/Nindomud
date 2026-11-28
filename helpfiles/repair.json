@@ -7,6 +7,6 @@
   "body": "Syntax: repair <carried item>\n\nRemove the item first and repair outside combat. Repair consumes one of each original ingredient type: matching metal for weapons, matching fabric for armor, wood and ingot for crafted tools, Copper Ingot for starter copper tools, Kindling for a starter fishing rod. Repairs take six seconds, use normal crafting stamina and restore full durability. All classes may repair existing equipment. Existing quality and enchantments are preserved; no reroll. Copper Ingots are sold by village general stores.\n\nRelated help: HELP DURABILITY | HELP MATERIALS | HELP CRAFT.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
-  "reviewed_revision": "15.545"
+  "updated_at": 0.0,
+  "reviewed_revision": "15.544"
 }

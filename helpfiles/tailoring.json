@@ -7,6 +7,6 @@
   "body": "Syntax: makearmor [slot] <name> | craft backpack\n\nArmor and backpacks consume two matching pieces of Satin, Canvas, Leather or Kevlar. Inventory order determines the first complete eligible stack. Non-Bukijutsu use Satin only; Bukijutsu may use all four. Armor workmanship still applies. Backpacks use fixed capacities; existing metal-crafted gear and containers remain unchanged. Purchase fabric from village general stores.\n\nMaterial | base armor protection | durability | backpack capacity | base ryo per piece\nSatin: 10 | 1,500 | 15 | 200\nCanvas: 24 | 3,000 | 25 | 2,000\nLeather: 40 | 5,000 | 35 | 10,000\nKevlar: 60 | 10,000 | 50 | 60,000\n\nRelated help: HELP CRAFT | HELP CRAFTING QUALITY | HELP BACKPACK.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
-  "reviewed_revision": "15.545"
+  "updated_at": 0.0,
+  "reviewed_revision": "15.544"
 }
