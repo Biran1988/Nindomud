@@ -82,3 +82,17 @@ def npc_effect_duration(mob, effect, duration):
     if definition.get("accuracy_penalty") or definition.get("damage_penalty_pct"):
         return min(duration,12)
     return duration
+
+def delayed_trap_damage(mob, owner_level, damage):
+    if not ordinary(mob) or not owner_level or damage <= 0:
+        return damage
+    # Retain the authored distinctions between smoke, poison and explosive
+    # tags. A capstone trap remains useful without becoming a nuke.
+    scaled = max(damage, reference_hp(owner_level)*damage//1000)
+    return min(scaled, max(damage, reference_hp(owner_level)*8//100))
+
+def lingering_damage(mob, damage):
+    if not ordinary(mob) or damage <= 0:
+        return damage
+    # Small linear scaling, not percentage-of-target-HP damage.
+    return damage + max(0, int(mob.level)-10)//25
