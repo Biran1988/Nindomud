@@ -1,0 +1,11 @@
+{
+  "primary_keyword": "diplomacy",
+  "keywords": [
+    "diplomacy"
+  ],
+  "title": "Village Diplomacy",
+  "body": "Syntax: diplomacy | diplomacy set <village> <village> <allied|neutral|hostile> (administrator)\n\nRelations are mutual and saved. Villages begin neutral unless existing village configuration defines an alliance or hostility. Only home villagers and designated allies may enter a village. Wanted foreign criminals cannot enter even when allied. Staff retain access. Walking, fleeing, recall and scripted transfers check entry; the server escorts unauthorized occupants home. Existing rank and reputation gate requirements still apply. Allied NPC stock receives a 5% price discount.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
