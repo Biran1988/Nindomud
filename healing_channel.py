@@ -2,7 +2,7 @@
 import time
 
 KEYS = {"ninjutsu": "mystical palm technique", "genjutsu": "restorative meditation"}
-RATE = 5
+RATE = 2
 STEPS = 5
 STEP_SECONDS = 4
 
@@ -29,6 +29,10 @@ def blocked(player, art):
             or whirlpool_fuinjutsu.blocked_jutsu(player,art)
             or whirlpool_fuinjutsu.blocks_chakra_regen(player))
 
+def fighting(session):
+    return (getattr(session,"combat_target",None) is not None
+            or getattr(session,"pvp_target",None) is not None)
+
 def start(session,key,args):
     import combat,data_jutsu,skill_training
     player = session.player
@@ -37,6 +41,9 @@ def start(session,key,args):
             finish(session,True)
         else:
             session.send("You are not channeling healing.")
+        return
+    if fighting(session):
+        session.send("You cannot channel healing during combat.")
         return
     if key != KEYS.get(player.primary_class) and not combat._staff_testing_mangekyo(player):
         session.send("Only your own Ninjutsu or Genjutsu healing art can be used.")
@@ -77,7 +84,7 @@ def tick(session,now=None):
     import data_jutsu
     player=session.player
     state=session.chakra_charge
-    if (player.room_vnum!=state["room"] or player.health<state["last_health"]
+    if (fighting(session) or player.room_vnum!=state["room"] or player.health<state["last_health"]
             or blocked(player,data_jutsu.JUTSU[state["key"]])):
         finish(session,True)
         return
