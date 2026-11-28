@@ -76,7 +76,9 @@ def try_cast(session, mob):
             or getattr(mob, "player_shop_owner", None)):
         return False
     now = time.time()
-    if now < mob.next_jutsu_at or random.randint(1, 100) > CAST_CHANCE_PERCENT:
+    tactical_chance = (50 if getattr(session, "pending_cast", None)
+                       and mob.primary_class in ("taijutsu", "bukijutsu") else CAST_CHANCE_PERCENT)
+    if now < mob.next_jutsu_at or random.randint(1, 100) > tactical_chance:
         return False
     choices = available_jutsu(mob, now)
     if not choices:
@@ -87,7 +89,8 @@ def try_cast(session, mob):
     import weather
     import commands
 
-    key, art = random.choice(choices)
+    import combat_tactics
+    key, art = combat_tactics.choose_npc_jutsu(session, mob, choices)
     mob.chakra -= jutsu_balance.cast_cost(mob, art, "chakra", apply_control=False)
     mob.stamina -= jutsu_balance.cast_cost(mob, art, "stamina")
     mob.jutsu_cooldowns[key] = now + max(0, float(art.get("cooldown", 0)))
@@ -143,6 +146,7 @@ def try_cast(session, mob):
     import iron_ascension
     damage = iron_ascension.reduce_incoming(session, mob, damage)
     player.health -= damage
+    combat_tactics.interrupt_on_hit(session, damage, art.get("class_requirement"))
     session.send(f"&R{mob.name} unleashes {name} for {damage_messages.describe_damage(damage, session.player)} damage!&x")
 
     effect = art.get("effect")
