@@ -13,10 +13,9 @@ import os
 import tempfile
 
 DEFAULT_SETTINGS = {"hp_percent": 100, "damage_percent": 100, "hitroll_percent": 100}
-# Fivefold base health gives players time to use jutsu instead of one-shotting mobs.
-# The adjustable mobscale HP percentage remains relative to this tougher baseline.
-BASE_HP_MULTIPLIER = 5
-_MIN_PERCENT = 25
+# Ordinary PvE is calibrated for trained, normally equipped melee-only
+# players. Active jutsu are an advantage, not an entry requirement.
+_MIN_PERCENT = {"hp_percent": 1, "damage_percent": 25, "hitroll_percent": 25}
 _MAX_PERCENT = 400
 _cached_path = None
 _cached_settings = None
@@ -53,8 +52,8 @@ def resolve_bracket(value):
                  if key in (rank, f"{low}-{high}")), None)
 
 
-def _valid_percent(value):
-    return type(value) is int and _MIN_PERCENT <= value <= _MAX_PERCENT
+def _valid_percent(field, value):
+    return type(value) is int and _MIN_PERCENT[field] <= value <= _MAX_PERCENT
 
 
 def _load_settings():
@@ -71,7 +70,7 @@ def _load_settings():
         except (OSError, ValueError, TypeError):
             pass
         for field in DEFAULT_SETTINGS:
-            if _valid_percent(stored.get(field)):
+            if _valid_percent(field, stored.get(field)):
                 values[field] = stored[field]
         # Migrate legacy global percentages to independent copies. Missing
         # or invalid fields inherit the legacy value only on load.
@@ -84,7 +83,7 @@ def _load_settings():
             record = overrides.get(rank, {})
             if isinstance(record, dict):
                 for field in DEFAULT_SETTINGS:
-                    if _valid_percent(record.get(field)):
+                    if _valid_percent(field, record.get(field)):
                         values_for_rank[field] = record[field]
             bands[rank] = values_for_rank
         values["brackets"] = bands
@@ -105,8 +104,8 @@ def settings(level=None, *, rank=None):
 def set_percent(field, percent, *, rank=None):
     if field not in DEFAULT_SETTINGS:
         raise ValueError("Unknown balance setting.")
-    if not _valid_percent(percent):
-        raise ValueError("Percent must be between 25 and 400.")
+    if not _valid_percent(field, percent):
+        raise ValueError(f"Percent must be between {_MIN_PERCENT[field]} and 400 for that setting.")
     import storage
     current = _load_settings()
     if rank is None:
@@ -134,32 +133,34 @@ def set_percent(field, percent, *, rank=None):
     return settings(rank=rank)
 
 
-def hp_for_level(level, setting=None):
-    """Durable target with room for multiple spells and combat rounds."""
+def base_hp(level):
+    """Melee-first curve; no hidden fivefold health multiplier."""
     level = max(1, min(250, int(level)))
-    amount = 80 + 20 * level + 2 * level * level
+    return 65 + 28 * level + level * level // 50 + min(900, max(0, level - 25) * 12)
+
+def hp_for_level(level, setting=None):
     percent = (setting or settings(level))["hp_percent"]
-    return max(1, amount * BASE_HP_MULTIPLIER * percent // 100)
+    return max(1, base_hp(level) * percent // 100)
 
 
 def hit_roll_for_level(level, setting=None):
-    """Level-scaled accuracy for auto-balanced NPCs.
-
-    Mob combat uses Dexterity-10 as its *effective* hitroll. A flat zero
-    leaves advanced NPCs almost unable to hit a trained Dexterity build.
-    +0.6 per level keeps early mobs modest and grants +150 at level 250.
-    Staff can tune this with MOB SCALE HITROLL without editing templates.
-    """
+    """Accuracy tracks trained players; it does not also inflate NPC defense."""
     level = max(1, min(250, int(level)))
-    baseline = round(level * 0.6)
+    baseline = round(min(100, 2.8 * level) + max(0, level - 35) * 0.65)
     percent = (setting or settings(level))["hitroll_percent"]
     return max(1, round(baseline * percent / 100))
+
+def defense_dexterity_for_level(level):
+    """Independent, bounded ordinary mob defensive Dexterity."""
+    level = max(1, min(250, int(level)))
+    return min(75, 10 + round(0.16 * level))
 
 
 def target_damage_for_level(level, setting=None):
     """Expected total outgoing hit, including derived Strength damage_roll."""
     level = max(1, min(250, int(level)))
-    amount = round(3 + 0.65 * level + 0.0075 * level * level)
+    amount = round(3 + 0.50 * level + 0.0015 * level * level
+                   + min(35, max(0, level - 25) * 0.65))
     percent = (setting or settings(level))["damage_percent"]
     return max(2, amount * percent // 100)
 
@@ -185,10 +186,11 @@ def cmd_mobscale(session, args):
         session.send("Only administrators may tune mob difficulty.")
         return
     usage = ("Usage: mobscale | mobscale preview <level> | "
-             "mobscale <rank or level-range> <hp|damage|hitroll> <25-400>\n"
-             "       mobscale all <hp|damage|hitroll> <25-400>")
+             "mobscale <rank or level-range> <hp|damage|hitroll> <percent>\n"
+             "       mobscale all <hp|damage|hitroll> <percent>\n"
+             "HP: 1-400%; damage/hitroll: 25-400%. 100% is the new baseline.")
     if not args:
-        lines = ["Standard mob scaling (5x base HP; applies on next spawn):",
+        lines = ["Melee-first mob scaling (100% = revised baseline; applies on next spawn):",
                  f"{'Rank':17} {'Levels':9} {'HP':>5} {'Damage':>7} {'Hitroll':>7}"]
         for rank, low, high in rank_brackets():
             values = settings(rank=rank)
@@ -205,7 +207,8 @@ def cmd_mobscale(session, args):
         session.send(f"Level {level} standard mob ({rank_label(rank_for_level(level))} bracket): "
                      f"{hp_for_level(level):,} HP; "
                      f"about {target_damage_for_level(level):,} damage per hit; "
-                     f"+{hit_roll_for_level(level)} hitroll "
+                     f"+{hit_roll_for_level(level)} hitroll; "
+                     f"{10 - 2 * defense_dexterity_for_level(level)} base AC "
                      f"({damage_dice_for_level(level)} before the derived Strength bonus).")
         return
     keys = {"hp": "hp_percent", "damage": "damage_percent", "hitroll": "hitroll_percent"}
