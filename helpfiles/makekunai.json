@@ -4,9 +4,9 @@
     "makekunai"
   ],
   "title": "Makekunai",
-  "body": "Syntax: makekunai <custom name>\n\nSkill: Make Kunai. Bukijutsu level 35; other classes level 110. Learn and practice the skill before forging. Choose a metal; two matching ingots are consumed on success. Other classes may forge Iron only. Legacy CRAFT syntax has the same requirements.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "body": "Syntax: makekunai <custom name>\n\nSkill: Make Kunai. Bukijutsu level 35; other classes level 110. Learn and practice the skill before forging. Choose a metal; two matching ingots are consumed on success. Other classes may forge Iron only. Legacy CRAFT syntax has the same requirements. Proficiency determines workmanship and recipe discovery. See HELP CRAFTING QUALITY and HELP CRAFTING RECIPES.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.539"
+  "reviewed_revision": "15.540"
 }

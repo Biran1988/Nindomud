@@ -4,8 +4,9 @@
     "crafting quality"
   ],
   "title": "Crafting Quality",
-  "body": "Syntax: craft recipes | craft quality | craft patterns\n\nEquipment workmanship is rolled on successful completion using the proficiency of the specific MAKE skill, not ninja level or another crafting skill. Ordinary: 100% stats/durability. Superior: 105% stats, 110% durability. Exceptional: 110% stats, 120% durability. Masterwork: 120% stats, 135% durability. Values round to the nearest integer. At 0-24% proficiency all crafts are ordinary; 25-49%: 85/15/0/0; 50-74%: 65/30/5/0; 75-99%: 45/35/18/2; 100% or higher: 25/40/25/10 (ordinary/superior/exceptional/masterwork). No extra materials, no failed quality rolls. Legacy gear is unchanged. EXAMINE shows workmanship. Quality is independent of item rarity and dropped-item bonuses.",
+  "body": "Syntax: craft recipes | craft quality | craft patterns\n\nEquipment workmanship is rolled on successful completion using the proficiency of the specific MAKE skill, not ninja level or another crafting skill. Ordinary: 100% stats/durability. Superior: 105% stats, 110% durability. Exceptional: 110% stats, 120% durability. Masterwork: 120% stats, 135% durability. Values round to the nearest integer. At 0-24% proficiency all crafts are ordinary; 25-49%: 85/15/0/0; 50-74%: 65/30/5/0; 75-99%: 45/35/18/2; 100% or higher: 25/40/25/10 (ordinary/superior/exceptional/masterwork). No extra materials, no failed quality rolls. Legacy gear is unchanged. EXAMINE shows workmanship. Quality is independent of item rarity and dropped-item bonuses.\n\nRelated help: HELP FORGING | HELP CRAFTING RECIPES | HELP EXAMINE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.540"
 }
