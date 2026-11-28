@@ -1532,6 +1532,15 @@ def cmd_scan(session, args: List[str]) -> None:
     # bypassing hidden exits, closed doors, inaccessible rooms, or
     # Camouflage. The normal adjacent-room scan stays unchanged.
     distant_rooms = 1 if player.perception < 40 else 2 if player.perception < 65 else 3
+    summon = combat.active_summon(player)
+    if (summon and summon.health > 0 and summon.room_vnum == player.room_vnum
+            and summon.summon_order not in {"sleep","stop"}):
+        import data_summons
+        tier = data_summons.tier_by_key(summon.summon_tier_key) or {}
+        tracking = tier.get("tracking",0)
+        if tracking:
+            distant_rooms += tracking
+            lines.append(f"&C{summon.name} helps you track farther along the trail.&x")
     last_room = target
     for distance in range(2, distant_rooms + 1):
         if direction not in last_room.exits:

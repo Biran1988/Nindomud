@@ -191,26 +191,61 @@ _LEGACY_TIERS = {tier["key"]: tier.copy() for ladder in (
     SALAMANDER_TIERS) for tier in ladder}
 
 TIER_LEVELS = (20, 65, 125, 185, 250)
-_TIER_KEYS = {
-    "toad": ("toad_1", "toad_2", "toad_3", "toad_6", "toad_7"),
-    "snake": ("snake_1", "snake_2", "snake_5", "snake_3", "snake_6"),
-    "slug": ("slug_1", "slug_2", "slug_4", "slug_5", "slug_6"),
-    "ninken": ("ninken_1", "ninken_2", "ninken_4", "ninken_5", "ninken_6"),
-    "monkey": ("monkey_1", "monkey_2", "monkey_4", "monkey_5", "monkey_6"),
-    "salamander": ("salamander_1", "salamander_2", "salamander_3", "salamander_5", "salamander_6"),
+# Explicit canon-inspired progression; generic intermediate animals and
+# Katsuyu portions are gameplay representations rather than canon rankings.
+# Keep established keys where possible; legacy keys still resolve.
+_TIER_SPECS = {
+    "toad": (
+        ("toad_gamatatsu","Gamatatsu",1.0,"fighter",{}),
+        ("toad_2","Gamakichi",1.6,"fighter",{}),
+        ("toad_5","Gamahiro",3.0,"fighter",{}),
+        ("toad_6","Gamaken",4.6,"fighter",{}),
+        ("toad_3","Gamabunta",5.8,"fighter",{"signature":"toad_oil"}),
+    ),
+    "snake": (
+        ("snake_1","a Small Snake",1.0,"fighter",{}),
+        ("snake_4","a Giant Snake",1.6,"fighter",{}),
+        ("snake_5","Aoda",3.4,"fighter",{}),
+        ("snake_3","Manda",4.8,"fighter",{}),
+        ("snake_manda_ii","Manda II",6.0,"fighter",{"signature":"constriction"}),
+    ),
+    "slug": (
+        ("slug_1","a Katsuyu Fragment",0.8,"healer",{"heal_percent":8}),
+        ("slug_2","Small Katsuyu",1.2,"healer",{"heal_percent":14}),
+        ("slug_4","a Lesser Katsuyu Division",2.7,"healer",{"heal_percent":20}),
+        ("slug_5","a Greater Katsuyu Division",3.8,"healer",{"heal_percent":25}),
+        ("slug_6","Giant Katsuyu",5.0,"safety_net",{"heal_percent":45,"combat_heal_percent":30}),
+    ),
+    "ninken": (
+        ("ninken_2","Pakkun",0.9,"fighter",{"tracking":1}),
+        ("ninken_shiba","Shiba",1.5,"fighter",{}),
+        ("ninken_urushi","Urushi",3.4,"fighter",{}),
+        ("ninken_bull","Bull",4.4,"fighter",{}),
+        ("ninken_6","the Eight Ninja Hounds",6.2,"flee_lock",{"tracking":2}),
+    ),
+    "monkey": (
+        ("monkey_1","a Young Monkey",1.0,"fighter",{}),
+        ("monkey_2","a Battle Monkey",1.6,"fighter",{}),
+        ("monkey_enra","Enra",3.1,"fighter",{}),
+        ("monkey_4","an Adamantine Monkey Guardian",4.6,"fighter",{}),
+        ("monkey_5","Monkey King Enma",5.8,"weapon_buff",{}),
+    ),
+    "salamander": (
+        ("salamander_1","a Young Salamander",0.9,"fighter",{}),
+        ("salamander_2","a Venomous Salamander",1.5,"fighter",{}),
+        ("salamander_3","a Black Salamander",2.5,"fighter",{}),
+        ("salamander_4","a Giant Salamander",3.6,"fighter",{}),
+        ("salamander_5","Ibuse",6.0,"poison_cloud",{"signature":"paralysing_mist"}),
+    ),
 }
+TOAD_STOMACH = dict(_LEGACY_TIERS["toad_7"], unlock_level=250)
+
 def _ladder(family):
     levels = (CONTRACTS[family]["unlock_level"], *TIER_LEVELS[1:])
-    result = []
-    for number, (key, level) in enumerate(zip(_TIER_KEYS[family], levels), 1):
-        tier = dict(_LEGACY_TIERS[key], unlock_level=level, tier_number=number)
-        # Keep strength ascending for Aoda followed by Manda.
-        if key == "snake_5":
-            tier["base_modifier"] = 3.4
-        elif key == "snake_3":
-            tier["base_modifier"] = 4.8
-        result.append(tier)
-    return result
+    return [dict(key=key, display_name=name, base_modifier=modifier,
+                 mechanic=mechanic, unlock_level=level, tier_number=number, **extras)
+            for number, ((key,name,modifier,mechanic,extras),level)
+            in enumerate(zip(_TIER_SPECS[family],levels),1)]
 
 CONTRACT_TIERS = {family: _ladder(family) for family in CONTRACTS}
 TOAD_TIERS = CONTRACT_TIERS["toad"]
@@ -230,6 +265,8 @@ def best_available_tier(contract: str, summoner_level: int) -> Optional[dict]:
     return eligible[-1] if eligible else None
 
 def tier_by_key(tier_key: str) -> Optional[dict]:
+    if tier_key == TOAD_STOMACH["key"]:
+        return TOAD_STOMACH
     for tiers in CONTRACT_TIERS.values():
         for tier in tiers:
             if tier["key"] == tier_key:

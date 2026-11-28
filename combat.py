@@ -2613,7 +2613,25 @@ def _summon_attack_mob_once(session, player, summon, mob) -> None:
     import pve_balance
     dmg = pve_balance.companion_damage(player,mob,stat_for_summon_tier(player.level,tier,SUMMON_DAMAGE_PER_LEVEL),tier_number=tier.get("tier_number",5))
     mob.health -= dmg
-    session.send(f"{summon.name} attacks {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
+    attack = "slashes with a giant sword at" if tier.get("signature") == "toad_oil" else "attacks"
+    session.send(f"{summon.name} {attack} {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
+    if mob.health > 0:
+        if tier.get("signature") == "toad_oil":
+            _summon_signature(session,summon,mob,"blinded",3,"coats its enemy in toad oil",20)
+        elif tier.get("signature") == "constriction":
+            _summon_signature(session,summon,mob,"weakened",4,"crushes its enemy in powerful coils",25)
+
+def _summon_signature(session,summon,mob,effect,duration,flavor,chance):
+    # Limited proc rate and cooldown keep companion control supplemental.
+    now = time.time()
+    if now < getattr(summon,"next_signature_at",0) or effect in mob.active_status_effects:
+        return False
+    if random.randint(1,100) > chance:
+        return False
+    summon.next_signature_at = now + 15
+    status_effects.apply_effect(mob.active_status_effects,effect,source=summon.name,duration_override=duration)
+    session.send(f"&C{summon.name} {flavor}!&x")
+    return True
 
 
 def _resolve_summon_round(session, player, mob) -> None:
@@ -2663,8 +2681,8 @@ def _resolve_summon_round(session, player, mob) -> None:
     if mechanic == "fighter":
         if mob.health > 0:
             _summon_attack_mob_once(session, player, summon, mob)
-    elif mechanic == "healer":
-        heal_percent = tier.get("heal_percent", 10)
+    elif mechanic == "healer" or tier.get("combat_heal_percent"):
+        heal_percent = tier.get("combat_heal_percent",tier.get("heal_percent", 10))
         import pve_balance
         healed, cost = pve_balance.slug_healing(player,heal_percent)
         if healed > 0:
@@ -2694,6 +2712,8 @@ def _resolve_summon_round(session, player, mob) -> None:
         if "bleeding" not in mob.active_status_effects:
             status_effects.apply_effect(mob.active_status_effects, "bleeding", source="salamander_venom")
         session.send(f"&g{summon.name} surrounds {mob.name} with toxic mist, inflicting {poison} poison damage!&x")
+        if mob.health > 0 and tier.get("signature") == "paralysing_mist":
+            _summon_signature(session,summon,mob,"stunned",3,"paralyses its enemy with venomous mist",25)
     elif mechanic == "weapon_buff":
         player.summon_weapon_buff_active = True
 
