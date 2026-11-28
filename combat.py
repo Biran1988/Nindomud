@@ -1253,11 +1253,18 @@ def tick_pending_casts() -> None:
     has already had its own session.pending_cast cleared to None by
     that point, so it's silently skipped here, exactly like any other
     already-resolved cast would be."""
-    _check_jutsu_collisions()
     from session import ACTIVE_SESSIONS
+    import combat_tactics
+    for session in ACTIVE_SESSIONS:
+        if session.pending_cast is not None and session.state.name == "PLAYING" and combat_tactics.hard_control(session):
+            combat_tactics.cancel_cast(session)
+    _check_jutsu_collisions()
     for session in ACTIVE_SESSIONS:
         cast = session.pending_cast
         if cast is None or session.state.name != "PLAYING":
+            continue
+        if combat_tactics.hard_control(session):
+            combat_tactics.cancel_cast(session)
             continue
         cast.remaining_seconds -= 1.0
         if cast.remaining_seconds > 0:
@@ -2852,6 +2859,8 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
         import iron_ascension
         dmg = iron_ascension.reduce_incoming(session, mob, dmg)
         player.health -= dmg
+        import combat_tactics
+        combat_tactics.interrupt_on_hit(session, dmg)
         if dmg > 0:
             import equipment_durability
             equipment_durability.wear_armor(session)
@@ -3548,6 +3557,8 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
     # A fire inlay resists water, earth resists lightning, etc.
     dmg = gem_inlays.reduce_counter_damage(target, jutsu.get("element", "none"), dmg)
     target.health -= dmg
+    import combat_tactics
+    combat_tactics.interrupt_on_hit(target_session, dmg, jutsu.get("class_requirement"))
     hyuga.on_strike(session, target, jutsu)
     _genjutsu_impact(jutsu, target)
     grow_skill_from_usage(player, jutsu["display_name"], session=session)
@@ -4128,6 +4139,8 @@ def _player_attack_target_once(session, player, target_session, target, guarante
         target, sage_mode.incoming(
             target, status_effects.reduce_incoming_damage(target.active_status_effects, dmg)))
     target.health -= dmg
+    import combat_tactics
+    combat_tactics.interrupt_on_hit(target_session, dmg)
     sword_styles.successful_strike(player, session)
     if is_crit:
         session.send(f"&YCritical hit!&x You {attack_verb} {target.name} for {damage_messages.describe_damage(dmg, player)} damage. {damage_messages.impact_flavor(dmg)}")

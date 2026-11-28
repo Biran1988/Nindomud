@@ -1,0 +1,13 @@
+{
+  "primary_keyword": "jutsu interruption",
+  "keywords": [
+    "jutsu interruption",
+    "interrupt",
+    "casting interruption"
+  ],
+  "title": "Jutsu Interruption",
+  "body": "Damage during hand signs can cancel a pending jutsu. Ordinary landed hits start at 15% chance; Taijutsu or Bukijutsu techniques start at 30%. Heavy hits add up to 20 percentage points, Handsigns mastery subtracts up to 20, and the minimum chance is 5%. Stun, sleep, paralysis, silence and hand-sign sealing cancel pending casts before resolution. Misses and zero damage do not interrupt. Interrupted attacks never resolve, and their existing global recovery remains. Resources charged on successful resolution are not charged for an interrupted cast.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}

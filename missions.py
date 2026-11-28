@@ -655,8 +655,10 @@ def _complete_mission(player: Player, mission: dict, entry: dict) -> List[str]:
     cooldown = mission_cooldown_seconds(mission)
     player.mission_cooldowns[mission["mission_id"]] = time.time() + cooldown
     import village_perks
+    import village_reputation
+    reputation_mult = village_reputation.mission_multiplier(player)
     ryo_mult = village_perks.ryo_multiplier(player.village)
-    ryo_reward = int(mission["reward_ryo"] * ryo_mult)
+    ryo_reward = int(mission["reward_ryo"] * ryo_mult * reputation_mult)
     player.ryo += ryo_reward
     # Roll at completion, not assignment. Rank controls the overlapping
     # reward band; mission type does not. Keep both balances in sync.
@@ -668,7 +670,7 @@ def _complete_mission(player: Player, mission: dict, entry: dict) -> List[str]:
         player.village_reputation.get(player.village, 0) + 5
     )
     xp_mult = village_perks.xp_multiplier(player.village)
-    xp_reward = int(mission["reward_xp"] * xp_mult)
+    xp_reward = int(mission["reward_xp"] * xp_mult * reputation_mult)
     import leveling
     experience_before = player.experience
     xp_messages = leveling.grant_experience(player, xp_reward)
@@ -686,6 +688,7 @@ def _complete_mission(player: Player, mission: dict, entry: dict) -> List[str]:
         f"You receive {earned_xp} experience, {ryo_reward} ryo, "
         f"and {mission_points_reward} mission point(s)."
         + perk_suffix + cap_note + "\n"
+        + f"Village reputation +5 ({player.village_reputation[player.village]} total); mission loyalty bonus +{round((reputation_mult - 1) * 100)}%.\n"
         f"This mission can be accepted again in {_format_duration(cooldown)}."
     )
     lines.extend(xp_messages)
