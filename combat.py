@@ -200,6 +200,9 @@ class Mob:
     # Perception/Willpower already sit inert on players.
     strength: int = 10
     dexterity: int = 10
+    # Ordinary NPC offensive accuracy is independent of defensive AC.
+    # None preserves historical attribute parity for custom/scripted mobs.
+    balanced_defense_dexterity: Optional[int] = None
     intelligence: int = 10
     wisdom: int = 10
     luck: int = 10
@@ -420,6 +423,8 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
                        else None),
         chakra_nature=biomes.roll_chakra_nature(),
         strength=derived_strength, dexterity=derived_dexterity,
+        balanced_defense_dexterity=(mob_balance.defense_dexterity_for_level(level)
+                                    if auto_balance else None),
     )
     # Persistent roadside weapon loadout: apply on every fresh spawn,
     # including post-death respawns, rather than only on first install.
