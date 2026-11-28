@@ -6302,12 +6302,14 @@ def cmd_list(session, args: List[str]) -> None:
         shop_items = combat.mob_shop_items(shopkeeper)
         buys_categories = combat.mob_shop_buys_categories(shopkeeper)
         lines = [f"&W{shopkeeper.name.capitalize()} offers for sale:&x"]
-        listed_items = [olc.OBJECT_TEMPLATES[vnum] for vnum in shop_items
+        listed_items = [(vnum, olc.OBJECT_TEMPLATES[vnum]) for vnum in shop_items
                         if vnum in olc.OBJECT_TEMPLATES]
-        for number, obj in enumerate(listed_items, start=1):
+        import village_economy
+        for number, (vnum, obj) in enumerate(listed_items, start=1):
             level_text = _shop_list_level_label(obj)
             import item_balance
-            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {__import__('village_economy').price(player, item_balance.effective_cost(obj), shop_items[number-1] if len(shop_items)==len(listed_items) else [v for v in shop_items if v in olc.OBJECT_TEMPLATES][number-1])} ryo{level_text}{__import__('village_economy').label(player, [v for v in shop_items if v in olc.OBJECT_TEMPLATES][number-1])}")
+            price = village_economy.price(player, item_balance.effective_cost(obj), vnum)
+            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {price} ryo{level_text}{village_economy.label(player, vnum)}")
         if not listed_items:
             lines.append("  (nothing in stock right now)")
         else:
