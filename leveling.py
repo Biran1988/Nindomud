@@ -301,6 +301,9 @@ def grant_experience(player: Player, amount: int) -> List[str]:
         if player.level == 25 and not player.chakra_nature_secondary_revealed:
             lines.append("&CYour second chakra nature is available. Channel another Sheet of Chakra Paper before choosing in your village Kage chamber.&x")
 
+        import data_crafting
+        for name in data_crafting.sync_forge_skills(player,initial_proficiency(player)):
+            lines.append(f"You have unlocked:\n  {name}")
         unlocked = data_jutsu.jutsu_for_class_at_level(player.primary_class, player.level)
         for key in unlocked:
             display = data_jutsu.JUTSU[key]["display_name"]
@@ -526,6 +529,9 @@ def sync_universal_skills(player: Player) -> List[str]:
     # all_unlocked_for_class uses <= rather than ==, so it correctly
     # catches every such jutsu regardless of when the player first
     # crossed that level threshold.
+    import data_crafting
+    for name in data_crafting.sync_forge_skills(player,initial_proficiency(player)):
+        lines.append(f"&Y(New since your last login: you have learned {name}!)&x")
     for jutsu_key in data_jutsu.all_unlocked_for_class(player.primary_class, player.level):
         jutsu_data = data_jutsu.JUTSU[jutsu_key]
         if jutsu_data.get("kkg_gate"):

@@ -161,3 +161,45 @@ BACKPACK_RECIPES = {
     "chakra": {"name": "A Chakra Steel Heartwood Backpack", "capacity": 50,
                "wood": "An Ancient Heartwood Log", "ingot": "A Chakra Steel Ingot", "price": 90000},
 }
+
+# Dedicated forging skills. Keep the existing non-Bukijutsu unlock offset
+# and metal restrictions, but each weapon family now progresses separately.
+FORGE_SKILLS = {
+    "armor": ("Make Armor", 25),
+    "sword": ("Make Sword", 30),
+    "kunai": ("Make Kunai", 35),
+    "shuriken": ("Make Shuriken", 40),
+    "blunt": ("Make Blunt Weapon", 45),
+    "polearm": ("Make Polearm", 50),
+    "exotic": ("Make Exotic Weapon", 55),
+}
+
+def forge_level(player, kind):
+    return FORGE_SKILLS[kind][1] + (0 if player.primary_class == "bukijutsu" else 75)
+
+def sync_forge_skills(player, initial=0):
+    learned = []
+    for kind,(skill,_) in FORGE_SKILLS.items():
+        if player.level >= forge_level(player,kind) and skill not in player.learned_skills:
+            player.learned_skills.append(skill)
+            player.skill_proficiencies.setdefault(skill, initial)
+            learned.append(skill)
+    return learned
+
+def forge_allowed(player,kind):
+    return player.level >= forge_level(player,kind)
+
+def command(session,kind,args):
+    import commands
+    if not args:
+        session.send(f"Usage: make{kind} <custom name>" + (" | makearmor <slot> <custom name>" if kind=="armor" else ""))
+        return
+    if kind=="armor":
+        import olc
+        slot=args[0].lower()
+        if slot in olc.ARMOR_WEAR_LOCATIONS or slot in ("ca","aura","chakra_aura") or (len(args)>1 and [x.lower() for x in args[:2]]==["chakra","aura"]):
+            commands.cmd_craft(session,["armor",*args])
+        else:
+            commands.cmd_craft(session,["armor","body",*args])
+    else:
+        commands.cmd_craft(session,["weapon",kind,*args])

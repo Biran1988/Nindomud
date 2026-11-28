@@ -1,10 +1,24 @@
 {
   "primary_keyword": "craft",
   "keywords": [
-    "craft"
+    "craft",
+    "makearmor",
+    "makesword",
+    "makekunai",
+    "makeshuriken",
+    "makeblunt",
+    "makepolearm",
+    "makeexotic",
+    "make armor",
+    "make sword",
+    "make kunai",
+    "make shuriken",
+    "make blunt weapon",
+    "make polearm",
+    "make exotic weapon"
   ],
   "title": "Craft",
-  "body": "Syntax: craft tool <rod|axe|pickaxe|hoe|pot|chisel> <iron|steel|chakra>\nAlso: craft rod iron, craft axe steel, craft pickaxe chakra, craft hoe iron, craft pot steel, craft chisel chakra.\n\nJob-tool smithing requires Bukijutsu level 25+. Iron tools use Sturdy Oak + Iron Ingot (400 uses), Steel uses Ironwood + Steel Ingot (650 uses), Chakra uses Ancient Heartwood + Chakra Steel Ingot (1000 uses). Crafting takes 20 seconds. Hoes improve higher-level Farming crop odds; upgraded cooking pots reduce burn chance; upgraded chisels work with GEMCUT and INLAY at Gemcutter job levels 15/35/75. All crafted tools use their recipe durability.\n\nOther crafting: craft weapon <type> <name> / craft armor <slot> <name> (Bukijutsu level 25+ or other classes level 100+). For Chakra Aura armor use CRAFT ARMOR AURA <name>, CRAFT ARMOR CA <name>, or CRAFT ARMOR CHAKRA AURA <name>. Choose iron, steel or chakra steel at the material prompt; weapons and armor consume two matching metal ingots, no wood required. Craft pill <antidote|medicine> <level> is Bukijutsu-only from level 25.\n\nDiamond inlays: use a Cut Diamond (Gemcutter 80) during forge creation or with INLAY on existing forged weapons/armor or any tool. It doubles remaining and maximum durability/uses, without granting combat stats. Only Diamond may be inlaid into tools. One Diamond per item.\n\nNames can repeat: every newly forged weapon and armor receives a separate VNUM, even when its display name matches another item. Your item keeps its distinct stats, durability, gems and creator record. Use numbered keywords such as 2.blade to select another item with the same name.",
+  "body": "Equipment forging: MAKEARMOR <name> (defaults to body), MAKEARMOR <slot> <name>, MAKESWORD <name>, MAKEKUNAI <name>, MAKESHURIKEN <name>, MAKEBLUNT <name>, MAKEPOLEARM <name>, MAKEEXOTIC <name>. Bukijutsu unlocks these at 25, 30, 35, 40, 45, 50, 55 respectively; other classes at 100, 105, 110, 115, 120, 125, 130. Practice each skill once with a teacher. The old CRAFT WEAPON <type> <name> and CRAFT ARMOR <slot> <name> use the same skill gates. Choose iron, steel or chakra steel at the prompt; other classes can only forge iron. Requires two matching ingots and stamina; takes 20 seconds. Successful crafting trains the individual skill. Armor slots include aura/ca. Names can repeat, but each forged item gets its own VNUM and provenance. No gem inlays on weapons or armor.\n\nJob tools and backpacks: CRAFT TOOL <rod|axe|pickaxe|hoe|pot|chisel> <iron|steel|chakra>; CRAFT BACKPACK <iron|steel|chakra>. Existing material recipes and level gates remain. CRAFT PILL <antidote|medicine> <level> remains Bukijutsu-only. Existing cut diamonds can still enhance genuine gathering tools.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0

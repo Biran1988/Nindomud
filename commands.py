@@ -5627,7 +5627,7 @@ def cmd_signature(session, args: List[str]) -> None:
                  "Its +25% signature effect activates at 150%.")
 
 
-def _skill_unlock_level(skill_name: str) -> Optional[int]:
+def _skill_unlock_level(skill_name: str, player=None) -> Optional[int]:
     """The level a given entry in player.learned_skills was actually
     obtained at, per direct request ("make skills list the level that
     that jutsu is obtained before the name"). Checked across every
@@ -5645,6 +5645,9 @@ def _skill_unlock_level(skill_name: str) -> Optional[int]:
     for a consistent, honest display rather than left blank. Returns
     None only for something with no real "unlock level" concept at
     all (there currently isn't one, but this stays defensive)."""
+    for kind,(name,level) in data_crafting.FORGE_SKILLS.items():
+        if skill_name == name:
+            return data_crafting.forge_level(player,kind) if player is not None else level
     jutsu = data_jutsu.JUTSU.get(skill_name.lower().replace(":", ""))
     if jutsu:
         return jutsu["level_requirement"]
@@ -5819,7 +5822,7 @@ def cmd_skills(session, args: List[str]) -> None:
     lines = ["Skills and jutsu:"]
     ordered_skills = sorted(
         player.learned_skills,
-        key=lambda name: (_skill_unlock_level(name) is None, _skill_unlock_level(name) or 0),
+        key=lambda name: (_skill_unlock_level(name, player) is None, _skill_unlock_level(name, player) or 0),
     )
     for skill in ordered_skills:
         spec = jutsu_by_name.get(skill.lower())
@@ -5827,7 +5830,7 @@ def cmd_skills(session, args: List[str]) -> None:
             continue
         if skill.lower() == "sharingan genjutsu":
             continue  # old saved characters may still contain the retired skill
-        level = _skill_unlock_level(skill)
+        level = _skill_unlock_level(skill, player)
         prefix = f"[Level {level}] " if level is not None else ""
         color = PRAC_CATEGORY_COLOR[_category_for_skill(skill)]
         lines.append(f"  {prefix}{color}{skill}&x")
@@ -6070,6 +6073,7 @@ def _skill_catalog_for_category(category: str) -> list:
         entries.append(("Handsigns", data_handsigns.HANDSIGNS_MIN_LEVEL))
         entries.append(("Anki", 1))  # confirmed directly: no real level requirement at all, shown as level 1 like every other level-1-effectively skill (matches how UNIVERSAL_STARTING_SKILLS is handled elsewhere)
         entries.append(("Chakra Charge", data_jutsu.CHAKRA_CHARGE_LEVEL))
+        entries.extend(data_crafting.FORGE_SKILLS.values())
         # Second/Third Attack are universal automatic skills (25/75).
         # Fourth/Fifth Attack remain Bukijutsu-only scroll skills.
         for skill_name, level_req, required_class in data_jutsu.MULTI_ATTACK_SKILLS:
@@ -7611,24 +7615,6 @@ def cmd_mine(session, args: List[str]) -> None:
         session.send(f"You mine {rarity_colored_name(display_name)}!")
         _award_job_action_xp(session, "mining", find["xp"])
 
-        # Top-tier pickaxes have the highest chance of unearthing bonus gems.
-        bonus = gems.roll_bonus_gem(mining.gem_chance_for_tool(tool_name.lower()))
-        if bonus:
-            gem_name, gem_rarity = bonus
-            gem_proto = _find_object_prototype_by_name(gem_name)
-            gem_display = gem_proto["short_desc"] if gem_proto else gem_name
-            ok2, reason2 = inventory.add_item(player.inventory, gem_display)
-            if ok2:
-                session.send(
-                    f"&YSomething catches your eye in the rubble -- you find "
-                    f"{rarity_colored_name(gem_display)}!&x"
-                )
-            else:
-                session.send(
-                    f"&YSomething catches your eye in the rubble -- "
-                    f"{rarity_colored_name(gem_display)}, but you have nowhere to put it!&x"
-                )
-                session.send(inventory.full_message(reason2, gem_display))
 
     session.send("You swing your pickaxe at the rock face...")
     session.start_timed_action("mining", FISHING_DELAY_SECONDS, resolve)
@@ -8019,7 +8005,7 @@ def cmd_inlay(session, args: List[str]) -> None:
     words = " ".join(args)
     item_query, separator, gem_query = words.partition(" with ")
     if not separator or not item_query.strip() or not gem_query.strip():
-        session.send("Usage: inlay <forged item|tool> with <cut gem> (tools: diamond only)")
+        session.send("Usage: inlay <tool> with <cut diamond> (weapon and armor inlays disabled)")
         return
     if session.is_busy():
         session.send("You're already busy with something.")
@@ -8040,10 +8026,13 @@ def cmd_inlay(session, args: List[str]) -> None:
         return
     gem_key = gem_inlays.gem_from_cut_item(gem_name)
     forged_proto = gem_inlays.forged_prototype(item) if item else None
+    if forged_proto:
+        session.send("Gem inlays on weapons and armor are disabled.")
+        return
     tool_proto = (gem_inlays.diamond_tool_prototype(item)
                   if item and not forged_proto else None)
     if not forged_proto and not tool_proto:
-        session.send("Inlays require forged weapons or armor, or a genuine tool (Diamond only).")
+        session.send("Only genuine gathering tools may receive a legacy Cut Diamond inlay.")
         return
     if tool_proto and gem_key != "diamond":
         session.send("Tools can only be enchanted with Cut Diamonds.")
@@ -8368,6 +8357,15 @@ def cmd_craft(session, args: List[str]) -> None:
             session.send(f"That's not a real armor slot. Choose from: {', '.join(sorted(olc.ARMOR_WEAR_LOCATIONS))}, aura, ca.")
             return
 
+    forge_kind = "armor" if kind == "armor" else sub_type
+    forge_skill = data_crafting.FORGE_SKILLS[forge_kind][0]
+    if not data_crafting.forge_allowed(player,forge_kind):
+        session.send(f"{forge_skill} unlocks at level {data_crafting.forge_level(player,forge_kind)} for your class.")
+        return
+    import skill_training
+    if forge_skill not in player.learned_skills or skill_training.needs_first_practice(player,forge_skill):
+        session.send(f"Learn and practice {forge_skill} with a teacher first.")
+        return
     item_name = " ".join(args[name_start:])
     if not item_name:
         session.send("You need to give your crafted item a name.")
@@ -8381,8 +8379,13 @@ def cmd_craft(session, args: List[str]) -> None:
         if response.strip().casefold() == "cancel":
             session.send("You set your tools aside.")
             return
-        import gem_inlays
         metal_choice, _, gem_choice = response.strip().casefold().partition(" with ")
+        if gem_choice:
+            session.send("Gem inlays on weapons and armor are disabled. Choose metal only.")
+            return
+        if not data_crafting.forge_allowed(player,forge_kind) or session.is_busy():
+            session.send("You cannot begin forging right now.")
+            return
         metal = data_crafting.equipment_metal_material(metal_choice)
         if metal is None:
             session.send("Choose iron, steel or chakra steel (or cancel).")
@@ -8391,24 +8394,11 @@ def cmd_craft(session, args: List[str]) -> None:
             session.send("Only Bukijutsu masters can craft Steel and Chakra Steel equipment.")
             return
 
-        selected_gem = None
-        gem_key = None
-        if gem_choice.strip():
-            selected_gem = gem_inlays.available_cut_gem(player, gem_choice.strip())
-            if not selected_gem:
-                session.send("You don't carry that cut gem. Use iron/steel/chakra steel with <gem>.")
-                return
-            gem_key = gem_inlays.gem_from_cut_item(selected_gem)
-            required_gem_level = min(level for output, level, _xp in gemcutter.RECIPES.values()
-                                     if output.casefold() == selected_gem.casefold())
-            if jobs.get_job_level(player, "gemcutter") < required_gem_level:
-                session.send(f"That gem requires Gemcutter level {required_gem_level} to inlay.")
-                return
         # Display names may repeat. The item VNUM is the only unique key.
         # Reserve the internal identity syntax so item names cannot spoof it.
         import crafted_identity
-        if crafted_identity.marked(item_name):
-            session.send("That item name contains reserved item metadata.")
+        if "[" in item_name or "]" in item_name or "&" in item_name or len(item_name)>80:
+            session.send("Use a plain item name of at most 80 characters, without color codes or brackets.")
             return
 
         def ingots():
@@ -8427,8 +8417,8 @@ def cmd_craft(session, args: List[str]) -> None:
             if len(material_items) < 2:
                 session.send("You no longer have two matching metal ingots. The craft fails.")
                 return
-            if selected_gem and selected_gem not in player.inventory:
-                session.send("You no longer carry the selected cut gem.")
+            if not data_crafting.forge_allowed(player,forge_kind):
+                session.send("You no longer qualify for this crafting skill.")
                 return
             stat_value = data_crafting.combined_stat_value(metal, metal)
             vnum = _allocate_crafted_item_vnum()
@@ -8451,8 +8441,6 @@ def cmd_craft(session, args: List[str]) -> None:
                 proto["wear_loc"] = sub_type
                 proto["stat_bonuses"] = {"armor_class": -stat_value}
 
-            if gem_key:
-                proto["gem_inlay"] = gem_key
             # Set durability after item type and gem are known; previously
             # initialisation happened while the prototype was still 'misc'.
             import equipment_durability
@@ -8476,22 +8464,19 @@ def cmd_craft(session, args: List[str]) -> None:
                 return
             for item in material_items[:2]:
                 inventory.remove_carried(player, item)
-            if selected_gem:
-                inventory.remove_carried(player, selected_gem)
             if original is not None:
                 original["legacy_name_owner"] = True
             olc.OBJECT_TEMPLATES[vnum] = proto
-            inlay_note = f" with a Cut {gem_key.title()} inlay" if gem_key else ""
-            session.send(f"&WYou craft {rarity_colored_name(item_name)} from two {metal}s{inlay_note}!&x")
+            session.send(f"&WYou craft {rarity_colored_name(item_name)} from two {metal}s!&x")
+            combat.grow_skill_from_usage(player,forge_skill,session=session)
             import world_autosave
             world_autosave.mark_dirty()
 
-        session.send(f"You start forging {item_name} with two {metal}s"
-                     + (f" and {selected_gem}" if selected_gem else "") + "...")
+        session.send(f"You start forging {item_name} with two {metal}s...")
         session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, resolve)
 
     session.enter_single_line(
-        "Choose metal: iron, steel or chakra steel. Optional: iron with ruby (or cancel)".format(kind=kind),
+        "Choose metal: iron, steel or chakra steel (or cancel)".format(kind=kind),
         on_metal)
 
 
@@ -11275,6 +11260,8 @@ COMMANDS = {
     "gemcut": cmd_gemcut,
     "inlay": cmd_inlay,
     "craft": cmd_craft,
+    **{"make"+kind: (lambda session,args,kind=kind: data_crafting.command(session,kind,args))
+       for kind in data_crafting.FORGE_SKILLS},
     "give": cmd_give,
     "bribe": cmd_bribe,
     "drop": cmd_drop,
