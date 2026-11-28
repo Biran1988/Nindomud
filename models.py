@@ -221,8 +221,6 @@ class Player:
     work_clone: dict = field(default_factory=dict)  # persistent prepaid clone task, rewards and clock
     # Saved first teacher lesson and special-grant history; proficiency may fall.
     practiced_skills: List[str] = field(default_factory=list)
-    # Rare forging patterns discovered independently for each MAKE skill.
-    forge_recipes: Dict[str, List[str]] = field(default_factory=dict)
     practice_exempt_skills: List[str] = field(default_factory=list)
     practice_gate_enabled: bool = False  # enabled at creation and on legacy-save load
     signature_move: str = ""  # one selected jutsu; 25% bonus only at 150%

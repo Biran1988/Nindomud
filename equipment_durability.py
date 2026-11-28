@@ -22,7 +22,13 @@ def maximum(proto):
     import data_crafting
     base = MATERIAL_DURABILITY.get(material, 0) or data_crafting.FABRICS.get(material, {}).get("durability", 0)
     import craft_quality
-    base = craft_quality.scale(base, proto.get("craft_quality"), proto.get("craft_pattern"), durability=True)
+    # Preserve original durability for pre-removal gear; new crafts have no pattern.
+    legacy_factor = {"tempered": 150, "refined": 80}.get(proto.get("craft_pattern"), 100)
+    if legacy_factor != 100:
+        quality_factor = craft_quality.QUALITIES.get(proto.get("craft_quality"), (100, 100))[1]
+        base = max(1, (base * quality_factor * legacy_factor + 5000) // 10000) if base > 0 else 0
+    else:
+        base = craft_quality.scale(base, proto.get("craft_quality"), durability=True)
     return base * (2 if proto.get("gem_inlay") == "diamond" else 1)
 
 

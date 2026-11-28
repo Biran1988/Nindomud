@@ -8364,7 +8364,7 @@ def cmd_craft(session, args: List[str]) -> None:
     import data_crafting
 
     player = session.player
-    if args and args[0].lower() in ("recipes", "quality", "patterns"):
+    if args and args[0].lower() in ("recipes", "quality"):
         import craft_quality
         session.send("\n".join(craft_quality.recipe_lines(player)))
         return
@@ -8430,7 +8430,7 @@ def cmd_craft(session, args: List[str]) -> None:
         return
 
     if len(args) < 3 or args[0].lower() not in ("weapon", "armor"):
-        session.send("Usage: craft backpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> [pattern <name>] | craft armor <slot|aura|ca> <name> [pattern <name>] | craft pill <antidote|medicine> <level>")
+        session.send("Usage: craft backpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> | craft armor <slot|aura|ca> <name> | craft pill <antidote|medicine> <level>")
         return
 
     kind = args[0].lower()
@@ -8463,13 +8463,9 @@ def cmd_craft(session, args: List[str]) -> None:
         return
     import craft_quality
     name_words = args[name_start:]
-    pattern = ""
     if len(name_words) >= 2 and name_words[-2].casefold() == "pattern":
-        pattern = name_words[-1].casefold()
-        if pattern not in craft_quality.PATTERNS or not craft_quality.pattern_allowed(player, forge_skill, pattern):
-            session.send("That forging pattern is unknown or your proficiency is too low. See CRAFT RECIPES.")
-            return
-        name_words = name_words[:-2]
+        session.send("Crafting patterns have been removed. Supply only the item name.")
+        return
     item_name = " ".join(name_words)
     if not item_name:
         session.send("You need to give your crafted item a name.")
@@ -8516,14 +8512,13 @@ def cmd_craft(session, args: List[str]) -> None:
         if (not data_crafting.forge_allowed(player,forge_kind)
                 or forge_skill not in player.learned_skills
                 or skill_training.needs_first_practice(player, forge_skill)
-                or not craft_quality.pattern_allowed(player, forge_skill, pattern)
                 or (armor and metal not in data_crafting.allowed_fabrics(player))
                 or (not armor and player.primary_class != "bukijutsu" and metal != "iron ingot")):
-            session.send("You no longer qualify for this crafting skill or pattern.")
+            session.send("You no longer qualify for this crafting skill.")
             return
         proficiency = craft_quality.proficiency(player, forge_skill)
         quality = craft_quality.roll_quality(proficiency)
-        stat_value = craft_quality.scale(data_crafting.combined_stat_value(metal, metal), quality, pattern)
+        stat_value = craft_quality.scale(data_crafting.combined_stat_value(metal, metal), quality)
         vnum = _allocate_crafted_item_vnum()
         proto = dict(olc.DEFAULT_OBJECT_FIELDS)
         proto["keywords"] = item_name.lower().split()
@@ -8533,7 +8528,6 @@ def cmd_craft(session, args: List[str]) -> None:
                                 f"forged from {metal} and {metal}.")
         proto["craft_materials"] = [metal, metal]
         proto["craft_quality"] = quality
-        proto["craft_pattern"] = pattern
         import crafted_provenance
         crafted_provenance.stamp(proto, session)
         if kind == "weapon":
@@ -8578,14 +8572,9 @@ def cmd_craft(session, args: List[str]) -> None:
         olc.OBJECT_TEMPLATES[vnum] = proto
         session.send(f"&WYou craft {rarity_colored_name(item_ref)} from two pieces of {metal}!&x" if armor else f"&WYou craft {rarity_colored_name(item_ref)} from two {metal}s!&x")
         session.send(f"&YWorkmanship:&x {craft_quality.description(proto)}")
-        # Discovery only follows a successful standard craft (no reroll on inspection).
-        discovered = craft_quality.discover(player, forge_skill) if not pattern else None
         combat.grow_skill_from_usage(player,forge_skill,session=session)
         import world_autosave
         world_autosave.mark_dirty()
-        if discovered:
-            session.send(f"&GYou discover the {discovered.title()} pattern for {forge_skill}!&x")
-            storage.save_player(player)
 
     session.send(f"You start tailoring {item_name} with two pieces of {metal}..." if armor else f"You start forging {item_name} with two {metal}s...")
     session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, resolve)
