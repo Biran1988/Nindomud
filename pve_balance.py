@@ -42,11 +42,13 @@ def player_jutsu_damage(actor, art, mob, damage):
         return damage
     return soft_limit(damage, technique_budget(actor.level, art))
 
-def companion_damage(actor, mob, damage, *, clone=False):
+def companion_damage(actor, mob, damage, *, clone=False, tier_number=5):
     if not ordinary(mob) or damage <= 0:
         return damage
-    percent = CLONE_HIT_PERCENT if clone else SUMMON_HIT_PERCENT
-    return min(damage, max(1, reference_hp(actor.level)*percent//100))
+    # Tier progression remains meaningful even when raw summon damage is capped.
+    # 2%, 2.5%, 3%, 3.5%, 4% of baseline HP, independent of staff multipliers.
+    per_thousand = CLONE_HIT_PERCENT*10 if clone else 15+5*max(1,min(5,int(tier_number)))
+    return min(damage, max(1, reference_hp(actor.level)*per_thousand//1000))
 
 def stomach_damage(actor, mob, damage):
     if not ordinary(mob):
