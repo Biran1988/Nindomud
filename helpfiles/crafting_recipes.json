@@ -4,9 +4,9 @@
     "crafting recipes"
   ],
   "title": "Crafting Recipes",
-  "body": "Syntax: craft recipes | make<family> <name>\n\nSuccessful STANDARD equipment crafts can discover rare patterns for the specific forging skill, saved per character. At 80% proficiency: Tempered (5% discovery chance) gives 90% of workmanship-adjusted stats and 150% durability. At 95%: Refined (2% discovery chance, checked first) gives 110% stats and 80% durability. Only one discovery per craft. At the metal prompt enter e.g. steel pattern tempered after discovery. Both patterns use the same two matching ingots and retain all class and skill gates. No discovery from pattern crafts. Neither changes rarity or enables gems. EXAMINE shows the result.\n\nRelated help: HELP CRAFTING QUALITY | HELP FORGING | HELP MATERIALS.",
+  "body": "Syntax: craft recipes | make<family> <name>\n\nSuccessful STANDARD equipment crafts can discover rare patterns for the specific forging skill, saved per character. At 80% proficiency: Tempered (5% discovery chance) gives 90% of workmanship-adjusted stats and 150% durability. At 95%: Refined (2% discovery chance, checked first) gives 110% stats and 80% durability. Only one discovery per craft. Append the pattern after the item name, e.g. MAKESWORD Shadow Blade PATTERN TEMPERED. Metal is selected automatically. Both patterns use the same two matching ingots and retain all class and skill gates. No discovery from pattern crafts. Neither changes rarity or enables gems. EXAMINE shows the result.\n\nRelated help: HELP CRAFTING QUALITY | HELP FORGING | HELP MATERIALS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.540"
+  "reviewed_revision": "15.541"
 }
