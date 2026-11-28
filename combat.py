@@ -3719,6 +3719,8 @@ def handle_mob_defeat(session, mob: Mob) -> None:
     import iron_ascension
 
     t = MOB_TEMPLATES.get(mob.template_vnum)
+    import criminal_reputation
+    criminal_reputation.mob_defeat(session,mob,t)
     if t and t.get("mob_programs"):
         import programs
         programs.fire_programs(session, t["mob_programs"], "death", speaker_name=mob.name.capitalize(), mob=mob)
@@ -4009,6 +4011,9 @@ def start_pvp_attack(session, target_session) -> None:
         return False
     general_skills.break_camouflage(session)
     general_skills.break_camouflage(target_session)
+    if getattr(session,"pvp_target",None) is not target_session and getattr(target_session,"pvp_target",None) is not session:
+        session._crime_initiator = target_session
+        target_session._crime_initiator = None
     session.pvp_target = target_session
     target_session.pvp_target = session
     return True
@@ -4375,6 +4380,10 @@ def handle_pvp_defeat(winner_session, loser_session, skip_mangekyo_check: bool =
 
     winner.player_kills += 1
     loser.player_deaths += 1
+    import criminal_reputation
+    criminal_reputation.pvp_defeat(winner_session,loser_session)
+    winner_session._crime_initiator = None
+    loser_session._crime_initiator = None
 
     winner_session.send(f"&GYou have defeated {loser.name} in combat!&x")
     winner_session.send(f"&r{loser.name} is DEAD!&x")
