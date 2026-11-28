@@ -793,6 +793,9 @@ def _mob_attack_damage(mob: Mob) -> int:
 
 
 def start_attack(session, mob: Mob) -> None:
+    import summon_combat
+    if not summon_combat.can_attack(session,mob,notify=True):
+        return
     if is_immortal_mob(mob):
         session.combat_target = None
         session.send(f"{mob.name.capitalize()} is protected and cannot be attacked.")
@@ -1505,6 +1508,10 @@ def tick_all_mob_effects(sessions=None) -> None:
             if mob.health > 0 and not _mob_is_being_fought(mob):
                 mob.chakra = min(mob.maximum_chakra, mob.chakra + max(1, mob.maximum_chakra // 60))
                 mob.stamina = min(mob.maximum_stamina, mob.stamina + max(1, mob.maximum_stamina // 60))
+            if mob.health <= 0 and mob in room_mobs and getattr(mob,"summon_owner",None):
+                import summon_combat
+                summon_combat.defeat(mob)
+                continue
             if mob.health <= 0 and sessions and mob in room_mobs:
                 owner = next((s for s in sessions if s.player and
                               (s.combat_target is mob or s.player.name == mob.mangekyo_amaterasu_caster)), None)
@@ -1987,6 +1994,21 @@ def spawn_summon(player, tier: dict) -> "Mob":
     mob.max_health = hp
     mob.summon_owner = player.name
     mob.summon_tier_key = tier["key"]
+    # Living companions use the caster's level for real defensive attributes
+    # and their own tier for counterattacks, never the template's level 1.
+    mob.level = player.level
+    mob.dexterity = mob_balance.defense_dexterity_for_level(player.level)
+    mob.hit_roll = mob.dexterity - 10
+    mob.balanced_defense_dexterity = None
+    mob.strength = 10
+    import pve_balance
+    counter_damage = pve_balance.companion_damage(
+        player, type("Reference", (), {"balanced_defense_dexterity":10})(),
+        stat_for_summon_tier(player.level,tier,SUMMON_DAMAGE_PER_LEVEL),
+        tier_number=tier.get("tier_number",5))
+    mob.damage_dice = f"1d1+{max(0,counter_damage-1)}"
+    mob.attacks = 1
+    mob.primary_class = None
     mob.respawns = False  # a popped/dismissed summon never comes back on its own -- only a fresh cast makes a new one
     return mob
 
@@ -2734,6 +2756,11 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
     mob = session.combat_target
     if mob is None:
         return
+    import summon_combat
+    if not summon_combat.can_attack(session,mob):
+        session.combat_target=None
+        reset_summon_round_state(player)
+        return
     if is_immortal_mob(mob):
         mob.health = mob.max_health
         session.combat_target = None
@@ -2823,6 +2850,11 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
     if mob.health <= 0:
         handle_mob_defeat(session, mob)
         return
+    if getattr(mob,"summon_owner",None):
+        import data_summons
+        tier = data_summons.tier_by_key(mob.summon_tier_key) or {}
+        if tier.get("mechanic") != "fighter":
+            return  # support summons are vulnerable, not independent attackers
     if is_training_dummy(mob):
         # The player still lands genuine hits and gains usage proficiency,
         # but the practice dummy never retaliates or casts any jutsu.
@@ -2842,6 +2874,8 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
     # Jutsu uses the NPC's attack turn instead of stacking a free attack
     # on top of its normal melee sequence. Level 1-9 mobs never cast.
     import mob_jutsu
+    if summon_combat.redirect_retaliation(session,mob):
+        return
     if mob_jutsu.try_cast(session, mob):
         return
 
@@ -3358,17 +3392,22 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
         jutsu_colors.send(session, status_effects.EFFECT_DEFS[effect]["message"].format(target=mob.name))
 
     if jutsu.get("jutsu_type") == "area":
-        for other in list(mobs_in_room(player.room_vnum)):
-            if other is mob or other.health <= 0 or is_shadow_clone(other):
-                continue
-            if (is_shopkeeper(other) or is_gambler(other)
-                    or is_teacher(other) or is_immortal_mob(other)):
+        import summon_combat
+        cast_room = player.room_vnum
+        for other in list(mobs_in_room(cast_room)):
+            if player.room_vnum != cast_room:
+                break
+            if other is mob or not summon_combat.area_target(session,other):
                 continue
             splash = pve_balance.player_jutsu_damage(player,jutsu,other,raw_damage)
+            splash = max(1,splash*jutsu.get("area_splash_percent",100)//100)
+            splash = status_effects.reduce_incoming_damage(other.active_status_effects,splash)
             other.health -= splash
             jutsu_colors.send(session, f"{jutsu['display_name']} also strikes {other.name} for {damage_messages.describe_damage(splash, player)} damage!")
             if other.health <= 0:
                 handle_mob_defeat(session, other)
+                if player.room_vnum==cast_room and mob.health>0 and session.combat_target is None:
+                    session.combat_target=mob
 
     if jutsu.get("jutsu_type") == "fan_art" and fan_direction and mob.health > 0:
         ninja_arts.fan_push(session, mob, fan_direction)
@@ -3694,6 +3733,10 @@ def _experience_reward(player: Player, mob: Mob) -> int:
 
 
 def handle_mob_defeat(session, mob: Mob) -> None:
+    if getattr(mob,"summon_owner",None):
+        import summon_combat
+        summon_combat.defeat(mob,session)
+        return
     if is_immortal_mob(mob):
         # Protect even against effects and scripts that call defeat directly.
         # No corpse, rewards, rank/quest credit or despawn are produced.
@@ -4090,6 +4133,9 @@ def engage_damage_attack(session, victim, victim_session=None) -> bool:
         if getattr(session, "pvp_target", None) is not victim_session:
             start_pvp_attack(session, victim_session)
         return getattr(session, "pvp_target", None) is victim_session
+    import summon_combat
+    if not summon_combat.can_attack(session,victim,notify=True):
+        return False
     if (victim.health <= 0 or victim.room_vnum != player.room_vnum
             or is_immortal_mob(victim) or is_shopkeeper(victim)
             or is_gambler(victim) or is_teacher(victim)):
