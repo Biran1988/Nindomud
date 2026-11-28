@@ -1,0 +1,13 @@
+{
+  "primary_keyword": "loot bonuses",
+  "keywords": [
+    "loot bonuses",
+    "drop bonuses",
+    "random loot"
+  ],
+  "title": "Random Equipment Drop Bonuses",
+  "body": "Ordinary weapons and armor dropped in mob corpses have an independent 15% chance to gain a single persistent bonus. Weapons can be Keen (+Hitroll) or Forceful (+Damroll); armor can be Guardian (+Armor Class protection). Values range from 1 to a level-scaled maximum of 10. Bonuses are visible through EXAMINE, work while equipped and travel with the item. Existing items, shop stock, and crafted gear are not rerolled. Base drop quantities are unchanged.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
