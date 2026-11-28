@@ -4,9 +4,9 @@
     "ironwood log"
   ],
   "title": "Ironwood Log",
-  "body": "Crafting ingredient: ironwood log. Intrinsic stat value: 8. Trade reference price: 600 ryo. Equipment forging uses metal ingots, whereas upgraded gathering tools require their exact wood and ingot recipe.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "body": "Crafting ingredient: ironwood log. Intrinsic stat value: 8. Trade reference price: 600 ryo. Equipment forging uses metal ingots for weapons and fabric for armor, whereas upgraded gathering tools require their exact wood and ingot recipe.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.541"
+  "reviewed_revision": "15.542"
 }

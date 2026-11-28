@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "leather",
+  "keywords": [
+    "leather"
+  ],
+  "title": "Leather",
+  "body": "Crafting ingredient: leather. Intrinsic stat value: 20. Trade reference price: 10000 ryo. Equipment forging uses metal ingots for weapons and fabric for armor, whereas upgraded gathering tools require their exact wood and ingot recipe.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.542"
+}
