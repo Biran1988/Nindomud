@@ -1,0 +1,40 @@
+import unittest
+from types import SimpleNamespace as NS
+from unittest.mock import Mock, patch
+import healing_channel as h
+import data_jutsu
+
+class HealingChannelTests(unittest.TestCase):
+    def setUp(self):
+        self.p=NS(primary_class="ninjutsu",health=100,maximum_health=1000,chakra=1000,room_vnum=1)
+        self.s=NS(player=self.p,chakra_charge=None,pending_cast=None,is_busy=lambda:False,send=Mock())
+    def begin(self,args):
+        with patch("combat._can_use_jutsu",return_value=True),patch("healing_channel.blocked",return_value=False),patch("healing_channel.time.time",return_value=100):
+            h.start(self.s,h.KEYS["ninjutsu"],args)
+    def test_cost_and_timing(self):
+        self.begin(["500"])
+        self.assertEqual(self.p.chakra,1000)
+        with patch("healing_channel.blocked",return_value=False),patch("combat.grow_skill_from_usage"):
+            h.tick(self.s,104)
+            self.assertEqual((self.p.health,self.p.chakra),(120,900))
+            h.tick(self.s,120)
+        self.assertEqual((self.p.health,self.p.chakra),(200,500))
+        self.assertIsNone(self.s.chakra_charge)
+    def test_movement_cancels(self):
+        self.begin(["500"])
+        self.p.room_vnum=2
+        h.tick(self.s,104)
+        self.assertIsNone(self.s.chakra_charge)
+        self.assertEqual(self.p.chakra,1000)
+    def test_no_overheal(self):
+        self.p.health=998
+        self.begin([])
+        with patch("healing_channel.blocked",return_value=False),patch("combat.grow_skill_from_usage"):
+            h.tick(self.s,120)
+        self.assertEqual((self.p.health,self.p.chakra),(1000,990))
+    def test_unlock(self):
+        for school,key in h.KEYS.items():
+            self.assertIn(key,data_jutsu.all_unlocked_for_class(school,35))
+            self.assertNotIn(key,data_jutsu.all_unlocked_for_class(school,34))
+            self.assertNotIn(key,data_jutsu.all_unlocked_for_class("taijutsu",250))
+            self.assertFalse(data_jutsu.scroll_can_cross_class(data_jutsu.JUTSU[key]))
