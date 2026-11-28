@@ -452,6 +452,7 @@ class Player:
     # best_available_tier). A plain list of contract keys, e.g.
     # ["toad"].
     signed_summoning_contracts: list = field(default_factory=list)
+    summon_ready_at: float = 0.0  # shared persistent contract cooldown
     sage_mastery: dict = field(default_factory=dict)
     sage_training_ready_at: dict = field(default_factory=dict)
     sage_training_interval_version: int = 2
