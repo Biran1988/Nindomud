@@ -18,7 +18,13 @@ def hard_control(session):
                    "fuinjutsu_no_handsigns" in session.player.active_status_effects)
 
 def interrupt_on_hit(session, damage, school=None):
-    if damage <= 0 or getattr(session, "pending_cast", None) is None:
+    if damage <= 0:
+        return False
+    import healing_channel
+    if healing_channel.active(session):
+        healing_channel.finish(session, interrupted=True)
+        return True
+    if getattr(session, "pending_cast", None) is None:
         return False
     if hard_control(session):
         return cancel_cast(session)
