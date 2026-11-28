@@ -54,7 +54,7 @@ class CraftQualityTests(unittest.TestCase):
             with patch("craft_quality.roll_quality",return_value="masterwork"), \
                  patch("world_autosave.mark_dirty"), patch("combat.grow_skill_from_usage"), \
                  patch("jobs.try_deduct_action_stamina",return_value=True):
-                commands.cmd_craft(s, ["weapon","sword","One","Blade"])
+                commands.cmd_craft(s, ["weapon","sword","One","Blade","pattern","tempered"])
                 s.enter_single_line = lambda a,cb: cb("iron")
                 with patch("craft_quality.discover",return_value=None):
                     commands.cmd_craft(s, ["weapon","sword","One","Blade"])
@@ -91,7 +91,7 @@ class CraftQualityTests(unittest.TestCase):
         p.inventory=["An Iron Ingot"]*2
         s=NS(player=p,send=Mock(),is_busy=lambda:False,start_timed_action=Mock(),
              enter_single_line=lambda a,cb: cb("iron pattern refined"))
-        commands.cmd_craft(s,["armor","body","Test"])
+        commands.cmd_craft(s,["armor","body","Test","pattern","refined"])
         s.start_timed_action.assert_not_called()
         self.assertEqual(len(p.inventory),2)
         self.assertIn("unknown",s.send.call_args.args[0])

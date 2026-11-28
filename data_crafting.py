@@ -203,3 +203,40 @@ def command(session,kind,args):
             commands.cmd_craft(session,["armor","body",*args])
     else:
         commands.cmd_craft(session,["weapon",kind,*args])
+
+def ingot_kind(item):
+    """Exact ingredient names only, never substring matches or named equipment."""
+    name = " ".join(item.casefold().split())
+    for article in ("a ", "an ", "the "):
+        if name.startswith(article):
+            name = name[len(article):]
+            break
+    return name if name in EQUIPMENT_METAL_TIERS.values() else None
+
+
+def matching_ingots(player, metal):
+    return [item for item in player.inventory if ingot_kind(item) == metal]
+
+
+def first_equipment_metal(player):
+    """Use the first displayed eligible stack with at least two ingots."""
+    allowed = set(EQUIPMENT_METAL_TIERS.values()) if player.primary_class == "bukijutsu" else {"iron ingot"}
+    for item in player.inventory:
+        metal = ingot_kind(item)
+        if metal in allowed and len(matching_ingots(player, metal)) >= 2:
+            return metal
+    return None
+
+
+def first_recipe_tier(player, recipes, allowed=None):
+    """Select the complete wood/metal recipe with its first ingredient highest."""
+    allowed = set(recipes) if allowed is None else set(allowed)
+    names = [item.casefold() for item in player.inventory]
+    matches = []
+    for tier, recipe in recipes.items():
+        if tier not in allowed:
+            continue
+        wood, ingot = recipe["wood"].casefold(), recipe["ingot"].casefold()
+        if wood in names and ingot in names:
+            matches.append((min(names.index(wood), names.index(ingot)), tier))
+    return min(matches)[1] if matches else None

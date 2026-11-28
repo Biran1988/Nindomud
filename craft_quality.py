@@ -83,8 +83,8 @@ def description(proto):
 def recipe_lines(player):
     import data_crafting
     lines = ["&WCrafting recipes and workmanship&x",
-             "Standard equipment: two matching ingots; use the relevant MAKE command.",
-             "Known patterns: append 'pattern tempered' or 'pattern refined' after the metal.",
+             "Standard equipment: first eligible pair of matching ingots in inventory order; use the relevant MAKE command.",
+             "Known patterns: append 'pattern tempered' or 'pattern refined' after the item name.",
              "Discover patterns through successful standard crafts at the required proficiency.",
              "Tempered: 80%, 5% discovery; -10% stats, +50% durability.",
              "Refined: 95%, 2% discovery; +10% stats, -20% durability.",
