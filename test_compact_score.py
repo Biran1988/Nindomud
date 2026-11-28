@@ -23,7 +23,9 @@ class CompactScoreTests(unittest.TestCase):
     def test_default_is_compact_without_losing_old_score_categories(self):
         lines = commands.build_score_lines(self.player, "Nobody")
         score = plaintext(lines)
-        self.assertLessEqual(len(lines), 30)
+        self.assertLessEqual(len(lines), 31)
+        self.assertIn("Criminal reputation:", score)
+        self.assertIn("Roleplay points:", score)
         self.assertNotIn("\n\n", score)
         for text in (
             f"{config.MUD_NAME.upper()} CHARACTER SCORE", "SHINOBI PROFILE",

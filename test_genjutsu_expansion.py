@@ -30,7 +30,8 @@ class GenjutsuExpansionTests(unittest.TestCase):
     def test_all_21_unlock_only_for_genjutsu_and_have_handsigns(self):
         added = [key for key, entry in data_jutsu.JUTSU.items()
                  if entry["jutsu_id"].startswith("genjutsu_") and
-                 key not in ("demonic illusion hell viewing technique", "narakumi", "illusion walk", "silent genjutsu", "chokkan")]
+                 key not in ("demonic illusion hell viewing technique", "narakumi", "illusion walk", "silent genjutsu", "chokkan",
+                             "restorative meditation", "illusion of dread", "phantom terror field")]
         self.assertEqual(len(added), 21)
         with patch.object(leveling.storage, "save_player"):
             leveling.sync_universal_skills(self.player)

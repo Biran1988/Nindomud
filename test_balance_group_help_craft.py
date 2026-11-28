@@ -147,6 +147,10 @@ class ForgingAndExamineTests(unittest.TestCase):
         player.stamina = 500
         player.chakra = 1200
         player.inventory = ["A Chakra Steel Ingot", "A Chakra Steel Ingot"]
+        from data_crafting import FORGE_SKILLS
+        skill = FORGE_SKILLS["sword"][0]
+        player.learned_skills.append(skill)
+        player.practiced_skills.append(skill)
         output = []
         s = NS(player=player, send=output.append, is_busy=lambda: False,
                start_timed_action=lambda label, seconds, cb: cb(),

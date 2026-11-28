@@ -16,7 +16,7 @@ class MovementStaminaTests(unittest.TestCase):
         finish = world.Room(710, "Finish", "Finish")
         start.exits["north"] = finish.vnum
         finish.exits["south"] = start.vnum
-        player = Player("Beginner", "Beginner", level=9)
+        player = Player("Beginner", "Beginner", level=9, village="leaf")
         player.room_vnum = start.vnum
         player.stamina = 0
         session = SimpleNamespace(player=player, account=None, combat_target=None,
@@ -37,7 +37,7 @@ class MovementStaminaTests(unittest.TestCase):
         start = world.Room(711, "Start", "Start")
         finish = world.Room(712, "Finish", "Finish")
         start.exits["east"] = finish.vnum
-        player = Player("Graduate", "Graduate", level=10)
+        player = Player("Graduate", "Graduate", level=10, village="leaf")
         player.room_vnum = start.vnum
         player.stamina = 0
         session = SimpleNamespace(player=player, account=None, combat_target=None,
@@ -54,7 +54,7 @@ class MovementStaminaTests(unittest.TestCase):
         finish = world.Room(702, "Finish", "Finish")
         start.exits["north"] = 702
         finish.exits["south"] = 701
-        player = Player("Walker", "Walker", level=10)
+        player = Player("Walker", "Walker", level=10, village="leaf")
         player.room_vnum = 701
         player.stamina = 3
         session = SimpleNamespace(player=player, account=None, combat_target=None,
@@ -82,7 +82,7 @@ class MovementStaminaTests(unittest.TestCase):
         start = world.Room(703, "Start", "Start")
         finish = world.Room(704, "Finish", "Finish")
         start.exits["north"] = finish.vnum
-        player = Player("TiredWalker", "TiredWalker", level=10)
+        player = Player("TiredWalker", "TiredWalker", level=10, village="leaf")
         player.room_vnum = start.vnum
         player.stamina = 0
         player.position = "resting"
@@ -108,7 +108,7 @@ class MovementStaminaTests(unittest.TestCase):
         start = world.Room(705, "Start", "Start")
         finish = world.Room(706, "Finish", "Finish")
         start.exits["east"] = finish.vnum
-        player = Player("LowWalker", "LowWalker", level=10)
+        player = Player("LowWalker", "LowWalker", level=10, village="leaf")
         player.room_vnum = start.vnum
         player.stamina = 1
         session = SimpleNamespace(player=player, account=None, combat_target=None,
@@ -132,7 +132,7 @@ class MovementStaminaTests(unittest.TestCase):
         finish = world.Room(708, "Finish", "Finish")
         start.exits["north"] = finish.vnum
         finish.exits["south"] = start.vnum
-        player = Player("RecoveringWalker", "RecoveringWalker", level=10)
+        player = Player("RecoveringWalker", "RecoveringWalker", level=10, village="leaf")
         player.room_vnum = start.vnum
         player.stamina = 1
         session = SimpleNamespace(player=player, account=None, combat_target=None,

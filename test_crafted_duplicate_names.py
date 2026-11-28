@@ -43,6 +43,11 @@ class SameNameCraftTests(unittest.TestCase):
         ingredient = {'iron': 'an iron ingot', 'steel': 'a steel ingot',
                       'chakra steel': 'a chakra steel ingot'}[metal]
         session.player.inventory.extend([ingredient, ingredient])
+        from data_crafting import FORGE_SKILLS
+        skill = FORGE_SKILLS[kind][0]
+        if skill not in session.player.learned_skills:
+            session.player.learned_skills.append(skill)
+        session.player.practiced_skills.append(skill)
         session.enter_single_line = lambda _prompt, cb: cb(metal)
         with (patch('world_autosave.mark_dirty'),
               patch('jobs.try_deduct_action_stamina', return_value=True)):

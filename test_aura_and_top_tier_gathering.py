@@ -28,6 +28,9 @@ class AuraCraftingTests(unittest.TestCase):
                 session.state = State.PLAYING
                 session.player = Player("AuraForger", "AuraForger", primary_class="bukijutsu", level=120)
                 session.player.stamina = 500
+                skill = data_crafting.FORGE_SKILLS['armor'][0]
+                session.player.learned_skills.append(skill)
+                session.player.practiced_skills.append(skill)
                 session.player.inventory = ["An Iron Ingot", "An Iron Ingot"]
                 session.is_busy = lambda: False
                 session.start_timed_action = lambda _action, _delay, done: done()
@@ -56,16 +59,16 @@ class TopTierGatheringTests(unittest.TestCase):
         self.assertFalse(found["failed"])
         return dict(candidates)
 
-    def test_top_pickaxe_favors_chakra_and_rare_gems(self):
+    def test_top_pickaxe_favors_chakra_and_gems_suspended(self):
         weights = self.choices_for(mining.attempt_mine, "a chakra steel heartwood pickaxe")
         self.assertLess(weights["an iron ore"], weights["a steel ore"])
         self.assertGreater(weights["a chakra steel ore"], 8 * weights["a steel ore"])
-        self.assertEqual(mining.gem_chance_for_tool("a chakra steel heartwood pickaxe"), 20)
-        self.assertEqual(mining.gem_chance_for_tool("a copper pickaxe"), 3)
+        self.assertEqual(mining.gem_chance_for_tool("a chakra steel heartwood pickaxe"), 0)
+        self.assertEqual(mining.gem_chance_for_tool("a copper pickaxe"), 0)
         with patch.object(gems.random, "randint", return_value=19), \
              patch.object(gems.random, "choices", return_value=[gems.GEM_TABLE[0]]):
             self.assertIsNone(gems.roll_bonus_gem(3))
-            self.assertIsNotNone(gems.roll_bonus_gem(20))
+            self.assertIsNone(gems.roll_bonus_gem(20))
 
     def test_top_rod_catches_only_koi_and_leviathan(self):
         expected = {"a koi", "a leviathan"}

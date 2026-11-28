@@ -96,14 +96,17 @@ class NinjutsuExpansionTests(unittest.TestCase):
         self.assertEqual(status_effects.reduce_incoming_damage(p.active_status_effects, 100), 100)
         p.room_vnum = 1
         commands.cmd_use_jutsu(s, "barrier", [])
-        # The cooldown applies to recasting; the timer itself is three minutes.
+        # The room-bound barrier has no timer; leaving the room removes it.
         status_effects.apply_effect(p.active_status_effects, "barrier")
         for _ in range(179):
             status_effects.tick_effects(p.active_status_effects)
         self.assertEqual(status_effects.reduce_incoming_damage(p.active_status_effects, 100), 75)
         status_effects.tick_effects(p.active_status_effects)
         self.assertEqual(derived_stats.armor_class(p), base_ac)
+        self.assertEqual(status_effects.reduce_incoming_damage(p.active_status_effects, 100), 75)
+        p.room_vnum = 2
         self.assertEqual(status_effects.reduce_incoming_damage(p.active_status_effects, 100), 100)
+        p.room_vnum = 1
         a = combat.Mob(1, 100, "one", 50, 1000, 1000, 1, 0, 0)
         b = combat.Mob(2, 101, "two", 50, 1000, 1000, 1, 0, 0)
         with patch.object(combat, "mobs_in_room", return_value=[a, b]), \

@@ -20,11 +20,11 @@ class GemInlayTests(unittest.TestCase):
     def setUpClass(cls):
         content._register_shared_items()
 
-    def test_rough_quartz_is_only_a_rare_bonus_not_primary_mining(self):
+    def test_rough_quartz_is_not_mined_while_gems_suspended(self):
         self.assertEqual({name for name, *_ in mining.FIND_TABLE},
                          {"an iron ore", "a steel ore", "a chakra steel ore"})
         self.assertIn("a rough quartz", {name for name, *_ in gems.GEM_TABLE})
-        self.assertEqual(gems.FIND_CHANCE_PERCENT, 3)
+        self.assertEqual(gems.FIND_CHANCE_PERCENT, 0)
 
     def test_all_bonus_gems_are_cuttable_and_have_real_item_prototypes(self):
         for item_name, _rarity, _weight, _color in gems.GEM_TABLE:
@@ -195,7 +195,7 @@ class GemInlayTests(unittest.TestCase):
         player.equipment["wielded"] = name + " [element:fire]"
         self.assertEqual(gem_inlays.equipment_flat_bonus(player), 10)
 
-    def test_inlay_command_consumes_one_cut_gem_without_renaming_item(self):
+    def test_inlay_command_rejects_weapon_and_preserves_gem(self):
         name, proto = self._forged("")
         player = models.Player("GemFighter", "GemFighter", stamina=100)
         player.inventory[:] = [name, "A Cut Quartz"]
@@ -207,12 +207,10 @@ class GemInlayTests(unittest.TestCase):
         session.start_timed_action = lambda _kind, _delay, finish: setattr(session, "pending", finish)
         with patch.object(storage, "save_player"):
             commands.cmd_inlay(session, ["weapon", "with", "quartz"])
-            self.assertIsNotNone(session.pending)
-            session.pending()
-        self.assertEqual(proto["gem_inlay"], "quartz")
-        self.assertEqual(player.inventory, [name])
-        self.assertEqual(gem_inlays.strength(proto["gem_inlay"]), 2)
-        self.assertTrue(player.equipment["tool"].startswith("A Copper Chisel [249/250 uses]"))
+            self.assertIsNone(session.pending)
+        self.assertFalse(proto.get("gem_inlay"))
+        self.assertEqual(player.inventory, [name, "A Cut Quartz"])
+        self.assertEqual(player.equipment["tool"], "A Copper Chisel")
         self.assertFalse(any("[inlay:" in s.lower() for s in player.inventory))
 
 
