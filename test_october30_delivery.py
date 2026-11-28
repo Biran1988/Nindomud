@@ -72,7 +72,7 @@ class October30DeliveryTests(unittest.TestCase):
 
     def test_toad_stomach_is_not_a_mob_and_devours_with_chakra_upkeep(self):
         player = self.teacher
-        player.level = 90
+        player.level = 250
         player.chakra = 400
         player.signed_summoning_contracts = ['toad']
         combat.register_template(98919, 'a trapped examinee', level=20,

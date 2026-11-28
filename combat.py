@@ -2611,7 +2611,7 @@ def _summon_attack_mob_once(session, player, summon, mob) -> None:
     if not engage_damage_attack(session, mob):
         return
     import pve_balance
-    dmg = pve_balance.companion_damage(player,mob,stat_for_summon_tier(player.level,tier,SUMMON_DAMAGE_PER_LEVEL))
+    dmg = pve_balance.companion_damage(player,mob,stat_for_summon_tier(player.level,tier,SUMMON_DAMAGE_PER_LEVEL),tier_number=tier.get("tier_number",5))
     mob.health -= dmg
     session.send(f"{summon.name} attacks {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
 

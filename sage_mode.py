@@ -239,8 +239,19 @@ def summon_command(session, args):
     if args and args[0].lower() == "sign":
         sign_command(session, args[1:])
         return
+    if args and args[0].lower() in ("list", "tiers"):
+        chosen = chosen_contract(player)
+        if not chosen:
+            session.send("Sign a summoning contract with its elder at level 20 to view your family's tiers.")
+            return
+        lines = [f"{chosen.title()} contract:"]
+        for t in data_summons.CONTRACT_TIERS[chosen]:
+            state = "Available" if player.level >= t["unlock_level"] else "Locked"
+            lines.append(f"  {t['tier_number']}. Level {t['unlock_level']:3} - {t['display_name']} [{state}]")
+        session.send("\n".join(lines))
+        return
     if not args or args[0].lower() not in data_summons.CONTRACTS:
-        session.send("Usage: summon <toad|snake|slug|ninken|monkey|salamander> [stomach <enemy>] | summon sign [family] | summon dismiss")
+        session.send("Usage: summon <family> [1-5] [enemy] | summon list | summon sign [family] | summon dismiss")
         return
     contract = args[0].lower()
     chosen = chosen_contract(player)
@@ -249,29 +260,41 @@ def summon_command(session, args):
                      else "You have not signed that summoning contract.")
         return
     tier = data_summons.best_available_tier(contract, player.level)
-    if (session.combat_target or session.pvp_target) and (
-            not tier or tier.get("mechanic") != "trap"):
+    target_words = args[1:]
+    if target_words and target_words[0].isdigit():
+        number = target_words[0]
+        if number not in {"1","2","3","4","5"}:
+            session.send("Choose summon tier 1 through 5.")
+            return
+        tier = data_summons.tier_for_number(contract,int(number))
+        target_words = target_words[1:]
+    elif contract == "toad" and target_words and target_words[0].lower() == "stomach":
+        tier = data_summons.tier_for_number("toad",5)
+        target_words = target_words[1:]
+    if tier is None:
+        session.send(f"You need level {data_summons.CONTRACTS[contract]['unlock_level']} to summon this family.")
+        return
+    if player.level < tier["unlock_level"]:
+        session.send(f"{tier['display_name']} requires level {tier['unlock_level']}.")
+        return
+    if (session.combat_target or session.pvp_target) and tier.get("mechanic") != "trap":
         session.send("You cannot change living summons while fighting.")
         return
     stomach_target = None
-    if contract == "toad" and len(args) > 1 and args[1].lower() == "stomach":
-        if player.level < 90:
-            session.send("You need level 90 to manifest the Toad Stomach barrier.")
-            return
-        tier = data_summons.tier_by_key("toad_4")
-    if tier and tier.get("mechanic") == "trap":
-        target_words = args[2:] if len(args) > 1 and args[1].lower() == "stomach" else args[1:]
+    if tier.get("mechanic") == "trap":
         stomach_target = (combat.find_mob(player.room_vnum, " ".join(target_words))
                           if target_words else session.combat_target)
         if (stomach_target is None or stomach_target.health <= 0 or
                 stomach_target.room_vnum != player.room_vnum or
                 any((combat.is_shopkeeper(stomach_target), combat.is_gambler(stomach_target),
                      combat.is_teacher(stomach_target), combat.is_immortal_mob(stomach_target)))):
-            session.send("Choose an active hostile enemy here: summon toad stomach <enemy> (level 90+) "
-                         "or summon toad <enemy> (level 250 Great Stomach).")
+            session.send("Choose an active hostile enemy here: summon toad 5 <enemy> or summon toad stomach <enemy> (level 250).")
             return
-    if tier is None or player.chakra < SUMMON_COST:
-        session.send(f"You need level 20 and {SUMMON_COST} chakra to summon this family.")
+    elif target_words:
+        session.send("Usage: summon <family> [1-5]")
+        return
+    if player.chakra < SUMMON_COST:
+        session.send(f"You need {SUMMON_COST} chakra to summon this family.")
         return
     player.chakra -= SUMMON_COST
     combat.dismiss_summon(player)

@@ -183,39 +183,55 @@ SALAMANDER_TIERS = [
     {"key": "salamander_6", "display_name": "the Ancient Salamander", "unlock_level": 250, "base_modifier": 6.0, "mechanic": "poison_cloud", "poison": True},
 ]
 
-CONTRACT_TIERS = {
-    "toad": TOAD_TIERS,
-    "snake": SNAKE_TIERS,
-    "slug": SLUG_TIERS,
-    "ninken": NINKEN_TIERS,
-    "monkey": MONKEY_TIERS,
-    "salamander": SALAMANDER_TIERS,
-}
+# The public progression contains exactly five distinct summons per family.
+# Retain old keys for resolving existing live instances; retired entries
+# cannot be selected by the summoning command.
+_LEGACY_TIERS = {tier["key"]: tier.copy() for ladder in (
+    TOAD_TIERS, SNAKE_TIERS, SLUG_TIERS, NINKEN_TIERS, MONKEY_TIERS,
+    SALAMANDER_TIERS) for tier in ladder}
 
+TIER_LEVELS = (20, 65, 125, 185, 250)
+_TIER_KEYS = {
+    "toad": ("toad_1", "toad_2", "toad_3", "toad_6", "toad_7"),
+    "snake": ("snake_1", "snake_2", "snake_5", "snake_3", "snake_6"),
+    "slug": ("slug_1", "slug_2", "slug_4", "slug_5", "slug_6"),
+    "ninken": ("ninken_1", "ninken_2", "ninken_4", "ninken_5", "ninken_6"),
+    "monkey": ("monkey_1", "monkey_2", "monkey_4", "monkey_5", "monkey_6"),
+    "salamander": ("salamander_1", "salamander_2", "salamander_3", "salamander_5", "salamander_6"),
+}
+def _ladder(family):
+    levels = (CONTRACTS[family]["unlock_level"], *TIER_LEVELS[1:])
+    result = []
+    for number, (key, level) in enumerate(zip(_TIER_KEYS[family], levels), 1):
+        tier = dict(_LEGACY_TIERS[key], unlock_level=level, tier_number=number)
+        # Keep strength ascending for Aoda followed by Manda.
+        if key == "snake_5":
+            tier["base_modifier"] = 3.4
+        elif key == "snake_3":
+            tier["base_modifier"] = 4.8
+        result.append(tier)
+    return result
+
+CONTRACT_TIERS = {family: _ladder(family) for family in CONTRACTS}
+TOAD_TIERS = CONTRACT_TIERS["toad"]
+SNAKE_TIERS = CONTRACT_TIERS["snake"]
+SLUG_TIERS = CONTRACT_TIERS["slug"]
+NINKEN_TIERS = CONTRACT_TIERS["ninken"]
+MONKEY_TIERS = CONTRACT_TIERS["monkey"]
+SALAMANDER_TIERS = CONTRACT_TIERS["salamander"]
+
+def tier_for_number(contract, number):
+    tiers = CONTRACT_TIERS.get(contract, ())
+    return tiers[number-1] if 1 <= number <= len(tiers) else None
 
 def best_available_tier(contract: str, summoner_level: int) -> Optional[dict]:
-    """The single highest tier within `contract` the summoner's own
-    current level genuinely qualifies for right now -- e.g. a level 60
-    Toad-contract summoner gets Gamabunta (tier 3, unlocks at 70)... no,
-    gets Gamakichi (tier 2, unlocks at 45), since they're not yet 70.
-    None if `contract` isn't real, or the summoner hasn't even reached
-    that contract's own base unlock_level yet."""
-    tiers = CONTRACT_TIERS.get(contract)
-    if not tiers:
-        return None
-    eligible = [t for t in tiers if summoner_level >= t["unlock_level"]]
-    if not eligible:
-        return None
-    return max(eligible, key=lambda t: t["unlock_level"])
-
+    eligible = [tier for tier in CONTRACT_TIERS.get(contract, ())
+                if summoner_level >= tier["unlock_level"]]
+    return eligible[-1] if eligible else None
 
 def tier_by_key(tier_key: str) -> Optional[dict]:
-    """Direct lookup of one specific tier dict by its own key (e.g.
-    "toad_3"), regardless of contract or level -- used when a live
-    Mob's own summon_tier_key needs to be resolved back to its real
-    tier data (for e.g. checking its own mechanic during combat)."""
     for tiers in CONTRACT_TIERS.values():
         for tier in tiers:
             if tier["key"] == tier_key:
                 return tier
-    return None
+    return _LEGACY_TIERS.get(tier_key)
