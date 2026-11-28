@@ -152,6 +152,21 @@ class DefensiveJutsuTests(unittest.TestCase):
             self.assertNotIn(effect,p.active_status_effects)
         self.assertEqual(status_effects.reduce_incoming_damage(p.active_status_effects,200),200)
 
+    def test_room_barriers_never_expire_by_time(self):
+        p, s, _ = self.make()
+        for key in ("barrier", "reinforced_barrier", "fortress_barrier"):
+            with self.subTest(key=key):
+                p.active_status_effects.clear()
+                status_effects.apply_effect(p.active_status_effects, key, duration_override=1)
+                status_effects.apply_effect(p.active_status_effects, "blinded", duration_override=2)
+                for _ in range(1000):
+                    status_effects.tick_effects(p.active_status_effects)
+                self.assertIn(key, p.active_status_effects)
+                self.assertNotIn("blinded", p.active_status_effects)
+                self.assertIn("until room change", commands._format_active_effects(p.active_status_effects))
+                p.room_vnum += 1
+                self.assertNotIn(key, p.active_status_effects)
+
     def test_strongest_effect_wins_in_pvp_mobs_and_dot(self):
         p,s,_=self.make()
         with patch.object(combat,'grow_skill_from_usage'):
