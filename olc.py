@@ -991,6 +991,7 @@ VALID_MOB_ACT_FLAGS = {
     "Sentinel",     # content.py + combat.is_wandering -- a hard override blocking wander behavior, even if Wander is also set
     "Shopkeeper",   # on/off NPC merchant role; specialty flags imply this
     *shop_flags.SHOP_FLAGS.values(),  # ShopMining, ShopPawnshop, etc.
+    "VillageGuard", # criminal reputation on defeating a designated village guard
     "Garrison",     # content.py -- war/territory defender designation; no mechanical check yet
     "Trap",         # content.py -- war/territory trap designation; no mechanical check yet
     "Wander",       # combat.is_wandering/process_wander -- moves through a random available exit on its own independent timer (2-4 min, randomized per mob); replaces the old travel_mode field entirely
