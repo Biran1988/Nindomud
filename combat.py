@@ -2613,7 +2613,8 @@ def _summon_attack_mob_once(session, player, summon, mob) -> None:
     import pve_balance
     dmg = pve_balance.companion_damage(player,mob,stat_for_summon_tier(player.level,tier,SUMMON_DAMAGE_PER_LEVEL),tier_number=tier.get("tier_number",5))
     mob.health -= dmg
-    session.send(f"{summon.name} attacks {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
+    attack = "slashes with a giant sword at" if tier.get("signature") == "toad_oil" else "attacks"
+    session.send(f"{summon.name} {attack} {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
     if mob.health > 0:
         if tier.get("signature") == "toad_oil":
             _summon_signature(session,summon,mob,"blinded",3,"coats its enemy in toad oil",20)
