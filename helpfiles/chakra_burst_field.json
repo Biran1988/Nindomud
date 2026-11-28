@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "chakra burst field",
+  "keywords": [
+    "chakra burst field",
+    "nbfield"
+  ],
+  "title": "Chakra Burst Field",
+  "body": "Syntax: nbfield [enemy]\n\nNinjutsu level 125. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. Uses normal mastery, resource, cooldown and PvE damage budget rules.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
