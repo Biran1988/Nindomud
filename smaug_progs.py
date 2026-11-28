@@ -311,6 +311,10 @@ def _command(session, command, args, speaker_name, mob, budget):
     elif command == "mptransfer":
         dest = world.WORLD.get(int(args))
         if dest and dest.enabled and not dest.apartment and not dest.player_shop:
+            denial = __import__("village_diplomacy").entry_denial(session,dest.vnum)
+            if denial:
+                session.send(denial)
+                return
             player.room_vnum = dest.vnum
             session.send(f"{speaker_name} sends you to {dest.name}.")
     elif command == "mpgoto" and mob:
