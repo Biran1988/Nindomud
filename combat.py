@@ -3130,16 +3130,14 @@ def use_barrier(session, jutsu_key: str = "barrier") -> None:
         return
     player.chakra -= cost
     player.cooldowns[jutsu_key] = now + jutsu["cooldown"]
-    duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
-        player, jutsu, status_effects.EFFECT_DEFS[effect]["duration"], effect=effect))
     for other in keys.values():
         player.active_status_effects.pop(other, None)
     status_effects.apply_effect(player.active_status_effects, effect,
-                                source=jutsu_key, duration_override=duration)
+                                source=jutsu_key)
     grow_skill_from_usage(player, jutsu["display_name"], session=session)
     reduction = status_effects.EFFECT_DEFS[effect]["damage_reduction_pct"]
     session.send(f"&C{jutsu['display_name']} rises around you, reducing incoming damage "
-                 f"by {reduction}% for {duration} seconds. Moving rooms breaks it.&x")
+                 f"by {reduction}% until you leave this room.&x")
 
 
 def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> None:
