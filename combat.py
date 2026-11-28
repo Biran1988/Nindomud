@@ -1473,10 +1473,15 @@ def tick_all_mob_effects(sessions=None) -> None:
                 mob.health = max(0, mob.health - random.randint(*data_mangekyo.AMATERASU_PLAYER_BURN_PER_TICK))
                 if mob.health <= 0:
                     mob.mangekyo_amaterasu_caster = None
+            import pve_balance
             if "burning" in mob.active_status_effects:
-                mob.health = max(0, mob.health - status_effects.burning_damage())
+                mob.health = max(0, mob.health - pve_balance.lingering_damage(mob,status_effects.burning_damage()))
             if "poisoned" in mob.active_status_effects:
-                mob.health = max(0, mob.health - random.randint(3, 5))
+                mob.health = max(0, mob.health - pve_balance.lingering_damage(mob,random.randint(3, 5)))
+            if pve_balance.ordinary(mob) and "bleeding" in mob.active_status_effects:
+                # Tick once per pulse, independent of how many attackers or
+                # extra attacks land. PvP and custom encounters keep their rules.
+                mob.health = max(0, mob.health - pve_balance.lingering_damage(mob,status_effects.bleeding_damage()))
             if "drained" in mob.active_status_effects:
                 mob.chakra = max(0, mob.chakra - status_effects.drained_chakra_loss())
             if "off_balance" in mob.active_status_effects:
@@ -1485,7 +1490,7 @@ def tick_all_mob_effects(sessions=None) -> None:
                 state = mob.active_status_effects.get(trap)
                 if state and state["duration"] <= 1:
                     mob.active_status_effects.pop(trap)
-                    dmg = ninja_arts.detonate_trap(mob, trap)
+                    dmg = ninja_arts.detonate_trap(mob, trap, owner_level=state.get("owner_level"))
                     if sessions:
                         for owner in sessions:
                             if owner.player and owner.player.name == state["source"]:
@@ -1914,7 +1919,8 @@ def tick_summon_upkeep(session) -> None:
             session.send(f"&RThe Toad Stomach seals every exit around {target.name}!&x")
         if not engage_damage_attack(session, target):
             return
-        damage = max(2, target.max_health // 25)
+        import pve_balance
+        damage = pve_balance.stomach_damage(player,target,max(2,target.max_health//25))
         target.health -= damage
         session.send(f"&RThe living stomach devours {target.name} for {damage} damage!&x")
         if target.health <= 0:
@@ -2530,7 +2536,7 @@ def _player_attack_mob_once(session, player, mob, guaranteed_hit=False, signatur
         session.send(f"You {attack_verb} {mob.name} for {damage_messages.describe_damage(dmg, player)} damage. {damage_messages.impact_flavor(dmg)}")
     import room_actions
     room_actions.emit(session, f"{player.name} {data_weapons.attack_verb_for_item_third_person(player.equipment.get('wielded', ''))} {mob.name} for {damage_messages.describe_damage(dmg)} damage.")
-    if "bleeding" in mob.active_status_effects:
+    if "bleeding" in mob.active_status_effects and not __import__("pve_balance").ordinary(mob):
         bleed = status_effects.bleeding_damage()
         mob.health -= bleed
         session.send(f"{mob.name} bleeds for {damage_messages.describe_damage(bleed, player)} damage.")
@@ -2571,13 +2577,15 @@ def _clone_attack_mob_once(session, player, mob, clone=None) -> None:
     if element == "earth":
         dmg = round(dmg * 1.25)
     dmg = commands_module.reduce_weapon_damage(mob, data_weapons.weapon_type_for_item(player.equipment.get("wielded", "")), dmg)
+    import pve_balance
+    dmg = pve_balance.companion_damage(player,mob,dmg,clone=True)
     mob.health -= dmg
     session.send(f"Your {clone_label} {attack_verb}s {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
     clone_effect = {"lightning": "paralyzed", "water": "drained", "sand": "entangled"}.get(element)
     if clone_effect and random.randint(1, 100) <= 20:
         status_effects.apply_effect(mob.active_status_effects, clone_effect, source=f"{element} clone", duration_override=2)
         session.send(status_effects.EFFECT_DEFS[clone_effect]["message"].format(target=mob.name))
-    if "bleeding" in mob.active_status_effects:
+    if "bleeding" in mob.active_status_effects and not __import__("pve_balance").ordinary(mob):
         bleed = status_effects.bleeding_damage()
         mob.health -= bleed
         session.send(f"{mob.name} bleeds for {damage_messages.describe_damage(bleed, player)} damage.")
@@ -2602,7 +2610,8 @@ def _summon_attack_mob_once(session, player, summon, mob) -> None:
         return
     if not engage_damage_attack(session, mob):
         return
-    dmg = stat_for_summon_tier(player.level, tier, SUMMON_DAMAGE_PER_LEVEL)
+    import pve_balance
+    dmg = pve_balance.companion_damage(player,mob,stat_for_summon_tier(player.level,tier,SUMMON_DAMAGE_PER_LEVEL))
     mob.health -= dmg
     session.send(f"{summon.name} attacks {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
 
@@ -2656,9 +2665,10 @@ def _resolve_summon_round(session, player, mob) -> None:
             _summon_attack_mob_once(session, player, summon, mob)
     elif mechanic == "healer":
         heal_percent = tier.get("heal_percent", 10)
-        heal_amount = max(1, player.maximum_health * heal_percent // 100)
-        healed = min(heal_amount, player.maximum_health - player.health)
+        import pve_balance
+        healed, cost = pve_balance.slug_healing(player,heal_percent)
         if healed > 0:
+            player.chakra -= cost
             player.health += healed
             session.send(f"{summon.name} tends to your wounds, healing you for {healed} HP.")
     elif mechanic == "trap":
@@ -3239,7 +3249,7 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
         return
 
     if jutsu.get("jutsu_type") == "trap":
-        ninja_arts.attach_trap(mob, jutsu_key, player.name)
+        ninja_arts.attach_trap(mob, jutsu_key, player.name, owner_level=player.level)
         grow_skill_from_usage(player, jutsu["display_name"], session=session)
         jutsu_colors.send(session, f"You attach {jutsu['display_name']} to {mob.name}. It will detonate in two rounds unless disabled.")
         return
@@ -3292,6 +3302,9 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
     import elemental_mastery
     dmg = max(1, round(dmg * elemental_mastery.damage_multiplier(player, jutsu)))
     dmg = signature_moves.amount(player, jutsu, jutsu_balance.boosted_damage(player, jutsu, dmg))
+    import pve_balance
+    raw_damage = dmg
+    dmg = pve_balance.player_jutsu_damage(player,jutsu,mob,raw_damage)
     mob.health -= dmg
     hyuga.on_strike(session, mob, jutsu)
     _genjutsu_impact(jutsu, mob)
@@ -3331,8 +3344,9 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
             if (is_shopkeeper(other) or is_gambler(other)
                     or is_teacher(other) or is_immortal_mob(other)):
                 continue
-            other.health -= dmg
-            jutsu_colors.send(session, f"{jutsu['display_name']} also strikes {other.name} for {damage_messages.describe_damage(dmg, player)} damage!")
+            splash = pve_balance.player_jutsu_damage(player,jutsu,other,raw_damage)
+            other.health -= splash
+            jutsu_colors.send(session, f"{jutsu['display_name']} also strikes {other.name} for {damage_messages.describe_damage(splash, player)} damage!")
             if other.health <= 0:
                 handle_mob_defeat(session, other)
 

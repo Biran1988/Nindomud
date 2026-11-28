@@ -13,6 +13,7 @@ import jutsu_balance
 import damage_messages
 import derived_stats
 import mob_balance
+import pve_balance
 import status_effects
 
 
@@ -130,7 +131,7 @@ def try_cast(session, mob):
     if art.get("jutsu_type") == "ambush":
         damage = max(1, round(damage * art.get("ambush_multiplier", 1.0)))
     damage = min(jutsu_balance.boosted_damage(mob, art, damage),
-                 max(5, mob_balance.target_damage_for_level(mob.level) * 2))
+                 pve_balance.npc_jutsu_cap(mob))
     if player.sharingan_active and player.bloodline_tomoe >= 3:
         damage = combat._sharingan_predict_and_reduce_damage(player, damage)
     damage = status_effects.reduce_outgoing_damage(mob.active_status_effects, damage)
@@ -158,6 +159,7 @@ def try_cast(session, mob):
             duration = (status_effects.genjutsu_duration(effect)
                         if genjutsu else status_effects.EFFECT_DEFS[effect]["duration"])
             duration = jutsu_balance.boosted_duration(mob, art, duration, is_pvp=True, effect=effect)
+            duration = pve_balance.npc_effect_duration(mob,effect,duration)
             status_effects.apply_effect(
                 player.active_status_effects, effect, source=mob.name,
                 duration_override=duration, genjutsu=genjutsu)
