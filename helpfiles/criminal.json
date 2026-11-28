@@ -1,0 +1,11 @@
+{
+  "primary_keyword": "criminal",
+  "keywords": [
+    "criminal"
+  ],
+  "title": "Criminal Reputation",
+  "body": "Syntax: criminal | criminal pardon <online player> <village> (administrator)\n\nCriminal records are separate for each village. Defeating a mob marked VillageGuard or Garrison within a village earns 50 criminal points and subtracts 50 loyalty. Initiating and winning non-duel PvP against a non-wanted home/allied shinobi earns 100 criminal points and loses 100 loyalty in the victim's village. Suspect: 25, Hostile: 100, Wanted: 250, Enemy of the Village: 500. Wanted players are denied NPC trade there and entry to that foreign village. Pardons clear criminal points without restoring lost loyalty. PvP opt-in rules remain unchanged.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
