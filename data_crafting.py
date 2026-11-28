@@ -153,7 +153,7 @@ def job_tool_name(kind: str, tier: str) -> str:
 
 # Craftable storage backpacks reuse the established separate container slots.
 # Ingredients and class gates match the material-based forge professions.
-BACKPACK_RECIPES = {
+LEGACY_BACKPACK_RECIPES = {
     "iron": {"name": "An Ironbound Oak Backpack", "capacity": 15,
              "wood": "A Sturdy Oak Log", "ingot": "An Iron Ingot", "price": 1100},
     "steel": {"name": "A Steel Ironwood Backpack", "capacity": 30,
@@ -240,3 +240,65 @@ def first_recipe_tier(player, recipes, allowed=None):
         if wood in names and ingot in names:
             matches.append((min(names.index(wood), names.index(ingot)), tier))
     return min(matches)[1] if matches else None
+
+# Tailoring materials: exactly two matching pieces for armor or a backpack.
+FABRICS = {
+    "satin":  {"name": "A Piece of Satin",   "stat_value": 5,  "durability": 1500,  "price_ryo": 200,   "capacity": 15, "vnum": 20983, "bag_vnum": 20987},
+    "canvas": {"name": "A Piece of Canvas",  "stat_value": 12, "durability": 3000,  "price_ryo": 2000,  "capacity": 25, "vnum": 20984, "bag_vnum": 20988},
+    "leather":{"name": "A Piece of Leather", "stat_value": 20, "durability": 5000,  "price_ryo": 10000, "capacity": 35, "vnum": 20985, "bag_vnum": 20989},
+    "kevlar": {"name": "A Piece of Kevlar",  "stat_value": 30, "durability": 10000, "price_ryo": 60000, "capacity": 50, "vnum": 20986, "bag_vnum": 20990},
+}
+MATERIALS.update({key: {"stat_value": info["stat_value"], "price_ryo": info["price_ryo"]}
+                  for key, info in FABRICS.items()})
+BACKPACK_RECIPES = {
+    key: {"name": "A " + key.title() + " Backpack", "capacity": info["capacity"],
+          "material": info["name"], "price": info["price_ryo"] * 2,
+          "vnum": info["bag_vnum"]}
+    for key, info in FABRICS.items()
+}
+
+
+def fabric_kind(item):
+    """Recognize only genuine fabric ingredient names, never a named piece of gear."""
+    name = " ".join(item.casefold().split())
+    return next((key for key, info in FABRICS.items()
+                 if name in {key, info["name"].casefold()}), None)
+
+
+def allowed_fabrics(player):
+    return set(FABRICS) if player.primary_class == "bukijutsu" else {"satin"}
+
+
+def matching_fabrics(player, material):
+    return [item for item in player.inventory if fabric_kind(item) == material]
+
+
+def first_fabric(player):
+    allowed = allowed_fabrics(player)
+    for item in player.inventory:
+        material = fabric_kind(item)
+        if material in allowed and len(matching_fabrics(player, material)) >= 2:
+            return material
+    return None
+
+
+def register_textiles():
+    """Register only missing prototypes; never replace builder-owned objects."""
+    import olc
+    available = []
+    for key, info in FABRICS.items():
+        vnum = info["vnum"]
+        if vnum not in olc.OBJECT_TEMPLATES:
+            obj = olc.default_object(vnum, info["name"])
+            obj.update(item_type="material", cost=info["price_ryo"])
+            olc.OBJECT_TEMPLATES[vnum] = obj
+        obj = olc.OBJECT_TEMPLATES[vnum]
+        if obj.get("short_desc") == info["name"] and obj.get("item_type") == "material":
+            available.append(vnum)
+        bag = BACKPACK_RECIPES[key]
+        if bag["vnum"] not in olc.OBJECT_TEMPLATES:
+            obj = olc.default_object(bag["vnum"], bag["name"])
+            obj.update(item_type="container", cost=bag["price"], container_capacity=bag["capacity"],
+                       description=f"A sewn backpack holding up to {bag['capacity']} items.")
+            olc.OBJECT_TEMPLATES[bag["vnum"]] = obj
+    return available

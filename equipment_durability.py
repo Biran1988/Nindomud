@@ -19,7 +19,8 @@ def maximum(proto):
     if proto.get("item_type") not in ("weapon", "armor") or not materials:
         return 0
     material = str(materials[0]).lower()
-    base = MATERIAL_DURABILITY.get(material, 0)
+    import data_crafting
+    base = MATERIAL_DURABILITY.get(material, 0) or data_crafting.FABRICS.get(material, {}).get("durability", 0)
     import craft_quality
     base = craft_quality.scale(base, proto.get("craft_quality"), proto.get("craft_pattern"), durability=True)
     return base * (2 if proto.get("gem_inlay") == "diamond" else 1)

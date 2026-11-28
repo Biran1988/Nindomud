@@ -249,13 +249,15 @@ def _register_shared_items() -> None:
 
     # Each craftable backpack owns its actual storage limit, NOT an increase
     # to a character's ordinary 20 inventory slots. Existing OLC edits win.
-    for tier, recipe in data_crafting.BACKPACK_RECIPES.items():
+    for tier, recipe in data_crafting.LEGACY_BACKPACK_RECIPES.items():
         vnum = _ITEM_VNUMS["backpack_" + tier]
         if vnum not in olc.OBJECT_TEMPLATES:
             make(vnum, recipe["name"], "container", recipe["price"])
             olc.OBJECT_TEMPLATES[vnum]["container_capacity"] = recipe["capacity"]
             olc.OBJECT_TEMPLATES[vnum]["description"] = (
                 f"A reinforced backpack holding up to {recipe['capacity']} items.")
+
+    data_crafting.register_textiles()
 
     # Kindling base rod, upgraded tiers registered above.
     make(_ITEM_VNUMS["rod_kindling"], "A Kindling Fishing Rod", "tool", 50)
@@ -689,11 +691,15 @@ def populate() -> None:
 
     # Existing installations restore saved general-store templates over
     # built-in stock. Add this new ingredient after that reconciliation too.
+    textile_stock = data_crafting.register_textiles()
     from data_villages import VILLAGES as _villages_for_herbs
     for village_index_for_herbs in range(len(_villages_for_herbs)):
         general_store = combat.MOB_TEMPLATES.get(6000 + village_index_for_herbs * 10 + 1)
         if general_store is not None:
             stock = general_store.setdefault("shop_items", [])
+            for vnum in textile_stock:
+                if vnum not in stock:
+                    stock.append(vnum)
             if _ITEM_VNUMS["medicinal_herbs"] not in stock:
                 stock.append(_ITEM_VNUMS["medicinal_herbs"])
             # Add Info Scrolls to existing general stores without touching

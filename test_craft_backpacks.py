@@ -27,13 +27,13 @@ class CraftBackpackTests(unittest.TestCase):
         session.start_timed_action = lambda _type, _seconds, callback: callback()
         return session, player, messages
 
-    def test_all_three_recipes_have_real_separate_item_capacities(self):
-        expected = [('iron', 15), ('steel', 30), ('chakra', 50)]
+    def test_all_four_recipes_have_real_separate_item_capacities(self):
+        expected = [('satin', 15), ('canvas', 25), ('leather', 35), ('kevlar', 50)]
         for tier, capacity in expected:
             with self.subTest(tier=tier):
                 session, player, output = self.make_session()
                 recipe = data_crafting.BACKPACK_RECIPES[tier]
-                player.inventory = [recipe['wood'], recipe['ingot']]
+                player.inventory = [recipe['material']]*2
                 with patch.object(commands.storage, 'save_player') as save:
                     commands.cmd_craft(session, ['backpack', tier])
                 self.assertEqual(player.inventory, [recipe['name']])
@@ -44,32 +44,32 @@ class CraftBackpackTests(unittest.TestCase):
                 self.assertIn(str(capacity), ''.join(output))
                 self.assertEqual(models.Player.from_dict(player.to_dict()).inventory, player.inventory)
 
-    def test_chakra_steel_two_word_alias_works(self):
+    def test_automatic_backpack_alias_works(self):
         session, player, _output = self.make_session()
-        recipe = data_crafting.BACKPACK_RECIPES['chakra']
-        player.inventory = [recipe['wood'], recipe['ingot']]
+        recipe = data_crafting.BACKPACK_RECIPES['kevlar']
+        player.inventory = [recipe['material']]*2
         with patch.object(commands.storage, 'save_player'):
-            commands.cmd_craft(session, ['bag', 'chakra', 'steel'])
+            commands.cmd_craft(session, ['bag'])
         self.assertIn(recipe['name'], player.inventory)
 
     def test_craft_class_and_inventory_requirements(self):
-        recipe = data_crafting.BACKPACK_RECIPES['chakra']
+        recipe = data_crafting.BACKPACK_RECIPES['kevlar']
         for cls, level in [('ninjutsu', 100), ('bukijutsu', 24)]:
             session, player, output = self.make_session(cls, level)
-            player.inventory = [recipe['wood'], recipe['ingot']]
-            commands.cmd_craft(session, ['backpack', 'chakra'])
-            self.assertEqual(player.inventory, [recipe['wood'], recipe['ingot']])
+            player.inventory = [recipe['material']]*2
+            commands.cmd_craft(session, ['backpack', 'kevlar'])
+            self.assertEqual(player.inventory, [recipe['material']]*2)
             self.assertTrue(any('requires' in msg.lower() or 'only' in msg.lower() for msg in output))
         session, player, _output = self.make_session('ninjutsu', 100)
-        iron = data_crafting.BACKPACK_RECIPES['iron']
-        player.inventory = [iron['wood'], iron['ingot']]
+        iron = data_crafting.BACKPACK_RECIPES['satin']
+        player.inventory = [iron['material']]*2
         with patch.object(commands.storage, 'save_player'):
-            commands.cmd_craft(session, ['backpack', 'iron'])
+            commands.cmd_craft(session, ['backpack', 'satin'])
         self.assertIn(iron['name'], player.inventory)
 
     def test_capacity_50_is_enforced_as_actual_stored_item_count(self):
         session, player, messages = self.make_session()
-        name = data_crafting.BACKPACK_RECIPES['chakra']['name']
+        name = data_crafting.BACKPACK_RECIPES['kevlar']['name']
         player.inventory = [name] + ['A Basic Kunai'] * 51
         for i in range(50):
             commands.cmd_put(session, ['kunai', 'in', 'backpack'])
@@ -88,21 +88,21 @@ class CraftBackpackTests(unittest.TestCase):
 
     def test_multiple_bags_reindex_together_and_nested_bags_are_rejected(self):
         session, player, output = self.make_session()
-        iron = data_crafting.BACKPACK_RECIPES['iron']['name']
-        steel = data_crafting.BACKPACK_RECIPES['steel']['name']
+        iron = data_crafting.BACKPACK_RECIPES['satin']['name']
+        steel = data_crafting.BACKPACK_RECIPES['canvas']['name']
         player.inventory = ['A Basic Kunai', iron, steel, 'A Throwing Shuriken']
-        commands.cmd_put(session, ['kunai', 'in', 'ironbound'])
+        commands.cmd_put(session, ['kunai', 'in', 'satin'])
         self.assertEqual(player.backpack_contents['0'], ['A Basic Kunai'])
-        commands.cmd_put(session, ['shuriken', 'in', 'steel ironwood backpack'])
+        commands.cmd_put(session, ['shuriken', 'in', 'canvas backpack'])
         self.assertEqual(player.backpack_contents['1'], ['A Throwing Shuriken'])
-        commands.cmd_put(session, ['ironbound', 'in', 'steel ironwood backpack'])
+        commands.cmd_put(session, ['satin', 'in', 'canvas backpack'])
         self.assertIn('containers cannot', output[-1].lower())
         self.assertEqual(player.backpack_contents['0'], ['A Basic Kunai'])
         self.assertEqual(player.backpack_contents['1'], ['A Throwing Shuriken'])
 
     def test_full_container_cannot_drop_and_other_drops_reindex(self):
         session, player, output = self.make_session()
-        bag = data_crafting.BACKPACK_RECIPES['iron']['name']
+        bag = data_crafting.BACKPACK_RECIPES['satin']['name']
         player.inventory = ['A Basic Kunai', bag, 'A Throwing Shuriken']
         player.backpack_contents = {'1': ['A Rare Gem']}
         with patch.object(commands, 'WORLD', {player.room_vnum: type('Room', (), {'ground_items': []})()}):

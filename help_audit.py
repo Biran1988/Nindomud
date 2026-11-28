@@ -220,7 +220,7 @@ def populate(entries, commands):
                        f"Crafting ingredient: {name}. Intrinsic stat value: "
                        f"{material['stat_value']}. Trade reference price: "
                        f"{material.get('price_ryo', 0)} ryo. Equipment forging "
-                       "uses metal ingots, whereas upgraded gathering tools "
+                       "uses metal ingots for weapons and fabric for armor, whereas upgraded gathering tools "
                        "require their exact wood and ingot recipe.")
         entries.append(entry)
         by_key[key] = entry

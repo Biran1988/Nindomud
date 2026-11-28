@@ -21,7 +21,7 @@ class AutoMaterialsTests(unittest.TestCase):
         p=Player("Maker","Maker",primary_class="bukijutsu",level=250)
         p.inventory=["An Ironwood Log","An Iron Ingot","A Sturdy Oak Log","A Steel Ingot"]
         self.assertEqual(dc.first_recipe_tier(p,dc.TOOL_RECIPES),"steel")
-        self.assertEqual(dc.first_recipe_tier(p,dc.BACKPACK_RECIPES,{"iron"}),"iron")
+        self.assertIsNone(dc.first_fabric(p))
         p.inventory.remove("A Steel Ingot")
         self.assertEqual(dc.first_recipe_tier(p,dc.TOOL_RECIPES),"iron")
 

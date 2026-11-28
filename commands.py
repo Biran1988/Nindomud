@@ -8213,71 +8213,60 @@ def _craft_gathering_tool(session, args: List[str]) -> None:
 
 
 def _craft_backpack(session, args: List[str]) -> None:
-    """Forge an inventory container with its own 15/30/50 item capacity.
-
-    Syntax: CRAFT BACKPACK <IRON|STEEL|CHAKRA>. The backpack itself uses
-    one ordinary inventory slot; its contents use separate persisted slots.
-    """
+    """Sew a backpack from the first complete eligible fabric stack."""
     import data_crafting
     player = session.player
-    tier = " ".join(w.lower() for w in args).strip()
-    tier = {"chakra steel": "chakra", "chakra-steel": "chakra"}.get(tier, tier)
-    if not tier:
-        tier = data_crafting.first_recipe_tier(player, data_crafting.BACKPACK_RECIPES,
-            None if player.primary_class == "bukijutsu" else {"iron"})
-    recipe = data_crafting.BACKPACK_RECIPES.get(tier)
-    if not recipe:
-        session.send("Carry a matching eligible wood and ingot pair. Usage: craft backpack")
-        return
     if not data_crafting.can_craft(player):
-        session.send("Backpack forging requires Bukijutsu level 25+ or any class level 100+.")
-        return
-    if tier != "iron" and player.primary_class != "bukijutsu":
-        session.send("Only Bukijutsu blacksmiths can forge Steel and Chakra Steel backpacks.")
+        session.send("Backpack crafting requires Bukijutsu level 25+ or any class level 100+.")
         return
     if session.is_busy():
         session.send("You're already busy with something.")
         return
-
-    materials = (recipe["wood"], recipe["ingot"])
+    # Retain explicit fabric selection for builders/legacy command-style users,
+    # but old metal tiers are no longer valid recipes.
+    material = " ".join(args).casefold().strip() if args else data_crafting.first_fabric(player)
+    if material not in data_crafting.allowed_fabrics(player):
+        session.send("Carry two matching eligible pieces of fabric. Only Bukijutsu may use Canvas, Leather or Kevlar. Usage: craft backpack")
+        return
+    recipe = data_crafting.BACKPACK_RECIPES[material]
     def available():
-        return all(any(item.casefold() == needed.casefold()
-                       for item in player.inventory) for needed in materials)
-
-    if not available():
-        session.send(f"To craft {recipe['name']}, carry {materials[0]} and {materials[1]}.")
+        return data_crafting.matching_fabrics(player, material)
+    def valid_output():
+        proto = olc.OBJECT_TEMPLATES.get(recipe["vnum"], {})
+        return (proto.get("short_desc") == recipe["name"] and proto.get("item_type") == "container"
+                and int(proto.get("container_capacity") or 0) > 0)
+    if len(available()) < 2:
+        session.send(f"You need two pieces of {material.title()} to craft {recipe['name']}.")
+        return
+    if not valid_output():
+        session.send("This backpack recipe is unavailable. Ask a builder to check its prototype.")
         return
     if not jobs.try_deduct_action_stamina(player):
         session.send("You don't have enough stamina.")
         return
-
     def resolve():
-        if (not data_crafting.can_craft(player)
-                or (tier != "iron" and player.primary_class != "bukijutsu")):
+        if not data_crafting.can_craft(player) or material not in data_crafting.allowed_fabrics(player):
             session.send("You no longer meet the backpack crafting requirements.")
             return
-        if not available():
-            session.send("You no longer have the backpack crafting materials.")
+        items = available()[:2]
+        if len(items) < 2 or not valid_output():
+            session.send("The selected fabric or backpack recipe is no longer available.")
             return
-        # Do not consume the ingredients if the finished item cannot fit.
         working = list(player.inventory)
-        for needed in materials:
-            working.remove(next(item for item in working
-                                if item.casefold() == needed.casefold()))
+        for item in items:
+            working.remove(item)
         fits, reason = inventory.add_item(working, recipe["name"])
         if not fits:
             session.send(inventory.full_message(reason, recipe["name"]))
             return
-        for needed in materials:
-            item = next(item for item in player.inventory
-                        if item.casefold() == needed.casefold())
+        for item in items:
             inventory.remove_carried(player, item)
         inventory.add_item(player.inventory, recipe["name"])
         storage.save_player(player)
-        session.send(f"&GYou craft {recipe['name']}! It holds up to {recipe['capacity']} items. "
+        capacity = olc.OBJECT_TEMPLATES[recipe["vnum"]]["container_capacity"]
+        session.send(f"&GYou craft {recipe['name']}! It holds up to {capacity} items. "
                      "Use PUT <item> IN BACKPACK and GET <item> FROM BACKPACK.&x")
-
-    session.send(f"You start forging {recipe['name']} from {materials[0]} and {materials[1]}...")
+    session.send(f"You start sewing {recipe['name']} from two pieces of {material.title()}...")
     session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, resolve)
 
 
@@ -8413,10 +8402,15 @@ def cmd_craft(session, args: List[str]) -> None:
         session.send("You're already busy with something.")
         return
 
-    metal = data_crafting.first_equipment_metal(player)
+    armor = kind == "armor"
+    metal = data_crafting.first_fabric(player) if armor else data_crafting.first_equipment_metal(player)
     if metal is None:
-        allowed = "Iron, Steel or Chakra Steel" if player.primary_class == "bukijutsu" else "Iron"
-        session.send(f"Forging requires two matching eligible ingots ({allowed}).")
+        if armor:
+            allowed = "Satin, Canvas, Leather or Kevlar" if player.primary_class == "bukijutsu" else "Satin"
+            session.send(f"Armor crafting requires two matching eligible pieces of fabric ({allowed}).")
+        else:
+            allowed = "Iron, Steel or Chakra Steel" if player.primary_class == "bukijutsu" else "Iron"
+            session.send(f"Forging requires two matching eligible ingots ({allowed}).")
         return
 
     # Display names may repeat. The item VNUM is the only unique key.
@@ -8427,10 +8421,11 @@ def cmd_craft(session, args: List[str]) -> None:
         return
 
     def ingots():
-        return data_crafting.matching_ingots(player, metal)
+        return (data_crafting.matching_fabrics(player, metal) if armor
+                else data_crafting.matching_ingots(player, metal))
 
     if len(ingots()) < 2:
-        session.send(f"Forging requires two {metal}s, no wood.")
+        session.send("Crafting requires two matching pieces of the selected material.")
         return
     if not jobs.try_deduct_action_stamina(player):
         session.send("You don't have enough stamina.")
@@ -8439,13 +8434,14 @@ def cmd_craft(session, args: List[str]) -> None:
     def resolve():
         material_items = ingots()
         if len(material_items) < 2:
-            session.send("You no longer have two matching metal ingots. The craft fails.")
+            session.send("You no longer have two matching pieces of the selected material. The craft fails.")
             return
         if (not data_crafting.forge_allowed(player,forge_kind)
                 or forge_skill not in player.learned_skills
                 or skill_training.needs_first_practice(player, forge_skill)
                 or not craft_quality.pattern_allowed(player, forge_skill, pattern)
-                or (player.primary_class != "bukijutsu" and metal != "iron ingot")):
+                or (armor and metal not in data_crafting.allowed_fabrics(player))
+                or (not armor and player.primary_class != "bukijutsu" and metal != "iron ingot")):
             session.send("You no longer qualify for this crafting skill or pattern.")
             return
         proficiency = craft_quality.proficiency(player, forge_skill)
@@ -8503,7 +8499,7 @@ def cmd_craft(session, args: List[str]) -> None:
         if original is not None:
             original["legacy_name_owner"] = True
         olc.OBJECT_TEMPLATES[vnum] = proto
-        session.send(f"&WYou craft {rarity_colored_name(item_ref)} from two {metal}s!&x")
+        session.send(f"&WYou craft {rarity_colored_name(item_ref)} from two pieces of {metal}!&x" if armor else f"&WYou craft {rarity_colored_name(item_ref)} from two {metal}s!&x")
         session.send(f"&YWorkmanship:&x {craft_quality.description(proto)}")
         # Discovery only follows a successful standard craft (no reroll on inspection).
         discovered = craft_quality.discover(player, forge_skill) if not pattern else None
@@ -8514,7 +8510,7 @@ def cmd_craft(session, args: List[str]) -> None:
             session.send(f"&GYou discover the {discovered.title()} pattern for {forge_skill}!&x")
             storage.save_player(player)
 
-    session.send(f"You start forging {item_name} with two {metal}s...")
+    session.send(f"You start tailoring {item_name} with two pieces of {metal}..." if armor else f"You start forging {item_name} with two {metal}s...")
     session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, resolve)
 
 

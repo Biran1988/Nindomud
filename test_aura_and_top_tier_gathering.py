@@ -31,7 +31,7 @@ class AuraCraftingTests(unittest.TestCase):
                 skill = data_crafting.FORGE_SKILLS['armor'][0]
                 session.player.learned_skills.append(skill)
                 session.player.practiced_skills.append(skill)
-                session.player.inventory = ["An Iron Ingot", "An Iron Ingot"]
+                session.player.inventory = ["A Piece of Satin", "A Piece of Satin"]
                 session.is_busy = lambda: False
                 session.start_timed_action = lambda _action, _delay, done: done()
                 session.enter_single_line = lambda _prompt, callback: callback("iron")

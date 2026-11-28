@@ -4522,7 +4522,7 @@ for _help_entry in DEFAULT_HELP_ENTRIES:
         )
     if _help_entry["primary_keyword"] == "craft":
         _help_entry["body"] += (
-            "\n\nForging combat WEAPONS and ARMOR consumes two metal ingots and no wood. "
+            "\n\nForging combat WEAPONS consumes two matching metal ingots; ARMOR consumes two matching fabric pieces, no wood. "
             "Crafted gathering TOOLS still require their matching wood and ingot recipe. "
             "Crafted combat gear wears out: Iron 2,500, Steel 5,000, "
             "Chakra Steel 10,000. Equipment breaks at zero durability. "
@@ -5432,7 +5432,7 @@ _GATHERING_TIER_HELP = {
         "For Chakra Aura armor use CRAFT ARMOR AURA <name>, "
         "CRAFT ARMOR CA <name>, or CRAFT ARMOR CHAKRA AURA <name>. "
         "Choose iron, steel or chakra steel at the material prompt; "
-        "weapons and armor consume two matching metal ingots, no wood required. "
+        "weapons consume two matching metal ingots; armor consumes two matching fabric pieces, no wood required. "
         "Craft pill <antidote|medicine> <level> is Bukijutsu-only from level 25."
     ),
 }
