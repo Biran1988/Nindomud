@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "roleplay",
+  "keywords": [
+    "roleplay",
+    "rp"
+  ],
+  "title": "Roleplay",
+  "body": "Syntax: rp on | rp off | rp say <speech> | rp emote <action> | rp profile | rp status\n\nRP mode is optional. IC speech and freeform emotes are shown to characters in the room. DESCRIPTION and BIOGRAPHY edit your profile. A qualifying message of at least 20 characters can earn one cosmetic point when another account's opted-in character is present. At most one point every five minutes and ten per UTC day, and immediately repeated text earns nothing. Titles: Newcomer, Participant (25), Roleplayer (100), Storyteller (250). No combat, XP or currency benefit. Normal chat moderation still applies.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
