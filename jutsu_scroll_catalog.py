@@ -62,7 +62,18 @@ RELEASED_ANIME_KEYS = (
 
 # Fixed next released VNUM: 31761. Append subsequent releases after this
 # instead of sorting into the already-released range.
-RELEASED_NEXT_KEYS = ("kai", "trap tag placement")
+RELEASED_NEXT_KEYS = ("kai", "trap tag placement",
+    "chakra burst field",
+    "chakra shockwave",
+    "mystical palm technique",
+    "sweeping roundhouse",
+    "whirlwind assault",
+    "illusion of dread",
+    "phantom terror field",
+    "restorative meditation",
+    "blade storm technique",
+    "kunai storm",
+)
 
 
 def entries():

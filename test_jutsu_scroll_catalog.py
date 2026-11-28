@@ -31,8 +31,8 @@ class ScrollJutsuCatalogTests(unittest.TestCase):
         entries = catalog.entries()
         self.assertEqual(len(entries), len(data_jutsu.JUTSU) - 1 + 4)
         self.assertEqual(entries[0][0], 31501)
-        self.assertEqual(entries[-1][0], 31761)
-        self.assertEqual([n for n, _, _ in entries], list(range(31501, 31762)))
+        self.assertEqual(entries[-1][0], 31771)
+        self.assertEqual([n for n, _, _ in entries], list(range(31501, 31772)))
         original = entries[:235]
         self.assertEqual([d["class_requirement"] for _, _, d in original],
                          sorted([d["class_requirement"] for _, _, d in original],
@@ -59,6 +59,8 @@ class ScrollJutsuCatalogTests(unittest.TestCase):
                           ("second attack", "third attack", "fourth attack", "fifth attack")},
                          {"second attack": 31740, "third attack": 31741,
                           "fourth attack": 31742, "fifth attack": 31743})
+        self.assertEqual([key for _, key, _ in entries[261:271]],
+                         ["chakra burst field","chakra shockwave","mystical palm technique","sweeping roundhouse","whirlwind assault","illusion of dread","phantom terror field","restorative meditation","blade storm technique","kunai storm"])
         self.assertNotIn("tailed beast bomb", [key for _, key, _ in entries])
         self.assertEqual(len(set(key for _, key, _ in entries)), len(entries))
 
@@ -79,10 +81,10 @@ class ScrollJutsuCatalogTests(unittest.TestCase):
 
     def test_register_all_scrolls_without_rooms_or_autospawns(self):
         outcome = catalog.install(migrate_saved=False)
-        self.assertEqual(outcome["total"], 261)
-        self.assertEqual(outcome["created"], 261)
+        self.assertEqual(outcome["total"], 271)
+        self.assertEqual(outcome["created"], 271)
         self.assertEqual(outcome["conflicts"], ())
-        self.assertEqual(len(olc.OBJECT_TEMPLATES), 261)
+        self.assertEqual(len(olc.OBJECT_TEMPLATES), 271)
         for vnum, key, data in catalog.entries():
             obj = olc.OBJECT_TEMPLATES[vnum]
             self.assertEqual(obj["item_type"], "scroll")
@@ -113,7 +115,7 @@ class ScrollJutsuCatalogTests(unittest.TestCase):
                                      31990: copy.deepcopy(custom)})
         combat.MOB_TEMPLATES[111] = {"shop_items": [old, 9811]}
         result = catalog.install()
-        self.assertEqual(result["total"], 261)
+        self.assertEqual(result["total"], 271)
         self.assertEqual(result["moved"], ((9771, 31550),))
         self.assertNotIn(old, olc.OBJECT_TEMPLATES)
         moved = olc.OBJECT_TEMPLATES[new]

@@ -86,7 +86,7 @@ JUTSU_SHORTCUTS = {
     'gale spark': 'gal',
     'greater henge': 'ghenge',
     'guiding lightning': 'gui',
-    'heat needle': 'hea',
+    'heat needle': 'hneedle',
     'henge': 'hen',
     'hidden mist jutsu': 'hmist',
     'ice prison': 'ipri',

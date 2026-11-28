@@ -29,6 +29,8 @@ class JutsuShortcutTests(unittest.TestCase):
         words = set(commands.COMMANDS) | set(world.DIRECTION_ALIASES) | set(world.OPPOSITE_DIRECTION)
         reserved = {word[:n] for word in words for n in range(1, len(word) + 1)}
         self.assertFalse(set(mapping.values()) & reserved)
+        self.assertEqual(mapping["heat needle"], "hneedle")
+        self.assertIn("heal", commands.COMMANDS)
         for key, short in mapping.items():
             self.assertTrue(short.isalnum() and short.isascii())
             self.assertEqual(data_jutsu.JUTSU_ALIASES.get(short, key), key)

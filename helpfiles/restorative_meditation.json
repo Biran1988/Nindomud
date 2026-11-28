@@ -1,0 +1,11 @@
+{
+  "primary_keyword": "restorative meditation",
+  "keywords": [
+    "restorative meditation"
+  ],
+  "title": "Restorative Meditation",
+  "body": "Syntax: heal [Chakra amount] | heal stop | perform restorative meditation [Chakra amount]\n\nGenjutsu learns this self-healing technique at level 35. Practice once before use. Outside combat only: restore 1 HP for 2 Chakra in five pulses, four seconds apart, over 20 seconds. Movement, taking damage, combat or manual cancellation stops the channel. Only actual restored HP consumes Chakra.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
