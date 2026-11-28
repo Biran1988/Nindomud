@@ -16,9 +16,9 @@ class HealingChannelTests(unittest.TestCase):
         self.assertEqual(self.p.chakra,1000)
         with patch("healing_channel.blocked",return_value=False),patch("combat.grow_skill_from_usage"):
             h.tick(self.s,104)
-            self.assertEqual((self.p.health,self.p.chakra),(120,900))
+            self.assertEqual((self.p.health,self.p.chakra),(150,900))
             h.tick(self.s,120)
-        self.assertEqual((self.p.health,self.p.chakra),(200,500))
+        self.assertEqual((self.p.health,self.p.chakra),(350,500))
         self.assertIsNone(self.s.chakra_charge)
     def test_movement_cancels(self):
         self.begin(["500"])
@@ -31,7 +31,17 @@ class HealingChannelTests(unittest.TestCase):
         self.begin([])
         with patch("healing_channel.blocked",return_value=False),patch("combat.grow_skill_from_usage"):
             h.tick(self.s,120)
-        self.assertEqual((self.p.health,self.p.chakra),(1000,990))
+        self.assertEqual((self.p.health,self.p.chakra),(1000,996))
+    def test_combat_blocks_start_and_cancels(self):
+        self.s.combat_target=object()
+        self.begin(["500"])
+        self.assertIsNone(self.s.chakra_charge)
+        self.s.combat_target=None
+        self.begin(["500"])
+        self.s.pvp_target=object()
+        h.tick(self.s,104)
+        self.assertIsNone(self.s.chakra_charge)
+        self.assertEqual(self.p.chakra,1000)
     def test_unlock(self):
         for school,key in h.KEYS.items():
             self.assertIn(key,data_jutsu.all_unlocked_for_class(school,35))
