@@ -4,9 +4,9 @@
     "chop"
   ],
   "title": "Chop",
-  "body": "Syntax: chop (hold an axe in forests)\n\nCopper Axe: Kindling, Birch Branch and (at Lumberjack 15) Sturdy Oak. Ironbound Oak Axe (Lumberjack 15+): adds Ironwood (level 35). Steel Ironwood Axe (Lumberjack 35+): adds Elder Oak (60) and Ancient Heartwood (85) while greatly reducing starter wood. Chakra Steel Heartwood Axe (Lumberjack 75+): ONLY Elder Oak (60), Ancient Heartwood (85) and Yew (95); never Kindling, Birch, Sturdy Oak or Ironwood. Ancient Heartwood and Yew are preferred when unlocked. Craft with CRAFT TOOL AXE <iron|steel|chakra>.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "body": "Syntax: chop (hold an axe in forests)\n\nCopper Axe: Kindling, Birch Branch and (at Lumberjack 15) Sturdy Oak. Ironbound Oak Axe (Lumberjack 15+): adds Ironwood (level 35). Steel Ironwood Axe (Lumberjack 35+): adds Elder Oak (60) and Ancient Heartwood (85) while greatly reducing starter wood. Chakra Steel Heartwood Axe (Lumberjack 75+): ONLY Elder Oak (60), Ancient Heartwood (85) and Yew (95); never Kindling, Birch, Sturdy Oak or Ironwood. Ancient Heartwood and Yew are preferred when unlocked. Craft with CRAFT TOOL AXE <iron|steel|chakra>.\n\nAt zero durability, durable gear is unequipped, retained and repairable; see HELP REPAIR.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.542"
+  "reviewed_revision": "15.544"
 }

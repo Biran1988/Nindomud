@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "crops",
+  "keywords": [
+    "crops"
+  ],
+  "title": "Crops",
+  "body": "Syntax: crops | crops list\n\nView planted crop locations, remaining time and maturity; LIST shows seed names, minimum Farming level and grow times.\n\nCrop / required Farming level / growth time / seed:\n  Carrot: level 1, 1 min, Carrot Seeds\n  Potato: level 1, 1 min, Potato Seeds\n  Tomato: level 10, 2 min, Tomato Seeds\n  Onion: level 10, 2 min, Onion Seeds\n  Cotton: level 15, 3 min, Cotton Seeds\n  Medicinal Herbs: level 20, 4 min, Medicinal Herb Seeds\n  Flax: level 25, 5 min, Flax Seeds\n  Pumpkin: level 30, 6 min, Pumpkin Seeds\n  Watermelon: level 30, 6 min, Watermelon Seeds\n  Mulberry: level 40, 8 min, Mulberry Seeds\n  Corn: level 55, 12 min, Corn Seeds\n  Pepper: level 80, 20 min, Pepper Seeds\n\nRelated help: HELP PLANT | HELP HARVEST | HELP JOBS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.544"
+}

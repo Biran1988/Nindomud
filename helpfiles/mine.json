@@ -4,9 +4,9 @@
     "mine"
   ],
   "title": "Mine",
-  "body": "Syntax: mine (hold a pickaxe in mountain terrain)\n\nCopper is the starter pickaxe. Ironbound Oak (Mining 15+) can find steel when Mining reaches 20; Steel Ironwood (35+) can find chakra steel at Mining 50; Chakra Steel Heartwood (75+) strongly favors high-tier ore. SMELT converts ore into ingots. Gem mining is currently suspended at every pickaxe tier. Existing gems remain in inventories. See HELP CRAFT and HELP JOB MINING.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "body": "Syntax: mine (hold a pickaxe in mountain terrain)\n\nCopper is the starter pickaxe. Ironbound Oak (Mining 15+) can find steel when Mining reaches 20; Steel Ironwood (35+) can find chakra steel at Mining 50; Chakra Steel Heartwood (75+) strongly favors high-tier ore. SMELT converts ore into ingots. Gem mining is currently suspended at every pickaxe tier. Existing gems remain in inventories. See HELP CRAFT and HELP JOB MINING.\n\nAt zero durability, durable gear is unequipped, retained and repairable; see HELP REPAIR.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.542"
+  "reviewed_revision": "15.544"
 }

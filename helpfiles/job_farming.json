@@ -4,9 +4,9 @@
     "job farming"
   ],
   "title": "Farming Profession",
-  "body": "Farming is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Stamina; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "body": "Farming is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Stamina; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\nBuy specific seeds, plant with a held hoe and harvest after real-time growth. See HELP FARM and HELP CROPS.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.542"
+  "reviewed_revision": "15.544"
 }

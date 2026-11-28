@@ -4,9 +4,9 @@
     "a tomato"
   ],
   "title": "A Tomato",
-  "body": "Found through Farming at job level 10 or higher, with a suitable tool and location. Base table weight 30; grants 15 base job XP on a successful find. Use FARM to gather it. Tool tiers can modify drop weights and impose further requirements.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "body": "Harvest A Tomato from a mature tomato plot. Farming level 10; growth 2 minutes; 15 base Farming XP. Plant with Tomato Seeds. See HELP FARM.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.542"
+  "reviewed_revision": "15.544"
 }

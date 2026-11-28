@@ -4,9 +4,9 @@
     "fish"
   ],
   "title": "Fish",
-  "body": "Syntax: fish (hold a fishing rod near water)\n\nKindling Fishing Rod: Minnow, Sardine, Trout. Ironbound Oak Rod (Fishing 15+): adds Bass and Salmon. Steel Ironwood Rod (Fishing 40+): adds Swordfish and Koi. Chakra Steel Heartwood Rod (Fishing 75+): ONLY Koi (Fishing 75) and Leviathan (Fishing 90), favoring Leviathan at level 90; it never hooks low-tier fish. The Fishing job level still gates catches. Craft CRAFT TOOL ROD <iron|steel|chakra> at Bukijutsu level 25+. HOLD your tool before fishing.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
+  "body": "Syntax: fish (hold a fishing rod near water)\n\nKindling Fishing Rod: Minnow, Sardine, Trout. Ironbound Oak Rod (Fishing 15+): adds Bass and Salmon. Steel Ironwood Rod (Fishing 40+): adds Swordfish and Koi. Chakra Steel Heartwood Rod (Fishing 75+): ONLY Koi (Fishing 75) and Leviathan (Fishing 90), favoring Leviathan at level 90; it never hooks low-tier fish. The Fishing job level still gates catches. Craft CRAFT TOOL ROD <iron|steel|chakra> at Bukijutsu level 25+. HOLD your tool before fishing.\n\nAt zero durability, durable gear is unequipped, retained and repairable; see HELP REPAIR.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.542"
+  "reviewed_revision": "15.544"
 }

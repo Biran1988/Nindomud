@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "harvest",
+  "keywords": [
+    "harvest"
+  ],
+  "title": "Harvest",
+  "body": "Syntax: harvest <crop|plot number|all>\n\nHarvest mature personal plots in their original room. No seeds or hoe required to collect the finished crop. Full inventory leaves the crop planted. See HELP FARM.\n\nRelated help: HELP FARM | HELP CROPS | HELP JOBS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.544"
+}

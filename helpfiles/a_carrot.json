@@ -4,9 +4,9 @@
     "a carrot"
   ],
   "title": "A Carrot",
-  "body": "Found through Farming at job level 1 or higher, with a suitable tool and location. Base table weight 50; grants 5 base job XP on a successful find. Use FARM to gather it. Tool tiers can modify drop weights and impose further requirements.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "body": "Harvest A Carrot from a mature carrot plot. Farming level 1; growth 1 minutes; 5 base Farming XP. Plant with Carrot Seeds. See HELP FARM.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.542"
+  "reviewed_revision": "15.544"
 }
