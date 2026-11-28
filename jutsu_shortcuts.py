@@ -262,6 +262,8 @@ JUTSU_SHORTCUTS = {
     'daytime tiger': 'dtiger',
     'evening elephant': 'eelephant',
     'night guy': 'nguy',
+    'mystical palm technique': 'mpalm',
+    'restorative meditation': 'rmed',
 }
 
 SHORTCUT_JUTSU = {short: key for key, short in JUTSU_SHORTCUTS.items()}

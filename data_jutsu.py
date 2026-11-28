@@ -838,6 +838,20 @@ JUTSU["trap tag placement"] = {
     "tier": 1, "element": "none", "jutsu_type": "room_trap",
 }
 
+# Both schools get their own self-healing art; no cross-class scroll unlock.
+for _key, _name, _school in (
+    ("mystical palm technique", "Mystical Palm Technique", "ninjutsu"),
+    ("restorative meditation", "Restorative Meditation", "genjutsu"),
+):
+    JUTSU[_key] = {
+        "jutsu_id": _school + "_healing_channel", "display_name": _name,
+        "class_requirement": _school, "level_requirement": 35,
+        "chakra_cost": 0, "stamina_cost": 0, "cooldown": 0.0,
+        "damage": None, "damage_type": None, "effect": None,
+        "tier": 2, "element": "none", "jutsu_type": "healing_channel",
+        "cross_class_scroll_blocked": True,
+    }
+
 _scale_base_damage_to_level()
 # Close-range Taijutsu applies its 85% base damage balancing during
 # actual combat; the full unlock-level damage ladder remains intact.
