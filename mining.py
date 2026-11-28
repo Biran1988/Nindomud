@@ -33,7 +33,7 @@ FIND_TABLE = [
 HIGHEST_TIER_WEIGHTS = {"an iron ore": 1, "a steel ore": 7,
                         "a chakra steel ore": 90}
 # Chance of an additional gem per successful ore find, by pickaxe tier.
-GEM_CHANCE_BY_TIER = {0: 3, 1: 5, 2: 8, 3: 20}
+GEM_CHANCE_BY_TIER = {0: 0, 1: 0, 2: 0, 3: 0}
 
 
 def weighted_find_table(tier: int):
