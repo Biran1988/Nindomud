@@ -210,6 +210,10 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
     elif action == "teleport":
         vnum = int(args)
         if vnum in world.WORLD.rooms:
+            denial = __import__("village_diplomacy").entry_denial(session,vnum)
+            if denial:
+                session.send(denial)
+                return False
             player.room_vnum = vnum
             session.send(f"{speaker_name} sends you elsewhere in a flash of light.")
     elif action == "drop_chance":
