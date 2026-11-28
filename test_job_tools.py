@@ -129,7 +129,8 @@ def test_tool_breaks_at_250_and_used_copy_keeps_wear_when_moved():
     assert recipient.equipment["tool"] == "A Copper Hoe [1/250 uses]"
     assert commands._use_held_job_tool(recipient_session, recipient.equipment["tool"])
     assert "tool" not in recipient.equipment
-    assert any("breaks" in message for message in recipient_session.sent)
+    assert recipient.inventory == ["A Copper Hoe [0/250 uses]"]
+    assert any("zero durability" in message for message in recipient_session.sent)
     assert playershops.item_vnum_for_stock("A Copper Hoe [1/250 uses]") is None
     assert playershops.stock_item_name({"item_name": "A Copper Hoe [1/250 uses]", "item_vnum": None}) == "A Copper Hoe [1/250 uses]"
 

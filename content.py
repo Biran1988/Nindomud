@@ -258,6 +258,7 @@ def _register_shared_items() -> None:
                 f"A reinforced backpack holding up to {recipe['capacity']} items.")
 
     data_crafting.register_textiles()
+    data_crafting.register_repair_material()
 
     # Kindling base rod, upgraded tiers registered above.
     make(_ITEM_VNUMS["rod_kindling"], "A Kindling Fishing Rod", "tool", 50)
@@ -692,6 +693,9 @@ def populate() -> None:
     # Existing installations restore saved general-store templates over
     # built-in stock. Add this new ingredient after that reconciliation too.
     textile_stock = data_crafting.register_textiles()
+    copper_vnum = data_crafting.register_repair_material()
+    if copper_vnum is not None:
+        textile_stock.append(copper_vnum)
     from data_villages import VILLAGES as _villages_for_herbs
     for village_index_for_herbs in range(len(_villages_for_herbs)):
         general_store = combat.MOB_TEMPLATES.get(6000 + village_index_for_herbs * 10 + 1)

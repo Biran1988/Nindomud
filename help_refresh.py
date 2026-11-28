@@ -5,7 +5,7 @@ not touched here; help_system.seed_default_help owns that migration.
 """
 import re
 
-REVISION = "15.542"
+REVISION = "15.543"
 
 MEDICAL = ("Restorative medicine and cooked meat cannot be started during combat. "
            "A second restorative medicine cannot be stacked while treatment is active. "
@@ -58,6 +58,8 @@ RELATED = {
     "combat": ("melee combat", "combat scaling", "jutsu cooldowns", "recovery"),
     "attack": ("melee combat", "consider", "flee"),
     "tailoring": ("craft", "crafting quality", "backpack"),
+    "repair": ("durability", "materials", "craft"),
+    "durability": ("repair", "examine", "equipment"),
     "craft": ("tailoring", "forging", "crafting quality", "crafting recipes", "materials", "inlay"),
     "crafting quality": ("forging", "crafting recipes", "examine"),
     "crafting recipes": ("crafting quality", "forging", "materials"),
@@ -99,6 +101,8 @@ def refresh(entries, commands):
     put("crafting recipes", "Syntax: craft recipes | make<family> <name>\n\nSuccessful STANDARD equipment crafts can discover rare patterns for the specific forging skill, saved per character. At 80% proficiency: Tempered (5% discovery chance) gives 90% of workmanship-adjusted stats and 150% durability. At 95%: Refined (2% discovery chance, checked first) gives 110% stats and 80% durability. Only one discovery per craft. Append the pattern after the item name, e.g. MAKESWORD Shadow Blade PATTERN TEMPERED. Material is selected automatically. Both patterns use two matching ingots for weapons or two matching fabric pieces for armor and retain all class and skill gates. No discovery from pattern crafts. Neither changes rarity or enables gems. EXAMINE shows the result.")
     put("tailoring", "Syntax: makearmor [slot] <name> | craft backpack\n\nArmor and backpacks consume two matching pieces of Satin, Canvas, Leather or Kevlar. Inventory order determines the first complete eligible stack. Non-Bukijutsu use Satin only; Bukijutsu may use all four. Armor workmanship and rare patterns still apply. Backpacks use fixed capacities; existing metal-crafted gear and containers remain unchanged. Purchase fabric from village general stores.\n\nMaterial | base armor protection | durability | backpack capacity | base ryo per piece\n" + "\n".join(f"{key.title()}: {info['stat_value']*2} | {info['durability']:,} | {info['capacity']} | {info['price_ryo']:,}" for key, info in data_crafting.FABRICS.items()))
     put("backpack", "Syntax: craft backpack | craft backpack <satin|canvas|leather|kevlar>\n\nCraft using two matching pieces of fabric. The no-argument command selects the highest eligible complete inventory stack. Bukijutsu level 25+; other classes level 100+ and Satin only. Capacities: Satin 15, Canvas 25, Leather 35, Kevlar 50. Existing legacy backpacks retain their original capacities; no new metal backpacks. PUT <item> IN BACKPACK; GET <item> FROM BACKPACK; BACKPACK <name> to view contents. Empty before trading or dropping. No nested containers. See HELP TAILORING.")
+    put("durability", "Syntax: examine <item> | repair <carried item>\n\nCrafted weapons and armor and gathering tools wear with use. At zero durability, they are automatically unequipped and safely returned to inventory, even when full; they cannot be worn, wielded or held until repaired. No prototype, quality, enchantment or unique VNUM is lost. Repair restores full original durability. Ordinary non-crafted combat gear is unaffected. See HELP REPAIR.")
+    put("repair", "Syntax: repair <carried item>\n\nRemove the item first and repair outside combat. Repair consumes one of each original ingredient type: matching metal for weapons, matching fabric for armor, wood and ingot for crafted tools, Copper Ingot for starter copper tools, Kindling for a starter fishing rod. Repairs take six seconds, use normal crafting stamina and restore full durability. All classes may repair existing equipment. Existing quality, patterns and enchantments are preserved; no reroll. Copper Ingots are sold by village general stores.")
     pages["craft"]["body"] += "\n\nCrafting quality and rare patterns are available; CRAFT RECIPES displays your chances and discoveries. See HELP CRAFTING QUALITY and HELP CRAFTING RECIPES."
     pages["summon"]["body"] += "\n\nContract ladders (tier / level / summon):\n" + "\n".join(
         family.title() + ": " + "; ".join(
@@ -149,6 +153,9 @@ def refresh(entries, commands):
             body += "\n\nRoom-bound barriers have no timer, and maintained toggles remain active until removed or their upkeep fails. Use HELP RECOVERY to understand recovery and treatment."
         if key == "jutsu shortcuts":
             body = body.replace("Existing full names and older shortcuts still work.", "Full names and current shortcuts work. Heat Needle uses HNEEDLE; HEAL is the recovery command.")
+        if key in {"fish", "mine", "chop", "cook", "farm", "gemcut", "oset", "examine", "equipment", "inventory", "durability"}:
+            body = body.replace("breaks after 250 uses by default", "reaches zero after 250 uses by default and is returned to inventory").replace("break after 250 uses", "reach zero after 250 uses").replace("before each copy of a job tool breaks", "before each copy of a job tool reaches zero durability")
+            body += "\n\nAt zero durability, durable gear is unequipped, retained and repairable; see HELP REPAIR."
         if key in {"examine", "loot", "equipment", "inventory", "enchantments", "durability"}:
             body += "\n\nDropped equipment may carry one persistent bonus (HELP LOOT BONUSES). New weapon/armor gem inlays are suspended; existing gear is preserved."
         if key in {"combat", "attack", "perform", "jutsu", "jutsu all", "skills", "classes", "ninjutsu", "taijutsu", "genjutsu", "bukijutsu"}:

@@ -298,10 +298,13 @@ def _work_step(session, state):
     base = state["tool_base"] if tool else BASIC_TOOLS[task]
     if tool:
         updated = tool_durability.spend_use(tool)
-        state["tool"] = updated or ""
-        if updated is None:
+        if tool_durability.uses_left(updated)[0] == 0:
+            state["items"].append(updated)
+            state["tool"] = ""
             state["tool_base"] = BASIC_TOOLS[task]
-            session.send("&YYour working clone's upgraded tool broke. It continues with basic gathering.&x")
+            session.send("&YYour working clone's upgraded tool reaches zero durability and will be returned. It continues with basic gathering.&x")
+        else:
+            state["tool"] = updated
     # The basic virtual tool is deliberate: workers need no purchased copper kit.
     result = attempt(jobs.get_job_level(player, task), base)
     if result["failed"]:

@@ -3254,6 +3254,10 @@ def _equip_item(session, args: List[str], accepted_locs, verb: str) -> None:
     if match == iron_ascension.HEART and player.level < 250:
         session.send("You must be level 250 to wear the Heart of the Iron Kage.")
         return
+    import item_repair
+    if item_repair.broken(match, _find_object_prototype_by_name(match)):
+        session.send("That item has zero durability. Repair it before using it.")
+        return
     wear_loc = _item_wear_loc(match)
     if wear_loc not in accepted_locs:
         session.send(f"You can't {verb} {match}.")
@@ -3317,6 +3321,9 @@ def _wear_all(session) -> None:
     for item in list(player.inventory):
         import iron_ascension
         if item == iron_ascension.HEART and player.level < 250:
+            continue
+        import item_repair
+        if item_repair.broken(item, _find_object_prototype_by_name(item)):
             continue
         wear_loc = _item_wear_loc(item)
         if wear_loc not in olc.WEAR_LOCATIONS:
@@ -7493,10 +7500,13 @@ def _use_held_job_tool(session, held_tool: str) -> bool:
         session.send("That tool is broken.")
         return False
     updated = tool_durability.spend_use(held_tool)
-    if updated is None:
+    if remaining == 1:
+        import item_repair
         _apply_equipment_stat_bonuses(player, held_tool, sign=-1)
         del player.equipment["tool"]
-        session.send(f"&R{tool_durability.base_name(held_tool)} breaks after its final use!&x")
+        item_repair.return_to_inventory(session, updated)
+        session.send(f"&R{tool_durability.base_name(held_tool)} reaches zero durability and returns to your inventory. Repair it before holding it again.&x")
+        storage.save_player(player)
     else:
         player.equipment["tool"] = updated
         if remaining <= 11 or remaining in {101, 51, 26}:
@@ -11291,6 +11301,7 @@ COMMANDS = {
     "chop": cmd_chop,
     "cook": cmd_cook,
     "farm": cmd_farm,
+    "repair": __import__("item_repair").command,
     "gemcut": cmd_gemcut,
     "inlay": cmd_inlay,
     "craft": cmd_craft,

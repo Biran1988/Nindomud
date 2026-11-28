@@ -59,10 +59,12 @@ def display_name(item_name: str) -> str:
     return base_name(item_name)
 
 
-def spend_use(item_name: str) -> str | None:
-    """Consume one attempt; return updated item name, or None on break."""
-    remaining, total = uses_left(item_name)
-    if remaining <= 1:
-        return None
+def with_uses(item_name: str, remaining: int, total: int) -> str:
     marker = " [diamond]" if has_diamond(item_name) else ""
-    return f"{base_name(item_name)}{marker} [{remaining - 1}/{total} uses]"
+    return f"{base_name(item_name)}{marker} [{max(0,min(remaining,total))}/{total} uses]"
+
+
+def spend_use(item_name: str) -> str:
+    """Consume one attempt, preserving an exhausted tool at zero."""
+    remaining, total = uses_left(item_name)
+    return with_uses(item_name, remaining - 1, total)

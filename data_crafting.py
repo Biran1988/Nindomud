@@ -302,3 +302,16 @@ def register_textiles():
                        description=f"A sewn backpack holding up to {bag['capacity']} items.")
             olc.OBJECT_TEMPLATES[bag["vnum"]] = obj
     return available
+
+
+def register_repair_material():
+    """Copper for repairing starter tools; do not overwrite occupied VNUMs."""
+    import olc
+    vnum = 21075
+    name = "A Copper Ingot"
+    if vnum not in olc.OBJECT_TEMPLATES:
+        obj = olc.default_object(vnum, name)
+        obj.update(item_type="material", cost=50)
+        olc.OBJECT_TEMPLATES[vnum] = obj
+    obj = olc.OBJECT_TEMPLATES[vnum]
+    return vnum if obj.get("short_desc") == name and obj.get("item_type") == "material" else None

@@ -35,13 +35,13 @@ class DurabilityTests(unittest.TestCase):
             self.assertEqual(obj["durability"], expected)
         self.assertIsNone(durability.state({"item_type": "weapon"}))
 
-    def test_weapon_break_frees_vnum_without_changing_item_name(self):
+    def test_weapon_zero_preserves_vnum_and_item_name(self):
         vnum = 500000
         name = "The Silver Moon"
         obj = {"short_desc": name, "item_type": "weapon",
                "craft_materials": ["iron ingot", "iron ingot"],
                "max_durability": 2500, "durability": 1}
-        actor = SimpleNamespace(equipment={"wielded": name})
+        actor = SimpleNamespace(equipment={"wielded": name}, inventory=[])
         messages = []
         s = SimpleNamespace(player=actor, send=messages.append)
         with (patch.dict(olc.OBJECT_TEMPLATES, {vnum: obj}, clear=True),
@@ -50,8 +50,10 @@ class DurabilityTests(unittest.TestCase):
               patch("world_autosave.mark_dirty")):
             self.assertTrue(durability.wear_weapon(s))
             self.assertNotIn("wielded", actor.equipment)
-            self.assertNotIn(vnum, olc.OBJECT_TEMPLATES)
-            self.assertEqual(commands._allocate_crafted_item_vnum(), vnum)
+            self.assertIn(vnum, olc.OBJECT_TEMPLATES)
+            self.assertEqual(actor.inventory, [name])
+            self.assertEqual(obj["durability"], 0)
+            self.assertNotEqual(commands._allocate_crafted_item_vnum(), vnum)
         self.assertIn(name, " ".join(messages))
 
     def test_armor_only_wears_on_chance(self):

@@ -1,7 +1,7 @@
 """Durability of uniquely forged weapons and armor.
 
 Equipment is tracked by its unique object prototype (not an item-name suffix).
-Only weapons/armor forged from ingots receive wear. The prototype is already
+Only uniquely crafted weapons/armor receive wear. The prototype is already
 one-per-unique-name and saved in world_state.json.
 """
 import random
@@ -94,16 +94,13 @@ def _wear(session, slot, expected_type):
         if remaining <= max(10, max_uses // 20) and remaining % 10 == 0:
             session.send(f"&Y{item} is badly worn ({remaining:,} durability remaining).&x")
     else:
-        # Unique-name forge prototypes normally have exactly one live item.
-        # Remove both its equipment instance and its prototype. Any OSET-
-        # spawned duplicates of this custom item cease to resolve as equipment.
-        # Remove the slot entirely: a None value is not an item name,
-        # and older combat-bonus lookups called .lower() on every slot.
-        session.player.equipment.pop(slot, None)
-        del olc.OBJECT_TEMPLATES[vnum]
+        # Preserve the unique prototype, identity, enchantment and stats.
         import commands
-        commands.reclaim_crafted_item_vnum(vnum)
-        session.send(f"&RYour {item} breaks apart and is destroyed!&x")
+        import item_repair
+        commands._apply_equipment_stat_bonuses(session.player, item, sign=-1)
+        session.player.equipment.pop(slot, None)
+        item_repair.return_to_inventory(session, item)
+        session.send(f"&RYour {commands.rarity_colored_name(item)} reaches zero durability and is removed to your inventory. Repair it before wearing it again.&x")
     world_autosave.mark_dirty()
     if remaining == 0:
         storage.save_player(session.player)
