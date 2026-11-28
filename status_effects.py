@@ -239,10 +239,38 @@ def dispel_genjutsu_effects(effects: Dict[str, dict]) -> list:
     return removed
 
 
+MAX_GENJUTSU_STACKS = 3
+
+def is_stackable_genjutsu(name: str) -> bool:
+    definition = EFFECT_DEFS.get(name, {})
+    return (bool(definition)
+            and not any(definition.get(flag) for flag in
+                        ("blocks_action", "blocks_movement", "blocks_jutsu",
+                         "toggled", "protection"))
+            and bool(definition.get("accuracy_penalty")
+                     or definition.get("damage_penalty_pct")))
+
+def effect_stack_count(state: dict) -> int:
+    return max(1, len(state.get("genjutsu_stacks", []))) if state.get("genjutsu") else 1
+
+
 def apply_effect(effects: Dict[str, dict], name: str, source: str = "",
                  duration_override: int = None, *, genjutsu: bool = False) -> None:
     defn = EFFECT_DEFS[name]
     duration = duration_override if duration_override is not None else defn["duration"]
+    previous = effects.get(name, {})
+    if genjutsu and is_stackable_genjutsu(name):
+        stacks = []
+        if previous.get("genjutsu") and previous.get("duration", 0) > 0:
+            stacks = list(previous.get("genjutsu_stacks", [previous["duration"]]))
+        if len(stacks) < MAX_GENJUTSU_STACKS:
+            stacks.append(duration)
+        else:
+            shortest = stacks.index(min(stacks))
+            stacks[shortest] = max(stacks[shortest], duration)
+        effects[name] = {"duration": max(stacks), "source": source,
+                         "genjutsu": True, "genjutsu_stacks": stacks}
+        return
     effects[name] = {"duration": duration, "source": source}
     if genjutsu:
         effects[name]["genjutsu"] = True
@@ -266,7 +294,8 @@ def reduce_outgoing_damage(effects: Dict[str, dict], amount: int) -> int:
         return amount
     for name in ("weakened", "frightened"):
         if name in effects:
-            amount = max(1, amount * (100 - EFFECT_DEFS[name]["damage_penalty_pct"]) // 100)
+            for _ in range(effect_stack_count(effects[name])):
+                amount = max(1, amount * (100 - EFFECT_DEFS[name]["damage_penalty_pct"]) // 100)
     return amount
 
 
@@ -277,7 +306,13 @@ def tick_effects(effects: Dict[str, dict]) -> list:
         if (EFFECT_DEFS.get(name, {}).get("toggled")
                 and effects[name].get("duration", 0) > 0):
             continue
-        effects[name]["duration"] -= 1
+        state = effects[name]
+        if state.get("genjutsu") and "genjutsu_stacks" in state:
+            stacks = [seconds - 1 for seconds in state["genjutsu_stacks"] if seconds > 1]
+            state["genjutsu_stacks"] = stacks
+            state["duration"] = max(stacks, default=0)
+        else:
+            state["duration"] -= 1
         if effects[name]["duration"] <= 0:
             del effects[name]
             expired.append(name)
