@@ -51,6 +51,26 @@ EFFECT_POWER = {
     "focused mind": 2.5,
 }
 
+# Dedicated player Genjutsu specialization, independent of tier scaling.
+GENJUTSU_DURATION_MULTIPLIER = 2.0
+GENJUTSU_DAMAGE_MULTIPLIER = 1.30
+GENJUTSU_CHAKRA_MULTIPLIER = 0.80
+GENJUTSU_EFFECT_CHANCE_BONUS = 20
+
+def genjutsu_specialist(actor, jutsu):
+    return (getattr(actor, "primary_class", None) == "genjutsu"
+            and hasattr(actor, "learned_skills")
+            and jutsu.get("class_requirement") == "genjutsu"
+            and not jutsu.get("kkg_gate")
+            and jutsu.get("display_name", "").lower() not in
+            ("tsukuyomi", "izanami", "kamui", "amaterasu", "izanagi"))
+
+def effect_chance(actor, jutsu, base=None):
+    chance = jutsu.get("effect_chance_pct", 100) if base is None else base
+    if genjutsu_specialist(actor, jutsu):
+        chance += GENJUTSU_EFFECT_CHANCE_BONUS
+    return max(0, min(100, chance))
+
 def _tier(jutsu):
     return max(1, min(5, int(jutsu.get("tier", 1) or 1)))
 
@@ -82,6 +102,8 @@ def cast_cost(actor, jutsu, resource="chakra", *, base_override=None, apply_cont
         reduction = derived_stats.chakra_control_cost_discount_percent(
             getattr(actor, "chakra_control", 10))
         cost = max(1, math.ceil(cost * (100 - reduction) / 100))
+    if resource == "chakra" and genjutsu_specialist(actor, jutsu):
+        cost = max(1, math.ceil(cost * GENJUTSU_CHAKRA_MULTIPLIER))
     return cost
 
 def boosted_damage(actor, jutsu, damage):
@@ -101,6 +123,8 @@ def boosted_damage(actor, jutsu, damage):
     # and never boosts a level-1 character's initial damage.
     level = max(1, int(getattr(actor, "level", 1)))
     multiplier *= 1 + LEVEL_DAMAGE_BONUS_AT_250 * min(249, level - 1) / 249
+    if genjutsu_specialist(actor, jutsu) and jutsu.get("damage_type", "mental") == "mental":
+        multiplier *= GENJUTSU_DAMAGE_MULTIPLIER
     result = max(1, int(round(damage * multiplier)))
     import general_skills
     return general_skills.elemental_jutsu_damage(actor, jutsu, result)
@@ -123,4 +147,7 @@ def boosted_duration(actor, jutsu, seconds, *, is_pvp=False, effect=None):
             return min(result, 6 if is_pvp else 12)
         if definition.get("blocks_movement"):
             return min(result, 15 if is_pvp else 35)
+        if (genjutsu_specialist(actor, jutsu)
+                and status_effects.is_stackable_genjutsu(effect)):
+            result = max(1, math.ceil(result * GENJUTSU_DURATION_MULTIPLIER))
     return result

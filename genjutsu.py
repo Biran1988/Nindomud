@@ -253,9 +253,9 @@ def resolve_cast(session, key, payload):
                 combat.is_teacher(mob), combat.is_gambler(mob), combat.is_immortal_mob(mob))):
                 continue
             chance = max(25, min(85, 70 + (player.level - mob.level) * 2))
-            if random.randint(1, 100) <= chance:
+            if random.randint(1, 100) <= jutsu_balance.effect_chance(player, jutsu, chance):
                 status_effects.apply_effect(mob.active_status_effects, "asleep", source=key,
-                                            duration_override=signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(player, jutsu, status_effects.genjutsu_duration("asleep"), effect="asleep")))
+                                            duration_override=signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(player, jutsu, status_effects.genjutsu_duration("asleep"), effect="asleep")), genjutsu=True)
                 affected += 1
         if not (room and room.safe):
             import data_kekkei_genkai
@@ -269,7 +269,7 @@ def resolve_cast(session, key, payload):
                 if not pvp_organizations.allowed_sessions(session, other):
                     continue
                 chance = max(25, min(85, 70 + (player.level - other.player.level) * 2))
-                if random.randint(1, 100) <= chance:
+                if random.randint(1, 100) <= jutsu_balance.effect_chance(player, jutsu, chance):
                     if status_effects.willpower_resists(other.player):
                         other.send("&CYour Willpower repels Nehan Shōja before sleep takes hold!&x")
                         continue

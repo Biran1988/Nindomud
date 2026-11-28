@@ -2284,7 +2284,7 @@ def _accuracy_penalty_from_effects(attacker) -> int:
         penalty = defn.get("accuracy_penalty", 0)
         if name in GENJUTSU_MENTAL_PENALTIES and "focused_mind" in attacker.active_status_effects:
             penalty //= 2
-        total += penalty
+        total += penalty * status_effects.effect_stack_count(effect_state)
     return total
 
 
@@ -3294,14 +3294,14 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
     else:
         jutsu_colors.send(session, f"You use {colored_name} on {mob.name} for {damage_messages.describe_damage(dmg, player)} damage! {damage_messages.impact_flavor(dmg)}{perk_note}{biome_note}")
 
-    if jutsu["effect"] and random.randint(1, 100) <= jutsu.get("effect_chance_pct", 100):
+    if jutsu["effect"] and random.randint(1, 100) <= jutsu_balance.effect_chance(player, jutsu):
         duration = (status_effects.genjutsu_duration(jutsu["effect"])
                     if jutsu["class_requirement"] == "genjutsu"
                     else status_effects.EFFECT_DEFS[jutsu["effect"]]["duration"])
         duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
             player, jutsu, duration, effect=jutsu["effect"]))
         status_effects.apply_effect(mob.active_status_effects, jutsu["effect"], source=jutsu_key,
-                                    duration_override=duration)
+                                    duration_override=duration, genjutsu=jutsu["class_requirement"] == "genjutsu")
         jutsu_colors.send(session, status_effects.EFFECT_DEFS[jutsu["effect"]]["message"].format(target=mob.name))
     for effect in sevenfold_effects:
         duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
@@ -3571,7 +3571,7 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
         else:
             jutsu_colors.send(target_session, f"{player.name} uses {colored_name} on you for {damage_messages.describe_damage(dmg, target_session.player)} damage!{perk_note}{biome_note}")
 
-    if jutsu["effect"] and random.randint(1, 100) <= jutsu.get("effect_chance_pct", 100):
+    if jutsu["effect"] and random.randint(1, 100) <= jutsu_balance.effect_chance(player, jutsu):
         import data_kekkei_genkai
         resisted_by_will = (jutsu["class_requirement"] == "genjutsu"
                             and status_effects.willpower_resists(target))
