@@ -1914,7 +1914,8 @@ def tick_summon_upkeep(session) -> None:
             session.send(f"&RThe Toad Stomach seals every exit around {target.name}!&x")
         if not engage_damage_attack(session, target):
             return
-        damage = max(2, target.max_health // 25)
+        import pve_balance
+        damage = pve_balance.stomach_damage(player,target,max(2,target.max_health//25))
         target.health -= damage
         session.send(f"&RThe living stomach devours {target.name} for {damage} damage!&x")
         if target.health <= 0:
@@ -2571,6 +2572,8 @@ def _clone_attack_mob_once(session, player, mob, clone=None) -> None:
     if element == "earth":
         dmg = round(dmg * 1.25)
     dmg = commands_module.reduce_weapon_damage(mob, data_weapons.weapon_type_for_item(player.equipment.get("wielded", "")), dmg)
+    import pve_balance
+    dmg = pve_balance.companion_damage(player,mob,dmg,clone=True)
     mob.health -= dmg
     session.send(f"Your {clone_label} {attack_verb}s {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
     clone_effect = {"lightning": "paralyzed", "water": "drained", "sand": "entangled"}.get(element)
@@ -2602,7 +2605,8 @@ def _summon_attack_mob_once(session, player, summon, mob) -> None:
         return
     if not engage_damage_attack(session, mob):
         return
-    dmg = stat_for_summon_tier(player.level, tier, SUMMON_DAMAGE_PER_LEVEL)
+    import pve_balance
+    dmg = pve_balance.companion_damage(player,mob,stat_for_summon_tier(player.level,tier,SUMMON_DAMAGE_PER_LEVEL))
     mob.health -= dmg
     session.send(f"{summon.name} attacks {mob.name} for {damage_messages.describe_damage(dmg, player)} damage.")
 
@@ -2656,9 +2660,10 @@ def _resolve_summon_round(session, player, mob) -> None:
             _summon_attack_mob_once(session, player, summon, mob)
     elif mechanic == "healer":
         heal_percent = tier.get("heal_percent", 10)
-        heal_amount = max(1, player.maximum_health * heal_percent // 100)
-        healed = min(heal_amount, player.maximum_health - player.health)
+        import pve_balance
+        healed, cost = pve_balance.slug_healing(player,heal_percent)
         if healed > 0:
+            player.chakra -= cost
             player.health += healed
             session.send(f"{summon.name} tends to your wounds, healing you for {healed} HP.")
     elif mechanic == "trap":
@@ -3292,6 +3297,9 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
     import elemental_mastery
     dmg = max(1, round(dmg * elemental_mastery.damage_multiplier(player, jutsu)))
     dmg = signature_moves.amount(player, jutsu, jutsu_balance.boosted_damage(player, jutsu, dmg))
+    import pve_balance
+    raw_damage = dmg
+    dmg = pve_balance.player_jutsu_damage(player,jutsu,mob,raw_damage)
     mob.health -= dmg
     hyuga.on_strike(session, mob, jutsu)
     _genjutsu_impact(jutsu, mob)
@@ -3331,8 +3339,9 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
             if (is_shopkeeper(other) or is_gambler(other)
                     or is_teacher(other) or is_immortal_mob(other)):
                 continue
-            other.health -= dmg
-            jutsu_colors.send(session, f"{jutsu['display_name']} also strikes {other.name} for {damage_messages.describe_damage(dmg, player)} damage!")
+            splash = pve_balance.player_jutsu_damage(player,jutsu,other,raw_damage)
+            other.health -= splash
+            jutsu_colors.send(session, f"{jutsu['display_name']} also strikes {other.name} for {damage_messages.describe_damage(splash, player)} damage!")
             if other.health <= 0:
                 handle_mob_defeat(session, other)
 
