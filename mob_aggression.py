@@ -147,7 +147,7 @@ def process_aggression(now=None):
             template=combat.MOB_TEMPLATES.get(mob.template_vnum,{})
             if not targets_player(template,player,mob.level):
                 continue
-            key=(mob.instance_id,summon.instance_id)
+            key=mob.instance_id
             live_summon_ids.add(key)
             if now < _summon_attack_due.get(key,0):
                 continue
