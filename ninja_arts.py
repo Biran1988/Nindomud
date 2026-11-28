@@ -289,17 +289,21 @@ def tick_samurai_sabre(session, combat=False):
     return bool(messages)
 
 
-def attach_trap(target, key, attacker_name):
+def attach_trap(target, key, attacker_name, *, owner_level=None):
     effects = target.active_status_effects
     if key in effects:
         return False
     effects[key] = {"duration": 2, "source": attacker_name}
+    if owner_level is not None:
+        effects[key]["owner_level"] = owner_level
     return True
 
 
-def detonate_trap(target, name):
+def detonate_trap(target, name, *, owner_level=None):
     lo, hi, effect = TRAPS[name]
     damage = random.randint(lo, hi)
+    import pve_balance
+    damage = pve_balance.delayed_trap_damage(target,owner_level,damage)
     damage = status_effects.reduce_incoming_damage(target.active_status_effects, damage)
     target.health = max(0, target.health - damage)
     if effect:
