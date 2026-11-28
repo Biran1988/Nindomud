@@ -56,7 +56,9 @@ def npc_score(session, mob, art):
     if school == "bukijutsu" and effect and not active:
         score += 18 * chance
     if school == "ninjutsu":
-        if elemental_counters.is_counter(art.get("element"), getattr(player, "chakra_nature", None)):
+        if (art.get("element") in elemental_counters.ELEMENT_COUNTERS
+                and getattr(player, "chakra_nature", None) in elemental_counters.ELEMENT_COUNTERS
+                and elemental_counters.is_counter(art.get("element"), player.chakra_nature)):
             score += 25
         if player.health <= player.maximum_health * .25:
             score += damage / max(1, mob.level) * 8
