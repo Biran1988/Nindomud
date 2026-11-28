@@ -117,3 +117,6 @@ STAFF_GUIDE = {
     "created_by": "System", "updated_by": "System", "updated_at": 0.0,
     "staff_only": True,
 }
+
+# Current inlay rules supersede the former weapon/armor instructions.
+PAGES['inlay'] = "Syntax: inlay <tool> with <cut diamond>\n\nDescription: New weapon and armor gem inlays are suspended. A carried gathering/crafting tool can still receive one Cut Diamond, requiring Gemcutter 80 and a suitable held chisel. It doubles that individual tool's remaining and maximum uses. Existing legacy inlays are retained; a second Diamond cannot stack. Use EXAMINE to inspect the result.\n\nDate: 2026-11-28"

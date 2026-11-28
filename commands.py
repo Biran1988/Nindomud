@@ -11394,3 +11394,7 @@ validate_shortcuts(data_jutsu.JUTSU, data_jutsu.JUTSU_ALIASES,
 # public techniques have an individual searchable in-game help page.
 import help_audit as _help_audit
 _help_audit.populate(help_system.DEFAULT_HELP_ENTRIES, COMMANDS)
+
+# Refresh all stock help after commands and catalogs are initialized.
+import help_refresh as _help_refresh
+_help_refresh.refresh(help_system.DEFAULT_HELP_ENTRIES, COMMANDS)

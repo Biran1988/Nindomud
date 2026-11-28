@@ -1,0 +1,260 @@
+"""Current mechanics and navigation for all stock help topics.
+
+Run after help_audit.populate. Existing staff-authored runtime pages are
+not touched here; help_system.seed_default_help owns that migration.
+"""
+import re
+
+REVISION = "15.539"
+
+MEDICAL = ("Restorative medicine and cooked meat cannot be started during combat. "
+           "A second restorative medicine cannot be stacked while treatment is active. "
+           "Cure-only antidotes may be used in combat. See HELP RECOVERY.")
+
+PAGES = {
+    "anchor": "Syntax: anchor\n\nWhile aboard your boat, stop its engines and hold position. Your course is cleared and position is saved. Use COURSE to resume sailing.",
+    "board": "Syntax: board boat\n\nOwn a boat and return to the registered harbor where it is berthed. Boarding moves you to its helm cabin. Buy a boat at a harbor using BUY BOAT. Use BOAT for status, COURSE to sail and DISEMBARK at a dock.",
+    "leaveboat": "Syntax: leaveboat | disembark\n\nLeave your own boat at its current registered dock. You cannot step directly into the open ocean. Use DOCK to berth first.",
+    "where": "Syntax: where\n\nShows the current room name and its registered area, if any. Use MAP for visible neighboring rooms and SURVEY to locate nearby gathering opportunities.",
+    "map": "Syntax: map\n\nShows your current room and visible adjacent rooms by direction. Hidden or inaccessible exits are not a route guide. Use WHERE for the area and SURVEY for resources.",
+    "survey": "Syntax: survey\n\nLists available mining, fishing, lumberjacking and farming terrain and living country wildlife in your current room and visible adjacent rooms. SURVEY does not gather anything; equip the appropriate tool and travel there first.",
+    "criminal": "Syntax: criminal | criminal pardon <online player> <village> (administrator only)\n\nShows recorded crime by village. Defeating designated village guards/garrisons can add 50 points; unlawful qualifying PvP defeats add 100. Crimes also reduce that village's loyalty. Suspect at 25, Hostile at 100, Wanted at 250 and Enemy of the Village at 500. A wanted visitor may be denied entry even to an allied village. A staff pardon clears crime in that village, not lost loyalty.",
+    "diplomacy": "Syntax: diplomacy | diplomacy propose|accept|decline|neutral|hostile <village>\nStaff: diplomacy set <village> <village> <allied|neutral|hostile>\n\nVillage relations are mutual and persistent. Only appointed Kage negotiate; an alliance requires the other Kage to accept. Neutrality or hostility can end an alliance unilaterally. Home and allied shinobi can enter village areas, subject to criminal restrictions for visitors. Allied ordinary NPC purchases receive a 5% discount after the daily market adjustment. Village diplomacy does not itself grant unrestricted PvP. Admins can override relations.",
+    "market": "Syntax: market | list\n\nOrdinary NPC stock prices vary independently by village and UTC day. About 10% of stock is 10-20% cheaper and 10% is 10-20% more expensive; other prices stay at the base. LIST shows actual prices. The market rotates at the next UTC midnight and remains stable through reboots. Allied-village discounts and home loyalty discounts are applied separately; NPC resale payouts are unchanged.",
+    "reputation": "Syntax: reputation | score\n\nComplete village missions to earn +5 loyalty each. Home-village loyalty improves mission XP/Ryo rewards and ordinary home NPC prices: Recognized 25 (+5% / 2% discount), Trusted 100 (+10% / 5%), Honored 250 (+15% / 10%), Village Hero 500 (+20% / 15%). Neutral or distrusted shinobi receive no benefit. Criminal reputation is separate; see HELP CRIMINAL.",
+    "roleplay": "Syntax: rp on|off | rp say <speech> | rp emote <action> | rp profile | rp\n\nRoleplay is opt-in. Use DESCRIPTION and BIOGRAPHY to edit your own profile. Genuine in-character speech or emotes with another opted-in account present can earn cosmetic points; repeated messages, spam, short messages and cooldown attempts do not. Up to 10 points per UTC day, at least five minutes apart. Titles at 25, 100 and 250 points. No combat, XP or economic advantage.",
+    "use": "Syntax: use <item> | eat <medicine>\n\nUses one medical item. Recovery is delivered over the configured treatment duration; valid cures take effect immediately. " + MEDICAL,
+    "mine": "Syntax: mine (hold a pickaxe in mountain terrain)\n\nCopper is the starter pickaxe. Ironbound Oak (Mining 15+) can find steel when Mining reaches 20; Steel Ironwood (35+) can find chakra steel at Mining 50; Chakra Steel Heartwood (75+) strongly favors high-tier ore. SMELT converts ore into ingots. Gem mining is currently suspended at every pickaxe tier. Existing gems remain in inventories. See HELP CRAFT and HELP JOB MINING.",
+    "inlay": "Syntax: inlay <tool> with <cut diamond>\n\nDescription: New weapon and armor gem inlays are suspended. A carried gathering/crafting tool can still receive one Cut Diamond, requiring Gemcutter 80 and a suitable held chisel. It doubles that individual tool's remaining and maximum uses. Existing legacy inlays are retained; a second Diamond cannot stack. Use EXAMINE to inspect the result.\n\nDate: 2026-11-28",
+    "gemcut": "Syntax: gemcut <raw gem>\n\nHold an eligible chisel and meet the recipe's Gemcutter job level. Raw gemstones from old inventories can still be cut; mining currently drops no new gems. New weapon and armor inlays are disabled. Diamond tool inlays remain available. Cutting consumes normal stamina, time and tool uses.",
+    "mobscale": "Syntax: mobscale | mobscale preview <level> | mobscale <rank or level range> <hp|damage|hitroll> <percent> | mobscale all <hp|damage|hitroll> <percent>\n\nAdministrator/Implementor only. HP 1-400%; damage and hitroll 25-400%. 100% means the melee-first baseline, not the old fivefold HP curve. Each rank bracket stores independent settings. Hitroll affects offense, not defensive AC. Changes apply to newly spawned ordinary mobs; active fights, custom bosses and AutoBalance-exempt mobs are not rewritten. MSET <vnum> AUTOBALANCE OFF exempts a prototype. Settings persist in data/mob_balance.json. PREVIEW displays HP, damage, hitroll and AC before you change a range.",
+    "summon": "Syntax: summon sign <family> | summon list | summon <family> [1-5] | summon toad stomach <enemy> | summon dismiss\n\nSign one permanent contract beside its living elder from level 20. Six families each have five selectable tiers; without a number the highest available tier is called. A summon costs 40 Chakra. Summoning and dismissal work during combat, subject to action restrictions. One summon at a time; calls, dismissal and defeat trigger a shared persistent 60-second replacement cooldown. Living summons have HP, can be attacked by hostile monsters and eligible PvP opponents, and return to their realm on defeat without XP, Ryo, corpse, loot or respawn. Friendly, protected and safe-room summons cannot be attacked by players. ORDER SUMMON STATUS checks HP; orders apply to your own summon. Toad Stomach is a separate level-250 room barrier, not an attackable animal.",
+    "summon elder": "Syntax: mset <vnum> flags SummonElder | mset <vnum> summonfamily <toad|snake|slug|ninken|monkey|salamander>\n\nBuilder: configure both flag and family, then place the living elder at the intended location. Signing and Sage training require the appropriate elder in the same room. Elders cannot be attacked. Use MSTAT to inspect family and SPAWNPOINT to configure persistent spawns.",
+    "barrier": "Syntax: perform barrier\n\nUniversal level 35 defensive technique. Practice before use. Reduces incoming damage by 25% while you remain in the room, with no countdown or upkeep. Any room change removes it. Reinforced Barrier (level 70) reduces 35%; Fortress Barrier (150) reduces 45%. Room-bound tiers replace weaker barriers; personal Sanctuary and Elemental Shield may coexist but only the strongest damage reduction applies.",
+    "reinforced barrier": "Syntax: perform reinforced barrier\n\nUniversal level 70 defensive technique. Reduces incoming damage by 35% with no countdown or upkeep. Remains until you leave the room or it is replaced/removed. Replaces a weaker barrier but cannot replace a stronger one. Does not stack damage reduction with Sanctuary, Elemental Shield or Fortress Barrier.",
+    "fortress barrier": "Syntax: perform fortress barrier\n\nUniversal level 150 defensive technique. Reduces incoming damage by 45% with no countdown or upkeep. Leaving the room removes it. Replaces weaker room barriers; personal Sanctuary can still provide the stronger 50% reduction. Reductions never add or multiply.",
+    "craft": "Syntax: makearmor [slot] <name> | makesword <name> | makekunai <name> | makeshuriken <name> | makeblunt <name> | makepolearm <name> | makeexotic <name>\nAlso: craft weapon <type> <name> | craft armor <slot> <name> | craft tool <rod|axe|pickaxe|hoe|pot|chisel> <iron|steel|chakra> | craft backpack <iron|steel|chakra> | craft pill <antidote|medicine> <level>\n\nEach equipment family is a separately learned and practiced skill. Legacy CRAFT paths enforce the same skill gates. Select Iron, Steel or Chakra Steel at the prompt. Two matching ingots, no wood, are used for equipment. Only Bukijutsu may forge Steel or Chakra Steel; other eligible classes use Iron. Armor defaults to body with MAKEARMOR; choose aura, ca or chakra aura for a chakra aura slot. Identical custom names are allowed; VNUM identity remains separate. Use 2.<keyword> to select another copy. Job tools/backpacks retain wood and ingot recipes. No new weapon/armor gem inlays. See HELP FORGING and HELP INLAY.",
+    "jobs": "Syntax: jobs\n\nDisplays separate profession levels and XP. Fishing, Mining, Lumberjack, Cooking, Farming and Gemcutter have their own activity and tool gates. Profession XP does not replace ninja XP. Gem mining is suspended; existing raw gems may still be cut. Dedicated MAKE skills use ninja-level gates and practice; see HELP FORGING. Use HELP JOB <profession> for its current progression details.",
+    "recovery": "Syntax: rest | sleep | stand | charge [amount] | heal [Chakra amount] | heal stop | use <medicine>\n\nRest and sleep improve natural recovery; wake or stand before traveling. Ninjutsu and Genjutsu learn self-healing at level 35: 2 Chakra per 1 HP, five pulses four seconds apart. Healing is out-of-combat only and stops if interrupted by movement, damage or incapacitation. " + MEDICAL,
+    "area attacks": "Syntax: jutsu all | jutsu shorts | perform <technique> [enemy]\n\nEvery class has two non-elemental area arts, unlocked at levels 35 and 125. The primary target takes ordinary technique damage; eligible other mobs receive 65% splash damage. Friendly/protected summons, teachers, merchants and protected NPCs are excluded. Direct player PvP remains single-target and follows normal authorization. Individual resource costs and cooldowns apply.",
+    "melee combat": "Syntax: attack <enemy> | consider <enemy> | flee\n\nOrdinary PvE is balanced around basic melee with suitable level, trained attributes, weapon and armor. Active jutsu provide tactical advantages but are not required for standard mobs. Combat continues automatically each round. Second Attack (25) and Third Attack (75) are shared passive skills; Bukijutsu can learn further attacks from scrolls. Recover between difficult fights. Custom bosses and player combat use different rules.",
+    "combat scaling": "Syntax: mobscale preview <level> (administrator) | consider <enemy>\n\nOrdinary mobs use a melee-first baseline. Technique damage uses a caster-level/tier budget with diminishing returns; companions, traps and ordinary NPC jutsu have additional balancing rules. Increasing staff HP settings makes fights longer, not more rewarding to damage-based abilities. Custom bosses and PvP are exempt from ordinary PvE direct-damage budgets. See HELP MOBSCALE.",
+    "jutsu cooldowns": "Syntax: jutsu shorts | perform <technique> [target]\n\nSuccessful active casts start a shared two-second recovery timer in addition to the technique's own cooldown. Invalid or rejected attempts do not spend the shared timer. Passive skills, designated utilities, maintenance and toggle actions are exempt. Full names, PERFORM and direct shortcuts share the same cast path.",
+    "loot bonuses": "Syntax: loot [corpse] | examine <item>\n\nOrdinary dropped weapons and armor have a 15% chance of a single independently rolled, persistent bonus. Weapons may gain Keen (Hitroll) or Forceful (Damroll); armor may gain Guardian (protection). The value scales with item level, up to +10. Crafted gear is excluded from this drop roll. EXAMINE shows the actual bonus. Loot bonuses are distinct from item enchantments and rarity.",
+    "forging": "Syntax: makearmor [slot] <name> | makesword <name> | makekunai <name> | makeshuriken <name> | makeblunt <name> | makepolearm <name> | makeexotic <name>\n\nPractice the specific forging skill with a teacher. Bukijutsu learns the seven skills five levels apart from 25 to 55; other classes unlock them 75 levels later and may forge only Iron. Choose a metal at the prompt; two matching ingots are required. Metal strength sets weapon Hitroll/Damroll or armor protection. Custom names can repeat without merging VNUM identity. Old CRAFT syntax follows the same checks. No new gemstone inlays on weapons or armor.",
+    "summon combat": "Syntax: summon list | summon <family> [1-5] | order summon status | summon dismiss\n\nLiving partners can take damage and die. Ordinary NPC retaliation may be redirected to a nearby summon instead of the owner (30% chance). Opposing players must satisfy normal PvP authorization to attack a summon; friendly summons are protected. Defeat produces no loot, corpse, XP or Ryo. A shared 60-second cooldown prevents immediate replacement. A Toad Stomach is a fixed barrier and is not a living target.",
+    "village relations": "Syntax: diplomacy | reputation | criminal | market\n\nDiplomacy determines mutual relations and visiting rights. Personal loyalty gives home mission rewards and shop discounts. Criminal records can block entry and reduce loyalty. Daily market prices are independent by village and ordinary NPC item; allied visitors receive a separate discount. See each command for the exact rules.",
+    "building help": "Syntax: help immortal commands\n\nBuilder reference: use RSET, MSET and OSET with no valid field to view field choices. FLAGS lists valid flag names and current flags. RSTAT, MSTAT and OSTAT inspect before editing. MLIST, OLIST and RLIST locate prototypes; SPAWNPOINT creates persistent spawns. Use MOBSCALE and ITEMSCALE only with appropriate permissions. Test exits and prototype flags before opening an area. SAVE WORLD persists edits. Runtime data is not overwritten by a release ZIP.",
+    "scroll catalog": "Syntax: read <scroll> | jutsu all | olist 31501 32000 (staff)\n\nTeaching scrolls occupy the reserved builder catalog from VNUM 31501. Existing assigned VNUMs remain stable. A scroll prototype does not imply it is stocked or that every player can learn it. READ checks level, class, nature, bloodline and other restrictions. Second and Third Attack are automatic shared skills; retired scrolls do not teach them. Fourth and Fifth Attack remain Bukijutsu scroll skills. No cross-class unlock for the new class-exclusive healing and area arts.",
+    "getting started": "Syntax: look | where | map | score | skills | prac | train | consider <enemy>\n\nStart as a Student. Explore safe village rooms, use LOOK to inspect exits, learn basic skills from teachers, and train attributes with trainers. Fights run automatically after ATTACK. Rest between encounters. Level 10 is the Student cap; pass the Genin exam to advance. Read HELP PROMOTION for the complete progression and HELP MELEE COMBAT for equipment and combat basics.",
+    "help topics": "Syntax: help <topic> | help\n\nBrowse HELP GETTING STARTED, HELP CLASSES, HELP EXPERIENCE, HELP MELEE COMBAT, HELP JUTSU COOLDOWNS, HELP AREA ATTACKS, HELP RECOVERY, HELP SUMMON COMBAT, HELP FORGING, HELP LOOT BONUSES, HELP VILLAGE RELATIONS and HELP JOBS. HELP <technique> or its known shortcut opens the technique's individual page. Staff-only references are access-gated.",
+}
+
+RELATED = {
+    "prompt": ("score", "config", "colors"),
+    "colors": ("prompt", "config", "colorscheme"),
+    "help": ("help topics", "getting started", "commands"),
+    "commands": ("help topics", "getting started"),
+    "combat": ("melee combat", "combat scaling", "jutsu cooldowns", "recovery"),
+    "attack": ("melee combat", "consider", "flee"),
+    "craft": ("forging", "materials", "inlay"),
+    "jobs": ("job mining", "job fishing", "forging"),
+    "summon": ("summon combat", "order", "sage"),
+    "diplomacy": ("village relations", "criminal", "market"),
+    "roleplay": ("description", "biography"),
+    "flags": ("rset", "mset", "oset"),
+    "mobscale": ("combat scaling", "mset", "mstat"),
+    "use": ("recovery", "medicinal pill", "antidote pill"),
+}
+
+def footer(topics):
+    return "\n\nRelated help: " + " | ".join("HELP " + topic.upper() for topic in topics) + "."
+
+def refresh(entries, commands):
+    import data_jutsu, data_crafting, data_summons, data_weapons, data_shops
+    import status_effects, jobs, biomes, kage, mob_balance, gemcutter
+    import fishing, mining, lumberjack, farming, jutsu_global_cooldown
+    import help_annotations
+
+    pages = {p["primary_keyword"]: p for p in entries}
+    def put(key, body, title=None, staff=False):
+        if key in pages:
+            pages[key]["body"] = body
+        else:
+            entry = {"primary_keyword": key, "keywords": [key],
+                     "title": title or key.title(), "body": body,
+                     "created_by": "System", "updated_by": "System", "updated_at": 0.0}
+            if staff:
+                entry["staff_only"] = True
+            pages[key] = entry
+            entries.append(entry)
+        return pages[key]
+
+    for key, body in PAGES.items():
+        put(key, body, staff=key in {"building help"})
+    pages["summon"]["body"] += "\n\nContract ladders (tier / level / summon):\n" + "\n".join(
+        family.title() + ": " + "; ".join(
+            f"{t['tier_number']}/{t['unlock_level']} {t['display_name']}" for t in tiers)
+        for family, tiers in data_summons.CONTRACT_TIERS.items())
+    for family, tiers in data_summons.CONTRACT_TIERS.items():
+        topic = family + " summons"
+        lines = [f"Syntax: summon {family} [1-5] | summon list",
+                 "Requires the matching signed contract. See HELP SUMMON COMBAT for living summon rules.",
+                 "Tier  Level  Summon"]
+        roles = {"fighter": "combat partner", "healer": "healing support",
+                 "safety_net": "healing support and one-time rescue",
+                 "flee_lock": "tracking and flee control", "weapon_buff": "weapon enhancement",
+                 "poison_cloud": "poison/mist support"}
+        for t in tiers:
+            lines.append(f"{t['tier_number']:>4}  {t['unlock_level']:>5}  {t['display_name']} — {roles.get(t['mechanic'], t['mechanic'])}")
+        if family == "toad":
+            lines.append("At level 250, SUMMON TOAD STOMACH <enemy> is a separate maintained barrier.")
+        put(topic, "\n".join(lines))
+    pages["mobscale"]["body"] += "\n\n" + "\n".join(
+        f"{kage.rank_label(rank)}: levels {lo}-{hi}" for rank,lo,hi in mob_balance.rank_brackets())
+    forge_lines = []
+    for kind, (skill, level) in data_crafting.FORGE_SKILLS.items():
+        verb = "make" + kind
+        body = (f"Syntax: {verb} " + ("[slot] " if kind == "armor" else "") +
+                "<custom name>\n\n" + f"Skill: {skill}. Bukijutsu level {level}; other classes level {level+75}. "
+                "Learn and practice the skill before forging. Choose a metal; two matching ingots are consumed on success. "
+                "Other classes may forge Iron only. Legacy CRAFT syntax has the same requirements.")
+        put(verb, body)
+        put(skill.lower(), body, skill)
+        forge_lines.append(f"{skill}: Bukijutsu {level}; other classes {level+75}.")
+    pages["forging"]["body"] += "\n\n" + "\n".join(forge_lines)
+    pages["gemcut"]["body"] += "\n\nRecipes (minimum job level):\n" + "\n".join(
+        f"{raw.title()} -> {result}, level {level} ({xp} base XP)"
+        for raw,(result,level,xp) in gemcutter.RECIPES.items())
+    pages["area attacks"]["body"] += "\n\n" + "\n".join(
+        f"{a['class_requirement'].title()} level {a['level_requirement']}: {a['display_name']} ({data_jutsu.JUTSU_SHORTCUTS[k]})"
+        for k,a in data_jutsu.JUTSU.items() if a.get("area_splash_percent"))
+    # Replace old mechanics rather than appending contradictory instructions.
+    for p in entries:
+        key, body = p["primary_keyword"], p["body"]
+        if key in {"oset", "eat", "drink", "medicinal pill", "antidote pill", "medicinal herbs"}:
+            body = body.replace("including during combat", "outside combat only").replace("including in combat", "outside combat only")
+            body += "\n\n" + MEDICAL
+        if key == "jutsu shortcuts":
+            body = body.replace("Existing full names and older shortcuts still work.", "Full names and current shortcuts work. Heat Needle uses HNEEDLE; HEAL is the recovery command.")
+        if key in {"examine", "loot", "equipment", "inventory", "enchantments", "durability"}:
+            body += "\n\nDropped equipment may carry one persistent bonus (HELP LOOT BONUSES). New weapon/armor gem inlays are suspended; existing gear is preserved."
+        if key in {"combat", "attack", "perform", "jutsu", "jutsu all", "skills", "classes", "ninjutsu", "taijutsu", "genjutsu", "bukijutsu"}:
+            body += "\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Successful active casts share a two-second recovery timer. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS."
+        if key in {"ninjutsu", "genjutsu"}:
+            body += "\nLevel 35 also unlocks the class's out-of-combat healing channel; see HELP HEAL."
+        if key in {"score", "scoresheet", "mission rewards", "mission", "missions", "promotion"}:
+            body += "\n\nSee HELP REPUTATION for current village mission bonuses and HELP CRIMINAL for separate criminal standing."
+        if key in {"sage", "sage training"}:
+            body += "\n\nSalamander is also a registered contract family. Use SAGE STATUS to inspect your own signed family's mastery."
+        if key in {"order", "combatstats", "mob jutsu"}:
+            body += "\n\nOrdinary melee and summoned combat follow the revised PvE balance; see HELP COMBAT SCALING and HELP SUMMON COMBAT."
+        if key in {"materials", "backpack", "job gemcutter"}:
+            body += "\n\nGem mining and new weapon/armor inlays are suspended. Existing gems and legacy equipment are retained."
+        if key.startswith("effect "):
+            definition = status_effects.EFFECT_DEFS.get(key[7:].replace(" ", "_")) or status_effects.EFFECT_DEFS.get(key[7:])
+            if definition:
+                if definition.get("room_bound"):
+                    duration = "No countdown; ends when the holder leaves the room."
+                elif definition.get("toggled"):
+                    duration = "Maintained/toggled; the stored one-pulse value is not a countdown."
+                else:
+                    duration = f"Base duration: {definition.get('duration', 0)} pulses; the applying technique may change this."
+                details = []
+                for name,label in (("damage_reduction_pct","Incoming damage reduction (%)"),("damage_penalty_pct","Outgoing damage penalty (%)"),("accuracy_penalty","Accuracy penalty"),("damage_per_tick","Damage per tick"),("chakra_drain_per_tick","Chakra drain per tick"),("stamina_drain_per_tick","Stamina drain per tick"),("blocks_action","Blocks action"),("blocks_movement","Blocks movement"),("blocks_jutsu","Blocks jutsu")):
+                    if definition.get(name):
+                        details.append(f"{label}: {definition[name]}")
+                body = f"Status effect: {definition['display_name']}.\n{duration}\n" + "\n".join(details) + "\nUse AFFECTS to inspect your current effects. Individual techniques and PvP rules can modify duration or potency."
+        if key.startswith("biome "):
+            terrain = key[6:]
+            affinity = biomes.BIOME_ELEMENT_AFFINITY.get(terrain, {})
+            body += ("\n\nBoosted: " + (", ".join(affinity.get("boost",[])) or "none") +
+                     ". Weakened: " + (", ".join(affinity.get("weaken",[])) or "none") +
+                     ". Other elements and non-elemental attacks are unchanged.")
+        if key.startswith("job "):
+            job = key[4:]
+            bonus = jobs.JOB_STAT_BONUS.get(job)
+            body = f"{job.title()} is a separate profession, capped at level {jobs.MAX_JOB_LEVEL}. Use JOBS to see progress."
+            if bonus:
+                body += f"\nEach gained level contributes its level number x {bonus[3]} to {bonus[2]}; bonuses are cumulative."
+            body += "\nUse the appropriate activity and tool. Profession XP is separate from ninja level."
+            if job == "gemcutter":
+                body += "\nExisting raw gems remain cuttable; new mining gem drops are disabled."
+        if key.startswith("weapon type "):
+            kind = key[12:]
+            if kind in data_weapons.WEAPON_TYPES:
+                skill = data_weapons.WEAPON_TYPES[kind]["skill"]
+                body = f"Weapon family: {kind.title()}. Associated proficiency: {skill}. Wield a matching item to improve the weapon skill in combat. Base type damage bonus: {data_weapons.weapon_damage_bonus(kind)}. Dedicated forging: MAKE{kind.upper()} <name>. See HELP FORGING for gates and materials."
+        if key.startswith("rank "):
+            rank = key[5:]
+            if rank in kage.RANK_LEVEL_CAPS:
+                body += "\nSee HELP PROMOTION for the exact exam, mission and advancement requirements. Kage is an appointment, not a higher earned level cap."
+        art = data_jutsu.JUTSU.get(key)
+        if art:
+            # Replace the prior generated numerical block; retain authored special mechanics.
+            body = re.sub(r"\n\nLevel gained:.*?\nDamage type:.*?(?:\nBase damage:[^\n]*)?(?=\n\n|\Z)", "", body, flags=re.S)
+            meta = help_annotations.metadata(p, data_jutsu.JUTSU)
+            facts = [meta, f"Category: {art['class_requirement'].title()} | Tier: {art['tier']} | Nature: {art['element'].title()}",
+                     f"Catalog base cost: {art['chakra_cost']} Chakra, {art['stamina_cost']} Stamina | Individual cooldown: {art['cooldown']:g}s."]
+            if key in data_jutsu.JUTSU_SHORTCUTS:
+                facts.append("Shortcut: " + data_jutsu.JUTSU_SHORTCUTS[key].upper())
+            if art.get("scroll_only"):
+                facts.append("Access: teaching scroll required; normal restrictions apply.")
+            if art.get("cross_class_scroll_blocked"):
+                facts.append("Access: class-exclusive; cross-class scroll learning is blocked.")
+            if art.get("required_weapon_types"):
+                facts.append("Weapon requirement: " + ", ".join(art["required_weapon_types"]))
+            if art.get("requires_item"):
+                facts.append(f"Required item: {art['requires_item']} (quantity {art.get('requires_item_count',1)}).")
+            if art.get("area_splash_percent"):
+                facts.append(f"Secondary mob damage: {art['area_splash_percent']}% of the primary hit.")
+            if art.get("effect") and art.get("effect_chance_pct") is not None:
+                facts.append(f"Base effect chance: {art['effect_chance_pct']}% ({art['effect']}).")
+            if art.get("damage"):
+                facts.append("Actual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.")
+            if art.get("jutsu_type") == "healing_channel":
+                facts.append("Channel cost replaces the listed up-front cost: 2 Chakra per HP actually restored.")
+            body += "\n\nCurrent technique reference:\n" + "\n".join(facts)
+        if "Level gained:" not in body:
+            extra = help_annotations.metadata(p, data_jutsu.JUTSU)
+            if extra:
+                body += "\n\n" + extra
+        p["body"] = body.rstrip()
+
+    # Give every stock page a useful next step. Links only use public,
+    # established overview topics; no hidden technique or location is advertised.
+    for p in entries:
+        key = p["primary_keyword"]
+        art = data_jutsu.JUTSU.get(key)
+        if key in RELATED:
+            topics = RELATED[key]
+        elif art:
+            topics = ("jutsu", "prac", "jutsu cooldowns") if not art.get("secret") else ("jutsu", "prac")
+        elif key.endswith(" summons"):
+            topics = ("summon", "summon combat", "order")
+        elif key.startswith("effect "):
+            topics = ("aff", "combat", "recovery")
+        elif key.startswith("biome "):
+            topics = ("elements", "survey", "jobs")
+        elif key.startswith("rank "):
+            topics = ("promotion", "experience", "score")
+        elif key.startswith("shop specialty "):
+            topics = ("list", "buy", "sell")
+        elif key.startswith("weapon type ") or key.startswith("make"):
+            topics = ("forging", "equipment", "prac")
+        elif key.startswith("job "):
+            topics = ("jobs", "materials", "survey")
+        elif p.get("staff_only") or key in {"rset","mset","oset","rstat","mstat","ostat","spawnpoint","itemscale","immortal commands"}:
+            topics = ("building help", "flags", "save world")
+        else:
+            # Contextual classification for older narrative and resource pages.
+            text = (key + " " + p["body"]).lower()
+            rules = (("summon",("summon","order","sage")),("mission",("mission","reputation","experience")),
+                     ("chakra nature",("elements","channel","jutsu")),("craft",("forging","materials","jobs")),
+                     ("combat",("melee combat","combatstats","recovery")),("village",("village relations","promotion","where")),
+                     ("item",("inventory","equipment","examine")),("room",("look","map","where")),
+                     ("player",("score","commands","help topics")))
+            topics = next((v for term,v in rules if term in text), ("help topics","commands"))
+        p["body"] += footer([t for t in topics if t in pages and t != key])
+        p["reviewed_revision"] = REVISION
+    return entries
