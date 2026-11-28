@@ -852,6 +852,87 @@ for _key, _name, _school in (
         "cross_class_scroll_blocked": True,
     }
 
+# Universal non-elemental class area arts; learned through ordinary class progression.
+JUTSU["chakra shockwave"] = {
+    "jutsu_id": "ninjutsu_chakra_shockwave", "display_name": "Chakra Shockwave",
+    "class_requirement": "ninjutsu", "level_requirement": 35,
+    "chakra_cost": 40, "stamina_cost": 0, "cooldown": 9.0,
+    "damage": (30,45), "damage_type": "chakra", "effect": None,
+    "effect_chance_pct": 65, "tier": 2, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    
+}
+
+JUTSU["chakra burst field"] = {
+    "jutsu_id": "ninjutsu_chakra_burst_field", "display_name": "Chakra Burst Field",
+    "class_requirement": "ninjutsu", "level_requirement": 125,
+    "chakra_cost": 95, "stamina_cost": 0, "cooldown": 14.0,
+    "damage": (30,45), "damage_type": "chakra", "effect": None,
+    "effect_chance_pct": 65, "tier": 4, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    
+}
+
+JUTSU["sweeping roundhouse"] = {
+    "jutsu_id": "taijutsu_sweeping_roundhouse", "display_name": "Sweeping Roundhouse",
+    "class_requirement": "taijutsu", "level_requirement": 35,
+    "chakra_cost": 0, "stamina_cost": 32, "cooldown": 9.0,
+    "damage": (30,45), "damage_type": "physical", "effect": None,
+    "effect_chance_pct": 65, "tier": 2, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    
+}
+
+JUTSU["whirlwind assault"] = {
+    "jutsu_id": "taijutsu_whirlwind_assault", "display_name": "Whirlwind Assault",
+    "class_requirement": "taijutsu", "level_requirement": 125,
+    "chakra_cost": 0, "stamina_cost": 78, "cooldown": 14.0,
+    "damage": (30,45), "damage_type": "physical", "effect": None,
+    "effect_chance_pct": 65, "tier": 4, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    
+}
+
+JUTSU["illusion of dread"] = {
+    "jutsu_id": "genjutsu_illusion_of_dread", "display_name": "Illusion of Dread",
+    "class_requirement": "genjutsu", "level_requirement": 35,
+    "chakra_cost": 36, "stamina_cost": 0, "cooldown": 9.0,
+    "damage": (30,45), "damage_type": "mental", "effect": "frightened",
+    "effect_chance_pct": 65, "tier": 2, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    
+}
+
+JUTSU["phantom terror field"] = {
+    "jutsu_id": "genjutsu_phantom_terror_field", "display_name": "Phantom Terror Field",
+    "class_requirement": "genjutsu", "level_requirement": 125,
+    "chakra_cost": 88, "stamina_cost": 0, "cooldown": 14.0,
+    "damage": (30,45), "damage_type": "mental", "effect": "confused",
+    "effect_chance_pct": 65, "tier": 4, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    
+}
+
+JUTSU["kunai storm"] = {
+    "jutsu_id": "bukijutsu_kunai_storm", "display_name": "Kunai Storm",
+    "class_requirement": "bukijutsu", "level_requirement": 35,
+    "chakra_cost": 0, "stamina_cost": 32, "cooldown": 9.0,
+    "damage": (30,45), "damage_type": "physical", "effect": None,
+    "effect_chance_pct": 65, "tier": 2, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    "requires_item": "kunai", "requires_item_count": 3,
+}
+
+JUTSU["blade storm technique"] = {
+    "jutsu_id": "bukijutsu_blade_storm_technique", "display_name": "Blade Storm Technique",
+    "class_requirement": "bukijutsu", "level_requirement": 125,
+    "chakra_cost": 0, "stamina_cost": 78, "cooldown": 14.0,
+    "damage": (30,45), "damage_type": "physical", "effect": None,
+    "effect_chance_pct": 65, "tier": 4, "element": "none", "jutsu_type": "area",
+    "area_splash_percent": 65, "cross_class_scroll_blocked": True,
+    "requires_weapon": True,
+}
+
 _scale_base_damage_to_level()
 # Close-range Taijutsu applies its 85% base damage balancing during
 # actual combat; the full unlock-level damage ladder remains intact.
