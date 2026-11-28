@@ -53,6 +53,7 @@ def set_relation(a,b,state):
     import storage
     data = _load()
     data[_key(a,b)] = state
+    data.setdefault("_proposals",{}).pop(_key(a,b),None)
     storage.ensure_dirs()
     storage._atomic_write_json(_path(),data)
 
@@ -99,6 +100,11 @@ def enforce_presence(session):
     session.send(denial + " You are escorted back to your home village.")
     return True
 
+def _save_proposals(data):
+    import storage
+    storage.ensure_dirs()
+    storage._atomic_write_json(_path(),data)
+
 def command(session,args):
     player = session.player
     if args and args[0].lower() == "set":
@@ -116,7 +122,57 @@ def command(session,args):
             return
         session.send(f"Diplomacy updated: {a} and {b} are {args[3].lower()}.")
         return
+    if args and args[0].lower() in ("propose","accept","decline","neutral","hostile"):
+        if not getattr(player,"is_kage",False):
+            session.send("Only an appointed village Kage may negotiate diplomacy.")
+            return
+        if len(args)!=2:
+            session.send("Usage: diplomacy propose|accept|decline|neutral|hostile <village>")
+            return
+        a=player.village
+        b=data_villages.resolve_village_key(args[1])
+        if not b or not a or a==b:
+            session.send("Choose another valid village.")
+            return
+        action=args[0].lower()
+        data=_load()
+        offers=data.setdefault("_proposals",{})
+        key=_key(a,b)
+        try:
+            if action in ("neutral","hostile"):
+                set_relation(a,b,action)
+            elif action=="propose":
+                if relation(a,b)=="allied":
+                    session.send("Your villages are already allied.")
+                    return
+                if offers.get(key)==b:
+                    session.send("They have already proposed an alliance. Use DIPLOMACY ACCEPT.")
+                    return
+                offers[key]=a
+                _save_proposals(data)
+            elif action in ("accept","decline"):
+                if offers.get(key)!=b:
+                    session.send("No incoming alliance proposal from that village.")
+                    return
+                if action=="accept":
+                    set_relation(a,b,"allied")
+                else:
+                    offers.pop(key,None)
+                    _save_proposals(data)
+        except (ValueError,OSError) as error:
+            session.send(str(error))
+            return
+        session.send(f"Diplomacy: {action} recorded for {a} and {b}.")
+        return
     lines = ["&WVillage diplomacy:&x"]
+    if getattr(player,"is_kage",False):
+        offers=_load().get("_proposals",{})
+        for key,sender in offers.items():
+            pair=key.split("|")
+            if player.village in pair and len(pair)==2:
+                other=next(v for v in pair if v!=player.village)
+                lines.append(f"  {'Outgoing' if sender==player.village else 'Incoming'} alliance proposal: {other}")
+        lines.append("Kage: DIPLOMACY PROPOSE/ACCEPT/DECLINE/NEUTRAL/HOSTILE <village>")
     for key,info in data_villages.VILLAGES.items():
         if key == player.village or not info.get("hidden_at_creation") or staff(session):
             lines.append(f"  {info['village_name']}: {relation(player.village,key).title()}")
