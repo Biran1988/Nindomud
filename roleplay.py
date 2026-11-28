@@ -50,12 +50,12 @@ def _credit(session,message):
     if p.roleplay_today>=CAP or now-getattr(p,"roleplay_last_at",0)<INTERVAL:
         return
     account=getattr(session,"account",None)
-    own=getattr(account,"username",None) or getattr(account,"name",None)
+    own=getattr(p,"account_name",None) or getattr(account,"username",None) or getattr(account,"name",None)
     if not own:
         return
     witnesses=[s for s in session.active_sessions() if s is not session and getattr(s,"player",None)
                and s.player.room_vnum==p.room_vnum and getattr(s.player,"roleplay_enabled",False)
-               and (getattr(getattr(s,"account",None),"username",None) or getattr(getattr(s,"account",None),"name",None)) not in (None,own)]
+               and (getattr(s.player,"account_name",None) or getattr(getattr(s,"account",None),"username",None) or getattr(getattr(s,"account",None),"name",None)) not in (None,own)]
     if not witnesses or message.casefold()==getattr(p,"roleplay_last_message",""):
         return
     p.roleplay_points+=1
