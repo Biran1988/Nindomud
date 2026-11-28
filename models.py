@@ -208,6 +208,13 @@ class Player:
     completed_missions: List = field(default_factory=list)
     mission_cooldowns: Dict[str, float] = field(default_factory=dict)  # mission_id -> ready-again timestamp
     village_reputation: Dict = field(default_factory=dict)
+    criminal_reputation: Dict = field(default_factory=dict)
+    roleplay_enabled: bool = False
+    roleplay_points: int = 0
+    roleplay_day: int = -1
+    roleplay_today: int = 0
+    roleplay_last_at: float = 0.0
+    roleplay_last_message: str = ""
 
     learned_skills: List[str] = field(default_factory=list)
     skill_proficiencies: Dict[str, int] = field(default_factory=dict)
