@@ -85,3 +85,80 @@ def attempt_farm(job_level: int, tool_name: str) -> dict:
         job_level, FAIL_CHANCE_BASE, FAIL_CHANCE_FLOOR, FIND_TABLE,
         level_divisor=FAIL_CHANCE_LEVEL_DIVISOR, tier=tool["tier"],
     )
+
+
+# Product, minimum job level, growth seconds, XP, seed price.
+CROPS = {
+    "carrot": ("A Carrot", 1, 60, 5, 1),
+    "potato": ("A Potato", 1, 60, 5, 1),
+    "tomato": ("A Tomato", 10, 120, 15, 5),
+    "onion": ("An Onion", 10, 120, 15, 5),
+    "cotton": ("A Bundle of Cotton", 15, 180, 25, 15),
+    "medicinal herbs": ("Medicinal Herbs", 20, 240, 35, 30),
+    "flax": ("A Bundle of Flax", 25, 300, 40, 30),
+    "pumpkin": ("A Pumpkin", 30, 360, 40, 30),
+    "watermelon": ("A Watermelon", 30, 360, 40, 30),
+    "mulberry": ("Mulberry Leaves", 40, 480, 65, 60),
+    "corn": ("A Corn", 55, 720, 100, 300),
+    "pepper": ("A Pepper", 80, 1200, 300, 3000),
+}
+SEED_VNUMS = {"carrot":21060,"potato":21061,"tomato":21062,"onion":21063,
+              "medicinal herbs":21064,"pumpkin":21065,"watermelon":21066,
+              "corn":21067,"pepper":21068,"cotton":21069,"flax":21070,"mulberry":21071}
+RAW_MATERIALS = {"cotton": (21072, 50), "flax": (21073, 100), "mulberry": (21074, 200)}
+MAX_PLOTS = 10
+
+def seed_name(key):
+    return "Medicinal Herb Seeds" if key == "medicinal herbs" else key.title() + " Seeds"
+
+def crop_key(query):
+    name = " ".join(query.casefold().split())
+    if name.endswith(" seeds"):
+        name = name[:-6]
+    elif name.endswith(" seed"):
+        name = name[:-5]
+    name = {"herb":"medicinal herbs","herbs":"medicinal herbs","medicinal herb":"medicinal herbs"}.get(name,name)
+    return name if name in CROPS else None
+
+def register_seeds():
+    import olc
+    stock = []
+    for key, vnum in SEED_VNUMS.items():
+        name = seed_name(key)
+        if vnum not in olc.OBJECT_TEMPLATES:
+            obj = olc.default_object(vnum,name)
+            obj.update(item_type="material",cost=CROPS[key][4],description=f"One planting of {key}.")
+            olc.OBJECT_TEMPLATES[vnum] = obj
+        obj = olc.OBJECT_TEMPLATES[vnum]
+        if obj.get("short_desc") == name and obj.get("item_type") == "material":
+            stock.append(vnum)
+    for key,(vnum,price) in RAW_MATERIALS.items():
+        if vnum not in olc.OBJECT_TEMPLATES:
+            obj=olc.default_object(vnum,CROPS[key][0])
+            obj.update(item_type="material",cost=price,description="Raw agricultural textile ingredient.")
+            olc.OBJECT_TEMPLATES[vnum]=obj
+    return stock
+
+def product_available(key):
+    if key not in RAW_MATERIALS:
+        return True
+    import olc
+    obj=olc.OBJECT_TEMPLATES.get(RAW_MATERIALS[key][0],{})
+    return obj.get("short_desc")==CROPS[key][0] and obj.get("item_type")=="material"
+
+def plot_lines(player, now):
+    import math
+    lines=[f"Your crops ({len(player.farm_plots)}/{MAX_PLOTS} plots):"]
+    for i,plot in enumerate(player.farm_plots,1):
+        seconds=max(0,math.ceil(plot["ready_at"]-now))
+        status=f"{seconds//60}m {seconds%60}s remaining" if seconds else "Ready to harvest"
+        local=" (here)" if plot["room"]==player.room_vnum else f" (room {plot['room']})"
+        lines.append(f"  {i}. {plot['crop'].title()}: {status}{local}")
+    if not player.farm_plots:
+        lines.append("  No planted crops.")
+    return lines
+
+def crop_catalog():
+    return ["Crop / required Farming level / growth time / seed:"] + [
+        f"  {key.title()}: level {info[1]}, {info[2]//60} min, {seed_name(key)}"
+        for key,info in CROPS.items()]

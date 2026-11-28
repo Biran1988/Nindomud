@@ -259,6 +259,7 @@ def _register_shared_items() -> None:
 
     data_crafting.register_textiles()
     data_crafting.register_repair_material()
+    farming.register_seeds()
 
     # Kindling base rod, upgraded tiers registered above.
     make(_ITEM_VNUMS["rod_kindling"], "A Kindling Fishing Rod", "tool", 50)
@@ -693,6 +694,7 @@ def populate() -> None:
     # Existing installations restore saved general-store templates over
     # built-in stock. Add this new ingredient after that reconciliation too.
     textile_stock = data_crafting.register_textiles()
+    textile_stock.extend(farming.register_seeds())
     copper_vnum = data_crafting.register_repair_material()
     if copper_vnum is not None:
         textile_stock.append(copper_vnum)

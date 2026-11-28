@@ -78,7 +78,6 @@ def test_each_job_tool_wears_on_failed_attempts_and_kitchen_exception():
         ("A Kindling Fishing Rod", commands.cmd_fish, commands.fishing, "attempt_catch", "river"),
         ("A Copper Pickaxe", commands.cmd_mine, commands.mining, "attempt_mine", "mountain"),
         ("A Copper Axe", commands.cmd_chop, commands.lumberjack, "attempt_chop", "forest"),
-        ("A Copper Hoe", commands.cmd_farm, commands.farming, "attempt_farm", "plains"),
     ]
     for tool, handler, module, attempt, biome in job_cases:
         player.equipment["tool"] = tool

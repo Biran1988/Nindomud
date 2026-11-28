@@ -167,6 +167,6 @@ def test_farming_requires_held_hoe():
     player.inventory.append("A Copper Hoe")
     session = _session(player)
     session.is_busy = lambda: False
-    commands.cmd_farm(session, [])
+    commands.cmd_plant(session, ["carrot"])
     assert any("need to hold a hoe" in message for message in session.messages)
     assert player.inventory == ["A Copper Hoe"]

@@ -5,7 +5,7 @@ not touched here; help_system.seed_default_help owns that migration.
 """
 import re
 
-REVISION = "15.543"
+REVISION = "15.544"
 
 MEDICAL = ("Restorative medicine and cooked meat cannot be started during combat. "
            "A second restorative medicine cannot be stacked while treatment is active. "
@@ -58,6 +58,10 @@ RELATED = {
     "combat": ("melee combat", "combat scaling", "jutsu cooldowns", "recovery"),
     "attack": ("melee combat", "consider", "flee"),
     "tailoring": ("craft", "crafting quality", "backpack"),
+    "farm": ("plant", "harvest", "crops"),
+    "plant": ("farm", "crops", "harvest"),
+    "harvest": ("farm", "crops", "jobs"),
+    "crops": ("plant", "harvest", "jobs"),
     "repair": ("durability", "materials", "craft"),
     "durability": ("repair", "examine", "equipment"),
     "craft": ("tailoring", "forging", "crafting quality", "crafting recipes", "materials", "inlay"),
@@ -103,6 +107,13 @@ def refresh(entries, commands):
     put("backpack", "Syntax: craft backpack | craft backpack <satin|canvas|leather|kevlar>\n\nCraft using two matching pieces of fabric. The no-argument command selects the highest eligible complete inventory stack. Bukijutsu level 25+; other classes level 100+ and Satin only. Capacities: Satin 15, Canvas 25, Leather 35, Kevlar 50. Existing legacy backpacks retain their original capacities; no new metal backpacks. PUT <item> IN BACKPACK; GET <item> FROM BACKPACK; BACKPACK <name> to view contents. Empty before trading or dropping. No nested containers. See HELP TAILORING.")
     put("durability", "Syntax: examine <item> | repair <carried item>\n\nCrafted weapons and armor and gathering tools wear with use. At zero durability, they are automatically unequipped and safely returned to inventory, even when full; they cannot be worn, wielded or held until repaired. No prototype, quality, enchantment or unique VNUM is lost. Repair restores full original durability. Ordinary non-crafted combat gear is unaffected. See HELP REPAIR.")
     put("repair", "Syntax: repair <carried item>\n\nRemove the item first and repair outside combat. Repair consumes one of each original ingredient type: matching metal for weapons, matching fabric for armor, wood and ingot for crafted tools, Copper Ingot for starter copper tools, Kindling for a starter fishing rod. Repairs take six seconds, use normal crafting stamina and restore full durability. All classes may repair existing equipment. Existing quality, patterns and enchantments are preserved; no reroll. Copper Ingots are sold by village general stores.")
+    put("farm", "Syntax: plant <crop> | farm <crop> | harvest <crop|number|all> | crops | crops list\n\nBuy crop-specific seeds from village general stores. Hold a suitable hoe in a plains biome. Each successful planting consumes one seed item and one hoe use; costs normal job stamina and takes six seconds. Plant up to ten personal plots across rooms. Each crop grows for its own real-time duration, including during logout and reboot. Higher-tier crops take longer. Harvest only mature crops in their original room; a full inventory leaves the crop intact. Earn Farming XP on harvest, never planting. CROPS shows timers and CROPS LIST lists levels. Medicinal herbs require Farming 20 and medicinal herb seeds. Raw textile crops are new ingredients; textile processing is not yet added. No random crop harvests or seedless clone farming.")
+    put("plant", "Syntax: plant <crop> | farm <crop> | harvest <crop|number|all> | crops | crops list\n\nBuy crop-specific seeds from village general stores. Hold a suitable hoe in a plains biome. Each successful planting consumes one seed item and one hoe use; costs normal job stamina and takes six seconds. Plant up to ten personal plots across rooms. Each crop grows for its own real-time duration, including during logout and reboot. Higher-tier crops take longer. Harvest only mature crops in their original room; a full inventory leaves the crop intact. Earn Farming XP on harvest, never planting. CROPS shows timers and CROPS LIST lists levels. Medicinal herbs require Farming 20 and medicinal herb seeds. Raw textile crops are new ingredients; textile processing is not yet added. No random crop harvests or seedless clone farming.")
+    put("harvest", "Syntax: harvest <crop|plot number|all>\n\nHarvest mature personal plots in their original room. No seeds or hoe required to collect the finished crop. Full inventory leaves the crop planted. See HELP FARM.")
+    put("crops", "Syntax: crops | crops list\n\nView planted crop locations, remaining time and maturity; LIST shows seed names, minimum Farming level and grow times.\n\n" + "\n".join(farming.crop_catalog()))
+    for key,info in farming.CROPS.items():
+        put(farming.seed_name(key).casefold(), f"Plant {key} using PLANT {key} in plains with a held hoe. Requires Farming level {info[1]}; grows in {info[2]//60} minutes. One seed consumed on planting. Product: {info[0]}.")
+        put(info[0].casefold(), f"Harvest {info[0]} from a mature {key} plot. Farming level {info[1]}; growth {info[2]//60} minutes; {info[3]} base Farming XP. Plant with {farming.seed_name(key)}. See HELP FARM.")
     pages["craft"]["body"] += "\n\nCrafting quality and rare patterns are available; CRAFT RECIPES displays your chances and discoveries. See HELP CRAFTING QUALITY and HELP CRAFTING RECIPES."
     pages["summon"]["body"] += "\n\nContract ladders (tier / level / summon):\n" + "\n".join(
         family.title() + ": " + "; ".join(
@@ -168,6 +179,8 @@ def refresh(entries, commands):
             body += "\n\nSalamander is also a registered contract family. Use SAGE STATUS to inspect your own signed family's mastery."
         if key in {"order", "combatstats", "mob jutsu"}:
             body += "\n\nOrdinary melee and summoned combat follow the revised PvE balance; see HELP COMBAT SCALING and HELP SUMMON COMBAT."
+        if key in {"jobs","biome plains","advanced shadow clone jutsu"}:
+            body += "\n\nFarming now requires seeds and real-time growth. Use PLANT, CROPS and HARVEST. Seedless workforce farming is disabled."
         if key == "materials":
             body += "\n\nArmor and backpacks use Satin, Canvas, Leather and Kevlar, not ingots. See HELP TAILORING."
         if key in {"materials", "backpack", "job gemcutter"}:
@@ -201,6 +214,8 @@ def refresh(entries, commands):
             if bonus:
                 body += f"\nEach gained level contributes its level number x {bonus[3]} to {bonus[2]}; bonuses are cumulative."
             body += "\nUse the appropriate activity and tool. Profession XP is separate from ninja level."
+            if job == "farming":
+                body += "\nBuy specific seeds, plant with a held hoe and harvest after real-time growth. See HELP FARM and HELP CROPS."
             if job == "gemcutter":
                 body += "\nExisting raw gems remain cuttable; new mining gem drops are disabled."
         if key.startswith("shop specialty "):

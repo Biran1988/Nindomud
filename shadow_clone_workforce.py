@@ -178,7 +178,7 @@ def command(session, args):
     if player is None:
         return
     if not args or args[0].casefold() in ("help", "?"):
-        session.send("Syntax: PERFORM ADVANCED SHADOW CLONE JUTSU MINE|CHOP|FISH|FARM <chakra> [WITH <tool>]\n"
+        session.send("Syntax: PERFORM ADVANCED SHADOW CLONE JUTSU MINE|CHOP|FISH <chakra> [WITH <tool>]\n"
                      "        PERFORM ADVANCED SHADOW CLONE JUTSU TRAIN <known attack jutsu> <chakra>\n"
                      "        PERFORM ADVANCED SHADOW CLONE JUTSU STATUS|RETURN\n"
                      "500 Chakra = 30 real minutes; one worker, summoned at its work site.")
@@ -217,6 +217,9 @@ def command(session, args):
         session.send("Use 'perform advanced shadow clone jutsu help' for the task and Chakra syntax.")
         return
     task, chakra, skill_query, tool_query = parsed
+    if task == "farming":
+        session.send("Farming requires seeds and personal plots. Use PLANT and HARVEST instead.")
+        return
     if chakra < MIN_CHARGE:
         session.send(f"Commit at least {MIN_CHARGE} Chakra per work session.")
         return
@@ -293,13 +296,15 @@ def _work_step(session, state):
     import tool_durability
     import gems
     task = state["task"]
+    if task == "farming":
+        return  # Legacy worker cannot generate seedless crops.
     _module, _choices, _permitted, attempt = _job_module(task)
     tool = state["tool"]
     base = state["tool_base"] if tool else BASIC_TOOLS[task]
     if tool:
         updated = tool_durability.spend_use(tool)
         if tool_durability.uses_left(updated)[0] == 0:
-            state["items"].append(updated)
+            state["exhausted_tool"] = updated
             state["tool"] = ""
             state["tool_base"] = BASIC_TOOLS[task]
             session.send("&YYour working clone's upgraded tool reaches zero durability and will be returned. It continues with basic gathering.&x")
@@ -383,6 +388,9 @@ def finish(session, reason="completed", now=None):
     storage.save_player(player)
     destination, apartment = _destination(player)
     materials = list(state["items"])
+    if state.get("exhausted_tool"):
+        import item_repair
+        item_repair.return_to_inventory(session,state["exhausted_tool"])
     if state["tool"]:
         materials.append(state["tool"])
     delivered = dropped = 0

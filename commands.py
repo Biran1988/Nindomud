@@ -7797,62 +7797,129 @@ COOK_DELAY_SECONDS = 6.0
 
 
 def cmd_farm(session, args: List[str]) -> None:
-    """Farming (farming.py) -- a new gathering job on jobs.py's
-    framework, structured identically to cmd_fish/cmd_mine/cmd_chop.
-    Needs a hoe actually HELD and a "plains" biome. Farming level
-    unlocks crops; gathering can still fail."""
-    player = session.player
+    if not args:
+        cmd_crops(session, [])
+    elif args[0].casefold() == "harvest":
+        cmd_harvest(session,args[1:])
+    elif args[0].casefold() in ("list","status","crops"):
+        cmd_crops(session,["list"] if args[0].casefold()=="list" else args[1:])
+    elif args[0].casefold()=="plant":
+        cmd_plant(session,args[1:])
+    else:
+        cmd_plant(session,args)
 
-    if session.is_busy():
-        session.send("You're already busy with something.")
+
+def cmd_crops(session,args: List[str]) -> None:
+    import time
+    lines = farming.crop_catalog() if args and args[0].casefold() in ("list","seeds") else farming.plot_lines(session.player,time.time())
+    session.send("\n".join(lines+["PLANT <crop> | HARVEST <crop|plot number|all> | CROPS LIST"]))
+
+
+def cmd_plant(session,args: List[str]) -> None:
+    import time
+    player=session.player
+    key=farming.crop_key(" ".join(args))
+    if key is None:
+        session.send("Usage: plant <crop>. See CROPS LIST.")
         return
-
-    held_tool = player.equipment.get("tool", "")
-    tool_name = strip_crafted_suffix(held_tool)
-    if tool_name.lower() not in farming.HOES:
-        session.send("You need to hold a hoe to do that (see 'help hold').")
+    if session.is_busy() or getattr(session,"combat_target",None) or getattr(session,"pvp_target",None):
+        session.send("You cannot plant while busy or fighting.")
         return
-
-    room = world.WORLD.get(player.room_vnum)
+    held=player.equipment.get("tool","")
+    tool_name=strip_crafted_suffix(held).casefold()
+    if tool_name not in farming.HOES:
+        session.send("You need to hold a hoe before planting.")
+        return
+    if tool_durability.uses_left(held)[0]<=0:
+        session.send("Repair your hoe first.")
+        return
+    room=world.WORLD.get(player.room_vnum)
     if not room or not farming.can_farm_here(room.biome):
-        session.send("There's nowhere to farm here -- you need open farmland.")
+        session.send("You need open farmland in a plains biome.")
         return
-
-    job_level = jobs.get_job_level(player, "farming")
-
-    required = farming.tool_required_level(tool_name.lower())
-    if required > job_level:
-        session.send(
-            f"{held_tool} requires Farming level {required} to use -- you're only level {job_level}."
-        )
+    product,level,duration,xp,price=farming.CROPS[key]
+    minimum=max(level,farming.tool_required_level(tool_name))
+    if jobs.get_job_level(player,"farming")<minimum:
+        session.send(f"You need Farming level {minimum} for this crop and hoe.")
         return
-
+    if len(player.farm_plots)>=farming.MAX_PLOTS:
+        session.send("Your farm plots are full. Harvest a mature crop first.")
+        return
+    seed=farming.seed_name(key)
+    def available():
+        return next((x for x in player.inventory if x.casefold()==seed.casefold()),None)
+    if available() is None:
+        session.send(f"You need {seed}. Seeds are sold in village general stores.")
+        return
+    if not farming.product_available(key):
+        session.send("This crop's product is unavailable. Ask a builder.")
+        return
     if not jobs.try_deduct_action_stamina(player):
         session.send("You don't have enough stamina.")
         return
-
-    def resolve() -> None:
-        if not _use_held_job_tool(session, held_tool):
+    origin=player.room_vnum
+    def resolve():
+        room=world.WORLD.get(player.room_vnum)
+        item=available()
+        if (item is None or player.room_vnum!=origin or not room
+                or not farming.can_farm_here(room.biome)
+                or len(player.farm_plots)>=farming.MAX_PLOTS
+                or jobs.get_job_level(player,"farming")<minimum
+                or not farming.product_available(key)
+                or getattr(session,"combat_target",None) or getattr(session,"pvp_target",None)):
+            session.send("Planting cancelled; your seed was not used.")
             return
-        find = farming.attempt_farm(job_level, tool_name.lower())
-        if find["failed"]:
-            session.send("You till the soil, but come up with nothing usable.")
+        if not _use_held_job_tool(session,held):
             return
-        proto = _find_object_prototype_by_name(find["name"])
-        display_name = proto["short_desc"] if proto else find["name"]
+        inventory.remove_carried(player,item)
+        player.farm_plots.append({"crop":key,"room":origin,"ready_at":time.time()+duration})
+        storage.save_player(player)
+        session.send(f"You plant {key}, consuming one {seed}. Ready in {duration//60} minutes.")
+    session.send(f"You prepare the soil for {key}...")
+    session.start_timed_action("planting",FISHING_DELAY_SECONDS,resolve)
 
-        ok, reason = inventory.add_item(player.inventory, display_name)
+
+def cmd_harvest(session,args: List[str]) -> None:
+    import time
+    p=session.player
+    if session.is_busy() or getattr(session,"combat_target",None) or getattr(session,"pvp_target",None):
+        session.send("You cannot harvest while busy or fighting.")
+        return
+    query=" ".join(args).casefold().strip()
+    if not query:
+        session.send("Usage: harvest <crop|plot number|all>. Use CROPS to see plots.")
+        return
+    if query.isdigit():
+        n=int(query)-1
+        selected=[p.farm_plots[n]] if 0<=n<len(p.farm_plots) else []
+    elif query=="all":
+        selected=list(p.farm_plots)
+    else:
+        key=farming.crop_key(query)
+        selected=[plot for plot in p.farm_plots if plot["crop"]==key][:1]
+    if not selected:
+        session.send("You have no matching planted crop.")
+        return
+    count=0
+    for plot in selected:
+        if plot["room"]!=p.room_vnum or plot["ready_at"]>time.time():
+            continue
+        key=plot["crop"]
+        if key not in farming.CROPS or not farming.product_available(key):
+            continue
+        product,level,duration,xp,price=farming.CROPS[key]
+        ok,reason=inventory.add_item(p.inventory,product)
         if not ok:
-            session.send(f"You harvest {rarity_colored_name(display_name)}, but had nowhere to put it!")
-            session.send(inventory.full_message(reason, display_name))
-            session.send("You leave it in the field.")
-            return
-
-        session.send(f"You harvest {rarity_colored_name(display_name)}!")
-        _award_job_action_xp(session, "farming", find["xp"])
-
-    session.send("You till the soil and tend the crops...")
-    session.start_timed_action("farming", FISHING_DELAY_SECONDS, resolve)
+            session.send(inventory.full_message(reason,product))
+            continue
+        p.farm_plots.remove(plot)
+        _award_job_action_xp(session,"farming",xp)
+        count+=1
+        session.send(f"You harvest {product}!")
+    if count:
+        storage.save_player(p)
+    else:
+        session.send("No selected mature crops could be harvested here. Unharvested crops remain planted.")
 
 
 def cmd_cook(session, args: List[str]) -> None:
@@ -11301,6 +11368,9 @@ COMMANDS = {
     "chop": cmd_chop,
     "cook": cmd_cook,
     "farm": cmd_farm,
+    "plant": cmd_plant,
+    "harvest": cmd_harvest,
+    "crops": cmd_crops,
     "repair": __import__("item_repair").command,
     "gemcut": cmd_gemcut,
     "inlay": cmd_inlay,

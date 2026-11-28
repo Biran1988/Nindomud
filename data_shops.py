@@ -80,6 +80,7 @@ def can_buy_item(shop_type: str, item_name: str, category: str) -> bool:
         import farming
         farm_names = {name.casefold() for name, *_ in farming.FIND_TABLE}
         farm_names.update(name.casefold() for name in farming.EDIBLE_CROPS)
+        farm_names.update(info[0].casefold() for info in farming.CROPS.values())
         farm_names.add("medicinal herbs")
         return item_name.casefold() in farm_names
     return can_sell_here(shop_type, category)

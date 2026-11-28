@@ -13,7 +13,7 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(len(self.pages), len(help_system.DEFAULT_HELP_ENTRIES))
         for key,p in self.pages.items():
             with self.subTest(topic=key):
-                self.assertEqual(p["reviewed_revision"], "15.543")
+                self.assertEqual(p["reviewed_revision"], "15.544")
                 self.assertIn("Related help:", p["body"])
                 self.assertNotIn("Try the command without arguments to see available options.",p["body"])
     def test_live_jutsu_reference(self):

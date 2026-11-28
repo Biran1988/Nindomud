@@ -665,6 +665,7 @@ class Player:
     # reuse these same two fields rather than needing their own.
     job_levels: dict = field(default_factory=dict)
     job_xp: dict = field(default_factory=dict)
+    farm_plots: List[dict] = field(default_factory=list)
     total_play_seconds: float = 0.0
 
     created_at: float = field(default_factory=time.time)
