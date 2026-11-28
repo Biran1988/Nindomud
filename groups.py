@@ -106,8 +106,8 @@ def assist_group_attack(attacker, mob) -> None:
     group = getattr(attacker, "group", None)
     if not group or attacker not in group.members or not getattr(attacker, "player", None):
         return
-    if getattr(mob, "health", 0) <= 0:
-        return
+    if getattr(mob, "health", 0) <= 0 or getattr(mob,"summon_owner",None):
+        return  # summon attacks follow individual PvP eligibility
     import general_skills
     import element_choice
     for member in list(group.members):
