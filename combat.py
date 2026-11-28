@@ -1263,6 +1263,9 @@ def tick_pending_casts() -> None:
         cast = session.pending_cast
         if cast is None or session.state.name != "PLAYING":
             continue
+        if combat_tactics.hard_control(session):
+            combat_tactics.cancel_cast(session)
+            continue
         cast.remaining_seconds -= 1.0
         if cast.remaining_seconds > 0:
             continue
