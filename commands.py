@@ -112,7 +112,7 @@ def has_silent_genjutsu(player) -> bool:
 
 # Sleeping is a deliberate resting position. Only non-physical essentials and
 # commands that wake the character may execute until they stand up.
-SLEEPING_ALLOWED_COMMANDS = frozenset({"wizinvis", "setallprac", "ip", "spy", "stand", "wake", "help", "who", "score", "level", "uptime", "time", "jinchuriki", "mastery", "skills", "jutsu", "quit", "save", "ooc", "organization", "org"})
+SLEEPING_ALLOWED_COMMANDS = frozenset({"wizinvis", "setallprac", "ip", "spy", "stand", "wake", "help", "who", "score", "level", "uptime", "time", "jinchuriki", "mastery", "skills", "jutsu", "quit", "save", "ooc", "organization", "org", "aff", "affects", "effects", "add", "reputation"})
 
 
 def _blocked_while_sleeping(session, verb: str) -> bool:
@@ -6292,7 +6292,7 @@ def cmd_list(session, args: List[str]) -> None:
         for number, obj in enumerate(listed_items, start=1):
             level_text = _shop_list_level_label(obj)
             import item_balance
-            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {item_balance.effective_cost(obj)} ryo{level_text}")
+            lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {__import__('village_reputation').shop_price(player, item_balance.effective_cost(obj))} ryo{level_text}")
         if not listed_items:
             lines.append("  (nothing in stock right now)")
         else:
@@ -6602,7 +6602,7 @@ def cmd_buy(session, args: List[str]) -> None:
             session.send(level_error)
             return
         import item_balance
-        item_price = item_balance.effective_cost(obj)
+        item_price = __import__("village_reputation").shop_price(player, item_balance.effective_cost(obj))
         if player.ryo < item_price:
             session.send("You can't afford that.")
             return
@@ -6747,7 +6747,7 @@ def _buy_multiple(session, args: List[str]) -> None:
                 return
             obj = olc.OBJECT_TEMPLATES[obj_vnum]
             import item_balance
-            name, cost, proto = obj["short_desc"], item_balance.effective_cost(obj), obj
+            name, cost, proto = obj["short_desc"], __import__("village_reputation").shop_price(player, item_balance.effective_cost(obj)), obj
         else:
             entry = next((
                 item for item in shop["items"]
@@ -10041,7 +10041,12 @@ def _format_active_effects(effects: dict) -> str:
         if status_effects.EFFECT_DEFS.get(name, {}).get("toggled"):
             effect_strs.append(f"&R{display}&x (&GON&x)")
         else:
-            effect_strs.append(f"&R{display}&x (&C{data['duration']}&x pulse(s) left)")
+            stacks = data.get("genjutsu_stacks", []) if data.get("genjutsu") else []
+            if stacks:
+                timers = ", ".join(f"{seconds}s" for seconds in sorted(stacks))
+                effect_strs.append(f"&R{display}&x (&C{len(stacks)}x&x; {timers} left)")
+            else:
+                effect_strs.append(f"&R{display}&x (&C{data['duration']}&x pulse(s) left)")
     return ", ".join(effect_strs)
 
 
@@ -10197,7 +10202,10 @@ def build_score_lines(p, fighting_name: str, target_staff_level: Optional[str] =
         lines.append(" &WMissions completed:&x &C0&x")
     rep = p.village_reputation.get(p.village, 0)
     rep_color = "&G" if rep > 0 else ("&R" if rep < 0 else "&W")
-    lines.append(f" &WReputation with {village_full_name}:&x {rep_color}{rep}&x")
+    import village_reputation
+    label, bonus, discount = village_reputation.tier(p)
+    lines.append(f" &WReputation with {village_full_name}:&x {rep_color}{rep}&x ({label})")
+    lines.append(f" &WReputation benefits:&x +{bonus}% mission XP/Ryo, {discount}% home shop discount")
     lines.append(f"&W{'=' * width}&x")
     return lines
 
@@ -11101,6 +11109,10 @@ COMMANDS = {
     "crush": cmd_crush,
     "unmake": cmd_unmake,
     "aff": cmd_aff,
+    "affects": cmd_aff,
+    "effects": cmd_aff,
+    "add": cmd_aff,
+    "reputation": __import__("village_reputation").command,
     "afk": cmd_afk,
     "recall": cmd_recall,
     "teleport": __import__("halloween_event").command_teleport,
