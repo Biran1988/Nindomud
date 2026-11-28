@@ -8,7 +8,7 @@
     "rmed"
   ],
   "title": "Healing Jutsu",
-  "body": "Syntax: heal [Chakra amount] | heal stop. Ninjutsu learns Mystical Palm Technique and Genjutsu learns Restorative Meditation at level 35; practice once before use. You may also use PERFORM MYSTICAL PALM TECHNIQUE or PERFORM RESTORATIVE MEDITATION, or MPALM/RMED. Each HP costs 5 Chakra, paid in five installments every four seconds over 20 seconds. Without an amount the available Chakra is used as the budget, capped at missing Health. No overhealing or simultaneous Chakra Charge/other jutsu. Movement, damage and incapacitation interrupt the channel. Only self-healing. You retain healing already delivered and pay only for HP restored.",
+  "body": "Syntax: heal [Chakra amount] | heal stop. Ninjutsu learns Mystical Palm Technique and Genjutsu learns Restorative Meditation at level 35; practice once before use. You may also use PERFORM MYSTICAL PALM TECHNIQUE or PERFORM RESTORATIVE MEDITATION, or MPALM/RMED. Each HP costs 2 Chakra, paid in five installments every four seconds over 20 seconds. Without an amount the available Chakra is used as the budget, capped at missing Health. No overhealing or simultaneous Chakra Charge/other jutsu. Healing is strictly out of combat. Entering PvE or PvP, movement, damage and incapacitation interrupt the channel. Only self-healing. You retain healing already delivered and pay only for HP restored.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0

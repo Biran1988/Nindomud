@@ -5901,6 +5901,10 @@ def cmd_examine(session, args: List[str]) -> None:
 
     lines = [f"You examine {rarity_colored_name(match)}."]
     lines.extend(written_lines)
+    import loot_bonuses
+    modifier = loot_bonuses.description(match)
+    if modifier:
+        lines.append(f"&YDrop bonus:&x {modifier}")
     import equipment_durability
     durability = equipment_durability.state(proto) if proto else None
     if durability is not None:
@@ -9262,6 +9266,8 @@ def equipped_weapon_hitroll_bonus(player) -> int:  # player: Player or combat.Mo
         proto = _find_object_prototype_by_name(name)
         if proto:
             total += proto.get("stat_bonuses", {}).get("hitroll", 0)
+        import loot_bonuses
+        total += loot_bonuses.stat(name,"hitroll")
         if slot == "wielded":
             total += parse_crafted_bonus(name, "hitroll")
     import gem_inlays
@@ -9274,9 +9280,9 @@ def equipped_weapon_damroll_bonus(player) -> int:  # player: Player or combat.Mo
     Armor/jewelry Kage rewards declare these stat bonuses; they must
     count in combat as well as weapon prototype bonuses.
     """
-    import gem_inlays
+    import gem_inlays, loot_bonuses
     return sum(
-        (proto.get("stat_bonuses", {}).get("damroll", 0) if proto else 0)
+        (proto.get("stat_bonuses", {}).get("damroll", 0) if proto else 0) + loot_bonuses.stat(name,"damroll")
         for name in player.equipment.values() if name
         for proto in [_find_object_prototype_by_name(name)]
     ) + gem_inlays.equipment_flat_bonus(player)
@@ -9298,7 +9304,8 @@ def equipped_armor_class_bonus(player) -> int:  # player: Player or combat.Mob
         proto = _find_object_prototype_by_name(item_name)
         prototype_bonus = proto.get("stat_bonuses", {}).get("armor_class", 0) if proto else 0
         import item_balance
-        total += abs(prototype_bonus) + (item_balance.effective_armor_bonus(proto) if proto else 0) + parse_crafted_bonus(item_name, "armor_class")
+        import loot_bonuses
+        total += abs(prototype_bonus) + (item_balance.effective_armor_bonus(proto) if proto else 0) + parse_crafted_bonus(item_name, "armor_class") + loot_bonuses.stat(item_name,"armor_class")
     return total
 
 
