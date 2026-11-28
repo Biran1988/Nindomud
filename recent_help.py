@@ -93,11 +93,11 @@ def _page(key):
         chance = jutsu.get("effect_chance_pct", 100)
         details += f" {chance}% chance to inflict {jutsu['effect'].replace('_', ' ')}."
         if jutsu["class_requirement"] == "genjutsu":
-            details += f" The effect lasts {status_effects.genjutsu_duration(jutsu['effect'])} seconds before resistance."
+            details += f" The effect lasts {status_effects.genjutsu_duration(jutsu['effect'])} base seconds before scaling and resistance."
     if key == "chisei":
         details += " Maintained toggle: 1 Chakra every 5 seconds until switched off or upkeep fails."
     if key == "nehan shouja":
-        details += f" Sleeping targets remain asleep for {status_effects.genjutsu_duration('asleep')} seconds before resistance."
+        details += f" Sleeping targets remain asleep for {status_effects.genjutsu_duration('asleep')} base seconds before scaling and resistance."
     if jutsu.get("kkg_gate", "").startswith("six_paths_"):
         soul = jutsu["kkg_gate"].removeprefix("six_paths_").title()
         details += f" Unlocks at level 75 only for {soul} reincarnations of any combat class."
