@@ -20,6 +20,8 @@ def maximum(proto):
         return 0
     material = str(materials[0]).lower()
     base = MATERIAL_DURABILITY.get(material, 0)
+    import craft_quality
+    base = craft_quality.scale(base, proto.get("craft_quality"), proto.get("craft_pattern"), durability=True)
     return base * (2 if proto.get("gem_inlay") == "diamond" else 1)
 
 

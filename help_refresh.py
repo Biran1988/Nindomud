@@ -5,7 +5,7 @@ not touched here; help_system.seed_default_help owns that migration.
 """
 import re
 
-REVISION = "15.539"
+REVISION = "15.540"
 
 MEDICAL = ("Restorative medicine and cooked meat cannot be started during combat. "
            "A second restorative medicine cannot be stacked while treatment is active. "
@@ -57,7 +57,9 @@ RELATED = {
     "commands": ("help topics", "getting started"),
     "combat": ("melee combat", "combat scaling", "jutsu cooldowns", "recovery"),
     "attack": ("melee combat", "consider", "flee"),
-    "craft": ("forging", "materials", "inlay"),
+    "craft": ("forging", "crafting quality", "crafting recipes", "materials", "inlay"),
+    "crafting quality": ("forging", "crafting recipes", "examine"),
+    "crafting recipes": ("crafting quality", "forging", "materials"),
     "jobs": ("job mining", "job fishing", "forging"),
     "summon": ("summon combat", "order", "sage"),
     "diplomacy": ("village relations", "criminal", "market"),
@@ -92,6 +94,9 @@ def refresh(entries, commands):
 
     for key, body in PAGES.items():
         put(key, body, staff=key in {"building help"})
+    put("crafting quality", "Syntax: craft recipes | craft quality | craft patterns\n\nEquipment workmanship is rolled on successful completion using the proficiency of the specific MAKE skill, not ninja level or another crafting skill. Ordinary: 100% stats/durability. Superior: 105% stats, 110% durability. Exceptional: 110% stats, 120% durability. Masterwork: 120% stats, 135% durability. Values round to the nearest integer. At 0-24% proficiency all crafts are ordinary; 25-49%: 85/15/0/0; 50-74%: 65/30/5/0; 75-99%: 45/35/18/2; 100% or higher: 25/40/25/10 (ordinary/superior/exceptional/masterwork). No extra materials, no failed quality rolls. Legacy gear is unchanged. EXAMINE shows workmanship. Quality is independent of item rarity and dropped-item bonuses.")
+    put("crafting recipes", "Syntax: craft recipes | make<family> <name>\n\nSuccessful STANDARD equipment crafts can discover rare patterns for the specific forging skill, saved per character. At 80% proficiency: Tempered (5% discovery chance) gives 90% of workmanship-adjusted stats and 150% durability. At 95%: Refined (2% discovery chance, checked first) gives 110% stats and 80% durability. Only one discovery per craft. At the metal prompt enter e.g. steel pattern tempered after discovery. Both patterns use the same two matching ingots and retain all class and skill gates. No discovery from pattern crafts. Neither changes rarity or enables gems. EXAMINE shows the result.")
+    pages["craft"]["body"] += "\n\nCrafting quality and rare patterns are available; CRAFT RECIPES displays your chances and discoveries. See HELP CRAFTING QUALITY and HELP CRAFTING RECIPES."
     pages["summon"]["body"] += "\n\nContract ladders (tier / level / summon):\n" + "\n".join(
         family.title() + ": " + "; ".join(
             f"{t['tier_number']}/{t['unlock_level']} {t['display_name']}" for t in tiers)
@@ -118,11 +123,12 @@ def refresh(entries, commands):
         body = (f"Syntax: {verb} " + ("[slot] " if kind == "armor" else "") +
                 "<custom name>\n\n" + f"Skill: {skill}. Bukijutsu level {level}; other classes level {level+75}. "
                 "Learn and practice the skill before forging. Choose a metal; two matching ingots are consumed on success. "
-                "Other classes may forge Iron only. Legacy CRAFT syntax has the same requirements.")
+                "Other classes may forge Iron only. Legacy CRAFT syntax has the same requirements. "
+                "Proficiency determines workmanship and recipe discovery. See HELP CRAFTING QUALITY and HELP CRAFTING RECIPES.")
         put(verb, body)
         put(skill.lower(), body, skill)
         forge_lines.append(f"{skill}: Bukijutsu {level}; other classes {level+75}.")
-    pages["forging"]["body"] += "\n\n" + "\n".join(forge_lines)
+    pages["forging"]["body"] += "\n\n" + "\n".join(forge_lines) + "\n\nSee HELP CRAFTING QUALITY and HELP CRAFTING RECIPES; use CRAFT RECIPES for your own chances and patterns."
     pages["gemcut"]["body"] += "\n\nRecipes (minimum job level):\n" + "\n".join(
         f"{raw.title()} -> {result}, level {level} ({xp} base XP)"
         for raw,(result,level,xp) in gemcutter.RECIPES.items())

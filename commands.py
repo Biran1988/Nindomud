@@ -5922,6 +5922,10 @@ def cmd_examine(session, args: List[str]) -> None:
     modifier = loot_bonuses.description(match)
     if modifier:
         lines.append(f"&YDrop bonus:&x {modifier}")
+    import craft_quality
+    workmanship = craft_quality.description(proto)
+    if workmanship:
+        lines.append(f"&WWorkmanship:&x {workmanship}")
     import equipment_durability
     durability = equipment_durability.state(proto) if proto else None
     if durability is not None:
@@ -8287,6 +8291,10 @@ def cmd_craft(session, args: List[str]) -> None:
     import data_crafting
 
     player = session.player
+    if args and args[0].lower() in ("recipes", "quality", "patterns"):
+        import craft_quality
+        session.send("\n".join(craft_quality.recipe_lines(player)))
+        return
     if args and args[0].lower() in ("backpack", "bag"):
         _craft_backpack(session, args[1:])
         return
@@ -8393,12 +8401,17 @@ def cmd_craft(session, args: List[str]) -> None:
         if response.strip().casefold() == "cancel":
             session.send("You set your tools aside.")
             return
+        import craft_quality
         metal_choice, _, gem_choice = response.strip().casefold().partition(" with ")
         if gem_choice:
             session.send("Gem inlays on weapons and armor are disabled. Choose metal only.")
             return
         if not data_crafting.forge_allowed(player,forge_kind) or session.is_busy():
             session.send("You cannot begin forging right now.")
+            return
+        metal_choice, separator, pattern = metal_choice.partition(" pattern ")
+        if separator and (pattern not in craft_quality.PATTERNS or not craft_quality.pattern_allowed(player, forge_skill, pattern)):
+            session.send("That forging pattern is unknown or your proficiency is too low. See CRAFT RECIPES.")
             return
         metal = data_crafting.equipment_metal_material(metal_choice)
         if metal is None:
@@ -8431,10 +8444,16 @@ def cmd_craft(session, args: List[str]) -> None:
             if len(material_items) < 2:
                 session.send("You no longer have two matching metal ingots. The craft fails.")
                 return
-            if not data_crafting.forge_allowed(player,forge_kind):
-                session.send("You no longer qualify for this crafting skill.")
+            if (not data_crafting.forge_allowed(player,forge_kind)
+                    or forge_skill not in player.learned_skills
+                    or skill_training.needs_first_practice(player, forge_skill)
+                    or not craft_quality.pattern_allowed(player, forge_skill, pattern)
+                    or (player.primary_class != "bukijutsu" and metal != "iron ingot")):
+                session.send("You no longer qualify for this crafting skill or pattern.")
                 return
-            stat_value = data_crafting.combined_stat_value(metal, metal)
+            proficiency = craft_quality.proficiency(player, forge_skill)
+            quality = craft_quality.roll_quality(proficiency)
+            stat_value = craft_quality.scale(data_crafting.combined_stat_value(metal, metal), quality, pattern)
             vnum = _allocate_crafted_item_vnum()
             proto = dict(olc.DEFAULT_OBJECT_FIELDS)
             proto["keywords"] = item_name.lower().split()
@@ -8443,6 +8462,8 @@ def cmd_craft(session, args: List[str]) -> None:
             proto["description"] = (f"A crafted {kind} named {item_name}, "
                                     f"forged from {metal} and {metal}.")
             proto["craft_materials"] = [metal, metal]
+            proto["craft_quality"] = quality
+            proto["craft_pattern"] = pattern
             import crafted_provenance
             crafted_provenance.stamp(proto, session)
             if kind == "weapon":
@@ -8481,16 +8502,22 @@ def cmd_craft(session, args: List[str]) -> None:
             if original is not None:
                 original["legacy_name_owner"] = True
             olc.OBJECT_TEMPLATES[vnum] = proto
-            session.send(f"&WYou craft {rarity_colored_name(item_name)} from two {metal}s!&x")
+            session.send(f"&WYou craft {rarity_colored_name(item_ref)} from two {metal}s!&x")
+            session.send(f"&YWorkmanship:&x {craft_quality.description(proto)}")
+            # Discovery only follows a successful standard craft (no reroll on inspection).
+            discovered = craft_quality.discover(player, forge_skill) if not pattern else None
             combat.grow_skill_from_usage(player,forge_skill,session=session)
             import world_autosave
             world_autosave.mark_dirty()
+            if discovered:
+                session.send(f"&GYou discover the {discovered.title()} pattern for {forge_skill}!&x")
+                storage.save_player(player)
 
         session.send(f"You start forging {item_name} with two {metal}s...")
         session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, resolve)
 
     session.enter_single_line(
-        "Choose metal: iron, steel or chakra steel (or cancel)".format(kind=kind),
+        "Choose metal: iron, steel or chakra steel (or cancel); optional: pattern <tempered|refined>",
         on_metal)
 
 

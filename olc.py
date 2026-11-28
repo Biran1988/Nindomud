@@ -596,6 +596,8 @@ def cmd_ostat(session, args: List[str]) -> None:
             f"also worn -- &G+{o.get('set_bonus_percent', 25)}%&x to combat stats when complete"
             if o.get("set_vnums") else "&WSet:&x &D(not part of a set)&x"
         ),
+        (f"&WWorkmanship:&x {__import__('craft_quality').description(o)}"
+         if o.get("craft_materials") else None),
         f"&WItem Programs:&x {_fmt_programs(o.get('item_programs', []))}",
         _rule(),
         (
