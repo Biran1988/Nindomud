@@ -248,6 +248,9 @@ def summon_command(session, args):
         for t in data_summons.CONTRACT_TIERS[chosen]:
             state = "Available" if player.level >= t["unlock_level"] else "Locked"
             lines.append(f"  {t['tier_number']}. Level {t['unlock_level']:3} - {t['display_name']} [{state}]")
+        if chosen == "toad":
+            state = "Available" if player.level >= data_summons.TOAD_STOMACH["unlock_level"] else "Locked"
+            lines.append(f"  Contract technique: Level 250 - Toad Stomach [{state}]")
         session.send("\n".join(lines))
         return
     if not args or args[0].lower() not in data_summons.CONTRACTS:
@@ -269,7 +272,7 @@ def summon_command(session, args):
         tier = data_summons.tier_for_number(contract,int(number))
         target_words = target_words[1:]
     elif contract == "toad" and target_words and target_words[0].lower() == "stomach":
-        tier = data_summons.tier_for_number("toad",5)
+        tier = data_summons.TOAD_STOMACH
         target_words = target_words[1:]
     if tier is None:
         session.send(f"You need level {data_summons.CONTRACTS[contract]['unlock_level']} to summon this family.")
@@ -288,7 +291,7 @@ def summon_command(session, args):
                 stomach_target.room_vnum != player.room_vnum or
                 any((combat.is_shopkeeper(stomach_target), combat.is_gambler(stomach_target),
                      combat.is_teacher(stomach_target), combat.is_immortal_mob(stomach_target)))):
-            session.send("Choose an active hostile enemy here: summon toad 5 <enemy> or summon toad stomach <enemy> (level 250).")
+            session.send("Choose an active hostile enemy here: summon toad stomach <enemy> (level 250).")
             return
     elif target_words:
         session.send("Usage: summon <family> [1-5]")
