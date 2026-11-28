@@ -1038,6 +1038,10 @@ def process_chakra_charge(session, now: Optional[float] = None) -> None:
     charge = getattr(session, "chakra_charge", None)
     if not charge:
         return
+    if charge.get("kind") == "healing":
+        import healing_channel
+        healing_channel.tick(session, now)
+        return
     if now is None:
         now = time.time()
     player = session.player
@@ -1074,6 +1078,9 @@ def cmd_charge(session, args: List[str]) -> None:
         return
     if "Chakra Charge" not in player.learned_skills:
         session.send(f"Chakra Charge unlocks at level {data_jutsu.CHAKRA_CHARGE_LEVEL}.")
+        return
+    if (getattr(session, "chakra_charge", None) or {}).get("kind") == "healing":
+        session.send("You are channeling healing. Use HEAL STOP first.")
         return
     if len(args) == 1 and args[0].lower() == "stop":
         if getattr(session, "chakra_charge", None):
@@ -3538,6 +3545,10 @@ def cmd_use_jutsu(session, jutsu_key: str, target_words: List[str]) -> None:
     unchanged passive/utility/toggle skills bypass the timer. A failed cast
     does not start a shared cooldown or consume any extra resources.
     """
+    import healing_channel
+    if healing_channel.active(session) and jutsu_key not in healing_channel.KEYS.values():
+        session.send("You must finish or stop your healing channel before using another jutsu.")
+        return
     import jutsu_global_cooldown as shared
     if not shared.applies(jutsu_key, target_words):
         _cmd_use_jutsu_unlocked(session, jutsu_key, target_words)
@@ -3604,6 +3615,10 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
     suppressed = whirlpool_fuinjutsu.blocked_jutsu(player, jutsu_data)
     if suppressed:
         session.send(suppressed)
+        return
+    if jutsu_data.get("jutsu_type") == "healing_channel":
+        import healing_channel
+        healing_channel.start(session, jutsu_key, target_words)
         return
     if jutsu_data.get("jutsu_type") == "whirlpool_seal":
         whirlpool_fuinjutsu.cast(session, jutsu_key, target_words)
@@ -11185,6 +11200,7 @@ COMMANDS = {
     "elements": __import__("elemental_mastery").command,
     "anki": cmd_anki,
     "charge": cmd_charge,
+    "heal": __import__("healing_channel").command,
     "goto": cmd_goto,
     "transfer": cmd_transfer,
     "force": cmd_force,
