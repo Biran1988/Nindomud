@@ -76,6 +76,29 @@ def entry_denial(session,destination):
         return f"The border guard recognizes you as wanted in {name} and denies entry."
     return ""
 
+def enforce_presence(session):
+    """Fail-safe for forced movement, old saves and revoked alliances."""
+    player = session.player
+    if not getattr(player,"village",None) or staff(session):
+        return False
+    denial = entry_denial(session,player.room_vnum)
+    if not denial:
+        return False
+    import world
+    home = data_villages.VILLAGES.get(player.village,{}).get("starting_room_vnum")
+    if home is None or not world.WORLD.get(home) or home == player.room_vnum:
+        return False
+    opponent = getattr(session,"pvp_target",None)
+    if opponent and getattr(opponent,"pvp_target",None) is session:
+        opponent.pvp_target = None
+    session.pvp_target = None
+    session.combat_target = None
+    session.pending_cast = None
+    session.pending_action = None
+    player.room_vnum = home
+    session.send(denial + " You are escorted back to your home village.")
+    return True
+
 def command(session,args):
     player = session.player
     if args and args[0].lower() == "set":
