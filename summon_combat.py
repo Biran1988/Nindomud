@@ -1,5 +1,15 @@
 """Attackable living summons: PvP authorization, NPC damage and reward-free death."""
 import random
+import time
+
+SUMMON_COOLDOWN_SECONDS = 60.0
+
+def remaining(player, now=None):
+    return max(0.0, float(getattr(player,"summon_ready_at",0.0)) - (time.time() if now is None else now))
+
+def delay_replacement(player, now=None):
+    ready = (time.time() if now is None else now) + SUMMON_COOLDOWN_SECONDS
+    player.summon_ready_at = max(float(getattr(player,"summon_ready_at",0.0)),ready)
 
 def owner_session(mob):
     from session import ACTIVE_SESSIONS
@@ -38,6 +48,7 @@ def defeat(mob, attacker_session=None):
     tier=data_summons.tier_by_key(mob.summon_tier_key) or {}
     if owner:
         owner.send(f"&RYour summon {mob.name} is defeated and returns to its summoning realm!&x")
+        delay_replacement(owner.player)
         combat.reset_summon_round_state(owner.player)
         if tier.get("mechanic")=="flee_lock":
             rival=getattr(owner,"pvp_target",None)
