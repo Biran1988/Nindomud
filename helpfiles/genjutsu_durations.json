@@ -5,8 +5,8 @@
     "illusion durations"
   ],
   "title": "Genjutsu Status Durations",
-  "body": "Syntax: help genjutsu durations\n\nDescription: Genjutsu status effects last much longer than their ordinary equivalents: stun, paralysis, and ringing last 10 seconds; sleep lasts 12; fear, disorientation, confusion, and blindness last 20; soundless, haze, weakness, and Narakumi last 24. Chisei's extra Chakra capacity lasts 60 seconds. An active four-tomoe Sharingan can shorten incoming hostile Genjutsu effects. These are status durations, independent of any damage or cooldown.\n\nDate: 2026-09-27",
+  "body": "Syntax: help genjutsu durations\n\nDescription: Base Genjutsu status timings are 20 seconds for fear, disorientation, confusion and blindness; 24 seconds for soundless, haze, weakness and Narakumi; 10 for stun, paralysis and ringing; 12 for sleep. Actual durations vary by technique tier, level, resistance and mastery. Primary Genjutsu characters double the ordinary accuracy/damage debuff duration after normal scaling. Existing action and movement lock caps stay in place. Ordinary accuracy/damage debuffs stack independently up to three times per status, and different statuses coexist. Kai and Willpower can clear ordinary illusions; Sharingan and Focused Mind reduce incoming effects. Special Mangekyo mechanics are unchanged.\n\nDate: 2026-11-28",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0
+  "updated_at": 0
 }
