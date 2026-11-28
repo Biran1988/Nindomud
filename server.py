@@ -254,6 +254,11 @@ async def pulse_loop() -> None:
         # combat state -- this used to only happen inside resolve_pulse()
         # (i.e. only while actively fighting), which left effects frozen
         # outside combat or after the fight that applied them ended.
+        import village_diplomacy
+        for session in list(ACTIVE_SESSIONS):
+            if session.state == State.PLAYING and session.player:
+                if village_diplomacy.enforce_presence(session):
+                    storage.save_player(session.player)
         combat.tick_all_mob_effects(list(ACTIVE_SESSIONS))
         combat.tick_pending_casts()
         # The real-time mission timer also runs while idle/outside combat.
