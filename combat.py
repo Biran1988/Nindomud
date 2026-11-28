@@ -794,6 +794,8 @@ def start_attack(session, mob: Mob) -> None:
         return
     import general_skills
     general_skills.break_camouflage(session)
+    import healing_channel
+    healing_channel.finish(session, interrupted=True)
     session.combat_target = mob
     session.player.recently_defeated_timer = 0.0
     import groups
@@ -3740,7 +3742,9 @@ def handle_mob_defeat(session, mob: Mob) -> None:
     ryo_mult = village_perks.ryo_multiplier(player.village)
     corpse_ryo = int(mob.ryo_reward * ryo_mult) if ryo_mult != 1.0 else mob.ryo_reward
     import seasonal_events
-    corpse = corpses.spawn_corpse(mob.name, mob.room_vnum, corpse_ryo, seasonal_events.mob_loot(mob))
+    import loot_bonuses
+    drops = [loot_bonuses.roll(item) for item in seasonal_events.mob_loot(mob)]
+    corpse = corpses.spawn_corpse(mob.name, mob.room_vnum, corpse_ryo, drops)
     if not corpse.is_empty():
         session.send(f"{mob.name.capitalize()} leaves behind a corpse." + (f" &Y(x{ryo_mult:g} ryo village perk)&x" if ryo_mult != 1.0 else ""))
 
@@ -4014,6 +4018,9 @@ def start_pvp_attack(session, target_session) -> None:
     if getattr(session,"pvp_target",None) is not target_session and getattr(target_session,"pvp_target",None) is not session:
         session._crime_initiator = target_session
         target_session._crime_initiator = None
+    import healing_channel
+    healing_channel.finish(session, interrupted=True)
+    healing_channel.finish(target_session, interrupted=True)
     session.pvp_target = target_session
     target_session.pvp_target = session
     return True
