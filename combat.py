@@ -752,6 +752,26 @@ def process_respawns() -> None:
 
 # --- Damage / attack resolution ------------------------------------------
 
+def _mastery_tier(player: Player) -> int:
+    skills = set(player.learned_skills)
+    if not skills:
+        return 0
+    mastered = sum(player.skill_proficiencies.get(skill, 0) >= 100
+                   for skill in skills)
+    return 10 * mastered // len(skills)
+
+
+def _mastery_damage(player: Player, damage: int) -> int:
+    if damage <= 0:
+        return damage
+    return (damage * (100 + _mastery_tier(player)) + 50) // 100
+
+
+def _mastery_dodge(player: Player, chance: float) -> float:
+    # Do not create guaranteed evasion or reduce existing higher chances.
+    return max(chance, min(95, chance + _mastery_tier(player)))
+
+
 def _player_attack_damage(player: Player) -> int:
     base = random.randint(3, 7)
     dmg = base + player.strength // 4
@@ -774,6 +794,7 @@ def _player_attack_damage(player: Player) -> int:
         dmg = max(1, round(dmg * signature_moves.SIGNATURE_BONUS))
     import village_perks
     dmg = int(dmg * village_perks.damage_multiplier(player.village))
+    dmg = _mastery_damage(player, dmg)
     import sage_mode
     import susanoo
     return eight_gates.physical_damage(player, susanoo.outgoing_damage(
@@ -2901,6 +2922,7 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
     dodge_chance = (derived_stats.dodge_chance(player, set_bonus + data_personality.personality_bonus_percent(player, "dodge_chance"))
                     + weather.night_dodge_bonus() + _sharingan_dodge_bonus(player)
                     + hyuga.dodge(player) + eight_gates.dodge(player))
+    dodge_chance = _mastery_dodge(player, dodge_chance)
     for _ in range(mob_attacks):
         if player.health <= 0:
             break
@@ -3363,6 +3385,7 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
     import elemental_mastery
     dmg = max(1, round(dmg * elemental_mastery.damage_multiplier(player, jutsu)))
     dmg = signature_moves.amount(player, jutsu, jutsu_balance.boosted_damage(player, jutsu, dmg))
+    dmg = _mastery_damage(player, dmg)
     import pve_balance
     raw_damage = dmg
     dmg = pve_balance.player_jutsu_damage(player,jutsu,mob,raw_damage)
@@ -3573,7 +3596,7 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
             jutsu_colors.send(target_session, f"&R{player.name}'s {colored_name} passes straight through you!&x")
         return
 
-    if random.randint(1, 100) <= max(0, derived_stats.dodge_chance(target, target_set_bonus + data_personality.personality_bonus_percent(target, "dodge_chance")) + weather.night_dodge_bonus() + _sharingan_dodge_bonus(target) + hyuga.dodge(target) + eight_gates.dodge(target) - hidden_mist.advantage(player, target)):
+    if random.randint(1, 100) <= max(0, _mastery_dodge(target, derived_stats.dodge_chance(target, target_set_bonus + data_personality.personality_bonus_percent(target, "dodge_chance")) + weather.night_dodge_bonus() + _sharingan_dodge_bonus(target) + hyuga.dodge(target) + eight_gates.dodge(target) - hidden_mist.advantage(player, target))):
         jutsu_colors.send(session, f"&C{target.name} dodges your {colored_name}!&x")
         if not silent_to_target:
             jutsu_colors.send(target_session, f"&CYou dodge {player.name}'s {colored_name}!&x")
@@ -3646,6 +3669,7 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
     import elemental_mastery
     dmg = max(1, round(dmg * elemental_mastery.damage_multiplier(player, jutsu)))
     dmg = signature_moves.amount(player, jutsu, jutsu_balance.boosted_damage(player, jutsu, dmg))
+    dmg = _mastery_damage(player, dmg)
     dmg = sage_mode.incoming(target, status_effects.reduce_incoming_damage(target.active_status_effects, dmg))
     # A fire inlay resists water, earth resists lightning, etc.
     dmg = gem_inlays.reduce_counter_damage(target, jutsu.get("element", "none"), dmg)
@@ -4223,7 +4247,7 @@ def _player_attack_target_once(session, player, target_session, target, guarante
         target_session.send(f"&R{player.name}'s attack passes straight through you!&x")
         return
 
-    if not guaranteed_hit and random.randint(1, 100) <= max(0, derived_stats.dodge_chance(target, target_set_bonus + data_personality.personality_bonus_percent(target, "dodge_chance")) + weather.night_dodge_bonus() + _sharingan_dodge_bonus(target) + hyuga.dodge(target) + eight_gates.dodge(target) - hidden_mist.advantage(player, target)):
+    if not guaranteed_hit and random.randint(1, 100) <= max(0, _mastery_dodge(target, derived_stats.dodge_chance(target, target_set_bonus + data_personality.personality_bonus_percent(target, "dodge_chance")) + weather.night_dodge_bonus() + _sharingan_dodge_bonus(target) + hyuga.dodge(target) + eight_gates.dodge(target) - hidden_mist.advantage(player, target))):
         session.send(f"&C{target.name} dodges your attack!&x")
         target_session.send(f"&CYou dodge {player.name}'s attack!&x")
         return
@@ -4287,7 +4311,7 @@ def _clone_attack_target_once(session, player, target_session, target, clone) ->
     if target.kamui_intangibility_rounds_left > 0:
         target.kamui_intangibility_rounds_left -= 1
         return
-    if random.randint(1, 100) <= derived_stats.dodge_chance(target) + weather.night_dodge_bonus() + _sharingan_dodge_bonus(target) + hyuga.dodge(target) + eight_gates.dodge(target):
+    if random.randint(1, 100) <= _mastery_dodge(target, derived_stats.dodge_chance(target) + weather.night_dodge_bonus() + _sharingan_dodge_bonus(target) + hyuga.dodge(target) + eight_gates.dodge(target)):
         target_session.send(f"&CYou dodge {player.name}'s {label}!&x")
         return
     if not engage_damage_attack(session, target, target_session):
