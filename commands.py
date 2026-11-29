@@ -93,7 +93,13 @@ TRAIN_ATTRIBUTE_NAMES = {
     "will": "willpower", "will power": "willpower",
     "cc": "chakra_control", "chakra control": "chakra_control",
     "chakractrl": "chakra_control", "chakracontrol": "chakra_control",
+    "hp": "health", "max hp": "health", "max health": "health",
+    "max chakra": "chakra", "max stamina": "stamina",
 }
+
+TRAINABLE_RESOURCES = {"health": "maximum_health", "chakra": "maximum_chakra",
+                       "stamina": "maximum_stamina"}
+RESOURCE_TRAIN_GAIN = 25
 
 
 BARE_NAME_JUTSU_CATEGORIES = ("taijutsu", "bukijutsu")  # physical, not chakra-incantation
@@ -5350,14 +5356,15 @@ def cmd_train(session, args: List[str]) -> None:
     player = session.player
     typed = " ".join(args).strip().lower()
     attr = TRAIN_ATTRIBUTE_NAMES.get(typed, typed.replace(" ", "_"))
-    if attr not in TRAINABLE_ATTRIBUTES:
-        session.send("Usage: train <attribute> (str, wis, con, int, dex, luk, per, wil, cc)")
+    resource = attr in TRAINABLE_RESOURCES
+    if attr not in TRAINABLE_ATTRIBUTES and not resource:
+        session.send("Usage: train <str|wis|con|int|dex|luk|per|wil|cc|hp|chakra|stamina>")
         return
     if player.training_points <= 0:
         session.send("You have no training points left.")
         return
-    current = getattr(player, attr)
-    if current >= config.MAX_ATTRIBUTE_VALUE:
+    current = getattr(player, TRAINABLE_RESOURCES[attr] if resource else attr)
+    if not resource and current >= config.MAX_ATTRIBUTE_VALUE:
         session.send(f"Your {attr.replace('_', ' ')} is already at its maximum ({config.MAX_ATTRIBUTE_VALUE}).")
         return
     if (getattr(session, "combat_target", None) is not None
@@ -5378,7 +5385,10 @@ def cmd_train(session, args: List[str]) -> None:
         return
 
     start_room = player.room_vnum
-    action, success_text, failure_text = _stat_training_drill(attr, current)
+    drill_attr = {"health": "constitution", "chakra": "chakra_control",
+                  "stamina": "dexterity"}.get(attr, attr)
+    action, success_text, failure_text = _stat_training_drill(
+        drill_attr, getattr(player, drill_attr) if resource else current)
     label = attr.replace("_", " ")
     session.send(f"&C{trainer.name.capitalize()} begins your {label} lesson. "
                  f"You {action}. The exercise takes {STAT_TRAIN_SECONDS} seconds.&x")
@@ -5396,15 +5406,26 @@ def cmd_train(session, args: List[str]) -> None:
                 or trainer.health <= 0 or not combat.is_stat_trainer(trainer)):
             session.send("&YYour lesson was interrupted. No training point was spent.&x")
             return
-        if player.training_points <= 0 or getattr(player, attr) >= config.MAX_ATTRIBUTE_VALUE:
+        if player.training_points <= 0 or (not resource and getattr(player, attr) >= config.MAX_ATTRIBUTE_VALUE):
             session.send("&YYou can no longer complete this stat lesson. No training point was spent.&x")
             return
         # Stat difficulty rises gradually to the existing 75-point cap.
-        chance = max(50, STAT_TRAIN_BASE_SUCCESS - max(0, getattr(player, attr) - 10) // 2)
+        chance = STAT_TRAIN_BASE_SUCCESS if resource else max(50, STAT_TRAIN_BASE_SUCCESS - max(0, getattr(player, attr) - 10) // 2)
         if random.randint(1, 100) > chance:
             session.send(f"&Y{failure_text} The trainer tells you to try again. "
                          "No training point was spent.&x")
             room_actions.emit(session, f"{player.name} fails a {label} training exercise.")
+            return
+
+        if resource:
+            maximum = TRAINABLE_RESOURCES[attr]
+            setattr(player, maximum, getattr(player, maximum) + RESOURCE_TRAIN_GAIN)
+            player.training_points -= 1
+            storage.save_player(player)
+            session.send(f"&G{success_text} Maximum {label} permanently increases by "
+                         f"{RESOURCE_TRAIN_GAIN} to {getattr(player, maximum)}! "
+                         f"Training points remaining: {player.training_points}.&x")
+            room_actions.emit(session, f"{player.name} completes a {label} training exercise.")
             return
 
         before = getattr(player, attr)
