@@ -117,6 +117,7 @@ def try_cast(session, mob):
              + weather.night_dodge_bonus()
              + combat._sharingan_dodge_bonus(player)
              + combat.hyuga.dodge(player))
+    dodge = combat._mastery_dodge(player, dodge)
     if random.randint(1, 100) <= max(0, dodge):
         session.send(f"&CYou dodge {mob.name}'s {name}!&x")
         return True
