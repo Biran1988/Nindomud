@@ -761,15 +761,19 @@ def _mastery_tier(player: Player) -> int:
     return 10 * mastered // len(skills)
 
 
+def _mastery_bonus(player: Player) -> int:
+    return (18 * _mastery_tier(player) + 5) // 10
+
+
 def _mastery_damage(player: Player, damage: int) -> int:
     if damage <= 0:
         return damage
-    return (damage * (100 + _mastery_tier(player)) + 50) // 100
+    return (damage * (100 + _mastery_bonus(player)) + 50) // 100
 
 
 def _mastery_dodge(player: Player, chance: float) -> float:
     # Do not create guaranteed evasion or reduce existing higher chances.
-    return max(chance, min(95, chance + _mastery_tier(player)))
+    return max(chance, min(95, chance + _mastery_bonus(player)))
 
 
 def _player_attack_damage(player: Player) -> int:
