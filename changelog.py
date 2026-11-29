@@ -704,4 +704,5 @@ CHANGELOG = [
     ("15.545", "Removed crafting pattern discovery and selection. Ordinary, Superior, Exceptional and Masterwork quality tiers remain unchanged. CRAFT RECIPES shows workmanship odds, and existing crafted gear retains its original stats and durability."),
     ("15.546", "Doubled natural Health regeneration in all positions and healing rooms. TRAIN HP, TRAIN CHAKRA and TRAIN STAMINA now grant +25 permanent maximum resource per successful one-point training exercise; attribute caps and other regeneration rates are unchanged."),
     ("15.547", "Immortals automatically receive the full current skill catalog at a minimum of 100% proficiency, independent of class or level, including newly added skills, passives and crafting. The heal command works for staff of any class; normal player and tailed-beast requirements remain unchanged."),
+    ("15.548", "Repaired missing shortened mainland highways on startup, restoring their retained rooms, reciprocal country and roadside connections, and landmarks without undoing the 25% reduction. Released all existing prototype areas for normal player access."),
 ]

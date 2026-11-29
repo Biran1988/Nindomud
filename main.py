@@ -64,6 +64,16 @@ def main():
                 print(f"[Roadside encounters] Restored: {repaired}")
         except roadside_encounters.RoadsideInstallationError as error:
             print(f"[Roadside encounters] Repair safely skipped: {error}")
+    else:
+        # Expansion metadata is not proof that its shortened highway survived.
+        import shortened_road_recovery
+        try:
+            restored = shortened_road_recovery.restore(country_runtime._load_meta())
+            if restored:
+                print(f"[Mainland roads] Restored {restored} shortened road/border records.")
+                roadside_encounters.repair_missing()
+        except (country_runtime.ExpansionError, roadside_encounters.RoadsideInstallationError) as error:
+            print(f"[Mainland roads] Repair safely skipped: {error}")
     # Live Iron Ascension: 250 transfer-only floors in 30501-31500, with
     # one hidden entrance off the Grassland Border Trail (room 20674).
     import iron_ascension
@@ -77,6 +87,10 @@ def main():
             print("[Countries] Expansion installed; country areas are live.")
     except country_runtime.ExpansionError as error:
         print(f"[Countries] Installation safely skipped: {error}")
+    import areas
+    activated = areas.activate_all_existing_once()
+    if activated:
+        print(f"[Areas] Released {activated} existing prototype areas.")
     import commands
     commands.COMMANDS["inn"] = roadside_encounters.cmd_inn
     commands.COMMANDS["ascension"] = iron_ascension.command

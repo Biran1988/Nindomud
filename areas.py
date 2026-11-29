@@ -75,6 +75,24 @@ def all_areas() -> dict:
     return storage.load_areas()
 
 
+def activate_all_existing_once() -> int:
+    """Release all current area reservations without changing their contents."""
+    from pathlib import Path
+    import storage
+    marker = Path(storage.DATA_DIR) / ".all_areas_live_15_548.json"
+    if marker.exists():
+        return 0
+    registry = storage.load_areas()
+    changed = sum(entry.get("prototype") is not False for entry in registry.values())
+    for entry in registry.values():
+        entry["prototype"] = False
+    if changed:
+        storage.save_areas(registry)
+    storage.ensure_dirs()
+    storage._atomic_write_json(str(marker), {"activated": changed})
+    return changed
+
+
 def find_area(name: str) -> Optional[Area]:
     entry = all_areas().get(name.strip().lower())
     return Area(**entry) if entry else None
