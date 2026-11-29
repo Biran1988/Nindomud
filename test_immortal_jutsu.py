@@ -27,7 +27,19 @@ class ImmortalJutsuTests(unittest.TestCase):
         self.assertEqual(player.skill_proficiencies["Second Attack"], 100)
         self.assertIn("Third Attack", player.learned_skills)
         self.assertEqual(player.skill_proficiencies["Third Attack"], 100)
-        self.assertNotIn("Fourth Attack", player.learned_skills)  # Bukijutsu restriction
+        self.assertIn("Fourth Attack", player.learned_skills)
+        self.assertIn("Fifth Attack", player.learned_skills)
+        import commands
+        for category in commands.PRAC_CATEGORY_ORDER:
+            for name, _level in commands._skill_catalog_for_category(category):
+                if name == "Tailed Beast Bomb":
+                    continue
+                self.assertIn(name, player.learned_skills)
+                self.assertGreaterEqual(player.skill_proficiencies[name], 100)
+        with patch("storage.save_player"):
+            leveling.sync_universal_skills(player)
+        self.assertIn("Fourth Attack", player.learned_skills)
+        self.assertFalse(leveling.grant_immortal_jutsu(player))
         blade = Player("Blade", "Blade", level=250, primary_class="bukijutsu")
         blade._immortal_skill_mastery = True
         self.assertTrue(leveling.grant_immortal_jutsu(blade))
@@ -56,6 +68,15 @@ class ImmortalJutsuTests(unittest.TestCase):
             self.assertFalse(combat._can_use_jutsu(player, data_jutsu.JUTSU["atomic dissolution"], "atomic dissolution"))
         finally:
             ACTIVE_SESSIONS.remove(session)
+
+    def test_staff_heal_alias_cross_class(self):
+        import healing_channel
+        from types import SimpleNamespace
+        player = Player("Tester", "Tester", primary_class="taijutsu")
+        session = SimpleNamespace(player=player)
+        with patch("combat._staff_testing_mangekyo", return_value=True), patch("commands.cmd_use_jutsu") as cast:
+            healing_channel.command(session, ["500"])
+            cast.assert_called_once_with(session, "mystical palm technique", ["500"])
 
     def test_regular_player_does_not_receive_staff_jutsu(self):
         player = Player("Genin", "Genin", level=1)

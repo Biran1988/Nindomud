@@ -119,6 +119,10 @@ def command(session,args):
         return
     key=KEYS.get(session.player.primary_class)
     if not key:
+        import combat
+        if combat._staff_testing_mangekyo(session.player):
+            key = KEYS["ninjutsu"]
+    if not key:
         session.send("Healing jutsu are exclusive to Ninjutsu and Genjutsu.")
         return
     import commands

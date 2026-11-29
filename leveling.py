@@ -40,26 +40,29 @@ def initial_proficiency(player: Player) -> int:
 
 
 def grant_immortal_jutsu(player: Player) -> bool:
-    """Give a signed-in immortal the complete current jutsu roster at 100%."""
+    """Backfill the complete current skill catalog for authenticated staff."""
     if not getattr(player, "_immortal_skill_mastery", False):
         return False
-    changed = False
+    import commands
+    import data_passives
+    import tracking
     import tailed_beasts
+    before = set(player.learned_skills)
     tailed_beasts.sync_tailed_beast_bomb(player)
-    for jutsu in data_jutsu.JUTSU.values():
-        if jutsu.get("jinchuriki_only") and not (player.jinchuriki_beast_key and player.jinchuriki_mastery >= 100):
-            continue
-        name = jutsu["display_name"]
-        if name not in player.learned_skills:
-            player.learned_skills.append(name)
-            changed = True
-        if player.skill_proficiencies.get(name, 0) < 100:
-            player.skill_proficiencies[name] = 100
-            changed = True
-    # Numbered attacks are now scroll-only for ordinary players. Authenticated
-    # immortals retain their usual full mastery of applicable test skills.
-    for name, _level, requirement in data_jutsu.MULTI_ATTACK_SKILLS:
-        if requirement and player.primary_class != requirement:
+    # Build from the live catalog, not the staff character's class or level.
+    restricted = {j["display_name"] for j in data_jutsu.JUTSU.values()
+                  if j.get("jinchuriki_only") and not (
+                      player.jinchuriki_beast_key and player.jinchuriki_mastery >= 100)}
+    names = dict.fromkeys(
+        [j["display_name"] for j in data_jutsu.JUTSU.values()]
+        + [name for category in commands.PRAC_CATEGORY_ORDER
+           for name, _level in commands._skill_catalog_for_category(category)]
+        + list(data_jutsu.UNIVERSAL_STARTING_SKILLS)
+        + list(data_passives.PASSIVE_SKILLS)
+        + [tracking.HIDDEN_TRACK_SKILL])
+    changed = before != set(player.learned_skills)
+    for name in names:
+        if name in restricted or name.lower() == "sharingan genjutsu":
             continue
         if name not in player.learned_skills:
             player.learned_skills.append(name)
@@ -415,7 +418,7 @@ def sync_universal_skills(player: Player) -> List[str]:
     # Remove legacy Bukijutsu-only passive attacks from other classes.
     # Leave proficiency saved so switching back to Bukijutsu can restore
     # progress, but no one can practice or use them in the wrong class.
-    if player.primary_class != "bukijutsu":
+    if player.primary_class != "bukijutsu" and not getattr(player, "_immortal_skill_mastery", False):
         buki_attacks = {name for name, _level, requirement in data_jutsu.MULTI_ATTACK_SKILLS
                         if requirement == "bukijutsu"}
         if any(name in buki_attacks for name in player.learned_skills):
@@ -564,7 +567,8 @@ def sync_universal_skills(player: Player) -> List[str]:
     lines.extend(six_paths.sync_skills(player))
     import tailed_beasts
     bomb_changed = tailed_beasts.sync_tailed_beast_bomb(player)
-    if lines or ice_changed or bomb_changed or changed:
+    staff_changed = grant_immortal_jutsu(player)
+    if lines or ice_changed or bomb_changed or changed or staff_changed:
         storage.save_player(player)
 
     return lines
