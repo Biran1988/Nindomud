@@ -76,7 +76,7 @@ def iruka_here(session):
         return None
     return next(
         (mob for mob in combat.mobs_in_room(player.room_vnum)
-         if mob.template_vnum == IRUKA_VNUM and mob.health > 0),
+         if (mob.template_vnum == IRUKA_VNUM or combat.MOB_TEMPLATES.get(mob.template_vnum, {}).get("genin_exam_proctor")) and mob.health > 0),
         None,
     )
 

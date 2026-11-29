@@ -96,10 +96,20 @@ def restore(meta):
         entry.exits[reverse] = a
 
     countries = {c.hub: c for c in layout.COUNTRIES if c.hub}
+    village_routes = {route["start"]: route for route in meta.get("village_clones", {}).values()}
     for _title, _area, gate, hub, preferred, _start, _end in mainland_roads.DESTINATIONS:
         anchor = hubs[hub]
         country = countries.get(hub)
-        if country:
+        route = village_routes.get(gate)
+        if route:
+            first = route["country"]
+            last = first + 24
+            border = meta.get("borders", {}).get(str(last))
+            if not border or border[0] not in opposite:
+                raise Error(f"Missing saved country border at {last}.")
+            join(anchor, opposite[border[0]], last, old=gate)
+            join(route["gate"], route["direction"], first, old=anchor)
+        elif country:
             last = country.first + 24
             border = meta.get("borders", {}).get(str(last))
             if not border or border[0] not in opposite:
@@ -130,6 +140,10 @@ def restore(meta):
         existing = [d for d, dest in staged[anchor].exits.items() if dest == entry]
         d = next(iter(existing + incoming), preferred)
         join(anchor, d, entry)
+
+    for anchor, direction, port in meta.get("port_links", ()):
+        if port in live:
+            join(anchor, direction, port)
 
     seen = {min(retained)}
     q = deque(seen)

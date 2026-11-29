@@ -1196,7 +1196,7 @@ class Session:
         # Restore final-trial stage after reconnect/reboot without charging
         # the scrolls again or forcing combat before the player's first move.
         import chunin_exam
-        if player.in_chunin_exam and player.room_vnum == chunin_exam.FINAL_ARENA_VNUM:
+        if player.in_chunin_exam and player.room_vnum == chunin_exam.arena_for(player):
             if player.chunin_final_ready:
                 chunin_exam.begin_final_match(self)
             else:

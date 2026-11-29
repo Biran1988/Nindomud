@@ -374,10 +374,10 @@ def cmd_move(session, direction: str) -> None:
 
     room = WORLD.get(player.room_vnum)
 
-    if player.in_chunin_exam and player.room_vnum == chunin_exam.FINAL_ARENA_VNUM:
+    if player.in_chunin_exam and player.room_vnum == chunin_exam.arena_for(player):
         session.send("&RThe final arena is sealed. Defeat your shadow or use leave confirm to forfeit.&x")
         return
-    if player.in_chunin_exam and player.room_vnum not in (chunin_exam.ENTRANCE_VNUM, *chunin_exam.FOREST_VNUMS, chunin_exam.TOWER_VNUM, chunin_exam.FINAL_ARENA_VNUM):
+    if player.in_chunin_exam and player.room_vnum not in chunin_exam.rooms_for(player):
         session.send("&RYou have stepped outside the Exam arena. Leave confirm forfeits the attempt.&x")
         return
 
@@ -458,7 +458,7 @@ def cmd_move(session, direction: str) -> None:
 
     destination_vnum = room.exits[direction]
     if (player.in_chunin_exam
-            and destination_vnum not in (chunin_exam.ENTRANCE_VNUM, *chunin_exam.FOREST_VNUMS, chunin_exam.TOWER_VNUM, chunin_exam.FINAL_ARENA_VNUM)):
+            and destination_vnum not in chunin_exam.rooms_for(player)):
         session.send("&RThe exam proctor bars this exit. Leaving means failing and repeating the entire Chuunin Exam. Use 'leave confirm' to forfeit.&x")
         return
     if not olc._require_assigned_vnum(session, destination_vnum):
@@ -1621,7 +1621,7 @@ def cmd_say(session, args: List[str]) -> None:
         import genin_exam
         genin_exam.start_exam(session)
         return
-    if player.room_vnum == chunin_exam.TOWER_VNUM and message.strip().lower() in ("ready", "submit scrolls", "final trial"):
+    if player.room_vnum == chunin_exam.tower_for(player) and message.strip().lower() in ("ready", "submit scrolls", "final trial"):
         if chunin_exam.start_final_trial(session):
             cmd_look(session, [])
         return
@@ -5134,21 +5134,23 @@ def cmd_chunin_exam(session, args: List[str]) -> None:
         return
 
     if player.in_chunin_exam:
-        if player.room_vnum == chunin_exam.FINAL_ARENA_VNUM:
+        if player.room_vnum == chunin_exam.arena_for(player):
             if player.chunin_final_ready:
                 session.send("&RYour final Chuunin opponent is waiting. Attack your shadow to begin!&x")
             else:
                 chunin_exam.show_hokage_speech(session)
             return
-        session.send("You're already inside the Forest of Death -- finish the trial without leaving.")
+        session.send(f"You're already inside {chunin_exam.theme_for(player)} -- finish the trial without leaving.")
         return
 
+    entrance = chunin_exam.entrance_for(player)
+    theme = chunin_exam.theme_for(player)
     player.in_chunin_exam = True
     starting_scroll = random.choice(chunin_exam.SCROLLS)
     player.inventory.append(starting_scroll)
-    player.room_vnum = chunin_exam.ENTRANCE_VNUM
+    player.room_vnum = entrance
     session.send(
-        f"&YYou pass through the gate into the Forest of Death.&x\n"
+        f"&YYou pass through the gate into {theme}.&x\n"
         f"You've been given {rarity_colored_name(starting_scroll)} -- you'll need to find "
         f"{'a Hell Scroll' if starting_scroll == chunin_exam.HEAVEN_SCROLL else 'a Heaven Scroll'} "
         f"to pass. Defeat animals and rival ninja to find the other scroll. "
@@ -5164,7 +5166,7 @@ def cmd_leave_exam(session, args: List[str]) -> None:
         return
     if not args or args[0].lower() not in {"confirm", "forfeit"}:
         session.send(
-            "&RLeaving the Forest of Death means FAILING the Chuunin Exam. "
+            f"&RLeaving {chunin_exam.theme_for(player)} means FAILING the Chuunin Exam. "
             "You must repeat it from the beginning. To surrender, type 'leave confirm'.&x"
         )
         return

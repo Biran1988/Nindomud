@@ -91,6 +91,8 @@ def main():
     activated = areas.activate_all_existing_once()
     if activated:
         print(f"[Areas] Released {activated} existing prototype areas.")
+    import chunin_exam
+    chunin_exam.ensure_proctor()
     import commands
     commands.COMMANDS["inn"] = roadside_encounters.cmd_inn
     commands.COMMANDS["ascension"] = iron_ascension.command

@@ -37,6 +37,45 @@ FINAL_ARENA_VNUM = 670  # Separate, exit-less final 1v1 room.
 EXAM_PROCTOR_VNUM = 6902
 FOREST_VNUMS = [v for v in range(46, 670) if v != TOWER_VNUM]
 
+def local_routes():
+    """The optional world-data village rollout supplies local exam zones."""
+    import country_runtime
+    return (country_runtime.active() or {}).get("village_clones", {})
+
+
+def route_for(player):
+    # Preserve a candidate already inside any existing trial on reconnect.
+    base = {"entrance": ENTRANCE_VNUM, "tower": TOWER_VNUM,
+            "arena": FINAL_ARENA_VNUM, "exam_rooms": list(range(45, 671)),
+            "theme": "Forest of Death", "kage": "Hokage"}
+    routes = local_routes()
+    if getattr(player, "in_chunin_exam", False):
+        for route in (base, *routes.values()):
+            if player.room_vnum in route["exam_rooms"]:
+                return route
+    return routes.get(getattr(player, "village", "leaf"), base)
+
+
+def entrance_for(player):
+    return route_for(player)["entrance"]
+
+
+def tower_for(player):
+    return route_for(player)["tower"]
+
+
+def arena_for(player):
+    return route_for(player)["arena"]
+
+
+def rooms_for(player):
+    return route_for(player)["exam_rooms"]
+
+
+def theme_for(player):
+    return route_for(player)["theme"]
+
+
 HEAVEN_SCROLL = "A Heaven Scroll"
 EARTH_SCROLL = "An Earth Scroll"
 HELL_SCROLL = "A Hell Scroll"  # Legacy saved exam item; still accepted.
@@ -141,9 +180,11 @@ def ensure_proctor() -> None:
     template["respawns"] = False
     template["auto_balance"] = False
     template["no_wander"] = True
-    if not any(m.template_vnum == EXAM_PROCTOR_VNUM
-               for m in combat.mobs_in_room(TOWER_VNUM)):
-        combat.spawn_mob(EXAM_PROCTOR_VNUM, TOWER_VNUM)
+    import world
+    for tower in (TOWER_VNUM, *(r["tower"] for r in local_routes().values())):
+        if world.WORLD.get(tower) and not any(m.template_vnum == EXAM_PROCTOR_VNUM
+                   for m in combat.mobs_in_room(tower)):
+            combat.spawn_mob(EXAM_PROCTOR_VNUM, tower)
 
 
 def chamber_occupied(session) -> bool:
@@ -152,12 +193,12 @@ def chamber_occupied(session) -> bool:
     import session as session_module
     for other in session_module.ACTIVE_SESSIONS:
         if (other is not session and other.player
-                and other.player.room_vnum == FINAL_ARENA_VNUM):
+                and other.player.room_vnum == arena_for(session.player)):
             return True
     # Remove orphaned mirror NPCs left by expired sessions, never live players.
     owners = {s.player.name.casefold() for s in session_module.ACTIVE_SESSIONS
-              if s.player and s.player.room_vnum == FINAL_ARENA_VNUM}
-    for mob in list(combat.mobs_in_room(FINAL_ARENA_VNUM)):
+              if s.player and s.player.room_vnum == arena_for(session.player)}
+    for mob in list(combat.mobs_in_room(arena_for(session.player))):
         if (getattr(mob, "chunin_exam_owner", "")
                 and mob.chunin_exam_owner.casefold() not in owners):
             combat.remove_mob(mob)
@@ -171,14 +212,14 @@ def start_final_trial(session) -> bool:
     import world
 
     player = session.player
-    if player.room_vnum != TOWER_VNUM:
-        session.send("The final-trial proctor is at the central tower (VNUM 357).")
+    if player.room_vnum != tower_for(player):
+        session.send(f"The final-trial proctor is at your trial tower (VNUM {tower_for(player)}).")
         return False
     if not player.in_chunin_exam or player.village_rank != "genin":
         session.send("Only Genin actively taking the Chuunin Exam can enter the final trial.")
         return False
     if not any(m.template_vnum == EXAM_PROCTOR_VNUM
-               for m in combat.mobs_in_room(TOWER_VNUM)):
+               for m in combat.mobs_in_room(tower_for(player))):
         session.send("The proctor is not here to examine your scrolls.")
         return False
     if not has_both_scrolls(player):
@@ -188,7 +229,7 @@ def start_final_trial(session) -> bool:
     if chamber_occupied(session):
         session.send("&YThe proctor says: Another candidate still occupies the final chamber. Return shortly.&x")
         return False
-    if world.WORLD.get(FINAL_ARENA_VNUM) is None:
+    if world.WORLD.get(arena_for(player)) is None:
         session.send("The final chamber is unavailable. Your scrolls are safe.")
         return False
     if session.combat_target is not None or session.pvp_target is not None:
@@ -197,7 +238,7 @@ def start_final_trial(session) -> bool:
     if not consume_both_scrolls(player):
         session.send("The proctor cannot verify the two scrolls.")
         return False
-    player.room_vnum = FINAL_ARENA_VNUM
+    player.room_vnum = arena_for(player)
     player.chunin_final_ready = False
     # No helpers in an individual 1v1 arena.
     combat.dismiss_summon(player)
@@ -212,8 +253,9 @@ def start_final_trial(session) -> bool:
 
 def show_hokage_speech(session) -> None:
     """Original Heaven-and-Earth address, heard before the trial is accepted."""
+    leader = route_for(session.player)["kage"]
     session.send(
-        "&YThe Third Hokage steps into the chamber and addresses you:&x\n"
+        f"&YThe {leader} steps into the chamber and addresses you:&x\n"
         '&W"Heaven stretches above every village, carrying the hopes of those '
         'who came before us. Earth lies beneath our feet, bearing the weight '
         'of every choice we make.\n'
@@ -221,7 +263,7 @@ def show_hokage_speech(session) -> None:
         'and strength without purpose has no direction.\n'
         'You brought Heaven and Earth together. Now you must face a reflection '
         'of your own strength and prove that your judgment is worthy of a Chuunin."&x\n'
-        '&YThe Third Hokage asks: "Are you ready for your one-on-one final trial? '
+        f'&YThe {leader} asks: "Are you ready for your one-on-one final trial? '
         '(yes/no)"&x'
     )
 
@@ -229,7 +271,7 @@ def show_hokage_speech(session) -> None:
 def handle_final_trial_answer(session, line: str) -> bool:
     """Keep YES/NO local to the arena; YES spawns the opponent, not combat."""
     player = getattr(session, "player", None)
-    if not (player and player.in_chunin_exam and player.room_vnum == FINAL_ARENA_VNUM):
+    if not (player and player.in_chunin_exam and player.room_vnum == arena_for(player)):
         return False
     answer = line.strip().casefold()
     if answer not in ("yes", "no", "ready"):
@@ -239,7 +281,7 @@ def handle_final_trial_answer(session, line: str) -> bool:
                      "or LEAVE CONFIRM to forfeit.")
         return True
     if answer == "no":
-        session.send('&YThe Third Hokage nods. "Take the time you need. '
+        session.send(f'&YThe {route_for(player)["kage"]} nods. "Take the time you need. '
                      'Say YES when you are ready, or LEAVE CONFIRM to forfeit."&x')
         return True
     if answer == "ready":
@@ -264,8 +306,8 @@ def final_opponent(session):
     p = session.player
     if not p.in_chunin_exam:
         return None
-    return next((mob for mob in combat.mobs_in_room(FINAL_ARENA_VNUM)
-                 if p.room_vnum == FINAL_ARENA_VNUM
+    return next((mob for mob in combat.mobs_in_room(arena_for(p))
+                 if p.room_vnum == arena_for(p)
                  and getattr(mob, "chunin_exam_owner", "") == p.name
                  and mob.health > 0), None)
 
@@ -274,7 +316,7 @@ def begin_final_match(session):
     import combat
     import data_classes
     p = session.player
-    if not p.in_chunin_exam or p.room_vnum != FINAL_ARENA_VNUM or not p.chunin_final_ready:
+    if not p.in_chunin_exam or p.room_vnum != arena_for(p) or not p.chunin_final_ready:
         return None
     current = final_opponent(session)
     if current:
@@ -295,7 +337,7 @@ def begin_final_match(session):
     t["respawns"] = False
     t["no_wander"] = True
     t["act_flags"] = ["Npc", "Sentinel"]
-    mob = combat.spawn_mob(vnum, FINAL_ARENA_VNUM)
+    mob = combat.spawn_mob(vnum, arena_for(p))
     if mob is None:
         return None
     # Preserve the challenger's likeness while remaining a tougher, different-class opponent.
@@ -309,7 +351,7 @@ def begin_final_match(session):
     mob.respawns = False
     mob.attacks = 2
     session.send(
-        f"&RThe Hokage steps back as {name}, a stronger version of yourself, "
+        f"&RThe {route_for(p)['kage']} steps back as {name}, a stronger version of yourself, "
         "materializes before you. The shadow is waiting for your first move. "
         "Use ATTACK SHADOW or target it with a jutsu to begin. "
         "Defeat this opponent to become Chuunin!&x"
@@ -326,16 +368,17 @@ def reset_exam(player):
         container[:] = [item for item in container
                         if not (isinstance(item, str) and
                                 item.casefold() in {name.casefold() for aliases in SCROLL_ALIASES.values() for name in aliases})]
-    for mob in list(combat.mobs_in_room(FINAL_ARENA_VNUM)):
-        if getattr(mob, "chunin_exam_owner", "") == player.name:
-            combat.remove_mob(mob)
-            combat.MOB_TEMPLATES.pop(mob.template_vnum, None)
+    for arena in (FINAL_ARENA_VNUM, *(r["arena"] for r in local_routes().values())):
+        for mob in list(combat.mobs_in_room(arena)):
+            if getattr(mob, "chunin_exam_owner", "") == player.name:
+                combat.remove_mob(mob)
+                combat.MOB_TEMPLATES.pop(mob.template_vnum, None)
 
 
 def finish_final_match(session, mob):
     if (not session.player.in_chunin_exam
-            or session.player.room_vnum != FINAL_ARENA_VNUM
-            or mob.room_vnum != FINAL_ARENA_VNUM
+            or session.player.room_vnum != arena_for(session.player)
+            or mob.room_vnum != arena_for(session.player)
             or getattr(mob, "chunin_exam_owner", "") != session.player.name):
         return False
     import combat
