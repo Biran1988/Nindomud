@@ -110,9 +110,13 @@ def _regen_amount(maximum: int, resource: str, multiplier: float, *, hospital: b
         # multiplier is 10x while standing or 30x while sleeping.
         # Scale both the uncapped percentage and the standing recovery
         # floor, ensuring 10x/30x even for small resource pools.
-        return max(int(maximum * BASE_REGEN_PERCENT[resource] * multiplier),
-                   int(normal * multiplier))
-    return max(1, int(normal * multiplier))
+        amount = max(int(maximum * BASE_REGEN_PERCENT[resource] * multiplier),
+                     int(normal * multiplier))
+    else:
+        amount = max(1, int(normal * multiplier))
+    # Double actual health recovery, including floors, caps and hospitals.
+    # Chakra and stamina retain their previous amounts and tick schedule.
+    return amount * 2 if resource == "health" else amount
 
 
 def tick_sharingan_idle(player) -> list:
