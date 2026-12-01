@@ -403,8 +403,8 @@ def cmd_move(session, direction: str) -> None:
     if whirlpool_fuinjutsu.is_active(player, "fuinjutsu_rooted"):
         session.send("Whirlpool binding script pins your feet in place.")
         return
-    # New ninja below level 10 can explore without spending stamina.
-    if player.level >= 10 and player.stamina <= 0:
+    # New ninja through level 10 can explore without spending stamina.
+    if player.level >= 11 and player.stamina <= 0:
         session.send("&RYou're too exhausted to walk! Rest until you recover stamina.&x")
         return
 
@@ -471,9 +471,9 @@ def cmd_move(session, direction: str) -> None:
         session.send("The door is locked. This is someone's private home.")
         return
 
-    # Levels 1-9 walk free, even at zero stamina. Starting at level 10,
+    # Levels 1-10 walk free, even at zero stamina. Starting at level 11,
     # normal 1-2 stamina movement costs and exhaustion rules apply.
-    movement_cost = random.randint(1, 2) if player.level >= 10 else 0
+    movement_cost = random.randint(1, 2) if player.level >= 11 else 0
     if player.stamina < movement_cost:
         session.send(
             f"&RYou're too exhausted to walk {direction}! "
@@ -1033,10 +1033,13 @@ CHAKRA_CHARGE_STEPS = 5  # 20% of the selected Stamina every four seconds
 def _finish_chakra_charge(session, interrupted: bool = False) -> None:
     charge = session.chakra_charge
     session.chakra_charge = None
-    if charge["spent"]:
+    if charge["gained"]:
         combat.grow_skill_from_usage(session.player, "Chakra Charge")
     outcome = "stops" if interrupted else "finishes"
-    session.send(f"&CChakra Charge {outcome}: {charge['spent']} Stamina became {charge['gained']} Chakra.&x")
+    if charge["spent"] * 2 < charge["gained"]:
+        session.send(f"&CChakra Charge {outcome}: gained {charge['gained']} Chakra, using {charge['spent']} Stamina.&x")
+    else:
+        session.send(f"&CChakra Charge {outcome}: {charge['spent']} Stamina became {charge['gained']} Chakra.&x")
 
 
 def process_chakra_charge(session, now: Optional[float] = None) -> None:
@@ -1063,13 +1066,18 @@ def process_chakra_charge(session, now: Optional[float] = None) -> None:
         due = charge["total"] * charge["steps"] // CHAKRA_CHARGE_STEPS - charge["scheduled"]
         charge["scheduled"] += due
         missing = max(0, player.maximum_chakra - player.chakra)
-        spent = min(due, player.stamina, (missing + 1) // 2)
-        gained = min(missing, spent * 2)
+        free = player.level < 11
+        converted = min(due, (missing + 1) // 2)
+        if not free:
+            converted = min(converted, max(0, player.stamina))
+        spent = 0 if free else converted
+        gained = min(missing, converted * 2)
         player.stamina -= spent
         player.chakra += gained
         charge["spent"] += spent
         charge["gained"] += gained
-        if charge["steps"] == CHAKRA_CHARGE_STEPS or player.stamina <= 0 or player.chakra >= player.maximum_chakra:
+        if (charge["steps"] == CHAKRA_CHARGE_STEPS or (not free and player.stamina <= 0)
+                or player.chakra >= player.maximum_chakra):
             _finish_chakra_charge(session, interrupted=False)
             session.send_prompt()
             return
@@ -1114,18 +1122,22 @@ def cmd_charge(session, args: List[str]) -> None:
     if missing <= 0:
         session.send("Your Chakra is already full.")
         return
-    if player.stamina <= 0:
+    free = player.level < 11
+    if not free and player.stamina <= 0:
         session.send("You don't have any Stamina to convert.")
         return
-    requested = int(args[0]) if args else player.stamina
-    if requested > player.stamina:
+    requested = int(args[0]) if args else ((missing + 1) // 2 if free else player.stamina)
+    if not free and requested > player.stamina:
         session.send(f"You only have {player.stamina} Stamina to charge.")
         return
     total = min(requested, (missing + 1) // 2)
     session.chakra_charge = {"total": total, "steps": 0, "scheduled": 0,
                              "spent": 0, "gained": 0,
                              "next_at": time.time() + CHAKRA_CHARGE_STEP_SECONDS}
-    session.send(f"&CYou begin charging {total} Stamina into Chakra over 20 seconds (20% every 4 seconds).&x")
+    if free:
+        session.send(f"&CYou begin charging up to {min(missing, total * 2)} Chakra over 20 seconds (20% every 4 seconds), without consuming Stamina.&x")
+    else:
+        session.send(f"&CYou begin charging {total} Stamina into Chakra over 20 seconds (20% every 4 seconds).&x")
 
 
 def cmd_sleep(session, args: List[str]) -> None:

@@ -253,6 +253,8 @@ def upkeep(session):
 
 def before_move(session):
     player = session.player
+    if player.level < 11:
+        return
     if active(player, "silent_movement"):
         if player.stamina >= 2:
             player.stamina -= 2

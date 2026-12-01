@@ -13,7 +13,7 @@ from models import Player
 
 class ChakraChargeTests(unittest.TestCase):
     def setUp(self):
-        self.player = Player("Charger", "Charger", level=10, chakra=0,
+        self.player = Player("Charger", "Charger", level=11, chakra=0,
                              maximum_chakra=99, stamina=50, maximum_stamina=50)
         self.session = SimpleNamespace(player=self.player, send=Mock(), send_prompt=Mock(),
                                        chakra_charge=None, pending_cast=None, is_busy=lambda: False)
@@ -27,6 +27,21 @@ class ChakraChargeTests(unittest.TestCase):
         leveling.sync_universal_skills(self.player)
         self.assertIn("Chakra Charge", self.player.learned_skills)
         self.assertEqual(commands._skill_unlock_level("Chakra Charge"), 10)
+
+    def test_level_ten_charge_is_free_even_at_zero_stamina(self):
+        self.player.level = 10
+        self.player.stamina = 0
+        self.player.learned_skills.append("Chakra Charge")
+        with patch.object(commands.time, "time", return_value=1000):
+            commands.cmd_charge(self.session, ["10"])
+        for step in range(1, 6):
+            commands.process_chakra_charge(self.session, now=1000 + step * 4)
+            self.assertEqual((self.player.stamina, self.player.chakra), (0, step * 4))
+        self.assertIsNone(self.session.chakra_charge)
+        with patch.object(commands.time, "time", return_value=2000):
+            commands.cmd_charge(self.session, [])
+        commands.process_chakra_charge(self.session, now=2020)
+        self.assertEqual((self.player.stamina, self.player.chakra), (0, 99))
 
     def test_selected_amount_flows_in_fifths_every_four_seconds(self):
         self.player.learned_skills.append("Chakra Charge")
