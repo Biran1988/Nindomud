@@ -44,8 +44,8 @@ def validate_forced_command(command, *, immortal=False):
     """Validate a single allowed in-world player action.
 
     Return an error message or None, and do not invoke the dispatcher
-    during validation. Keep a script and staff command on the same
-    whitelist to prevent a privilege escalation through nested calls.
+    during validation. NPC scripts retain a strict whitelist; named immortal force has a
+    separate ordinary-player command policy.
     """
     if not isinstance(command, str) or not command.strip():
         return "Force requires a player command."
@@ -63,7 +63,7 @@ def validate_forced_command(command, *, immortal=False):
     if immortal:
         import commands
         import data_jutsu
-        if word in STAFF_FORCE_BLOCKED:
+        if word in STAFF_FORCE_BLOCKED or command.lower().split()[:2] == ["save", "world"]:
             return f"'{word}' cannot be forced."
         if (word in commands.COMMANDS or word in data_jutsu.SHORTCUT_JUTSU
                 or world.normalize_direction(word) or word == "disembark"
