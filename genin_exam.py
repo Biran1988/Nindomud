@@ -1,4 +1,4 @@
-"""Hardcoded Genin written exam administered only by Iruka, mob VNUM 11.
+"""Genin written exam administered by the local village academy examiner.
 
 At level 10, a Student needs all five starting martial/ninja
 techniques mastered at 100% to begin. Ten different Naruto-anime questions
@@ -68,17 +68,28 @@ QUESTION_BANK = (
 )
 
 
+# These are the designated academy mob VNUMs in the commissioned village
+# layouts. Keep the fallback for older saves missing the rollout metadata.
+ACADEMY_PROCTOR_VNUMS = {
+    "leaf": 11, "stone": 2511, "water": 5011, "cloud": 7511,
+    "sand": 10011, "grass": 12511, "rain": 13511, "waterfall": 16511,
+    "sound": 17511, "frost": 18511, "hotwater": 19511,
+    "whirlpool": 80011, "moon": 85011,
+}
+
+
 def iruka_here(session):
-    """An alive, spawned Iruka with the exact template VNUM must be present."""
+    """Legacy function name; resolve the actual local examiner, not a name."""
     import combat
+    import chunin_exam
     player = getattr(session, "player", None)
     if player is None:
         return None
-    return next(
-        (mob for mob in combat.mobs_in_room(player.room_vnum)
-         if (mob.template_vnum == IRUKA_VNUM or combat.MOB_TEMPLATES.get(mob.template_vnum, {}).get("genin_exam_proctor")) and mob.health > 0),
-        None,
-    )
+    village = getattr(player, "village", None) or "leaf"
+    route = chunin_exam.local_routes().get(village, {})
+    proctor = route.get("mob_map", {}).get(str(IRUKA_VNUM), ACADEMY_PROCTOR_VNUMS.get(village))
+    return next((mob for mob in combat.mobs_in_room(player.room_vnum)
+                 if mob.template_vnum == proctor and mob.health > 0), None)
 
 
 def missing_masteries(player):
@@ -92,23 +103,25 @@ def missing_masteries(player):
 
 
 def start_exam(session):
-    """Begin only when the player speaks 'say Start Genin exam' near Iruka."""
+    """Begin only when the player speaks 'say Start Genin exam' near the local examiner."""
     player = getattr(session, "player", None)
-    if player is None or iruka_here(session) is None:
-        session.send("Iruka (mob VNUM 11) must be here to conduct the Genin Exam.")
+    examiner = iruka_here(session)
+    if player is None or examiner is None:
+        session.send("Your village academy instructor must be here to conduct the Genin Exam.")
         return False
+    name = getattr(examiner, "name", "The instructor")
     if getattr(session, "iruka_exam", None) is not None:
-        session.send('Iruka says, "Finish the exam in progress, or type cancel."')
+        session.send(f'{name} says, "Finish the exam in progress, or type cancel."')
         return False
     if player.village_rank != "student":
-        session.send('Iruka says, "Only Students may take the Genin Exam. You have already earned a rank."')
+        session.send(f'{name} says, "Only Students may take the Genin Exam. You have already earned a rank."')
         return False
     if player.level < MIN_LEVEL:
-        session.send(f'Iruka says, "Reach level {MIN_LEVEL} before taking my Genin Exam."')
+        session.send(f'{name} says, "Reach level {MIN_LEVEL} before taking my Genin Exam."')
         return False
     missing = missing_masteries(player)
     if missing:
-        session.send('Iruka says, "Master all five fundamentals before attempting my exam."')
+        session.send(f'{name} says, "Master all five fundamentals before attempting my exam."')
         for skill, percent in missing:
             session.send(f"  {skill}: {percent}/{MASTERED_PERCENT}%")
         return False
@@ -116,7 +129,7 @@ def start_exam(session):
             or getattr(session, "pvp_target", None) is not None
             or getattr(session, "pending_cast", None) is not None
             or getattr(session, "controlled_clone", None) is not None):
-        session.send('Iruka says, "Finish your current fight or technique first."')
+        session.send(f'{name} says, "Finish your current fight or technique first."')
         return False
 
     question_ids = random.sample(range(len(QUESTION_BANK)), QUESTIONS_PER_EXAM)
@@ -132,8 +145,11 @@ def start_exam(session):
         choices = [correct, *incorrect]
         random.shuffle(choices)
         paper.append((question, choices, choices.index(correct)))
-    session.iruka_exam = {"room_vnum": player.room_vnum, "paper": paper, "index": 0}
-    session.send("&YIruka: Ten Naruto questions. You need TEN correct answers "
+    session.iruka_exam = {"room_vnum": player.room_vnum, "paper": paper, "index": 0,
+                         "examiner_vnum": getattr(examiner, "template_vnum", None),
+                         "examiner_id": getattr(examiner, "instance_id", None),
+                         "examiner_name": name}
+    session.send(f"&Y{name}: Ten Naruto questions. You need TEN correct answers "
                  "to earn your Genin headband. One wrong answer fails this attempt.&x")
     session.send("Answer with A, B, C, or D (or 1-4). Type cancel to abandon the exam.")
     _show_question(session)
@@ -144,7 +160,7 @@ def _show_question(session):
     state = session.iruka_exam
     question, choices, _correct_index = state["paper"][state["index"]]
     session.send(f"&CGenin Written Exam: Question {state['index'] + 1}/{QUESTIONS_PER_EXAM}&x")
-    session.send(f'Iruka asks, "{question}"')
+    session.send(f'{state.get("examiner_name", "The instructor")} asks, "{question}"')
     for letter, answer in zip("ABCD", choices):
         session.send(f"  {letter}) {answer}")
 
@@ -154,15 +170,19 @@ def handle_answer(session, line):
     state = getattr(session, "iruka_exam", None)
     if state is None:
         return False
-    if session.player.room_vnum != state["room_vnum"] or iruka_here(session) is None:
+    examiner = iruka_here(session)
+    name = state.get("examiner_name", "The instructor")
+    if (session.player.room_vnum != state["room_vnum"] or examiner is None
+            or getattr(examiner, "template_vnum", None) != state.get("examiner_vnum")
+            or getattr(examiner, "instance_id", None) != state.get("examiner_id")):
         session.iruka_exam = None
-        session.send("Iruka is no longer here. The unfinished exam has been cancelled.")
+        session.send("Your instructor is no longer here. The unfinished exam has been cancelled.")
         return True
 
     response = line.strip().lower()
     if response in ("cancel", "forfeit", "stop"):
         session.iruka_exam = None
-        session.send('Iruka says, "You may return when you are ready."')
+        session.send(f'{name} says, "You may return when you are ready."')
         return True
     if response.startswith("answer "):
         response = response[7:].strip()
@@ -175,13 +195,13 @@ def handle_answer(session, line):
     # Another guard against mutable ranks/mastery mid-exam via staff actions.
     if session.player.village_rank != "student" or missing_masteries(session.player):
         session.iruka_exam = None
-        session.send('Iruka says, "Your eligibility changed. The exam is cancelled."')
+        session.send(f'{name} says, "Your eligibility changed. The exam is cancelled."')
         return True
 
     question, options, correct = state["paper"][state["index"]]
     if answer_map[response] != correct:
         session.iruka_exam = None
-        session.send('&RIncorrect. Iruka ends your exam. You must try again from the beginning.&x')
+        session.send(f'&RIncorrect. {name} ends your exam. You must try again from the beginning.&x')
         return True
 
     state["index"] += 1
@@ -200,6 +220,6 @@ def handle_answer(session, line):
     data_headbands.apply_rank_headband(player, "genin")
     kage.award_genin_mission_points_if_applicable(session, player, "genin")
     storage.save_player(player)
-    session.send('&GIruka says, "Perfect score! Congratulations, you are now a Genin!"&x')
+    session.send(f'&G{name} says, "Perfect score! Congratulations, you are now a Genin!"&x')
     kage.announce_rank_up(player.name, "genin")
     return True
