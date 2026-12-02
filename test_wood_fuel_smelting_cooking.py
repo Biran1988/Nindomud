@@ -77,9 +77,9 @@ class WoodFuelTests(unittest.TestCase):
         self.assertEqual(self.player.inventory, ["A Steel Ore"])
         self.assertTrue(any("ore is not consumed" in msg for msg in self.out))
 
-    def test_cooking_requires_wood_even_in_owned_kitchen_and_pot(self):
+    def test_cooking_requires_wood_outside_owned_kitchen_even_with_pot(self):
         self.player.inventory = ["A Minnow"]
-        for room in (None, SimpleNamespace(apartment_room_type="kitchen", owner=self.player.name)):
+        for room in (None, SimpleNamespace(apartment_room_type="kitchen", owner="SomeoneElse", vnum=0)):
             with self.subTest(room=room), patch.object(commands.world.WORLD, "get", return_value=room):
                 commands.cmd_cook(self.session, ["minnow"])
                 self.assertIsNone(self.pending)
@@ -95,18 +95,39 @@ class WoodFuelTests(unittest.TestCase):
         self.assertEqual(self.player.inventory, [])
         self.assertTrue(any("consumed" in msg for msg in self.out))
 
-    def test_cooking_kitchen_requires_wood_but_not_pot(self):
+    def test_cooking_kitchen_requires_neither_wood_nor_pot(self):
         self.player.equipment.clear()
-        self.player.inventory = ["A Minnow", "A Birch Branch", "A Yew Log"]
+        kitchen = SimpleNamespace(apartment_room_type="kitchen", owner=self.player.name)
+        for wood in ([], ["A Birch Branch", "A Yew Log"]):
+            with self.subTest(wood=wood):
+                self.player.inventory = ["A Minnow"] + wood
+                with (patch.object(commands.world.WORLD, "get", return_value=kitchen),
+                      patch.object(cooking, "attempt_cook", return_value={"burned": False,
+                                                                           "name": "A Cooked Minnow", "xp": 10}),
+                      patch.object(commands, "_award_job_action_xp")):
+                    commands.cmd_cook(self.session, ["minnow"])
+                    self.resolve()
+                self.assertCountEqual(self.player.inventory, ["A Cooked Minnow"] + wood)
+
+    def test_burned_cooking_in_kitchen_does_not_consume_wood(self):
+        self.player.equipment.clear()
+        self.player.inventory = ["A Minnow", "A Birch Branch"]
         kitchen = SimpleNamespace(apartment_room_type="kitchen", owner=self.player.name)
         with (patch.object(commands.world.WORLD, "get", return_value=kitchen),
-              patch.object(cooking, "attempt_cook", return_value={"burned": False,
-                                                                   "name": "A Cooked Minnow", "xp": 10}),
-              patch.object(commands, "_award_job_action_xp")):
+              patch.object(cooking, "attempt_cook", return_value={"burned": True})):
             commands.cmd_cook(self.session, ["minnow"])
             self.resolve()
-        self.assertCountEqual(self.player.inventory, ["A Cooked Minnow", "A Yew Log"])
-        self.assertTrue(any("A Birch Branch" in msg for msg in self.out))
+        self.assertEqual(self.player.inventory, ["A Birch Branch"])
+
+    def test_leaving_kitchen_without_pot_cancels_cooking(self):
+        self.player.equipment.clear()
+        self.player.inventory = ["A Minnow", "A Birch Branch"]
+        kitchen = SimpleNamespace(apartment_room_type="kitchen", owner=self.player.name)
+        with patch.object(commands.world.WORLD, "get", return_value=kitchen) as get_room:
+            commands.cmd_cook(self.session, ["minnow"])
+            get_room.return_value = None
+            self.resolve()
+        self.assertEqual(self.player.inventory, ["A Minnow", "A Birch Branch"])
 
     def test_cooking_missing_wood_during_delay_preserves_ingredient_and_pot(self):
         self.player.inventory = ["A Minnow", "A Bundle of Kindling"]

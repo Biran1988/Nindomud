@@ -9,7 +9,8 @@ fish (which Fishing's own level gating unlocks) produce more valuable
 dishes, not a quality roll on the same dish.
 
 Requires a cooking pot held (or standing in own apartment kitchen),
-and a raw fish or farm crop in inventory.
+and a raw fish or farm crop in inventory. Portable cooking requires wood;
+owned kitchens and permanent campfires supply free fuel.
 """
 
 import random

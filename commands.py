@@ -7962,8 +7962,8 @@ def cmd_cook(session, args: List[str]) -> None:
 
     Ingredients are consumed when the timed action resolves. Cooking uses
     the regular burn chance, costs, tool wear, and Cooking job XP for
-    either kind of ingredient. One carried Lumberjack wood item fuels each
-    cooking attempt, even if the player is using an apartment kitchen.
+    either kind of ingredient. Portable cooking consumes one carried
+    Lumberjack wood item; owned kitchens and permanent campfires supply fuel.
     Medicinal Herbs are not food.
     """
     import wood_fuel
@@ -8008,9 +8008,9 @@ def cmd_cook(session, args: List[str]) -> None:
             return
     effective_pot = pot_name if pot_name is not None else "a copper cooking pot"
 
-    if not country_runtime.free_campfire(room) and wood_fuel.find_fuel(player.inventory) is None:
+    if not in_own_kitchen and not country_runtime.free_campfire(room) and wood_fuel.find_fuel(player.inventory) is None:
         session.send("Cooking requires one wood item in your inventory, "
-                     "such as Kindling, Birch or a Log (even in a kitchen).")
+                     "such as Kindling, Birch or a Log, unless using your kitchen or a permanent campfire.")
         return
 
     if not jobs.try_deduct_action_stamina(player):
@@ -8021,9 +8021,16 @@ def cmd_cook(session, args: List[str]) -> None:
         if ingredient_name not in player.inventory:
             session.send(f"You no longer have {ingredient_name} to cook.")
             return
-        campfire = country_runtime.free_campfire(world.WORLD.get(player.room_vnum))
-        fuel = None if campfire else wood_fuel.find_fuel(player.inventory)
-        if fuel is None and not campfire:
+        current_room = world.WORLD.get(player.room_vnum)
+        kitchen = bool(current_room and current_room.apartment_room_type == "kitchen"
+                       and current_room.owner == player.name)
+        campfire = not kitchen and country_runtime.free_campfire(current_room)
+        if pot_name is None and not kitchen:
+            session.send("Your cooking stops: you no longer have access to your kitchen or a cooking pot.")
+            return
+        free_fuel = kitchen or campfire
+        fuel = None if free_fuel else wood_fuel.find_fuel(player.inventory)
+        if fuel is None and not free_fuel:
             session.send("Your cooking stops: you have no wood to burn. "
                          "The ingredient is not consumed.")
             return
@@ -8036,7 +8043,9 @@ def cmd_cook(session, args: List[str]) -> None:
         result = cooking.attempt_cook(job_level, ingredient_name.lower(), effective_pot)
         if result["burned"]:
             session.send(f"You burn {ingredient_name} to a crisp! It's ruined. "
-                         + (f"Your {fuel} was consumed as cooking fuel." if fuel else "The campfire continues to burn."))
+                         + (f"Your {fuel} was consumed as cooking fuel." if fuel
+                            else "Your kitchen supplies the heat." if kitchen
+                            else "The campfire continues to burn."))
             return
 
         display_name = result["name"]
@@ -8051,6 +8060,8 @@ def cmd_cook(session, args: List[str]) -> None:
         session.send(f"You cooked {ingredient_name.lower()}.")
         if fuel is not None:
             session.send(f"You burn {fuel} as cooking fuel.")
+        elif kitchen:
+            session.send("You use your kitchen to cook without consuming fuel.")
         else:
             session.send("You use the permanent campfire for cooking fuel.")
         _award_job_action_xp(session, "cooking", result["xp"])

@@ -2567,7 +2567,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: cook <fish>\n"
             "\n"
-            "Description: Cooks a raw fish into a dish for the Cooking job. Hold a Copper Cooking Pot, or stand in your own apartment kitchen to cook without one. Costs 1-2 Stamina and takes a few seconds. Meals can burn. Each pot used loses one use per attempt, even when a meal burns, and breaks after 250 uses by default. Cooking in your own kitchen without a pot uses no tool. Each attempt burns ONE carried wood item (Kindling, Birch or any log), including in a kitchen, even if the dish burns.\n"
+            "Description: Cooks a raw fish into a dish for the Cooking job. Hold a Copper Cooking Pot, or stand in your own apartment kitchen to cook without one. Costs 1-2 Stamina and takes a few seconds. Meals can burn. Each pot used loses one use per attempt, even when a meal burns, and breaks after 250 uses by default. Cooking in your own kitchen without a pot uses no tool. Portable cooking burns ONE carried wood item (Kindling, Birch or any log), even if the dish burns. Your own kitchen and permanent campfires provide fuel without consuming carried wood.\n"
             "\n"
             "Cooking also raises your Max Chakra -- each Cooking level adds its own level number, stacking cumulatively, same math as Farming uses for Max Stamina. See 'help farm' for the exact math.\n"
             "\n"
@@ -2888,7 +2888,7 @@ DEFAULT_HELP_ENTRIES = [
             "&WRoom expansions:&x Stand in the MAIN apartment room and use 'buy room <type> <direction>'. New rooms connect directly to the main apartment only; you cannot extend another expansion or buy hallways. One of each of five types max. Costs 200k ryo for the 1st room, doubling thereafter (200k/400k/800k/1.6M/3.2M). Existing legacy hallways cannot be built again, but can be sold.\n"
             "\n"
             "&CBedroom&x - Recovers Health/Chakra/Stamina faster, same as a village Hospital.\n"
-            "&CKitchen&x - Lets you 'cook' without holding a Cooking Pot.\n"
+            "&CKitchen&x - Lets you 'cook' without holding a Cooking Pot or carrying fuel.\n"
             "&CPond&x - A water biome, so you can 'fish' here.\n"
             "&CFarming&x - A plains biome, so you can 'farm' here.\n"
             "&CStorage&x - Whatever you leave here survives a server restart, unlike anywhere else in the game.\n"
