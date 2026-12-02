@@ -51,7 +51,7 @@ class GroupFollowTests(unittest.TestCase):
                                         connection_ip=f"198.51.100.{len(self.clients) + 20}")
         client.account = SimpleNamespace(name=name, staff_level="player")
         client.player = Player(name=name, account_name=name, village="leaf",
-                               room_vnum=75001, stamina=10, level=10)
+                               room_vnum=75001, stamina=10, level=11)
         client.state = session_module.State.PLAYING
         self.clients.append(client)
         return client
@@ -83,6 +83,15 @@ class GroupFollowTests(unittest.TestCase):
         self.assertEqual(self.leader.player.room_vnum, 75001)
         self.assertEqual(self.follower.player.room_vnum, 75001)
         self.assertEqual(self.second.player.room_vnum, 75002)
+
+    def test_level_ten_followers_walk_even_at_zero_stamina(self):
+        self.follower.player.level = 10
+        self.follower.player.stamina = 0
+        commands.cmd_follow(self.follower, ["leader"])
+        commands.cmd_move(self.leader, "north")
+        self.assertEqual(self.follower.player.room_vnum, 75002)
+        self.assertEqual(self.follower.player.stamina, 0)
+        self.assertTrue(self.follower.follow_group_leader)
 
     def test_exhaustion_does_not_teleport_or_break_follow_opt_in(self):
         commands.cmd_follow(self.follower, ["leader"])
