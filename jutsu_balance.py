@@ -75,7 +75,7 @@ def _tier(jutsu):
     return max(1, min(5, int(jutsu.get("tier", 1) or 1)))
 
 def starter_stamina_exempt(actor):
-    """Only player characters at levels 1-10 get free action stamina."""
+    """Only player characters at levels 1-10 get free jutsu resource costs."""
     from models import Player
     return isinstance(actor, Player) and actor.level < 11
 
@@ -89,7 +89,7 @@ def cast_cost(actor, jutsu, resource="chakra", *, base_override=None, apply_cont
     """
     if resource not in ("chakra", "stamina"):
         raise ValueError("Resource must be chakra or stamina")
-    if resource == "stamina" and starter_stamina_exempt(actor):
+    if starter_stamina_exempt(actor):
         return 0
     base = max(0, int(jutsu.get(resource + "_cost", 0) if base_override is None else base_override))
     if base == 0 or base_override is not None:
