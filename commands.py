@@ -7684,13 +7684,7 @@ def cmd_mine(session, args: List[str]) -> None:
 
 
 def cmd_smelt(session, args: List[str]) -> None:
-    """Turn carried ore into an ingot, consuming a log outside furnaces.
-
-    Builder-designated furnace rooms supply their own heat. Everywhere
-    else one carried Lumberjack LOG is used per smelt, cheapest first.
-    """
-    import wood_fuel
-
+    """Turn carried ore into an ingot without fuel."""
     player = session.player
     if session.is_busy():
         session.send("You're already busy with something.")
@@ -7717,12 +7711,6 @@ def cmd_smelt(session, args: List[str]) -> None:
         )
         return
 
-    if (not wood_fuel.is_furnace(world.WORLD.get(player.room_vnum))
-            and wood_fuel.find_fuel(player.inventory, logs_only=True) is None):
-        session.send("Smelting away from a furnace requires one log in your inventory. "
-                     "Use a furnace room or bring a Sturdy Oak Log or better.")
-        return
-
     if not jobs.try_deduct_action_stamina(player):
         session.send("You don't have enough stamina.")
         return
@@ -7731,24 +7719,12 @@ def cmd_smelt(session, args: List[str]) -> None:
         if ore_name not in player.inventory:
             session.send(f"You no longer have {ore_name} to smelt.")
             return
-        # Recheck the current room and inventory at resolution: an item
-        # can be traded, dropped, or moved while the timed action runs.
-        at_furnace = wood_fuel.is_furnace(world.WORLD.get(player.room_vnum))
-        fuel = None if at_furnace else wood_fuel.find_fuel(player.inventory, logs_only=True)
-        if not at_furnace and fuel is None:
-            session.send("Your smelting fails: you need one log as fuel or a furnace room. "
-                         "The ore is not consumed.")
-            return
-
         ingot_name = mining.smelt_ore(ore_name.lower())
         proto = _find_object_prototype_by_name(ingot_name)
         display_name = proto["short_desc"] if proto else ingot_name
 
-        # Retain the existing molten-slag overflow rule; fuel is consumed
-        # for this attempt even when there is no space to carry the ingot.
+        # Retain the existing molten-slag overflow rule.
         inventory.remove_carried(player, ore_name)
-        if fuel is not None:
-            inventory.remove_carried(player, fuel)
         ok, reason = inventory.add_item(player.inventory, display_name)
         if not ok:
             session.send(f"You smelt {rarity_colored_name(display_name)}, but had nowhere to put it!")
@@ -7756,8 +7732,6 @@ def cmd_smelt(session, args: List[str]) -> None:
             session.send("It cools into a useless slag heap and crumbles away.")
             return
 
-        if fuel is not None:
-            session.send(f"You burn {fuel} to heat the smelter.")
         session.send(f"You smelt {ore_name} into {rarity_colored_name(display_name)}!")
 
     session.send(f"You begin smelting {ore_name}...")
@@ -7962,12 +7936,9 @@ def cmd_cook(session, args: List[str]) -> None:
 
     Ingredients are consumed when the timed action resolves. Cooking uses
     the regular burn chance, costs, tool wear, and Cooking job XP for
-    either kind of ingredient. Portable cooking consumes one carried
-    Lumberjack wood item; owned kitchens and permanent campfires supply fuel.
+    either kind of ingredient. Cooking requires no carried fuel.
     Medicinal Herbs are not food.
     """
-    import wood_fuel
-    import country_runtime
     player = session.player
 
     if session.is_busy():
@@ -8008,11 +7979,6 @@ def cmd_cook(session, args: List[str]) -> None:
             return
     effective_pot = pot_name if pot_name is not None else "a copper cooking pot"
 
-    if not in_own_kitchen and not country_runtime.free_campfire(room) and wood_fuel.find_fuel(player.inventory) is None:
-        session.send("Cooking requires one wood item in your inventory, "
-                     "such as Kindling, Birch or a Log, unless using your kitchen or a permanent campfire.")
-        return
-
     if not jobs.try_deduct_action_stamina(player):
         session.send("You don't have enough stamina.")
         return
@@ -8024,28 +7990,16 @@ def cmd_cook(session, args: List[str]) -> None:
         current_room = world.WORLD.get(player.room_vnum)
         kitchen = bool(current_room and current_room.apartment_room_type == "kitchen"
                        and current_room.owner == player.name)
-        campfire = not kitchen and country_runtime.free_campfire(current_room)
         if pot_name is None and not kitchen:
             session.send("Your cooking stops: you no longer have access to your kitchen or a cooking pot.")
-            return
-        free_fuel = kitchen or campfire
-        fuel = None if free_fuel else wood_fuel.find_fuel(player.inventory)
-        if fuel is None and not free_fuel:
-            session.send("Your cooking stops: you have no wood to burn. "
-                         "The ingredient is not consumed.")
             return
         if pot_name is not None and not _use_held_job_tool(session, held_tool):
             return
         inventory.remove_carried(player, ingredient_name)
-        if fuel is not None:
-            inventory.remove_carried(player, fuel)
 
         result = cooking.attempt_cook(job_level, ingredient_name.lower(), effective_pot)
         if result["burned"]:
-            session.send(f"You burn {ingredient_name} to a crisp! It's ruined. "
-                         + (f"Your {fuel} was consumed as cooking fuel." if fuel
-                            else "Your kitchen supplies the heat." if kitchen
-                            else "The campfire continues to burn."))
+            session.send(f"You burn {ingredient_name} to a crisp! It\'s ruined.")
             return
 
         display_name = result["name"]
@@ -8058,12 +8012,6 @@ def cmd_cook(session, args: List[str]) -> None:
             return
 
         session.send(f"You cooked {ingredient_name.lower()}.")
-        if fuel is not None:
-            session.send(f"You burn {fuel} as cooking fuel.")
-        elif kitchen:
-            session.send("You use your kitchen to cook without consuming fuel.")
-        else:
-            session.send("You use the permanent campfire for cooking fuel.")
         _award_job_action_xp(session, "cooking", result["xp"])
 
     session.send(f"You start cooking {ingredient_name}...")

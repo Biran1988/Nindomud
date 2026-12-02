@@ -2531,7 +2531,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: smelt <ore>\n"
             "\n"
-            "Description: Converts a raw ore (from Mining) into its ingot -- An Iron Ore into An Iron Ingot, A Steel Ore into A Steel Ingot, A Chakra Steel Ore into A Chakra Steel Ingot. Gated by Mining level (1/20/50 respectively). The 20 tiered ore species (Rock Salt/Copper/Tin/Silver, Common through Legendary) are also smeltable, each tier into its own matching-tier ingot -- always level 1, since these aren't part of any level-gated crafting-chain progression, just flavor/sell value. Costs 1-2 Stamina and takes a real delay to resolve, but always succeeds once you meet the level requirement and still have the ore -- the randomness already happened when you found the ore in the first place. Outside a room marked FURNACE, each smelt burns one carried log (Sturdy Oak, Ironwood, Elder Oak, Ancient Heartwood or Yew). Furnace rooms need no wood; builders mark them with RSET FLAGS FURNACE. No held tool is required.\n"
+            "Description: Converts a raw ore (from Mining) into its ingot -- An Iron Ore into An Iron Ingot, A Steel Ore into A Steel Ingot, A Chakra Steel Ore into A Chakra Steel Ingot. Gated by Mining level (1/20/50 respectively). The 20 tiered ore species (Rock Salt/Copper/Tin/Silver, Common through Legendary) are also smeltable, each tier into its own matching-tier ingot -- always level 1, since these aren't part of any level-gated crafting-chain progression, just flavor/sell value. Costs 1-2 Stamina and takes a real delay to resolve, but always succeeds once you meet the level requirement and still have the ore -- the randomness already happened when you found the ore in the first place. Smelting requires no carried fuel or furnace room. No held tool is required.\n"
             "\n"
             "Ingots are what every crafting recipe in the game (Weaponsmith, Armorsmith, and every job's own tool-crafting) actually uses -- smelting is simply how you turn what Mining finds into something craftable.\n"
             "\n"
@@ -2567,7 +2567,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: cook <fish>\n"
             "\n"
-            "Description: Cooks a raw fish into a dish for the Cooking job. Hold a Copper Cooking Pot, or stand in your own apartment kitchen to cook without one. Costs 1-2 Stamina and takes a few seconds. Meals can burn. Each pot used loses one use per attempt, even when a meal burns, and breaks after 250 uses by default. Cooking in your own kitchen without a pot uses no tool. Portable cooking burns ONE carried wood item (Kindling, Birch or any log), even if the dish burns. Your own kitchen and permanent campfires provide fuel without consuming carried wood.\n"
+            "Description: Cooks a raw fish into a dish for the Cooking job. Hold a Copper Cooking Pot, or stand in your own apartment kitchen to cook without one. Costs 1-2 Stamina and takes a few seconds. Meals can burn. Each pot used loses one use per attempt, even when a meal burns, and breaks after 250 uses by default. Cooking in your own kitchen without a pot uses no tool. Cooking requires no carried fuel in any room.\n"
             "\n"
             "Cooking also raises your Max Chakra -- each Cooking level adds its own level number, stacking cumulatively, same math as Farming uses for Max Stamina. See 'help farm' for the exact math.\n"
             "\n"
@@ -2888,7 +2888,7 @@ DEFAULT_HELP_ENTRIES = [
             "&WRoom expansions:&x Stand in the MAIN apartment room and use 'buy room <type> <direction>'. New rooms connect directly to the main apartment only; you cannot extend another expansion or buy hallways. One of each of five types max. Costs 200k ryo for the 1st room, doubling thereafter (200k/400k/800k/1.6M/3.2M). Existing legacy hallways cannot be built again, but can be sold.\n"
             "\n"
             "&CBedroom&x - Recovers Health/Chakra/Stamina faster, same as a village Hospital.\n"
-            "&CKitchen&x - Lets you 'cook' without holding a Cooking Pot or carrying fuel.\n"
+            "&CKitchen&x - Lets you 'cook' without holding a Cooking Pot.\n"
             "&CPond&x - A water biome, so you can 'fish' here.\n"
             "&CFarming&x - A plains biome, so you can 'farm' here.\n"
             "&CStorage&x - Whatever you leave here survives a server restart, unlike anywhere else in the game.\n"

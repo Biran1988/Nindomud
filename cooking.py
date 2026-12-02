@@ -9,8 +9,7 @@ fish (which Fishing's own level gating unlocks) produce more valuable
 dishes, not a quality roll on the same dish.
 
 Requires a cooking pot held (or standing in own apartment kitchen),
-and a raw fish or farm crop in inventory. Portable cooking requires wood;
-owned kitchens and permanent campfires supply free fuel.
+and a raw fish or farm crop in inventory. No carried fuel is required anywhere.
 """
 
 import random
@@ -64,7 +63,7 @@ COOKING_XP = {
 COOKING_XP.update({raw: recipe["cooking_xp"]
                    for raw, recipe in farming.EDIBLE_CROPS.items()})
 
-# Regional livestock drops use the existing timed Cooking job and fuel rules.
+# Regional livestock drops use the existing timed Cooking job.
 from country_runtime import MEALS as _COUNTRY_MEALS
 for _raw, (_dish, _cost, _xp, _stamina) in _COUNTRY_MEALS.items():
     INGREDIENTS[_raw.casefold()] = {"dish": _dish, "base_cost": _cost}

@@ -238,7 +238,7 @@ def setup_expansion_room(room, room_type: str) -> None:
     elif room_type == "farming":
         room.biome = "plains"
     # kitchen: no room flag needed -- cmd_cook checks apartment_room_type
-    # directly to waive the held-tool and carried-fuel requirements.
+    # directly to waive the held-tool requirement.
     # storage: no room flag needed -- its persistence comes from
     # ground_items being the SAME list object as the owning player's
     # own storage_room_items field, wired up at reconciliation/purchase

@@ -89,7 +89,7 @@ def test_each_job_tool_wears_on_failed_attempts_and_kitchen_exception():
 
     fish = next(iter(cooking.INGREDIENTS))
     player.equipment["tool"] = "A Copper Cooking Pot"
-    player.inventory.extend([fish, "A Bundle of Kindling"])
+    player.inventory.append(fish)
     with patch.object(commands.world.WORLD, "get", return_value=None), \
          patch.object(cooking, "attempt_cook", return_value={"burned": True}):
         commands.cmd_cook(session, [fish])
@@ -97,7 +97,7 @@ def test_each_job_tool_wears_on_failed_attempts_and_kitchen_exception():
     assert tool_durability.uses_left(player.equipment["tool"])[0] == 249
 
     player.equipment.pop("tool")
-    player.inventory.extend([fish, "A Birch Branch"])
+    player.inventory.append(fish)
     kitchen = SimpleNamespace(apartment_room_type="kitchen", owner=player.name)
     with patch.object(commands.world.WORLD, "get", return_value=kitchen), \
          patch.object(cooking, "attempt_cook", return_value={"burned": True}):

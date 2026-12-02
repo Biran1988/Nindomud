@@ -54,7 +54,7 @@ class EdibleFarmFoodTests(unittest.TestCase):
         self.player.equipment["tool"] = "A Copper Cooking Pot"
         for raw, recipe in farming.EDIBLE_CROPS.items():
             with self.subTest(crop=raw):
-                self.player.inventory = [raw, "A Bundle of Kindling"]
+                self.player.inventory = [raw]
                 self.player.stamina = 200
                 with (patch.object(commands.world.WORLD, "get", return_value=None),
                       patch.object(commands, "_use_held_job_tool", return_value=True),

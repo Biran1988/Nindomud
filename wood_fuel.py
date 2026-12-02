@@ -1,4 +1,4 @@
-"""Shared one-piece lumber fuel for portable smelting and cooking.
+"""Optional legacy lumber fuel helpers; cooking and smelting currently do not require fuel.
 
 Only Lumberjack's actual harvests qualify. We spend the cheapest available
 fuel first so high-level crafting materials such as Yew remain valuable.
