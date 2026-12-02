@@ -81,6 +81,9 @@ def try_deduct_action_stamina(player) -> bool:
     stamina cost when it's used, not when it resolves. Returns False
     (deducting nothing) if the player doesn't have enough; the caller
     is responsible for refusing the action and telling the player."""
+    # Ninja levels 1-10 can perform jobs even with an empty stamina pool.
+    if player.level < 11:
+        return True
     import random
     cost = random.randint(ACTION_STAMINA_COST_MIN, ACTION_STAMINA_COST_MAX)
     if player.stamina < cost:
