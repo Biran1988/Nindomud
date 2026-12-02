@@ -50,6 +50,19 @@ class MassPracticeTests(unittest.TestCase):
         self.assertIn("Shadow Clone Jutsu", self.online.practiced_skills)
         self.assertIn("2 existing character(s)", self.actor.send.call_args.args[0])
 
+    def test_named_mastery_changes_only_target_and_saves(self):
+        immortal_practice.named_command(self.actor, ["Online", "shadow", "clone", "jutsu"])
+        self.assertEqual(self.online.skill_proficiencies["Shadow Clone Jutsu"], 100)
+        self.assertEqual(self.offline.skill_proficiencies["Shadow Clone Jutsu"], 4)
+        self.assertIn("Shadow Clone Jutsu", self.online.practiced_skills)
+        self.assertEqual([name for name, _ in self.saved], ["Online"])
+
+    def test_named_all_mastery_offline(self):
+        immortal_practice.named_all_command(self.actor, ["Offline"])
+        self.assertEqual(self.offline.skill_proficiencies,
+                         {"Shadow Clone Jutsu": 100, "Strong Fist": 100})
+        self.assertEqual(self.online.skill_proficiencies["Shadow Clone Jutsu"], 20)
+
     def test_who_view_lists_proficiency_without_modifying(self):
         immortal_practice.command(self.actor, ["who", "SHADOW", "CLONE", "JUTSU"])
         result = self.actor.send_paginated.call_args.args[0]
