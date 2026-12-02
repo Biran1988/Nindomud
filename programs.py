@@ -243,7 +243,7 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
             session.send("That rank cannot be assigned by a mob program.")
             return False
         if new_rank == "genin" and player.village_rank == "student":
-            session.send("The Genin rank must be earned through Iruka's exam.")
+            session.send("The Genin rank must be earned through your academy instructor's exam.")
             return False
         player.village_rank = new_rank
         data_headbands.apply_rank_headband(player, "kage" if player.is_kage else new_rank)
@@ -343,8 +343,9 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
         # Legacy saved mob programs remain parseable, but the ONLY
         # initiation trigger is the literal "say Start Genin exam".
         # This no-op also blocks scripts from granting Genin for free.
-        if mob is not None and mob.template_vnum == 11:
-            session.send('Iruka says, "Say Start Genin exam when you are ready."')
+        import genin_exam
+        if mob is not None and genin_exam.iruka_here(session) is mob:
+            session.send(f'{mob.name} says, "Say Start Genin exam when you are ready."')
         return False
     return True
 
