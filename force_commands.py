@@ -26,7 +26,21 @@ TARGET_SELECTOR = "$n"
 _INVALID_TEXT = re.compile(r"[\x00-\x1f\x7f]")
 
 
-def validate_forced_command(command):
+# Single-target staff force uses normal player permissions, but never account
+# credentials, character deletion, or administrative commands.
+STAFF_FORCE_BLOCKED = frozenset("""
+force password delete slay setallprac setprac setallskills setport ip ban
+sixdesc descendant sixdescendant sixpathsset restore respawn spy goto transfer
+return unseal purge wizinvis hedit reboot makeimm promoteimm promote reload
+spawnpoint staffconfig colorscheme roomscheme rset redit rcreate rfind rlist
+area aset astat mset mobscale itemscale mpedit mpstat mpset rpedit rpstat
+opedit opstat mcreate mcopy minvoke mfind mlist silence unsilence jail unjail
+levelup oset ocreate ocopy oinvoke ofind olist mstat bloodstat bloodset awaken
+setkage award addtip remtip vnum ostat rstat
+""".split())
+
+
+def validate_forced_command(command, *, immortal=False):
     """Validate a single allowed in-world player action.
 
     Return an error message or None, and do not invoke the dispatcher
@@ -46,6 +60,17 @@ def validate_forced_command(command):
             return "Use a real social, such as @yawn or emote smile."
         return None
     import world
+    if immortal:
+        import commands
+        import data_jutsu
+        if word in STAFF_FORCE_BLOCKED:
+            return f"'{word}' cannot be forced."
+        if (word in commands.COMMANDS or word in data_jutsu.SHORTCUT_JUTSU
+                or world.normalize_direction(word) or word == "disembark"
+                or data_jutsu.match_prefix(command.lower().split())[0]
+                or command.lower().strip() == "reverse summoning jutsu"):
+            return None
+        return f"'{word}' is not a recognized player command."
     if word not in SAFE_FORCE_VERBS and not world.normalize_direction(word):
         return f"'{word}' cannot be forced. Only approved movement, social and combat commands are allowed."
     # All legitimate forced actions go through the regular player command
@@ -78,13 +103,13 @@ def parse_mpforce_args(raw):
     return (None, error) if error else (command, None)
 
 
-def run_forced_player_command(target_session, command, actor):
+def run_forced_player_command(target_session, command, actor, *, immortal=False):
     """Run a command AS the target, never AS the immortal or NPC.
 
     All game checks still run normally, including combat restrictions,
     inability to move, locked exits, resource requirements, etc.
     """
-    error = validate_forced_command(command)
+    error = validate_forced_command(command, immortal=immortal)
     if error:
         return False, error
     target = getattr(target_session, "player", None)
