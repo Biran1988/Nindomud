@@ -1627,8 +1627,8 @@ def cmd_say(session, args: List[str]) -> None:
     session.send(f"&gYou say, '{message}'&x")
     session.broadcast_room(f"&g{player.name} says, '{message}'&x", exclude_self=True)
     # The academy exam begins only with this exact spoken phrase.
-    # The live Iruka mob's VNUM 11 must be present; do not let any
-    # older graduation speech script grant or start it another way.
+    # The local academy examiner must be present; older graduation
+    # scripts cannot grant a rank or start the exam another way.
     if " ".join(message.lower().split()) == "start genin exam":
         import genin_exam
         genin_exam.start_exam(session)
