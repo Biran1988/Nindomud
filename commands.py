@@ -2584,7 +2584,7 @@ def cmd_force(session, args: List[str]) -> None:
             olc._log(session.player.name, "force", target.player.name, "command: save")
         session.send(f"Saved {len(targets)} online player character(s).")
         return
-    error = force_commands.validate_forced_command(cmd)
+    error = force_commands.validate_forced_command(cmd, immortal=who.lower() != "all")
     if error:
         session.send(error)
         return
@@ -2618,7 +2618,7 @@ def cmd_force(session, args: List[str]) -> None:
     successes = 0
     for target in targets:
         ok, why = force_commands.run_forced_player_command(
-            target, cmd, f"Immortal {session.player.name}")
+            target, cmd, f"Immortal {session.player.name}", immortal=who.lower() != "all")
         if ok:
             successes += 1
             olc._log(session.player.name, "force", target.player.name,
@@ -11255,6 +11255,8 @@ COMMANDS = {
     "anchor": __import__("water_travel").command_anchor,
     "setport": __import__("water_travel").command_setport,
     "setallprac": immortal_practice.command,
+    "setprac": immortal_practice.named_command,
+    "setallskills": immortal_practice.named_all_command,
     "ip": cmd_ip,
     "ban": cmd_ban,
     "reincarnation": reincarnation.command,
