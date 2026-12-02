@@ -6,8 +6,8 @@
     "iruka",
     "graduation exam"
   ],
-  "title": "Iruka's Genin Graduation Exam",
-  "body": "Syntax: say Start Genin exam\nAnswer: A, B, C or D, or answer A / answer B / answer C / answer D.\nType cancel to abandon an active exam.\n\nTo qualify: be a Student at level 10 or higher and master all five fundamentals to 100%: Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken, and Strong Fist Style. Strong Fist Style grows through combat, not normal practice.\n\nIruka (mob VNUM 11) must be present. Each try chooses a fresh set of 10 questions from 20 canonical Naruto anime questions; the four answer positions are shuffled independently. All 10 must be answered correctly. One wrong answer fails the attempt, without rewards. You may retry while qualified. Passing earns Genin rank, the Genin headband, 50 mission points and the global rank-up announcement.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "title": "Village Genin Graduation Exam",
+  "body": "Syntax: say Start Genin exam\nAnswer: A, B, C or D, or answer A / answer B / answer C / answer D.\nType cancel to abandon an active exam.\n\nTo qualify: be a Student at level 10 or higher and master all five fundamentals to 100%: Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken, and Strong Fist Style. Strong Fist Style grows through combat, not normal practice.\n\nYour local academy examiner must be present. Each try chooses a fresh set of 10 questions from 20 canonical Naruto anime questions; the four answer positions are shuffled independently. All 10 must be answered correctly. One wrong answer fails the attempt, without rewards. You may retry while qualified. Passing earns Genin rank, the Genin headband, 50 mission points and the global rank-up announcement.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
