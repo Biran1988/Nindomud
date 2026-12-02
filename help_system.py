@@ -190,6 +190,18 @@ DEFAULT_HELP_ENTRIES = [
         "created_by": "System", "updated_by": "System", "updated_at": 0.0,
     },
     {
+        "primary_keyword": "setprac", "keywords": ["setprac"],
+        "title": "Set Player Skill Mastery",
+        "body": "Immortal syntax: setprac <player> <learned skill or jutsu> [1-100] | setprac <player> all [1-100]. Defaults to 100%. Works on exact named online or offline characters; immediately saves existing learned skills and marks them practiced. Does not grant new skills or EXP. See HELP SETALLSKILLS.",
+        "created_by": "System", "updated_by": "System", "updated_at": 0.0,
+    },
+    {
+        "primary_keyword": "setallskills", "keywords": ["setallskills"],
+        "title": "Master All Learned Skills",
+        "body": "Immortal syntax: setallskills <player>. Sets every currently learned skill of the named online or offline character to 100%, marks it practiced and saves immediately. Does not grant new skills or EXP. See HELP SETPRAC.",
+        "created_by": "System", "updated_by": "System", "updated_at": 0.0,
+    },
+    {
         "primary_keyword": "wizinvis", "keywords": ["wizinvis", "wizard invisibility"],
         "title": "Wizard Invisibility (immortals)",
         "body": "Syntax: wizinvis [on|off|status]\nImmortal-only invisibility. When on, your character is absent from WHO, WHOIS, IMMS, room look and scan, and movement and automatic login/logout notices do not reveal you. Even other immortals cannot see you in these lists. Toggle status is saved across reconnects/reboots; the authenticated account must still have staff privileges. Sending chat or performing visible actions may still reveal your identity. Staff moderation and administrative IP tools remain available.",
@@ -4988,11 +5000,11 @@ DEFAULT_HELP_ENTRIES.append({
         "PLAYING state may be forced; staff, offline characters and "
         "characters in editors cannot be forced. The target receives a "
         "notification, and immortals' successful force actions are audited.\n\n"
-        "Allowed: directional movement, look/scan, say/ask, native @social "
-        "emotes, information/status commands, rest/sleep/stand, recall, "
-        "ordinary combat attack/kill/flee and perform. Staff, account, "
-        "bank/economy, equipment drop/trade/purchase, save, quit, world "
-        "editor, force and other privileged commands are blocked. "
+        "Named immortal force accepts ordinary registered gameplay commands, "
+        "including jobs, shops, banking, equipment, save, quit and jutsu. "
+        "Password changes, character deletion, staff commands and recursive "
+        "force remain blocked. NPC mpforce retains its strict whitelist: "
+        "movement, social, status and ordinary combat commands only. "
         "Recursive force loops are blocked. Bulk force all is limited "
         "to 50 ordinary players and basic harmless social/status commands.\n\n"
         "Full documentation: docs/SMAUG_MOB_PROGRAMS.md."
