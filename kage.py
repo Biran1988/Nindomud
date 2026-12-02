@@ -169,7 +169,7 @@ def handle_promotion_request(player: Player) -> str:
         )
 
     if player.village_rank == "student":
-        return (f"{kage_title(player.village)} says, \"Students must pass Iruka\'s Genin Exam "
+        return (f"{kage_title(player.village)} says, \"Students must pass their local academy Genin Exam "
                 "to advance to Genin rank.\"")
 
     current_index = RANK_ORDER.index(player.village_rank) if player.village_rank in RANK_ORDER else -1
