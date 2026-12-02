@@ -1,0 +1,11 @@
+{
+  "primary_keyword": "setallskills",
+  "keywords": [
+    "setallskills"
+  ],
+  "title": "Master All Learned Skills",
+  "body": "Immortal syntax: setallskills <player>. Sets every currently learned skill of the named online or offline character to 100%, marks it practiced and saves immediately. Does not grant new skills or EXP. See HELP SETPRAC.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0
+}
