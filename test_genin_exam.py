@@ -48,6 +48,35 @@ class IrukaGraduationTests(unittest.TestCase):
         self.assertTrue(genin_exam.start_exam(self.session))
         return self.session.iruka_exam
 
+    def test_all_villages_use_their_local_examiner_even_without_metadata(self):
+        with patch("chunin_exam.local_routes", return_value={}):
+            for village, vnum in genin_exam.ACADEMY_PROCTOR_VNUMS.items():
+                with self.subTest(village=village):
+                    self.player.village = village
+                    name = f"{village.title()} Sensei"
+                    combat.register_template(vnum, name, 25, 100, 3, 9, 0, 0)
+                    examiner = self.iruka if vnum == 11 else combat.spawn_mob(vnum, 30)
+                    self.assertIs(genin_exam.iruka_here(self.session), examiner)
+                    self.assertTrue(genin_exam.start_exam(self.session))
+                    self.assertEqual(self.session.iruka_exam["examiner_name"], examiner.name)
+                    self.assertTrue(genin_exam.handle_answer(self.session, "cancel"))
+                    if examiner is not self.iruka:
+                        combat.remove_mob(examiner)
+                        self.assertFalse(genin_exam.start_exam(self.session))
+
+    def test_saved_route_overrides_fallback_and_examiner_must_remain(self):
+        self.player.village = "sand"
+        combat.register_template(12345, "Sora Sensei", 25, 100, 3, 9, 0, 0)
+        examiner = combat.spawn_mob(12345, 30)
+        with patch("chunin_exam.local_routes", return_value={"sand": {"mob_map": {"11": 12345}}}):
+            self.assertTrue(genin_exam.start_exam(self.session))
+            self.assertIn("Sora Sensei", self.session.iruka_exam["examiner_name"])
+            combat.remove_mob(examiner)
+            combat.spawn_mob(12345, 30)
+            self.assertTrue(genin_exam.handle_answer(self.session, "a"))
+            self.assertIsNone(self.session.iruka_exam)
+            self.assertEqual(self.player.village_rank, "student")
+
     def test_bank_has_exactly_20_distinct_questions_with_four_unique_answers(self):
         self.assertEqual(len(genin_exam.QUESTION_BANK), 20)
         self.assertEqual(len({row[0] for row in genin_exam.QUESTION_BANK}), 20)
