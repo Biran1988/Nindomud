@@ -55,14 +55,21 @@ class ForceCommandsTests(unittest.TestCase):
         self.assertIn("Only immortals", self.player.send.call_args.args[0])
 
     def test_refuses_sensitive_commands_before_dispatch(self):
-        for verb in ("force", "password", "quit", "drop all", "give gold Biran",
+        for verb in ("force", "password", "delete secret secret",
                      "makeimm Naruto", "mset 50 level 100", "promoteimm",
-                     "trade Naruto", "bank withdraw 10000", "reboot",
+                     "reboot",
                      "hedit edit test", "setkage Naruto", "rset create",
                      "save world"):
             commands.cmd_force(self.imm, ["Sakura"] + verb.split())
             self.dispatch.assert_not_called()
         self.assertIn("cannot be forced", self.imm.send.call_args.args[0])
+
+    def test_named_force_accepts_regular_player_commands(self):
+        for command in ("quit", "drop all", "trade Naruto", "bank withdraw 10000",
+                        "wear armor", "mine", "save", "charge"):
+            self.dispatch.reset_mock()
+            commands.cmd_force(self.imm, ["Sakura"] + command.split())
+            self.dispatch.assert_called_once_with(self.player, command)
 
     def test_force_all_only_allows_admin_social_actions_and_skips_staff(self):
         commands.cmd_force(self.helper, ["all", "look"])
