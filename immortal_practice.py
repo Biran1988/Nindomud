@@ -147,3 +147,69 @@ def command(session, args):
     )
     for error in errors[:5]:
         session.send(f"&R{error}&x")
+
+
+NAMED_USAGE = "Usage: setprac <player> <skill or jutsu> [1-100] | setprac <player> all [1-100] | setallskills <player>"
+
+
+def named_command(session, args):
+    """Set existing learned skills for one named online or offline character."""
+    import config
+    if not session.account or session.account.staff_level not in config.STAFF_LEVELS[1:]:
+        session.send("Only immortals may change a named player's mastery.")
+        return
+    if len(args) < 2:
+        session.send(NAMED_USAGE)
+        return
+    percentage = 100
+    query_parts = args[1:]
+    if query_parts[-1].lstrip("+-").isdigit():
+        percentage = int(query_parts[-1])
+        query_parts = query_parts[:-1]
+    if not query_parts or not 1 <= percentage <= 100:
+        session.send(NAMED_USAGE)
+        return
+    try:
+        characters = _characters()
+    except (OSError, ValueError) as error:
+        session.send(f"Could not read player saves: {error}")
+        return
+    matches = [p for p, _ in characters if p.name.casefold() == args[0].casefold()]
+    if len(matches) != 1:
+        session.send("No character with that exact name was found.")
+        return
+    player = matches[0]
+    query = " ".join(query_parts).strip()
+    known = list(dict.fromkeys(player.learned_skills))
+    if query.casefold() == "all":
+        selected = known
+    else:
+        name, ambiguous = _resolve_name(query, [(player, True)])
+        selected = [skill for skill in known if name and skill.casefold() == name.casefold()]
+        if not selected:
+            session.send("Ambiguous skill: " + ", ".join(ambiguous[:12]) if ambiguous
+                         else f"{player.name} has not learned that skill.")
+            return
+    if not selected:
+        session.send(f"{player.name} has no learned skills.")
+        return
+    previous = dict(player.skill_proficiencies)
+    practiced_before = list(player.practiced_skills)
+    for skill in selected:
+        player.skill_proficiencies[_actual_key(player, skill)] = percentage
+        skill_training.mark_practiced(player, skill)
+    try:
+        storage.save_player(player)
+    except (OSError, ValueError) as error:
+        player.skill_proficiencies = previous
+        player.practiced_skills = practiced_before
+        session.send(f"Could not save {player.name}: {error}")
+        return
+    session.send(f"&YSet {len(selected)} learned skill(s) for {player.name} to {percentage}%.&x")
+
+
+def named_all_command(session, args):
+    if len(args) != 1:
+        session.send("Usage: setallskills <player>")
+        return
+    named_command(session, [args[0], "all", "100"])
