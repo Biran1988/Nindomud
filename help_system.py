@@ -3422,7 +3422,7 @@ DEFAULT_HELP_ENTRIES = [
             "  set_rank <rank>                 -- promotes the player to that rank, applies the correct headband for it, and fires the same global \"[Name] has been promoted to [Rank]!\" announcement every other promotion path uses (see 'help promotion'). Every real rank works EXCEPT \"kage\" -- appointing a Kage stays exclusive to the real staff command, since it's the only one that enforces one Kage per village.\n"
             "  wear_message <text>             -- (wear trigger only, on an ITEM's own program) shows <text> to the player AND everyone else in the room the moment the item is worn, wielded, or held -- the same real 'wear' trigger already fires for all 3\n"
             "\n"
-            "Worked example: a training proctor NPC that requests a rank change; Student-to-Genin promotion still requires Iruka's Genin Exam -- 'mset create 5000 an training proctor', then 'mset addprogram 5000 speech graduate set_rank genin'. Standing near that mob and saying 'graduate' cannot bypass the mandatory Genin Exam.\n"
+            "Worked example: a training proctor NPC that requests a rank change; Student-to-Genin promotion still requires the local academy Genin Exam -- 'mset create 5000 an training proctor', then 'mset addprogram 5000 speech graduate set_rank genin'. Standing near that mob and saying 'graduate' cannot bypass the mandatory Genin Exam.\n"
             "\n"
             "Worked example: a one-time quest reward that requires proof and never repeats -- 'mset addprogram 5001 speech turnin require_item 9700', 'mset addprogram 5001 speech turnin take 9700', 'mset addprogram 5001 speech turnin give_xp 500', 'mset addprogram 5001 speech turnin remember_keyword'. A player without the item gets nothing; a player with it turns it in, earns the XP, and can never repeat the turn-in.\n"
             "\n"
@@ -5065,7 +5065,7 @@ DEFAULT_HELP_ENTRIES.append({
 DEFAULT_HELP_ENTRIES.append({
     "primary_keyword": "genin exam",
     "keywords": ["genin exam", "student graduation", "iruka", "graduation exam"],
-    "title": "Iruka's Genin Graduation Exam",
+    "title": "Village Genin Graduation Exam",
     "body": (
         "Syntax: say Start Genin exam\n"
         "Answer: A, B, C or D, or answer A / answer B / answer C / answer D.\n"
@@ -5075,7 +5075,7 @@ DEFAULT_HELP_ENTRIES.append({
         "Dynamic Entry, Demonic Illusion: Hell Viewing Technique, "
         "Throw Shuriken, and Strong Fist Style. Strong Fist Style grows "
         "through combat, not normal practice.\n\n"
-        "Iruka (mob VNUM 11) must be present. Each try chooses a fresh "
+        "Your local academy examiner must be present. Each try chooses a fresh "
         "set of 10 questions from 20 canonical Naruto anime questions; "
         "the four answer positions are shuffled independently. "
         "All 10 must be answered correctly. One wrong answer fails "
