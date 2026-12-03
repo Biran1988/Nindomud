@@ -45,6 +45,32 @@ class DefaultJutsuTargetTests(unittest.TestCase):
             commands.cmd_use_jutsu(self.s, "dynamic entry", ["1.bandit"])
             self.assertIs(cast.call_args.args[2], self.first)
 
+    def test_real_taijutsu_repeated_moves_wait_for_recovery_and_execute_fifo(self):
+        import jutsu_global_cooldown as shared
+        self.s.combat_target = self.first
+        self.first.health = self.first.max_health = 100000
+        # No mock of combat.use_jutsu: exercise actual resource and cooldown logic.
+        with patch.object(shared.time, "time", return_value=1000.0) as clock:
+            commands.dispatch_line(self.s, "dynamic entry")
+            self.assertIn("dynamic entry", self.s.player.cooldowns)
+            first_ready = self.s.player.cooldowns["dynamic entry"]
+            stamina = self.s.player.stamina
+            commands.dispatch_line(self.s, "dynamic entry")
+            commands.dispatch_line(self.s, "mae geri")
+            self.assertEqual(len(self.s.queued_jutsu), 2)
+            clock.return_value = first_ready - 0.01
+            shared.process(self.s)
+            self.assertEqual(len(self.s.queued_jutsu), 2)
+            self.assertEqual(self.s.player.stamina, stamina)
+            clock.return_value = first_ready
+            shared.process(self.s)
+            self.assertEqual(len(self.s.queued_jutsu), 1)
+            self.assertLess(self.s.player.stamina, stamina)
+            clock.return_value = first_ready + shared.DURATION_SECONDS
+            shared.process(self.s)
+            self.assertIn("mae geri", self.s.player.cooldowns)
+            self.assertIsNone(self.s.queued_jutsu)
+
     def test_actual_npc_aggro_sets_target_for_jutsu(self):
         combat.MOB_TEMPLATES[992831]["act_flags"] = ["aggressive_everyone"]
         with patch.object(combat, "_mob_attack_damage", return_value=1):

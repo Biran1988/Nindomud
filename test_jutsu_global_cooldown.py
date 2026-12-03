@@ -93,12 +93,16 @@ class GlobalJutsuQueueTests(unittest.TestCase):
         self.at(1005.5)
         self.assertEqual(self.calls[-1][0], "dynamic entry")
 
-    def test_individual_cooldown_is_not_removed(self):
+    def test_individual_cooldown_waits_instead_of_dropping_head(self):
         self.use("dynamic entry")
         self.use("dynamic entry")
         self.at(1002)
         self.assertEqual(self.player.chakra, 490)
         self.assertEqual(self.player.cooldowns["dynamic entry"], 1005)
+        self.assertEqual(len(self.session.queued_jutsu), 1)
+        self.at(1005)
+        self.assertEqual(self.player.chakra, 480)
+        self.assertIsNone(self.session.queued_jutsu)
 
     def test_invalid_cast_does_not_set_recovery(self):
         self.use("dynamic entry", ["missing"])
@@ -209,6 +213,44 @@ class GlobalJutsuQueueTests(unittest.TestCase):
             resolve.assert_called_once_with(self.session, "fireball jutsu", mob)
             self.assertEqual(self.session.pending_cast.jutsu_key, "water dragon jutsu")
             self.assertIsNone(self.session.queued_jutsu)
+
+    def test_concentration_break_preserves_remaining_casts(self):
+        import combat_tactics
+        self.use("fireball jutsu")
+        self.use("water dragon jutsu")
+        self.use("dynamic entry")
+        self.assertTrue(combat_tactics.cancel_cast(self.session))
+        self.assertEqual(len(self.session.queued_jutsu), 2)
+        self.at(1002)
+        self.assertEqual(self.session.pending_cast.jutsu_key, "water dragon jutsu")
+        self.assertEqual(len(self.session.queued_jutsu), 1)
+
+    def test_temporary_stun_pauses_without_clearing_queue(self):
+        import combat_tactics, status_effects
+        self.use("fireball jutsu")
+        self.use("water dragon jutsu")
+        status_effects.apply_effect(self.player.active_status_effects, "stunned")
+        combat_tactics.cancel_cast(self.session)
+        self.at(1002)
+        self.assertEqual(len(self.session.queued_jutsu), 1)
+        self.assertIsNone(self.session.pending_cast)
+        self.player.active_status_effects.clear()
+        self.at(1003)
+        self.assertEqual(self.session.pending_cast.jutsu_key, "water dragon jutsu")
+
+    def test_interrupted_opening_cast_retains_live_target(self):
+        import combat_tactics
+        room = self.player.room_vnum
+        mob = combat.Mob(10001, 99991, "Bandit", 1, 10, 10, room, 1, 0)
+        with patch.object(combat, "mobs_in_room", return_value=[mob]):
+            self.use("fireball jutsu")
+            self.session.pending_cast.target = mob
+            self.session.pending_cast.start_combat_on_resolve = True
+            commands.cmd_use_jutsu(self.session, "dynamic entry", [])
+            combat_tactics.cancel_cast(self.session)
+            self.at(1002)
+            self.at(1004)
+            self.assertEqual(self.calls[-1], ("dynamic entry", ("1.Bandit",)))
 
     def test_passives_and_toggles_exempt(self):
         for key in ("soto uke", "hidden mist jutsu", "dual wield"):

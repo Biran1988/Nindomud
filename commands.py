@@ -193,9 +193,19 @@ def dispatch_line(session, line: str) -> None:
         dispatch(session, words[0], words[1:])
         return
 
-    if lower_words[0] in COMMANDS or lower_words[0] in data_jutsu.SHORTCUT_JUTSU:
+    if lower_words[0] in COMMANDS:
         dispatch(session, words[0], words[1:])
         return
+    if lower_words[0] in data_jutsu.SHORTCUT_JUTSU:
+        # A full multiword technique may begin with its own shortcut
+        # (e.g. MAE GERI). Consume the full name, not a phantom target.
+        key, consumed = data_jutsu.match_prefix(lower_words)
+        if key == data_jutsu.SHORTCUT_JUTSU[lower_words[0]] and consumed > 1:
+            dispatch(session, words[0], words[consumed:])
+            return
+        if not (key and consumed > 1 and data_jutsu.JUTSU[key]["class_requirement"] in BARE_NAME_JUTSU_CATEGORIES):
+            dispatch(session, words[0], words[1:])
+            return
 
     jutsu_key, consumed = data_jutsu.match_prefix(lower_words)
     if jutsu_key:

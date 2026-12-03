@@ -977,8 +977,7 @@ def _check_jutsu_collisions() -> None:
         already_collided.add(target_session)
         session.pending_cast = None
         target_session.pending_cast = None
-        session.queued_jutsu = None
-        target_session.queued_jutsu = None
+        # A collision consumes the current casts, not the queued follow-ups.
 
         if elemental_counters.is_counter(my_element, their_element):
             elemental_winner_session, elemental_loser_session = session, target_session

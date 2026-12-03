@@ -82,6 +82,9 @@ def ready(session, now=None, key=None):
     now = time.time() if now is None else now
     if busy(session):
         return False
+    # Keep the head queued until its own technique is ready, too.
+    if key is not None and session.player.cooldowns.get(key, 0.0) > now:
+        return False
     if key is not None and native_windup(session, key):
         return True
     remaining = session.player.cooldowns.get(COOLDOWN_KEY, 0.0) - now
@@ -126,7 +129,7 @@ def _discard_stale_heads(session):
             clear(session)
             return
         if opponent is None or (_alive_in_room(opponent, room)
-                and (busy(session) or _opponent(session) is opponent)):
+                and (busy(session) or _opponent(session) is None or _opponent(session) is opponent)):
             return
         waiting.popleft()
     clear(session)
@@ -176,15 +179,33 @@ def process(session, now=None):
     player = session.player
     import combat, status_effects
     if (player.room_vnum != room or player.health <= 0 or player.downed_by
-            or player.tsukuyomi_frozen or player.reaper_seal_id
-            or player.position == "sleeping"
-            or "personal_sealed" in player.active_status_effects
-            or combat._is_action_blocked(player)
-            or status_effects.has_effect(player.active_status_effects, "silenced")):
+            or player.reaper_seal_id):
         clear(session)
+        return
+    # Temporary control interrupts the current cast, not the remaining queue.
+    if (player.position == "sleeping" or "personal_sealed" in player.active_status_effects
+            or combat._is_action_blocked(player)
+            or any(status_effects.EFFECT_DEFS.get(name, {}).get("blocks_jutsu")
+                   for name in player.active_status_effects)
+            or "fuinjutsu_no_handsigns" in player.active_status_effects
+            or status_effects.has_effect(player.active_status_effects, "silenced")):
         return
     if not ready(session, now, key):
         return
+    # An interrupted opening cast may not have started combat yet. Restore
+    # the captured target only for a queued offensive command with no explicit target.
+    if not words and opponent is not None and _opponent(session) is None:
+        import data_jutsu
+        art = data_jutsu.JUTSU.get(key, {})
+        if art.get("damage") is not None or art.get("jutsu_type") in {"attack", "ambush", "area", "thrown", "blade_strike", "fan_art", "instant_kill"}:
+            if hasattr(opponent, "player"):
+                words = [opponent.player.name]
+            else:
+                matches = [mob for mob in combat.mobs_in_room(room)
+                           if opponent.name.casefold() in mob.name.casefold()]
+                index = next((i for i, mob in enumerate(matches, 1) if mob is opponent), None)
+                if index is not None:
+                    words = [f"{index}.{opponent.name}"]
     waiting.popleft()
     if not waiting:
         clear(session)
