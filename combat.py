@@ -868,6 +868,7 @@ class PendingCast:
         self.target = target
         self.is_pvp = is_pvp
         self.remaining_seconds = remaining_seconds
+        self.last_tick_at = time.monotonic()
         self.start_combat_on_resolve = start_combat_on_resolve
 
 
@@ -899,7 +900,7 @@ def begin_pending_cast(session, jutsu_key: str, target, is_pvp: bool, start_comb
     jutsu = data_jutsu.JUTSU[jutsu_key]
     player = session.player
     mastery = player.skill_proficiencies.get("Handsigns", 0)
-    delay = data_handsigns.casting_delay_seconds(mastery)
+    delay = data_handsigns.casting_delay_seconds(mastery) * __import__("jutsu_global_cooldown").mastery_factor(session, jutsu_key)
     if (getattr(player, "chokkan_active", False)
             and "Chokkan" in player.learned_skills
             and random.randint(1, 100) <= player.skill_proficiencies.get("Chokkan", 0)):
@@ -976,6 +977,8 @@ def _check_jutsu_collisions() -> None:
         already_collided.add(target_session)
         session.pending_cast = None
         target_session.pending_cast = None
+        session.queued_jutsu = None
+        target_session.queued_jutsu = None
 
         if elemental_counters.is_counter(my_element, their_element):
             elemental_winner_session, elemental_loser_session = session, target_session
@@ -1272,7 +1275,7 @@ def resolve_tsukuyomi_cast(session, target_session, grow_handsigns: bool = True)
         grow_skill_from_usage(player, "Handsigns", session=session)
 
 
-def tick_pending_casts() -> None:
+def tick_pending_casts(*, realtime=False) -> None:
     """Counts down every in-progress PendingCast by one pulse, and
     resolves any that have finished by actually calling the real
     use_jutsu/use_jutsu_on_player at that point -- confirmed design,
@@ -1301,7 +1304,12 @@ def tick_pending_casts() -> None:
         if combat_tactics.hard_control(session):
             combat_tactics.cancel_cast(session)
             continue
-        cast.remaining_seconds -= 1.0
+        if realtime:
+            now = time.monotonic()
+            cast.remaining_seconds -= max(0.0, now - cast.last_tick_at)
+            cast.last_tick_at = now
+        else:
+            cast.remaining_seconds -= 1.0
         if cast.remaining_seconds > 0:
             continue
         jutsu = data_jutsu.JUTSU.get(cast.jutsu_key)

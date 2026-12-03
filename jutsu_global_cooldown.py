@@ -1,13 +1,4 @@
-"""Shared two-second cooldown between actively cast combat jutsu.
-
-Individual per-technique cooldowns remain independent. This layer sits at
-commands.cmd_use_jutsu, the common entry point for full names, PERFORM,
-one-word shortcuts and direct Taijutsu/Bukijutsu commands.
-
-Only *successful initiation* starts the global timer: an invalid target,
-an unlearned ability, a missing resource or a still-cooling technique
-does not waste the player's shared cooldown.
-"""
+"""Sequential active-jutsu queue; one waiting command per live session."""
 import time
 
 DURATION_SECONDS = 2.0
@@ -44,15 +35,128 @@ def applies(jutsu_key: str, target_words) -> bool:
     return True
 
 
-def ready(session, now=None) -> bool:
-    player = session.player
-    now = time.time() if now is None else now
-    remaining = player.cooldowns.get(COOLDOWN_KEY, 0.0) - now
-    if remaining > 0:
-        session.send(f"&YYou must recover before using another jutsu! "
-                     f"({remaining:.1f}s remaining)&x")
+def mastery(session, key):
+    import data_jutsu
+    if key == "_personal_jutsu":
+        value = getattr(session.player, "custom_jutsu_mastery", 0)
+    else:
+        name = data_jutsu.JUTSU.get(key, {}).get("display_name", "")
+        value = session.player.skill_proficiencies.get(name, 0)
+    return max(0, min(100, value)) / 100.0
+
+
+def mastery_factor(session, key):
+    return 1.0 - 0.25 * mastery(session, key)
+
+
+def native_windup(session, key):
+    """Only routes that actually start a native hand-sign cast bypass recovery."""
+    import data_jutsu, data_handsigns, commands
+    if key == "_personal_jutsu":
+        drawbacks = (getattr(session.player, "custom_jutsu", None) or {}).get("drawbacks", ())
+        return "cast2" in drawbacks or "cast5" in drawbacks
+    art = data_jutsu.JUTSU.get(key, {})
+    if not art or not data_handsigns.has_handsigns(art):
         return False
+    if key == "kamui limb removal":
+        return True
+    if commands.has_silent_genjutsu(session.player):
+        return False
+    return art.get("jutsu_type") in {
+        None, "attack", "area", "ambush", "mirror", "sevenfold", "illusion_walk",
+        "weapon_art", "disguise", "item_illusion", "item_decoy", "room_sleep",
+        "mangekyo_tsukuyomi", "mangekyo_amaterasu", "mangekyo_izanami",
+        "mangekyo_kekkei_no_me",
+    }
+
+
+def busy(session):
+    action = getattr(session, "pending_action", None)
+    return (getattr(session, "pending_cast", None) is not None
+            or (action is not None and action.get("label") in {
+                "custom jutsu", "water release: glue technique"}))
+
+
+def ready(session, now=None, key=None):
+    now = time.time() if now is None else now
+    if busy(session):
+        return False
+    if key is not None and native_windup(session, key):
+        return True
+    remaining = session.player.cooldowns.get(COOLDOWN_KEY, 0.0) - now
+    reduction = DURATION_SECONDS * (1.0 - mastery_factor(session, key)) if key else 0
+    return remaining <= reduction
+
+
+def clear(session):
+    session.queued_jutsu = None
+
+
+def _opponent(session):
+    return getattr(session, "pvp_target", None) or getattr(session, "combat_target", None)
+
+
+def _alive_in_room(target, room):
+    if target is None:
+        return True
+    if hasattr(target, "player"):
+        player = target.player
+        return (player is not None and player.health > 0 and player.room_vnum == room
+                and getattr(getattr(target, "state", None), "name", "PLAYING") == "PLAYING")
+    import combat
+    return (getattr(target, "health", 0) > 0 and getattr(target, "room_vnum", None) == room
+            and any(m is target for m in combat.mobs_in_room(room)))
+
+
+def queue_or_wait(session, key, words, callback):
+    """Return True when the input was queued, never emit countdown chatter."""
+    if ready(session, key=key) and not getattr(session, "queued_jutsu", None):
+        return False
+    opponent = _opponent(session)
+    cast = getattr(session, "pending_cast", None)
+    target = getattr(cast, "target", None)
+    if not opponent and getattr(cast, "start_combat_on_resolve", False):
+        opponent = target
+    session.queued_jutsu = (key, list(words), callback, session.player.room_vnum, opponent)
     return True
+
+
+def track(session, key):
+    """A native windup owns the cast until its actual resolution pulse."""
+    if busy(session):
+        session.jutsu_inflight = (key, getattr(session, "pending_cast", None),
+                                  getattr(session, "pending_action", None))
+    else:
+        start(session)
+
+
+def process(session, now=None):
+    """Run after cast/action resolution; never count down a waiting command."""
+    now = time.time() if now is None else now
+    inflight = getattr(session, "jutsu_inflight", None)
+    if inflight and not busy(session):
+        session.jutsu_inflight = None
+        start(session, now)
+    waiting = getattr(session, "queued_jutsu", None)
+    if not waiting:
+        return
+    key, words, callback, room, opponent = waiting
+    player = session.player
+    import combat, status_effects
+    if (player.room_vnum != room or player.health <= 0 or player.downed_by
+            or player.tsukuyomi_frozen or player.reaper_seal_id
+            or player.position == "sleeping"
+            or "personal_sealed" in player.active_status_effects
+            or combat._is_action_blocked(player)
+            or status_effects.has_effect(player.active_status_effects, "silenced")
+            or (opponent is not None and (not _alive_in_room(opponent, room)
+                   or (not busy(session) and _opponent(session) is not opponent)))):
+        clear(session)
+        return
+    if not ready(session, now, key):
+        return
+    clear(session)
+    callback(session, key, words)
 
 
 def snapshot(session) -> tuple:

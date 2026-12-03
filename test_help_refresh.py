@@ -31,4 +31,4 @@ class RefreshTests(unittest.TestCase):
             for tier in tiers:
                 self.assertIn(tier["display_name"],self.pages[family+" summons"]["body"])
         self.assertIn("suspended",self.pages["mine"]["body"])
-        self.assertIn("two-second",self.pages["jutsu cooldowns"]["body"])
+        self.assertIn("one follow-up",self.pages["jutsu cooldowns"]["body"])

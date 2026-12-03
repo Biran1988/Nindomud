@@ -6,6 +6,7 @@ def cancel_cast(session):
     if getattr(session, "pending_cast", None) is None:
         return False
     session.pending_cast = None
+    session.queued_jutsu = None
     session.send("&RYour concentration breaks and your hand signs unravel!&x")
     return True
 

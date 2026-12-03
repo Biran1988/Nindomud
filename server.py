@@ -260,7 +260,6 @@ async def pulse_loop() -> None:
                 if village_diplomacy.enforce_presence(session):
                     storage.save_player(session.player)
         combat.tick_all_mob_effects(list(ACTIVE_SESSIONS))
-        combat.tick_pending_casts()
         # The real-time mission timer also runs while idle/outside combat.
         import missions
         for session in list(ACTIVE_SESSIONS):
@@ -324,7 +323,8 @@ async def pulse_loop() -> None:
             if session.state == State.PLAYING and session.chakra_charge is not None:
                 import commands
                 commands.process_chakra_charge(session)
-            if session.state == State.PLAYING and session.pending_action is not None:
+            if (session.state == State.PLAYING and session.pending_action is not None
+                    and session.pending_action.get("label") not in {"custom jutsu", "water release: glue technique"}):
                 session.process_pending_action()
             if session.state == State.PLAYING:
                 session.player.total_play_seconds += PULSE_SECONDS
@@ -369,6 +369,21 @@ async def pulse_loop() -> None:
             areas.perform_all_area_resets()
 
 
+async def jutsu_pulse_loop() -> None:
+    """Subsecond casting only; normal melee and world pulses stay unchanged."""
+    import jutsu_global_cooldown
+    while True:
+        await asyncio.sleep(0.125)
+        combat.tick_pending_casts(realtime=True)
+        for session in list(ACTIVE_SESSIONS):
+            if session.state != State.PLAYING or not session.player:
+                continue
+            action = session.pending_action
+            if action and action.get("label") in {"custom jutsu", "water release: glue technique"}:
+                session.process_pending_action()
+            jutsu_global_cooldown.process(session)
+
+
 async def run_server(host: str = config.HOST, port: int = config.PORT) -> None:
     storage.ensure_dirs()
     network_bans.initialize()
@@ -378,6 +393,7 @@ async def run_server(host: str = config.HOST, port: int = config.PORT) -> None:
     import server_uptime
     server_uptime.start()  # a fresh clock per reboot or new server process
     asyncio.create_task(pulse_loop())
+    asyncio.create_task(jutsu_pulse_loop())
     addr = server.sockets[0].getsockname()
     print(f"{config.MUD_NAME} MUD listening on {addr[0]}:{addr[1]}")
     async with server:

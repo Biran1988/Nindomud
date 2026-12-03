@@ -487,6 +487,7 @@ def cmd_move(session, direction: str) -> None:
     general_skills.before_move(session)
     general_skills.broadcast_movement(session, f"{player.name} leaves {direction}.")
     player.room_vnum = room.exits[direction]
+    __import__("jutsu_global_cooldown").clear(session)
     combat.follow_owner_summon(player, room.vnum, player.room_vnum)
     general_skills.broadcast_movement(session, f"{player.name} arrives from the {world.OPPOSITE_DIRECTION.get(direction, direction)}.")
 
@@ -821,6 +822,7 @@ def cmd_flee(session, args: List[str]) -> None:
 
     old_room_vnum = player.room_vnum
     player.room_vnum = destination_vnum
+    __import__("jutsu_global_cooldown").clear(session)
     combat.follow_owner_summon(player, old_room_vnum, destination_vnum)
     session.send(f"&YYou use the Body Replacement Technique, substituting yourself with a nearby log, and flee {direction}!&x")
     cmd_look(session, [])
@@ -3576,12 +3578,7 @@ def _current_jutsu_opponent(session) -> List[str]:
 
 
 def cmd_use_jutsu(session, jutsu_key: str, target_words: List[str]) -> None:
-    """Apply one shared timer to every active combat cast entry point.
-
-    PERFORM, one-word shortcuts and direct class techniques all call here;
-    unchanged passive/utility/toggle skills bypass the timer. A failed cast
-    does not start a shared cooldown or consume any extra resources.
-    """
+    """Serialize active techniques through the single-slot jutsu queue."""
     import healing_channel
     if healing_channel.active(session) and jutsu_key not in healing_channel.KEYS.values():
         session.send("You must finish or stop your healing channel before using another jutsu.")
@@ -3590,12 +3587,12 @@ def cmd_use_jutsu(session, jutsu_key: str, target_words: List[str]) -> None:
     if not shared.applies(jutsu_key, target_words):
         _cmd_use_jutsu_unlocked(session, jutsu_key, target_words)
         return
-    if not shared.ready(session):
+    if shared.queue_or_wait(session, jutsu_key, target_words, cmd_use_jutsu):
         return
     before = shared.snapshot(session)
     _cmd_use_jutsu_unlocked(session, jutsu_key, target_words)
     if shared.succeeded(session, before):
-        shared.start(session)
+        shared.track(session, jutsu_key)
 
 
 def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) -> None:
@@ -3805,7 +3802,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
             signs = data_handsigns.sequence_for(jutsu_key)
             jutsu_colors.send(session, f"&WYou begin forming hand signs: {' -> '.join(signs)}...&x")
             session.broadcast_room(f"&W{player.name} forms hand signs: {' -> '.join(signs)}...&x", exclude_self=True)
-            session.start_timed_action(jutsu_key, data_handsigns.casting_delay_seconds(player.skill_proficiencies.get("Handsigns", 0)),
+            session.start_timed_action(jutsu_key, data_handsigns.casting_delay_seconds(player.skill_proficiencies.get("Handsigns", 0)) * __import__("jutsu_global_cooldown").mastery_factor(session, jutsu_key),
                                        lambda: ninja_arts.use_weapon_art(session, jutsu_key, target_words))
             return
         ninja_arts.use_weapon_art(session, jutsu_key, target_words)
@@ -4237,7 +4234,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         player.cooldowns["kamui limb removal"] = now + jutsu_data["cooldown"]
         import random
         import data_mangekyo
-        delay = random.uniform(*data_mangekyo.KAMUI_LIMB_REMOVAL_CAST_SECONDS)
+        delay = random.uniform(*data_mangekyo.KAMUI_LIMB_REMOVAL_CAST_SECONDS) * __import__("jutsu_global_cooldown").mastery_factor(session, jutsu_key)
         session.pending_cast = combat.PendingCast("kamui limb removal", target_session, is_pvp=True, remaining_seconds=delay, start_combat_on_resolve=False)
         jutsu_colors.send(session, f"&WYou begin tearing a rift through space, blade poised to strike {target_session.player.name}...&x")
         return

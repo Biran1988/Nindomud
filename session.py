@@ -134,6 +134,8 @@ class Session:
         self.follow_target = None             # player followed before or after grouping, transient
         self.trade = None                    # trade.Trade this session is currently negotiating, if any
         self.duel = None                     # duel.Duel this session is currently in (proposed or active), if any
+        self.queued_jutsu = None
+        self.jutsu_inflight = None
         self.pending_cast = None             # combat.PendingCast in progress (hand-sign casting delay), if any
         self.recent_chat_times = []          # timestamps of recent say/ooc/vchat messages, for spam detection (Section 95)
         self.pending_group_invite = None      # groups.Group that invited this session, if any
@@ -277,6 +279,8 @@ class Session:
         # while their owner is offline. Break mutual PvP immediately.
         self.combat_target = None
         self.pending_cast = None
+        self.queued_jutsu = None
+        self.jutsu_inflight = None
         self.pending_action = None
         self.chakra_charge = None
         for other in list(ACTIVE_SESSIONS):

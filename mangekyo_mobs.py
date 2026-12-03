@@ -58,7 +58,7 @@ def cast(session, key, mob):
             return
         combat.begin_pending_cast(session, key, mob, is_pvp=False)
         if key == "kamui limb removal":
-            session.pending_cast.remaining_seconds = random.uniform(*data_mangekyo.KAMUI_LIMB_REMOVAL_CAST_SECONDS)
+            session.pending_cast.remaining_seconds = random.uniform(*data_mangekyo.KAMUI_LIMB_REMOVAL_CAST_SECONDS) * __import__("jutsu_global_cooldown").mastery_factor(session, key)
 
 
 def resolve(session, key, mob):
