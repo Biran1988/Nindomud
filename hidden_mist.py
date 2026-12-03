@@ -88,7 +88,6 @@ def cast(session) -> bool:
         return False
     now = time.time()
     if now < player.cooldowns.get(JUTSU_KEY, 0):
-        session.send("Hidden Mist Jutsu is still recovering.")
         return False
     import jutsu_balance
     cost = jutsu_balance.cast_cost(player, jutsu, "chakra")

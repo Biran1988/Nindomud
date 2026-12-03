@@ -8792,14 +8792,13 @@ def test_starter_jutsu_messages_are_colored():
         if "damage" in text:
             assert "\x1b[38;5;" in text.split("for ")[1], f"the damage tier itself should use a 256-color shade: {text!r}"
 
-    # The still-on-cooldown refusal carries the same jutsu color, not just the successful-use path.
+    # The still-on-cooldown refusal is silent.
     import time
     s.player.cooldowns["dynamic entry"] = time.time() + 5
     combat.use_jutsu(s, "dynamic entry", mob)
     text_cooldown = "".join(out)
     out.clear()
-    assert "\x1b[38;5;" in text_cooldown, "cooldown refusals should use the jutsu's palette"
-    assert "still recovering" in text_cooldown
+    assert not text_cooldown, text_cooldown
 
     print("STARTER JUTSU MESSAGES ARE COLORED TEST PASSED")
 
@@ -16242,7 +16241,7 @@ def test_anki_teleport_skill():
     text_cooldown = "".join(out)
     out.clear()
     assert s.player.room_vnum == 1050, "a cooldown-refused Anki must not move the player at all"
-    assert "recovering" in text_cooldown.lower()
+    assert not text_cooldown, text_cooldown
 
     # While in combat: refused, matching recall's own real behavior.
     combat.register_template(70650, "an anki test mob", level=1, max_health=100,

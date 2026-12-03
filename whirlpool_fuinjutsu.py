@@ -233,7 +233,6 @@ def _ready(session, key, *, amount=None):
         return False
     now = time.time()
     if player.cooldowns.get(key, 0) > now:
-        session.send(f"{info['display_name']} is still recovering.")
         return False
     import jutsu_balance
     minimum = jutsu_balance.cast_cost(player, info, "chakra")

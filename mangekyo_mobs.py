@@ -38,7 +38,6 @@ def cast(session, key, mob):
         return
     now = time.time()
     if now < player.cooldowns.get(key, 0):
-        jutsu_colors.send(session, f"{jutsu['display_name']} is still recovering.")
         return
     if key == "kamui pocket dimension":
         try:

@@ -52,7 +52,6 @@ def activate_defense(session, key, words):
         return
     now = time.time()
     if now < player.cooldowns.get(key, 0):
-        session.send(f"{info['display_name']} is still recovering.")
         return
     shortfall = combat.jutsu_resource_shortfall(player, info, key)
     if shortfall:
@@ -186,7 +185,6 @@ def activate(session, key, words):
         return
     now = time.time()
     if now < player.cooldowns.get(key, 0):
-        session.send(f"{info['display_name']} is still recovering.")
         return
     shortfall = combat.jutsu_resource_shortfall(player, info, key)
     if shortfall:

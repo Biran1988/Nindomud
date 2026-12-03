@@ -110,8 +110,9 @@ class JutsuShortcutTests(unittest.TestCase):
         self.assertIn("camouflage", self.player.active_status_effects)
         commands.dispatch_line(self.session, "cam off")
         self.assertNotIn("camouflage", self.player.active_status_effects)
+        self.session.send.reset_mock()
         commands.dispatch_line(self.session, "cam on")
-        self.assertIn("recovering", self.session.send.call_args.args[0])
+        self.session.send.assert_not_called()
         self.assertEqual((self.player.chakra, self.player.stamina), (500 - jutsu_balance.cast_cost(self.player, data_jutsu.JUTSU["camouflage"], "chakra"),
                           500 - jutsu_balance.cast_cost(self.player, data_jutsu.JUTSU["camouflage"], "stamina")))
 

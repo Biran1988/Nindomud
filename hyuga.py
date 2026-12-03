@@ -302,7 +302,6 @@ def cast(session, key, args):
         return
     now = time.time()
     if now < player.cooldowns.get(key, 0):
-        session.send(f"{spec['display_name']} is recovering.")
         return
     import jutsu_balance
     chakra_cost = jutsu_balance.cast_cost(player, spec, "chakra")

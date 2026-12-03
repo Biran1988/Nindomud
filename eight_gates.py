@@ -166,7 +166,6 @@ def open_gate(session, gate, *, confirm=False):
         return False
     now = time.time()
     if current == 0 and now < getattr(player, "gates_cooldown_until", 0):
-        session.send("Your body is still recovering from the Gates.")
         return False
     _name, _level, cost, *_ = GATES[gate - 1]
     if player.stamina < cost:

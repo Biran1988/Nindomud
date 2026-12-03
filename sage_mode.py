@@ -193,7 +193,6 @@ def command(session, args):
         now = time.time()
         ready = player.sage_training_ready_at.get(contract, 0)
         if now < ready:
-            session.send(f"The elder asks you to meditate longer. Try again in {int((ready - now + 3599) // 3600)} hours.")
             return
         player.sage_training_ready_at[contract] = now + TRAIN_INTERVAL
         if random.randint(1, 100) <= TRAIN_SUCCESS_PERCENT:
@@ -242,7 +241,7 @@ def summon_command(session, args):
         if not chosen:
             session.send("Sign a summoning contract with its elder at level 20 to view your family's tiers.")
             return
-        lines = [f"{chosen.title()} contract:", f"Summoning cooldown: {summon_combat.remaining(player):.0f}s"]
+        lines = [f"{chosen.title()} contract:"]
         for t in data_summons.CONTRACT_TIERS[chosen]:
             state = "Available" if player.level >= t["unlock_level"] else "Locked"
             lines.append(f"  {t['tier_number']}. Level {t['unlock_level']:3} - {t['display_name']} [{state}]")
@@ -279,7 +278,6 @@ def summon_command(session, args):
         session.send(f"{tier['display_name']} requires level {tier['unlock_level']}.")
         return
     if summon_combat.remaining(player) > 0:
-        session.send("Your summoning contract is still recovering.")
         return
     if combat._is_action_blocked(player) or getattr(player,"reaper_seal_id",None) or player.health<=0:
         session.send("You cannot summon while incapacitated.")

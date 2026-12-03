@@ -76,7 +76,6 @@ def cast(session, words):
         return
     now = time.time()
     if now < caster.cooldowns.get(KEY, 0):
-        session.send("Kai is still recovering.")
         return
     cost = jutsu_balance.cast_cost(caster, art, "chakra")
     if caster.chakra < cost:

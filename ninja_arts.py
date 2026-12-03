@@ -129,7 +129,6 @@ def _pay(session, key):
         session.send("You don't know that technique or lack its required element.")
         return False
     if time.time() < player.cooldowns.get(key, 0):
-        session.send("That technique is still recovering.")
         return False
     chakra_cost = jutsu_balance.cast_cost(player, jutsu, "chakra")
     stamina_cost = jutsu_balance.cast_cost(player, jutsu, "stamina")

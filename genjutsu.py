@@ -132,7 +132,6 @@ def begin_cast(session, key, words):
         jutsu_colors.send(session, "You're already forming hand signs for another jutsu!")
         return
     if time.time() < player.cooldowns.get(key, 0):
-        jutsu_colors.send(session, f"{jutsu['display_name']} is still recovering.")
         return
     cost = jutsu_balance.cast_cost(player, jutsu, "chakra")
     if player.chakra < cost:

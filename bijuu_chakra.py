@@ -135,8 +135,10 @@ def command(session, args):
         if session.combat_target or session.pvp_target:
             session.send("Finish fighting before training your beast control.")
             return
-        if time.time() < p.bijuu_last_train + 120 or p.bijuu_chakra_reserve < 40:
-            session.send("Training requires 40 sealed chakra and a 2-minute cooldown.")
+        if time.time() < p.bijuu_last_train + 120:
+            return
+        if p.bijuu_chakra_reserve < 40:
+            session.send("Training requires 40 sealed chakra.")
             return
         p.bijuu_last_train = time.time()
         p.bijuu_chakra_reserve -= 40
@@ -176,12 +178,11 @@ def command(session, args):
         now = time.time()
         ready_at = p.cooldowns.get("bijuu_heal", 0)
         if now < ready_at:
-            session.send("Bijuu healing is still recovering.")
             return
         try:
             requested = int(args[1])
         except (IndexError, ValueError):
-            session.send("Usage: bijuu heal <hit points> (2 sealed chakra per HP; 30s cooldown).")
+            session.send("Usage: bijuu heal <hit points> (2 sealed chakra per HP).")
             return
         amount = min(max(0, requested), max(1, p.maximum_health // 4),
                      p.maximum_health - p.health, p.bijuu_chakra_reserve // 2)

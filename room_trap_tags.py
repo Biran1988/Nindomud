@@ -195,7 +195,6 @@ def command(session, words):
         return
     now = time.time()
     if player.cooldowns.get(SKILL_KEY, 0) > now:
-        session.send("Trap Tag Placement is on cooldown.")
         return
     chakra = jutsu_balance.cast_cost(player, jutsu, "chakra")
     stamina = jutsu_balance.cast_cost(player, jutsu, "stamina")

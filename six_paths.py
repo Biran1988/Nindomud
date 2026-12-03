@@ -144,7 +144,6 @@ def vital_surge(session, target_words):
         return
     now = time.time()
     if now < player.cooldowns.get(key, 0):
-        session.send("Vital Surge is still recovering.")
         return
     import jutsu_balance
     cost = jutsu_balance.cast_cost(player, jutsu, "chakra")

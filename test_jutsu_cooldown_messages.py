@@ -1,4 +1,4 @@
-"""Cooldown denial remains enforced without exposing a numerical timer."""
+"""Cooldown denial remains enforced silently."""
 import unittest
 from types import SimpleNamespace as NS
 from unittest.mock import patch
@@ -23,8 +23,8 @@ class JutsuCooldownMessageTests(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def assert_denied(self, key, message):
-        self.assertEqual(self.messages, [message])
+    def assert_denied(self, key):
+        self.assertEqual(self.messages, [])
         self.assertEqual(self.player.cooldowns[key], 1017.5)
         self.assertEqual((self.player.chakra, self.player.stamina), (1000, 1000))
 
@@ -32,7 +32,7 @@ class JutsuCooldownMessageTests(unittest.TestCase):
         self.player.cooldowns["dynamic entry"] = 1017.5
         mob = combat.Mob(10001, 99991, "Bandit", 1, 10, 10, 1, 1, 0)
         combat.use_jutsu(self.session, "dynamic entry", mob)
-        self.assert_denied("dynamic entry", "Dynamic Entry is still recovering.")
+        self.assert_denied("dynamic entry")
         self.assertEqual(mob.health, 10)
 
     def test_pvp_attack_keeps_cooldown_without_countdown(self):
@@ -42,20 +42,20 @@ class JutsuCooldownMessageTests(unittest.TestCase):
               patch.object(combat.pvp_organizations, "check", return_value=True),
               patch.object(combat.world.WORLD, "get", return_value=None)):
             combat.use_jutsu_on_player(self.session, "dynamic entry", target)
-        self.assert_denied("dynamic entry", "Dynamic Entry is still recovering.")
+        self.assert_denied("dynamic entry")
 
     def test_hidden_mist_keeps_cooldown_without_countdown(self):
         self.player.cooldowns[hidden_mist.JUTSU_KEY] = 1017.5
         with patch.object(hidden_mist, "owned_room", return_value=None):
             self.assertFalse(hidden_mist.cast(self.session))
-        self.assert_denied(hidden_mist.JUTSU_KEY, "Hidden Mist Jutsu is still recovering.")
+        self.assert_denied(hidden_mist.JUTSU_KEY)
 
     def test_kai_keeps_cooldown_without_countdown(self):
         self.player.cooldowns[kai.KEY] = 1017.5
         status_effects.apply_effect(self.player.active_status_effects, "confused",
                                     source="test illusion", genjutsu=True)
         kai.cast(self.session, [])
-        self.assert_denied(kai.KEY, "Kai is still recovering.")
+        self.assert_denied(kai.KEY)
         self.assertIn("confused", self.player.active_status_effects)
 
     def test_shadow_clone_keeps_cooldown_without_countdown(self):
@@ -63,7 +63,7 @@ class JutsuCooldownMessageTests(unittest.TestCase):
         self.player.learned_skills.append("Shadow Clone Jutsu")
         self.player.cooldowns[key] = 1017.5
         combat.use_shadow_clone_jutsu(self.session)
-        self.assert_denied(key, "&WShadow Clone Jutsu&x is still recovering.")
+        self.assert_denied(key)
 
 
 if __name__ == "__main__":

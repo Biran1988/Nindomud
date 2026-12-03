@@ -24,10 +24,11 @@ class RefreshTests(unittest.TestCase):
             body=self.pages[key]["body"]
             self.assertIn(f"Level gained: {art['level_requirement']}",body)
             self.assertIn(f"Catalog base cost: {art['chakra_cost']} Chakra, {art['stamina_cost']} Stamina",body)
+            self.assertNotIn("Individual cooldown:", body)
     def test_current_gameplay(self):
         for key in ("barrier","reinforced barrier","fortress barrier"):
             self.assertIn("no countdown",self.pages[key]["body"])
-        self.assertIn("60-second",self.pages["summon"]["body"])
+        self.assertNotIn("60-second",self.pages["summon"]["body"])
         for family,tiers in data_summons.CONTRACT_TIERS.items():
             for tier in tiers:
                 self.assertIn(tier["display_name"],self.pages[family+" summons"]["body"])
