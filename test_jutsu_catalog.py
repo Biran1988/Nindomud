@@ -6,6 +6,7 @@ from unittest.mock import Mock
 import clone_control
 import commands
 import data_jutsu
+import data_crafting
 from models import Player
 
 
@@ -126,6 +127,29 @@ class JutsuCatalogTests(unittest.TestCase):
         commands.dispatch_line(self.session, "skills all")
         self.assertEqual(self.session.send_paginated.call_args.args[0], self.catalog())
         self.assertIn("skills", clone_control.SENSE_VERBS)
+
+    def test_bukijutsu_skills_all_lists_forging_with_real_levels_and_status(self):
+        self.player.primary_class = "bukijutsu"
+        self.player.level = 25
+        self.player.learned_skills = ["Make Armor"]
+        commands.cmd_skills(self.session, ["all"])
+        text = self.session.send_paginated.call_args.args[0]
+        section = text.split("[ Bukijutsu ]", 1)[1].split("[ General Jutsu ]", 1)[0]
+        for name, level in data_crafting.FORGE_SKILLS.values():
+            rows = [line for line in section.splitlines() if name + "&x" in line]
+            self.assertEqual(len(rows), 1, name)
+            self.assertIn(f"Lv {level:>3}", rows[0])
+            self.assertIn("[Crafting]", rows[0])
+            self.assertIn("&GLearned&x" if name == "Make Armor" else "&DLocked&x", rows[0])
+            self.assertNotIn("Short:", rows[0])
+
+    def test_other_class_forging_is_not_shown_before_learning_and_uses_actual_level(self):
+        self.assertNotIn("Make Armor", self.catalog())
+        self.player.level = 100
+        self.player.learned_skills.append("Make Armor")
+        row = next(line for line in self.catalog().splitlines() if "Make Armor&x" in line)
+        self.assertIn("Lv 100", row)
+        self.assertIn("&GLearned&x", row)
 
     def test_special_powers_require_actual_acquisition(self):
         self.player.primary_class = "ninjutsu"

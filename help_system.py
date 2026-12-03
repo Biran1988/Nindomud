@@ -1982,7 +1982,7 @@ DEFAULT_HELP_ENTRIES = [
             "are marked Release, Six Paths, or Scroll; levels alone do not "
             "guarantee they can be learned. Undiscovered scroll-only jutsu "
             "are not revealed to normal characters. The list is paginated "
-            "(Enter for more, q to stop). 'skills' lists learned techniques. Every catalog row shows its one-word shortcut; type that shortcut directly or use jutsu shorts for a compact learned list.\n"
+            "(Enter for more, q to stop). 'skills' lists learned techniques. Jutsu rows show their one-word shortcut; type it directly or use jutsu shorts for a compact learned list. Bukijutsu Make skills are marked Crafting; see HELP FORGING.\n"
             "\n"
             "Date: 2026-10-22"
         ),
@@ -1997,7 +1997,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: skills | skills all\n"
             "\n"
-            "Description: Lists every jutsu and passive skill you know, ordered by the level you unlocked it at (lowest first), each colored by its class (Ninjutsu, Taijutsu, Genjutsu, Bukijutsu, or General Skills). Only applicable learned jutsu are shown. Use skills all for the same obtainable-technique catalog as jutsu all; newly revealed natures and acquired abilities update the list automatically. Doesn't show proficiency -- see 'prac' for that.\n"
+            "Description: Lists every jutsu and passive skill you know, ordered by the level you unlocked it at (lowest first), each colored by its class (Ninjutsu, Taijutsu, Genjutsu, Bukijutsu, or General Skills). Only applicable learned jutsu are shown. Use skills all for the same obtainable-technique catalog as jutsu all; Bukijutsu also lists its Make crafting skills and their unlock levels. Newly revealed natures and acquired abilities update the list automatically. Doesn't show proficiency -- see 'prac' for that.\n"
             "\n"
             "Date: 2026-09-02"
         ),

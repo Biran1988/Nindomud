@@ -5802,6 +5802,17 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
             key=lambda info: (info.get("level_requirement", 1),
                               info["display_name"].casefold()),
         )
+        if category == "bukijutsu":
+            # Forging is a skill family, not an entry in the combat jutsu registry.
+            # Use the real class-specific level gates, without exposing fake jutsu shortcuts.
+            for kind, (name, base_level) in data_crafting.FORGE_SKILLS.items():
+                if immortal or player.primary_class.lower() == "bukijutsu" or name in known:
+                    level = (base_level if immortal and player.primary_class.lower() != "bukijutsu"
+                             else data_crafting.forge_level(player, kind))
+                    entries.append({"display_name": name, "level_requirement": level,
+                                    "crafting_skill": True, "class_requirement": "bukijutsu"})
+            entries.sort(key=lambda info: (info.get("level_requirement", 1),
+                                           info["display_name"].casefold()))
         if not entries and not immortal and category not in {player.primary_class.lower(), "general"}:
             continue
         lines.append("")
@@ -5818,7 +5829,9 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
             conditions = []
             if info.get("scroll_only"):
                 conditions.append("Scroll")
-            if (is_known and info.get("class_requirement") in JUTSU_CATALOG_CLASSES
+            if info.get("crafting_skill"):
+                conditions.append("Crafting")
+            if (is_known and not info.get("crafting_skill") and info.get("class_requirement") in JUTSU_CATALOG_CLASSES
                     and info.get("class_requirement") != player.primary_class):
                 conditions.append("Cross-Class")
             if info.get("kkg_gate"):
@@ -5832,7 +5845,7 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
     lines.append("")
     lines.append("&DType a listed shortcut directly. Use 'jutsu shorts' for learned shortcuts, "
                  "'skills' to see only your learned skills, "
-                 "or 'help <jutsu name>' for details.&x")
+                 "or 'help <jutsu name>' for details. See 'help forging' for crafting skills.&x")
     return lines
 
 
