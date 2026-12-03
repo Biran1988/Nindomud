@@ -3578,7 +3578,7 @@ def _current_jutsu_opponent(session) -> List[str]:
 
 
 def cmd_use_jutsu(session, jutsu_key: str, target_words: List[str]) -> None:
-    """Serialize active techniques through the single-slot jutsu queue."""
+    """Serialize active techniques through the unlimited FIFO jutsu queue."""
     import healing_channel
     if healing_channel.active(session) and jutsu_key not in healing_channel.KEYS.values():
         session.send("You must finish or stop your healing channel before using another jutsu.")

@@ -156,7 +156,7 @@ class KamuiCommandTests(unittest.TestCase):
         self.assertIs(self.caster.pending_cast.target, self.target)
         self.caster.handle_line("perform kamui: pocket dimension Target")
         self.assertEqual(self.target.player.room_vnum, 1)
-        self.assertEqual(self.caster.queued_jutsu[0], "kamui pocket dimension")
+        self.assertEqual(self.caster.queued_jutsu[0][0], "kamui pocket dimension")
         self.caster.pending_cast = None
         import jutsu_global_cooldown
         jutsu_global_cooldown.process(self.caster)

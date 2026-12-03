@@ -1,5 +1,6 @@
-"""Sequential active-jutsu queue; one waiting command per live session."""
+"""Sequential active-jutsu queue; unlimited FIFO waiting commands per live session."""
 import time
+from collections import deque
 
 DURATION_SECONDS = 2.0
 COOLDOWN_KEY = "_global_jutsu_cooldown"
@@ -110,6 +111,8 @@ def _alive_in_room(target, room):
 
 def queue_or_wait(session, key, words, callback):
     """Return True when the input was queued, never emit countdown chatter."""
+    if getattr(session, "_dispatching_queued_jutsu", False):
+        return False
     if ready(session, key=key) and not getattr(session, "queued_jutsu", None):
         return False
     opponent = _opponent(session)
@@ -117,7 +120,9 @@ def queue_or_wait(session, key, words, callback):
     target = getattr(cast, "target", None)
     if not opponent and getattr(cast, "start_combat_on_resolve", False):
         opponent = target
-    session.queued_jutsu = (key, list(words), callback, session.player.room_vnum, opponent)
+    if getattr(session, "queued_jutsu", None) is None:
+        session.queued_jutsu = deque()
+    session.queued_jutsu.append((key, list(words), callback, session.player.room_vnum, opponent))
     return True
 
 
@@ -140,7 +145,7 @@ def process(session, now=None):
     waiting = getattr(session, "queued_jutsu", None)
     if not waiting:
         return
-    key, words, callback, room, opponent = waiting
+    key, words, callback, room, opponent = waiting[0]
     player = session.player
     import combat, status_effects
     if (player.room_vnum != room or player.health <= 0 or player.downed_by
@@ -155,8 +160,15 @@ def process(session, now=None):
         return
     if not ready(session, now, key):
         return
-    clear(session)
-    callback(session, key, words)
+    waiting.popleft()
+    if not waiting:
+        clear(session)
+    # Let the selected head execute even when more commands are waiting.
+    session._dispatching_queued_jutsu = True
+    try:
+        callback(session, key, words)
+    finally:
+        session._dispatching_queued_jutsu = False
 
 
 def snapshot(session) -> tuple:

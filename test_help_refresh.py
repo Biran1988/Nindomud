@@ -4,6 +4,7 @@ import commands
 import data_jutsu
 import data_summons
 import help_system
+import help_refresh
 
 class RefreshTests(unittest.TestCase):
     def setUp(self):
@@ -13,7 +14,7 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(len(self.pages), len(help_system.DEFAULT_HELP_ENTRIES))
         for key,p in self.pages.items():
             with self.subTest(topic=key):
-                self.assertEqual(p["reviewed_revision"], "15.544")
+                self.assertEqual(p["reviewed_revision"], help_refresh.REVISION)
                 self.assertIn("Related help:", p["body"])
                 self.assertNotIn("Try the command without arguments to see available options.",p["body"])
     def test_live_jutsu_reference(self):
@@ -31,4 +32,4 @@ class RefreshTests(unittest.TestCase):
             for tier in tiers:
                 self.assertIn(tier["display_name"],self.pages[family+" summons"]["body"])
         self.assertIn("suspended",self.pages["mine"]["body"])
-        self.assertIn("one follow-up",self.pages["jutsu cooldowns"]["body"])
+        self.assertIn("any number of techniques",self.pages["jutsu cooldowns"]["body"])
