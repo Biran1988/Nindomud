@@ -371,7 +371,9 @@ async def pulse_loop() -> None:
 
 async def jutsu_pulse_loop() -> None:
     """Subsecond casting only; normal melee and world pulses stay unchanged."""
+    import combat
     import jutsu_global_cooldown
+    from session import State
     while True:
         await asyncio.sleep(0.125)
         combat.tick_pending_casts(realtime=True)

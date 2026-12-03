@@ -1,7 +1,8 @@
 """Regression coverage for the silent unlimited FIFO active-jutsu queue."""
+import asyncio
 import unittest
 from types import SimpleNamespace as NS
-from unittest.mock import patch
+from unittest.mock import AsyncMock, patch
 
 import combat
 import commands
@@ -149,6 +150,65 @@ class GlobalJutsuQueueTests(unittest.TestCase):
         self.at(1002.125)
         self.assertEqual(self.calls[-1][0], "choku zuki")
         self.assertIsNone(self.session.queued_jutsu)
+
+    def test_dead_opponent_queue_expires_without_room_change(self):
+        room = self.player.room_vnum
+        old = combat.Mob(10001, 99991, "Bandit", 1, 10, 10, room, 1, 0)
+        new = combat.Mob(10002, 99992, "Bandit", 1, 10, 10, room, 1, 0)
+        with patch.object(combat, "mobs_in_room", return_value=[old, new]):
+            self.session.combat_target = old
+            self.use("dynamic entry")
+            self.use("mae geri")
+            self.use("choku zuki")
+            old.health = 0
+            self.session.combat_target = None
+            self.at(1002)
+            self.assertIsNone(self.session.queued_jutsu)
+            self.assertEqual(len(self.calls), 1)
+            self.use("fireball jutsu", ["Bandit"])
+            self.assertEqual(self.calls[-1], ("fireball jutsu", ("Bandit",)))
+            self.assertEqual(self.player.room_vnum, room)
+
+    def test_new_input_before_pulse_does_not_inherit_dead_target(self):
+        room = self.player.room_vnum
+        mob = combat.Mob(10001, 99991, "Bandit", 1, 10, 10, room, 1, 0)
+        with patch.object(combat, "mobs_in_room", return_value=[mob]):
+            self.session.combat_target = mob
+            self.use("dynamic entry")
+            self.use("mae geri")
+            mob.health = 0
+            self.session.combat_target = None
+            self.clock.return_value = 1001
+            self.use("choku zuki", ["new target"])
+            self.assertEqual(len(self.session.queued_jutsu), 1)
+            self.assertIsNone(self.session.queued_jutsu[0][-1])
+            self.at(1002)
+            self.assertEqual(self.calls[-1], ("choku zuki", ("new target",)))
+            self.assertIsNone(self.session.queued_jutsu)
+
+    def test_actual_server_pulse_resolves_cast_and_starts_next(self):
+        import server
+        import session as session_module
+        self.session.state = session_module.State.PLAYING
+        room = self.player.room_vnum
+        mob = combat.Mob(10001, 99991, "Bandit", 1, 10, 10, room, 1, 0)
+        self.session.combat_target = mob
+        sessions = [self.session]
+        with (patch.object(combat, "mobs_in_room", return_value=[mob]),
+              patch.object(session_module, "ACTIVE_SESSIONS", sessions),
+              patch.object(server, "ACTIVE_SESSIONS", sessions),
+              patch.object(combat, "use_jutsu") as resolve,
+              patch.object(combat, "grow_skill_from_usage"),
+              patch.object(server.asyncio, "sleep", new=AsyncMock(side_effect=[None, asyncio.CancelledError()]))):
+            self.use("fireball jutsu")
+            self.session.pending_cast.target = mob
+            self.session.pending_cast.last_tick_at -= 5
+            self.use("water dragon jutsu")
+            with self.assertRaises(asyncio.CancelledError):
+                asyncio.run(server.jutsu_pulse_loop())
+            resolve.assert_called_once_with(self.session, "fireball jutsu", mob)
+            self.assertEqual(self.session.pending_cast.jutsu_key, "water dragon jutsu")
+            self.assertIsNone(self.session.queued_jutsu)
 
     def test_passives_and_toggles_exempt(self):
         for key in ("soto uke", "hidden mist jutsu", "dual wield"):

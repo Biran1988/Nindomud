@@ -109,16 +109,42 @@ def _alive_in_room(target, room):
             and any(m is target for m in combat.mobs_in_room(room)))
 
 
+def _discard_stale_heads(session):
+    """A dead/departed opponent must not strand a later, valid command.
+
+    Discard only invalid entries at the front. An out-of-combat entry or a
+    new fight in the same room can continue without moving or retargeting
+    attacks that were queued for the previous opponent.
+    """
+    waiting = getattr(session, "queued_jutsu", None)
+    if not waiting:
+        return
+    room = session.player.room_vnum
+    while waiting:
+        _, _, _, queued_room, opponent = waiting[0]
+        if queued_room != room:
+            clear(session)
+            return
+        if opponent is None or (_alive_in_room(opponent, room)
+                and (busy(session) or _opponent(session) is opponent)):
+            return
+        waiting.popleft()
+    clear(session)
+
+
 def queue_or_wait(session, key, words, callback):
     """Return True when the input was queued, never emit countdown chatter."""
     if getattr(session, "_dispatching_queued_jutsu", False):
         return False
+    _discard_stale_heads(session)
     if ready(session, key=key) and not getattr(session, "queued_jutsu", None):
         return False
     opponent = _opponent(session)
     cast = getattr(session, "pending_cast", None)
     target = getattr(cast, "target", None)
-    if not opponent and getattr(cast, "start_combat_on_resolve", False):
+    if not _alive_in_room(opponent, session.player.room_vnum):
+        opponent = None
+    if not opponent and getattr(cast, "start_combat_on_resolve", False) and _alive_in_room(target, session.player.room_vnum):
         opponent = target
     if getattr(session, "queued_jutsu", None) is None:
         session.queued_jutsu = deque()
@@ -142,6 +168,7 @@ def process(session, now=None):
     if inflight and not busy(session):
         session.jutsu_inflight = None
         start(session, now)
+    _discard_stale_heads(session)
     waiting = getattr(session, "queued_jutsu", None)
     if not waiting:
         return
@@ -153,9 +180,7 @@ def process(session, now=None):
             or player.position == "sleeping"
             or "personal_sealed" in player.active_status_effects
             or combat._is_action_blocked(player)
-            or status_effects.has_effect(player.active_status_effects, "silenced")
-            or (opponent is not None and (not _alive_in_room(opponent, room)
-                   or (not busy(session) and _opponent(session) is not opponent)))):
+            or status_effects.has_effect(player.active_status_effects, "silenced")):
         clear(session)
         return
     if not ready(session, now, key):
