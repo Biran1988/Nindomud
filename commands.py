@@ -2403,8 +2403,7 @@ def cmd_izanagi(session, args: List[str]) -> None:
         return
     now = time.time()
     if now < player.izanagi_cooldown_until:
-        remaining = player.izanagi_cooldown_until - now
-        jutsu_colors.send(session, f"Izanagi is still recovering ({remaining / 3600:.1f} hours).")
+        jutsu_colors.send(session, "Izanagi is still recovering.")
         return
 
     player.izanagi_active = not player.izanagi_active
@@ -2973,7 +2972,7 @@ def cmd_anki(session, args: List[str]) -> None:
     now = time.time()
     cooldown_ready_at = player.cooldowns.get("anki", 0)
     if now < cooldown_ready_at:
-        session.send(f"Anki is still recovering ({cooldown_ready_at - now:.1f}s).")
+        session.send("Anki is still recovering.")
         return
     import content
     village_rooms = content._VILLAGE_ROOMS.get(player.village)
@@ -3894,7 +3893,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("track", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WTrack&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WTrack&x is still recovering.")
             return
         if player.chakra < scaled_chakra_cost:
             jutsu_colors.send(session, "You don't have enough chakra.")
@@ -4011,7 +4010,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("tailed beast bomb", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WTailed Beast Bomb&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WTailed Beast Bomb&x is still recovering.")
             return
 
         query = " ".join(target_words)
@@ -4064,7 +4063,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("tsukuyomi", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WTsukuyomi&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WTsukuyomi&x is still recovering.")
             return
 
         query = " ".join(target_words)
@@ -4102,7 +4101,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("amaterasu", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WAmaterasu&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WAmaterasu&x is still recovering.")
             return
 
         query = " ".join(target_words)
@@ -4189,7 +4188,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("kamui intangibility", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WKamui: Intangibility&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WKamui: Intangibility&x is still recovering.")
             return
         player.chakra -= scaled_chakra_cost
         player.cooldowns["kamui intangibility"] = now + jutsu_data["cooldown"]
@@ -4212,7 +4211,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("kamui limb removal", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WKamui: Limb Removal&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WKamui: Limb Removal&x is still recovering.")
             return
 
         query = " ".join(target_words)
@@ -4251,7 +4250,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("izanami", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WIzanami&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WIzanami&x is still recovering.")
             return
 
         query = " ".join(target_words)
@@ -4286,7 +4285,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("kekkei no me", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WKekkei no Me&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WKekkei no Me&x is still recovering.")
             return
         player.chakra -= scaled_chakra_cost
         player.cooldowns["kekkei no me"] = now + jutsu_data["cooldown"]
@@ -4302,7 +4301,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
         now = time.time()
         cooldown_ready_at = player.cooldowns.get("illusion walk", 0)
         if now < cooldown_ready_at:
-            jutsu_colors.send(session, f"&WIllusion Walk&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+            jutsu_colors.send(session, "&WIllusion Walk&x is still recovering.")
             return
         if player.chakra < scaled_chakra_cost:
             jutsu_colors.send(session, "You don't have enough chakra.")

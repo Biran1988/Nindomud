@@ -176,7 +176,7 @@ def command(session, args):
         now = time.time()
         ready_at = p.cooldowns.get("bijuu_heal", 0)
         if now < ready_at:
-            session.send(f"Bijuu healing is recovering for {int(ready_at - now) + 1} seconds.")
+            session.send("Bijuu healing is still recovering.")
             return
         try:
             requested = int(args[1])

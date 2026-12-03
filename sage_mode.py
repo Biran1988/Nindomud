@@ -279,7 +279,7 @@ def summon_command(session, args):
         session.send(f"{tier['display_name']} requires level {tier['unlock_level']}.")
         return
     if summon_combat.remaining(player) > 0:
-        session.send(f"Your summoning contract is recovering ({summon_combat.remaining(player):.1f}s).")
+        session.send("Your summoning contract is still recovering.")
         return
     if combat._is_action_blocked(player) or getattr(player,"reaper_seal_id",None) or player.health<=0:
         session.send("You cannot summon while incapacitated.")

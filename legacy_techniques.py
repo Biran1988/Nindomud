@@ -92,7 +92,7 @@ def instant_kill(session, words, preferred_player=None):
         return
     now = time.time()
     if now < player.cooldowns.get(key, 0):
-        session.send(f"1000 Years of Death is recovering ({player.cooldowns[key] - now:.1f}s).")
+        session.send("1000 Years of Death is still recovering.")
         return
     import jutsu_balance
     chakra_cost = jutsu_balance.cast_cost(player, jutsu, "chakra")

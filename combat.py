@@ -3129,7 +3129,7 @@ def use_shadow_clone_jutsu(session) -> None:
 
     cooldown_ready_at = player.cooldowns.get("shadow clone jutsu", 0)
     if now < cooldown_ready_at:
-        jutsu_colors.send(session, f"&WShadow Clone Jutsu&x is still recovering ({cooldown_ready_at - now:.1f}s).")
+        jutsu_colors.send(session, "&WShadow Clone Jutsu&x is still recovering.")
         return
     chakra_cost = jutsu_balance.cast_cost(player, jutsu, "chakra")
     if player.chakra < chakra_cost:
@@ -3277,7 +3277,7 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
     import commands as commands_module
     colored_name = jutsu["display_name"]  # rendered by send_jutsu
     if now < cooldown_ready_at:
-        jutsu_colors.send(session, f"{colored_name} is still recovering ({cooldown_ready_at - now:.1f}s).")
+        jutsu_colors.send(session, f"{colored_name} is still recovering.")
         return
     is_copied_cast = player.copied_jutsu_key == jutsu_key
     chakra_cost = jutsu_balance.cast_cost(
@@ -3535,7 +3535,7 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
         and player.skill_proficiencies.get("Silent Genjutsu", 0) >= 100
     )
     if now < cooldown_ready_at:
-        jutsu_colors.send(session, f"{colored_name} is still recovering ({cooldown_ready_at - now:.1f}s).")
+        jutsu_colors.send(session, f"{colored_name} is still recovering.")
         return
     is_copied_cast = player.copied_jutsu_key == jutsu_key
     chakra_cost = jutsu_balance.cast_cost(
