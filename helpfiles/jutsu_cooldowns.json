@@ -4,7 +4,7 @@
     "jutsu cooldowns"
   ],
   "title": "Jutsu Cooldowns",
-  "body": "Syntax: jutsu shorts | perform <technique> [target]\n\nActive techniques execute in sequence. Enter another technique while casting to prepare one follow-up; the latest input replaces the waiting technique. Hand signs begin only when that technique starts. Handsigns and individual technique mastery shorten preparation. Techniques without hand signs have a brief preparation interval. Individual cooldowns remain unchanged. Passive skills, designated utilities, maintenance and toggle actions are exempt. Full names, PERFORM and direct shortcuts share the same cast path.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "body": "Syntax: jutsu shorts | perform <technique> [target]\n\nActive techniques execute in sequence. Enter any number of techniques while casting; they wait in the order entered without replacing earlier commands. Hand signs begin only when that technique starts. Handsigns and individual technique mastery shorten preparation. Techniques without hand signs have a brief preparation interval. Individual cooldowns remain unchanged. Passive skills, designated utilities, maintenance and toggle actions are exempt. Full names, PERFORM and direct shortcuts share the same cast path.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,

@@ -1,4 +1,4 @@
-"""Regression coverage for the silent single-slot active-jutsu queue."""
+"""Regression coverage for the silent unlimited FIFO active-jutsu queue."""
 import unittest
 from types import SimpleNamespace as NS
 from unittest.mock import patch
@@ -60,7 +60,7 @@ class GlobalJutsuQueueTests(unittest.TestCase):
         self.assertEqual(self.session.pending_cast.remaining_seconds, 3.5)
         self.assertEqual(shared.COOLDOWN_KEY in self.player.cooldowns, True)
 
-    def test_one_waiting_slot_and_no_resource_spend(self):
+    def test_fifo_order_and_no_resource_spend(self):
         self.use("dynamic entry")
         chakra = self.player.chakra
         self.use("mae geri")
@@ -71,9 +71,13 @@ class GlobalJutsuQueueTests(unittest.TestCase):
         self.at(1001.9)
         self.assertEqual(len(self.calls), 1)
         self.at(1002)
+        self.assertEqual(self.calls[-1][0], "mae geri")
+        self.assertEqual(len(self.session.queued_jutsu), 1)
+        self.assertEqual(self.player.chakra, chakra - 10)
+        self.at(1004)
         self.assertEqual(self.calls[-1][0], "choku zuki")
         self.assertIsNone(self.session.queued_jutsu)
-        self.assertEqual(self.player.chakra, chakra - 10)
+        self.assertEqual(self.player.chakra, chakra - 20)
 
     def test_mastery_reduces_native_seals_and_physical_wait(self):
         self.player.skill_proficiencies["Fireball Jutsu"] = 100
@@ -113,7 +117,38 @@ class GlobalJutsuQueueTests(unittest.TestCase):
         commands.dispatch_line(self.session, "perform mae geri bandit")
         commands.dispatch_line(self.session, "choku zuki bandit")
         self.at(1002)
-        self.assertEqual([key for key, _ in self.calls], ["dynamic entry", "choku zuki"])
+        self.at(1004)
+        self.assertEqual([key for key, _ in self.calls], ["dynamic entry", "mae geri", "choku zuki"])
+
+    def test_unlimited_queue_keeps_every_input_and_target(self):
+        self.use("fireball jutsu")
+        for i in range(1000):
+            self.use("water dragon jutsu", [str(i)])
+        self.assertEqual(len(self.session.queued_jutsu), 1000)
+        self.assertEqual([entry[1] for entry in self.session.queued_jutsu],
+                         [[str(i)] for i in range(1000)])
+        self.session.pending_cast = None
+        self.at(1010)
+        self.assertEqual(self.calls[-1], ("water dragon jutsu", ("0",)))
+        self.assertEqual(len(self.session.queued_jutsu), 999)
+        self.at(1020)
+        self.assertEqual(len(self.calls), 2)
+        self.session.pending_cast = None
+        self.at(1021)
+        self.assertEqual(self.calls[-1], ("water dragon jutsu", ("1",)))
+        shared.clear(self.session)
+        self.assertIsNone(self.session.queued_jutsu)
+
+    def test_failed_head_does_not_discard_remaining_commands(self):
+        self.use("dynamic entry")
+        self.use("mae geri", ["missing"])
+        self.use("choku zuki")
+        self.at(1002)
+        self.assertEqual(self.calls[-1], ("mae geri", ("missing",)))
+        self.assertEqual(len(self.session.queued_jutsu), 1)
+        self.at(1002.125)
+        self.assertEqual(self.calls[-1][0], "choku zuki")
+        self.assertIsNone(self.session.queued_jutsu)
 
     def test_passives_and_toggles_exempt(self):
         for key in ("soto uke", "hidden mist jutsu", "dual wield"):
