@@ -4,9 +4,9 @@
     "rank genin"
   ],
   "title": "Genin Ninja Rank",
-  "body": "Rank: Genin. Maximum ninja level 35. Rank caps prevent earning new ninja experience past your current rank's ceiling. Earn the normal required exam, promotion or rank requirements.\nSee HELP PROMOTION for the exact exam, mission and advancement requirements. Kage is an appointment, not a higher earned level cap.\n\nRelated help: HELP PROMOTION | HELP EXPERIENCE | HELP SCORE.",
+  "body": "Rank: Genin. Maximum ninja level 35. Rank caps prevent earning new ninja experience past your current rank's ceiling. Earn the normal required exam, promotion or rank requirements.\nSee HELP PROMOTION for the exact exam, mission and advancement requirements. Kage is an appointment, not a higher earned level cap.\n\nAt level 35 with 25 completed missions, use EXAM to attempt the Chuunin Exam. Enter with no scrolls, obtain both Heaven and Earth, submit all scrolls at the tower and defeat the stronger final opponent.\n\nRelated help: HELP EXAM | HELP PROMOTION | HELP EXPERIENCE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

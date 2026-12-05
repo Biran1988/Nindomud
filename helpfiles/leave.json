@@ -4,10 +4,10 @@
     "leave",
     "leave exam"
   ],
-  "title": "Leave (Chunin Exam)",
-  "body": "Syntax: leave confirm\n\nDescription: Forfeits your current Chunin Exam, surrendering all Heaven/Earth scrolls and resetting the final opponent. Returns you to your village. You must start over with EXAM.\n\nDate: 2026-08-17\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
+  "title": "Leave (Chuunin Exam)",
+  "body": "Syntax: leave confirm\n\nForfeits your Chuunin Exam, removes all Heaven and Earth scrolls including duplicates in backpacks, resets the final opponent and returns you to your village. Death also fails the exam. Type EXAM to start another attempt with neither scroll.\n\nDate: 2026-12-05\n\nRelated help: HELP EXAM | HELP SUBMIT.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

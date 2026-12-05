@@ -53,6 +53,12 @@ PAGES = {
 RELATED = {
     "prompt": ("score", "config", "colors"),
     "colors": ("prompt", "config", "colorscheme"),
+    "exam": ("submit", "leave", "promotion", "recovery",),
+    "submit": ("exam", "leave", "promotion",),
+    "leave": ("exam", "submit",),
+    "promotion": ("exam", "rank genin", "rank chunin",),
+    "rank genin": ("exam", "promotion", "experience",),
+    "rank chunin": ("exam", "promotion", "experience",),
     "help": ("help topics", "getting started", "commands"),
     "commands": ("help topics", "getting started"),
     "combat": ("melee combat", "combat scaling", "jutsu cooldowns", "recovery"),
@@ -169,6 +175,17 @@ def refresh(entries, commands):
     # Replace old mechanics rather than appending contradictory instructions.
     for p in entries:
         key, body = p["primary_keyword"], p["body"]
+        exam_pages = {"exam":{"body":"Syntax: exam\n\n&WREQUIREMENTS&x\nGenin rank, level 35 or higher, and at least 25 completed missions. Type EXAM to enter your village trial grounds. Older worlds without local trials use the Forest of Death.\n\n&WSTAGE ONE - SURVIVAL AND SCROLLS&x\nEnter without either scroll. Obtain both a Heaven Scroll and an Earth Scroll. Hostile wildlife is level 38-42; rival ninja are level 43-51. Each village has its own regional animals. Rival ninja specialize in the four ninja classes, with squad leaders the toughest. All these enemies are aggressive and wander, including through the entrance and central tower. A full 625-room trial starts with approximately 313 enemies; defeated enemies respawn after 15 minutes. There are no outdoor safe rooms.\n\n&WSCROLL DROPS&x\nWildlife: 5% per kill (2.5% Heaven, 2.5% Earth).\nRival ninja: 10% per kill (5% Heaven, 5% Earth).\nEach successful drop is one randomly chosen scroll; duplicates are possible. Keep inventory space available. Defeating another active candidate can also yield a needed scroll they carry.\n\n&WSTAGE TWO - CENTRAL TOWER&x\nObtain both scroll types and reach the tower. Finish any active fight, then ASK PROCTOR EXAM or SUBMIT SCROLLS. The proctor confiscates all exam scrolls, including duplicates in your backpacks, upon admission to the sealed final arena.\n\n&WSTAGE THREE - FINAL TRIAL&x\nSay YES to summon a stronger reflection of yourself with a different ninja class. ATTACK SHADOW or use a targeted jutsu to begin the one-on-one fight. Say NO to postpone or READY to hear the leader's speech again. Defeat the shadow to earn Chuunin rank and your new headband.\n\n&WFAILURE&x\nDeath or LEAVE CONFIRM forfeits the attempt and removes remaining exam scrolls. Start over with EXAM. Prepare equipment, master your techniques and enter with full resources.\n\nDate: 2026-12-05","keywords":["exam","chunin exam","chuunin exam","forest of death","exam scrolls","heaven scroll","earth scroll"],"title":"Chuunin Exam"},"submit":{"body":"Syntax: submit | submit scrolls | ask proctor exam\n\nAt your trial's central tower, bring at least one Heaven Scroll and one Earth Scroll. Duplicates do not substitute for the other type. Finish any active fight first. When admitted to the final arena, every exam scroll in your inventory and backpacks is confiscated. The outdoor tower is not a safe room.\n\nSay YES to summon your stronger mirror opponent with a different ninja class, then ATTACK SHADOW or use a targeted jutsu. Say NO to postpone or READY to hear the leader's speech again. Win to earn Chuunin rank. Death or LEAVE CONFIRM forfeits the trial.\n\nDate: 2026-12-05","keywords":["submit","submit scrolls"],"title":"Submit Exam Scrolls"},"leave":{"body":"Syntax: leave confirm\n\nForfeits your Chuunin Exam, removes all Heaven and Earth scrolls including duplicates in backpacks, resets the final opponent and returns you to your village. Death also fails the exam. Type EXAM to start another attempt with neither scroll.\n\nDate: 2026-12-05","keywords":["leave","leave exam"],"title":"Leave (Chuunin Exam)"}}
+        if key in exam_pages:
+            p.update(exam_pages[key])
+            body = p["body"]
+        if key == "promotion":
+            body = body.replace("Genin -> Chunin: at level 35 with 25 completed missions, pass the Forest of Death Chunin Exam ('exam'). Asking the Kage cannot bypass the exam.", "Genin -> Chuunin: at level 35 with 25 completed missions, enter your village's Chuunin trial using EXAM. Start with no scrolls; defeat hostile wildlife or rival ninja to collect both Heaven and Earth, submit all scrolls at the tower, then defeat your stronger mirror opponent. Asking the Kage cannot bypass the exam. See HELP CHUUNIN EXAM.")
+        if key == "rank genin":
+            body += "\n\n" + "At level 35 with 25 completed missions, use EXAM to attempt the Chuunin Exam. Enter with no scrolls, obtain both Heaven and Earth, submit all scrolls at the tower and defeat the stronger final opponent."
+        if key == "rank chunin":
+            body += "\n\n" + "Earn Chuunin rank by passing the Chuunin Exam: obtain both Heaven and Earth scrolls in the dangerous trial grounds and defeat the stronger mirror opponent."
+            p["keywords"] = list(dict.fromkeys([*p["keywords"], "rank chuunin"]))
         if key in {"oset", "eat", "drink", "medicinal pill", "antidote pill", "medicinal herbs"}:
             body = body.replace("including during combat", "outside combat only").replace("including in combat", "outside combat only")
             body += "\n\n" + MEDICAL

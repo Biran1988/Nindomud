@@ -4,24 +4,24 @@ import chunin_exam
 
 # Shared names deliberately have no village affiliation. Wildlife is themed.
 WILDLIFE = {
-    "leaf": ("a giant centipede", "a venomous forest snake", "a giant spider", "a feral tiger", "a territorial wild boar"),
-    "stone": ("a cavern centipede", "a rock viper", "a giant cave spider", "a mountain bear", "a feral mountain cat"),
-    "water": ("a marsh centipede", "a venomous water snake", "a giant leech", "a territorial crocodile", "a giant swamp spider"),
-    "cloud": ("a mountain centipede", "a cliff serpent", "a giant eagle", "a mountain wolf", "a territorial bear"),
-    "sand": ("a desert centipede", "a giant scorpion", "a sand viper", "a feral desert jackal", "a giant trapdoor spider"),
-    "whirlpool": ("a coastal centipede", "a giant sea snake", "a giant shore crab", "a feral island boar", "a giant coastal spider"),
-    "grass": ("a giant grassland centipede", "a grass viper", "a giant spider", "a feral wolf", "a wild boar"),
-    "rain": ("a rain-soaked centipede", "a marsh serpent", "a giant leech", "a giant spider", "a feral swamp cat"),
-    "waterfall": ("a giant river centipede", "a water snake", "a giant river crab", "a wild bear", "a giant spider"),
-    "sound": ("a cavern centipede", "a giant cave spider", "a cave serpent", "a giant bat", "a feral wolf"),
-    "frost": ("a frost centipede", "a snow wolf", "a white bear", "a giant ice spider", "a snow leopard"),
-    "hotwater": ("a thermal centipede", "a steam vent serpent", "a giant spider", "a wild boar", "a feral mountain cat"),
-    "rock": ("a cave centipede", "a rock viper", "a giant scorpion", "a mountain wolf", "a cave spider"),
-    "moon": ("a nocturnal centipede", "a night serpent", "a giant spider", "a feral island wolf", "a giant bat"),
+    "leaf": ("a giant forest centipede", "a venomous forest viper", "a giant orb-weaver spider", "a giant constrictor snake", "a hooded forest cobra"),
+    "stone": ("a rock viper", "a giant cave centipede", "a territorial mountain bear", "a giant cave bat", "a mountain lynx"),
+    "water": ("a giant swamp leech", "a venomous marsh snake", "a giant snapping turtle", "a territorial marsh crocodile", "a giant fishing spider"),
+    "cloud": ("a giant cliff eagle", "a mountain wolf", "a giant cliff scorpion", "a venomous alpine viper", "a territorial mountain goat"),
+    "sand": ("a giant desert centipede", "a giant sand scorpion", "a horned desert viper", "a giant monitor lizard", "a giant camel spider"),
+    "whirlpool": ("a giant shore crab", "a venomous sea krait", "a giant coastal centipede", "a territorial saltwater crocodile", "a giant coastal monitor lizard"),
+    "grass": ("a giant grassland locust", "a grass viper", "a giant burrowing spider", "a feral grassland wolf", "a territorial wild buffalo"),
+    "rain": ("a giant rainwater leech", "a giant marsh toad", "a venomous rain forest snake", "a giant freshwater crab", "a territorial swamp cat"),
+    "waterfall": ("a giant river centipede", "a giant freshwater eel", "a venomous river snake", "a giant river otter", "a giant river snapping turtle"),
+    "sound": ("a giant echolocating bat", "a blind cave serpent", "a giant cave cricket", "a giant cave scorpion", "a giant cave spider"),
+    "frost": ("a snow wolf", "a giant ice spider", "a territorial polar bear", "a giant snowy owl", "a snow leopard"),
+    "hotwater": ("a giant thermal-spring centipede", "a hot-spring pit viper", "a giant volcanic scorpion", "a territorial macaque", "a giant geothermal salamander"),
+    "rock": ("a giant rock scorpion", "a crevice-dwelling viper", "a giant rock lizard", "a territorial mountain ram", "a giant stone centipede"),
+    "moon": ("a giant nocturnal bat", "a venomous island krait", "a giant coconut crab", "a giant nocturnal spider", "a feral island monitor lizard"),
 }
 RIVALS = ("a rival ninjutsu shinobi", "a rival taijutsu shinobi",
           "a rival genjutsu shinobi", "a rival bukijutsu shinobi",
-          "a rival ninja ambusher")
+          "a rival ninja squad leader")
 CLASSES = ("ninjutsu", "taijutsu", "genjutsu", "bukijutsu", "ninjutsu")
 # Negative reserved runtime IDs avoid builder-owned positive VNUMs.
 BASE = -8_200_000
@@ -58,7 +58,8 @@ def install():
             room.flags = [flag for flag in room.flags if room_flags.canonical(flag) != "safe"
                           and flag.casefold() != "no_wander"]
             room.safe = False
-        names = WILDLIFE.get(village, WILDLIFE["leaf"]) + RIVALS
+        # Never populate another village with Leaf wildlife.
+        names = WILDLIFE[village] + RIVALS
         ids = [BASE - VILLAGES[village]["village_id"] * 100 - i for i in range(len(names))]
         for i, name in enumerate(names):
             rival = i >= 5

@@ -3,10 +3,14 @@
   "keywords": [
     "exam",
     "chunin exam",
-    "forest of death"
+    "chuunin exam",
+    "forest of death",
+    "exam scrolls",
+    "heaven scroll",
+    "earth scroll"
   ],
-  "title": "Chunin Exam",
-  "body": "Syntax: exam\n\nDescription: Enters the Forest of Death for the Chunin Exam, required to advance from Genin to Chunin. Requires level 35 and at least 25 completed missions.\n\nYou enter your village trial grounds without scrolls. Aggressive wandering animals have a 5% chance and rival ninja a 10% chance to drop one randomly selected Heaven or Earth Scroll. Duplicate scrolls are possible. There are no safe rooms in the outdoor trial. Obtain both types and reach the central tower; ASK PROCTOR EXAM or SUBMIT SCROLLS removes all exam scrolls, including extras in backpacks, and sends you to the sealed final arena. Answer YES to summon your final opponent, then ATTACK it or use a jutsu to begin. Answer NO to postpone, or READY to hear the speech again. Win to become Chuunin.\n\nLeaving with LEAVE CONFIRM or dying fails the attempt. Re-enter by typing EXAM.\n\nDate: 2026-11-12\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
+  "title": "Chuunin Exam",
+  "body": "Syntax: exam\n\n&WREQUIREMENTS&x\nGenin rank, level 35 or higher, and at least 25 completed missions. Type EXAM to enter your village trial grounds. Older worlds without local trials use the Forest of Death.\n\n&WSTAGE ONE - SURVIVAL AND SCROLLS&x\nEnter without either scroll. Obtain both a Heaven Scroll and an Earth Scroll. Hostile wildlife is level 38-42; rival ninja are level 43-51. Each village has its own regional animals. Rival ninja specialize in the four ninja classes, with squad leaders the toughest. All these enemies are aggressive and wander, including through the entrance and central tower. A full 625-room trial starts with approximately 313 enemies; defeated enemies respawn after 15 minutes. There are no outdoor safe rooms.\n\n&WSCROLL DROPS&x\nWildlife: 5% per kill (2.5% Heaven, 2.5% Earth).\nRival ninja: 10% per kill (5% Heaven, 5% Earth).\nEach successful drop is one randomly chosen scroll; duplicates are possible. Keep inventory space available. Defeating another active candidate can also yield a needed scroll they carry.\n\n&WSTAGE TWO - CENTRAL TOWER&x\nObtain both scroll types and reach the tower. Finish any active fight, then ASK PROCTOR EXAM or SUBMIT SCROLLS. The proctor confiscates all exam scrolls, including duplicates in your backpacks, upon admission to the sealed final arena.\n\n&WSTAGE THREE - FINAL TRIAL&x\nSay YES to summon a stronger reflection of yourself with a different ninja class. ATTACK SHADOW or use a targeted jutsu to begin the one-on-one fight. Say NO to postpone or READY to hear the leader's speech again. Defeat the shadow to earn Chuunin rank and your new headband.\n\n&WFAILURE&x\nDeath or LEAVE CONFIRM forfeits the attempt and removes remaining exam scrolls. Start over with EXAM. Prepare equipment, master your techniques and enter with full resources.\n\nDate: 2026-12-05\n\nRelated help: HELP SUBMIT | HELP LEAVE | HELP PROMOTION | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0,

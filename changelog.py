@@ -712,4 +712,5 @@ CHANGELOG = [
     ("15.565", "Taijutsu and other queued techniques now wait until they can execute rather than dropping early. Full technique names no longer mistake part of the name for a target. Broken concentration and technique clashes interrupt only the active cast; remaining queued techniques resume when the player can act again."),
     ("15.566", "Expanded individual job helpfiles with resource unlock levels, tool tiers, base XP, farming growth times, cooking recipes and current gem restrictions. HELP JOBS links to each profession; no gameplay or saved data changes."),
     ("15.567", "Chuunin trial grounds now contain dense, aggressive wandering wildlife and rival ninja. Candidates start without scrolls, must obtain Heaven and Earth through random drops, and surrender every exam scroll before the final trial. Outdoor safe rooms removed."),
+    ("15.568", "Expanded Chuunin exam help and promotion guidance; every village has distinct terrain-appropriate wildlife, Leaf gains additional snake species, and rival ninja squad leaders replace ambushers. Encounter density, aggression, levels and scroll odds are unchanged."),
 ]
