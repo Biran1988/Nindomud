@@ -76,6 +76,18 @@ RELATED = {
     "use": ("recovery", "medicinal pill", "antidote pill"),
 }
 
+# Profession-specific player reference, kept with the generated help catalog.
+JOB_GUIDES = {
+    "fishing": "Syntax: fish\n\nHold a fishing rod in an ocean, river, lake or swamp biome.\n\nMinimum Fishing level | Fish | Minimum rod | Base XP\n  1 | Minnow      | Kindling              | 5\n  1 | Sardine     | Kindling              | 8\n 15 | Trout       | Kindling              | 20\n 25 | Bass        | Ironbound Oak         | 35\n 40 | Salmon      | Ironbound Oak         | 60\n 55 | Swordfish   | Steel Ironwood        | 100\n 75 | Koi         | Steel Ironwood        | 200\n 90 | Leviathan   | Chakra Steel Heartwood| 500\n\nRod              | Level to use | Catch range\nKindling              |  1 | Minnow through Trout\nIronbound Oak         | 15 | Minnow through Salmon\nSteel Ironwood        | 40 | Minnow through Koi\nChakra Steel Heartwood| 75 | Koi and Leviathan ONLY\n\nBoth your Fishing level and rod must qualify. The final rod never\ncatches lower-tier fish and favors Leviathan once level 90 is reached.\nCatches are random; an attempt can fail. Raw fish can be cooked.\n\nSee HELP FISH, HELP JOB COOKING and HELP FORGING.",
+    "mining": "Syntax: mine | smelt <ore>\n\nHold a pickaxe in a mountain biome to mine.\n\nMinimum Mining level | Ore | Minimum pickaxe | Base XP\n  1 | Iron Ore         | Copper        | 15\n 20 | Steel Ore        | Ironbound Oak | 40\n 50 | Chakra Steel Ore | Steel Ironwood| 100\n\nPickaxe               | Level to use | Ore access\nCopper                |  1 | Iron\nIronbound Oak         | 15 | Iron, Steel\nSteel Ironwood        | 35 | All three ores\nChakra Steel Heartwood| 75 | All three; favors Chakra Steel\n\nBoth the ore unlock and pickaxe level must be met. Finds are random;\nmining may fail. Gem drops are currently disabled at every tier.\n\nSMELT converts ore to its corresponding ingot at Mining 1, 20 or 50,\nrespectively. No pickaxe, furnace room or carried fuel is required for\nsmelting. Carry the ore.\n\nSee HELP MINE, HELP SMELT, HELP JOB GEMCUTTER and HELP FORGING.",
+    "lumberjack": "Syntax: chop\n\nHold an axe in a forest biome.\n\nMinimum Lumberjack level | Wood | Minimum axe | Base XP\n  1 | Kindling          | Copper                | 5\n  1 | Birch Branch      | Copper                | 8\n 15 | Sturdy Oak Log    | Copper                | 25\n 35 | Ironwood Log      | Ironbound Oak         | 60\n 60 | Elder Oak Log     | Steel Ironwood        | 150\n 85 | Ancient Heartwood | Steel Ironwood        | 400\n 95 | Yew Log           | Chakra Steel Heartwood| 500\n\nAxe                   | Level to use | Wood access\nCopper                |  1 | Kindling through Sturdy Oak\nIronbound Oak         | 15 | Kindling through Ironwood\nSteel Ironwood        | 35 | Kindling through Ancient Heartwood\nChakra Steel Heartwood| 75 | Elder Oak, Ancient Heartwood, Yew ONLY\n\nBoth job level and axe tier must qualify. Steel axes greatly reduce\nstarter wood drops. The final axe excludes Kindling, Birch, Sturdy Oak\nand Ironwood, and favors Ancient Heartwood and Yew when unlocked.\nChopping is random and can fail.\n\nSee HELP CHOP and HELP FORGING.",
+    "farming": "Syntax: plant <crop> | farm <crop> | harvest <crop|number|all>\n        crops | crops list\n\nHold an eligible hoe in a plains biome and carry the matching seed.\nSeeds are sold in village general stores. One seed and one hoe use\nare consumed per successful planting. Grow up to 10 personal plots.\nGrowth continues during logout and reboot; harvest in the original\nroom once mature. Harvest requires no hoe or additional seed.\nFarming XP is awarded on harvest, not planting.\n\nMinimum Farming level | Crop (seed) | Growth | Base XP\n  1 | Carrot          |  1 min | 5\n  1 | Potato          |  1 min | 5\n 10 | Tomato          |  2 min | 15\n 10 | Onion           |  2 min | 15\n 15 | Cotton          |  3 min | 25\n 20 | Medicinal Herbs |  4 min | 35\n 25 | Flax            |  5 min | 40\n 30 | Pumpkin         |  6 min | 40\n 30 | Watermelon      |  6 min | 40\n 40 | Mulberry        |  8 min | 65\n 55 | Corn            | 12 min | 100\n 80 | Pepper          | 20 min | 300\n\nHoe                    | Minimum Farming level to use\nCopper                 | 1\nIronbound Oak          | 15\nSteel Ironwood         | 35\nChakra Steel Heartwood | 75\n\nA Copper Hoe can plant every crop once its Farming level is reached.\nHigher-tier hoes are optional. Each crop needs its own seed; cotton\nand flax yield bundles, and mulberry yields leaves. Medicinal herbs\nare not food. Seedless farming is disabled.\n\nSee HELP FARM, HELP CROPS, HELP HARVEST and HELP JOB COOKING.",
+    "cooking": "Syntax: cook <fish, meat or crop>\n\nHold a cooking pot or stand in your own apartment kitchen.\nCarry the raw ingredient. No carried fuel is required anywhere.\nALL listed ingredients can be cooked at Cooking level 1: the level\ngates below apply to the pot, not to the food. Cooking can burn food;\nhigher job levels and better pots reduce the chance. A burned meal\nconsumes the ingredient and a held pot use.\n\nPot                    | Minimum Cooking level to use\nCopper                 | 1\nIronbound Oak          | 15\nSteel Ironwood         | 35\nChakra Steel Heartwood | 75\nOwn apartment kitchen  | 1 (no pot needed)\n\nRaw ingredient   | Cooked result       | Base Cooking XP\nMinnow           | Cooked Minnow       | 10\nSardine          | Cooked Sardine      | 12\nTrout            | Cooked Trout        | 25\nBass             | Cooked Bass         | 35\nSalmon           | Cooked Salmon       | 60\nSwordfish        | Cooked Swordfish    | 100\nKoi              | Cooked Golden Koi   | 200\nLeviathan        | Leviathan Fillet    | 500\nCarrot           | Cooked Carrot       | 10\nPotato           | Cooked Potato       | 10\nTomato           | Cooked Tomato       | 18\nOnion            | Cooked Onion        | 18\nPumpkin          | Cooked Pumpkin      | 45\nWatermelon       | Cooked Watermelon   | 45\nCorn             | Cooked Corn         | 100\nPepper           | Cooked Pepper       | 250\nRaw Chicken      | Cooked Chicken      | 12\nRaw Lamb         | Cooked Lamb         | 18\nRaw Beef         | Cooked Beef         | 22\n\nFish come from Fishing, crops from Farming, and meat from country\nlivestock. Medicinal herbs and textile crops cannot be cooked.\nSee HELP JOB FISHING and HELP JOB FARMING for ingredient unlocks.",
+    "gemcutter": "Syntax: gemcut <raw gem>\n\nHold a chisel and carry a raw gem. Mining no longer drops gems, so\nthese recipes apply only to existing gemstones. The recipe's level\nand the chisel's level must both be met. A Copper Chisel can cut all\nrecipes once the required Gemcutter level has been reached.\n\nMinimum Gemcutter level | Raw gem -> Cut gem | Base XP\n  1 | Rough Quartz / Quartz -> Cut Quartz | 15\n 10 | Jade -> Cut Jade                    | 25\n 20 | Amber -> Cut Amber                  | 40\n 30 | Garnet -> Cut Garnet                | 55\n 60 | Amethyst -> Cut Amethyst            | 110\n 60 | Topaz -> Cut Topaz                  | 110\n 60 | Sapphire -> Cut Sapphire            | 110\n 60 | Emerald -> Cut Emerald              | 110\n 60 | Ruby -> Cut Ruby                    | 110\n 80 | Diamond -> Cut Diamond              | 300\n\nLegacy Raw Sapphire, Raw Ruby and Raw Diamond use the same levels.\n\nChisel                 | Minimum Gemcutter level to use\nCopper                 | 1\nIronbound Oak          | 15\nSteel Ironwood         | 35\nChakra Steel Heartwood | 75\n\nNew weapon and armor gem inlays are suspended. Cut Diamond tool\ninlays remain available. See HELP GEMCUT and HELP INLAY."
+}
+JOB_TOOL_NOTE = "\n\nJob actions normally cost 1-2 Stamina; ninja levels 1-10 are exempt.\nHeld tools wear with use. At zero durability they return to inventory\nand can be repaired. See HELP HOLD and HELP REPAIR."
+
+
 def footer(topics):
     return "\n\nRelated help: " + " | ".join("HELP " + topic.upper() for topic in topics) + "."
 
@@ -207,17 +219,32 @@ def refresh(entries, commands):
             body += ("\n\nBoosted: " + (", ".join(affinity.get("boost",[])) or "none") +
                      ". Weakened: " + (", ".join(affinity.get("weaken",[])) or "none") +
                      ". Other elements and non-elemental attacks are unchanged.")
-        if key.startswith("job "):
+        if key.startswith("job ") and key[4:] in JOB_GUIDES:
             job = key[4:]
             bonus = jobs.JOB_STAT_BONUS.get(job)
             body = f"{job.title()} is a separate profession, capped at level {jobs.MAX_JOB_LEVEL}. Use JOBS to see progress."
             if bonus:
                 body += f"\nEach gained level contributes its level number x {bonus[3]} to {bonus[2]}; bonuses are cumulative."
-            body += "\nUse the appropriate activity and tool. Profession XP is separate from ninja level."
-            if job == "farming":
-                body += "\nBuy specific seeds, plant with a held hoe and harvest after real-time growth. See HELP FARM and HELP CROPS."
-            if job == "gemcutter":
-                body += "\nExisting raw gems remain cuttable; new mining gem drops are disabled."
+            body += "\nProfession XP is separate from ninja level.\n\n" + JOB_GUIDES[job] + JOB_TOOL_NOTE
+            p["keywords"] = [key, job]
+        elif key in {"jobs", "farm", "cook"}:
+            # Profession names should resolve to their dedicated reference pages.
+            p["keywords"] = [alias for alias in p.get("keywords", [])
+                             if alias.casefold() not in JOB_GUIDES]
+            if key == "jobs":
+                body += "\n\n" + " | ".join("HELP JOB " + name.upper() for name in JOB_GUIDES)
+            elif key == "cook":
+                body = ("Syntax: cook <fish, meat or crop>\n\n"
+                        "Hold a suitable pot or use your own apartment kitchen. "
+                        "No carried fuel is needed. All cookable ingredients are available "
+                        "at Cooking level 1; pot tiers unlock at 1, 15, 35 and 75. "
+                        "See HELP JOB COOKING for the full ingredient and tool tables.")
+            elif key == "farm":
+                body += "\n\nSee HELP JOB FARMING for crop levels, seeds, growth times and hoe tiers."
+        if key in {"fish", "mine", "chop", "gemcut"}:
+            body += "\n\nFull progression: HELP JOB " + {
+                "fish": "FISHING", "mine": "MINING", "chop": "LUMBERJACK",
+                "gemcut": "GEMCUTTER"}[key] + "."
         if key.startswith("shop specialty "):
             shop = key[15:]
             if shop in data_shops.SHOP_TYPES:

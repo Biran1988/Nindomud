@@ -1,12 +1,13 @@
 {
   "primary_keyword": "job gemcutter",
   "keywords": [
-    "job gemcutter"
+    "job gemcutter",
+    "gemcutter"
   ],
   "title": "Gemcutter Profession",
-  "body": "Gemcutter is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 2 to Max Health; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\nExisting raw gems remain cuttable; new mining gem drops are disabled.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "body": "Gemcutter is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 2 to Max Health; bonuses are cumulative.\nProfession XP is separate from ninja level.\n\nSyntax: gemcut <raw gem>\n\nHold a chisel and carry a raw gem. Mining no longer drops gems, so\nthese recipes apply only to existing gemstones. The recipe's level\nand the chisel's level must both be met. A Copper Chisel can cut all\nrecipes once the required Gemcutter level has been reached.\n\nMinimum Gemcutter level | Raw gem -> Cut gem | Base XP\n  1 | Rough Quartz / Quartz -> Cut Quartz | 15\n 10 | Jade -> Cut Jade                    | 25\n 20 | Amber -> Cut Amber                  | 40\n 30 | Garnet -> Cut Garnet                | 55\n 60 | Amethyst -> Cut Amethyst            | 110\n 60 | Topaz -> Cut Topaz                  | 110\n 60 | Sapphire -> Cut Sapphire            | 110\n 60 | Emerald -> Cut Emerald              | 110\n 60 | Ruby -> Cut Ruby                    | 110\n 80 | Diamond -> Cut Diamond              | 300\n\nLegacy Raw Sapphire, Raw Ruby and Raw Diamond use the same levels.\n\nChisel                 | Minimum Gemcutter level to use\nCopper                 | 1\nIronbound Oak          | 15\nSteel Ironwood         | 35\nChakra Steel Heartwood | 75\n\nNew weapon and armor gem inlays are suspended. Cut Diamond tool\ninlays remain available. See HELP GEMCUT and HELP INLAY.\n\nJob actions normally cost 1-2 Stamina; ninja levels 1-10 are exempt.\nHeld tools wear with use. At zero durability they return to inventory\nand can be repaired. See HELP HOLD and HELP REPAIR.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

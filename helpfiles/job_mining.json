@@ -1,12 +1,13 @@
 {
   "primary_keyword": "job mining",
   "keywords": [
-    "job mining"
+    "job mining",
+    "mining"
   ],
   "title": "Mining Profession",
-  "body": "Mining is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Stamina; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "body": "Mining is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Stamina; bonuses are cumulative.\nProfession XP is separate from ninja level.\n\nSyntax: mine | smelt <ore>\n\nHold a pickaxe in a mountain biome to mine.\n\nMinimum Mining level | Ore | Minimum pickaxe | Base XP\n  1 | Iron Ore         | Copper        | 15\n 20 | Steel Ore        | Ironbound Oak | 40\n 50 | Chakra Steel Ore | Steel Ironwood| 100\n\nPickaxe               | Level to use | Ore access\nCopper                |  1 | Iron\nIronbound Oak         | 15 | Iron, Steel\nSteel Ironwood        | 35 | All three ores\nChakra Steel Heartwood| 75 | All three; favors Chakra Steel\n\nBoth the ore unlock and pickaxe level must be met. Finds are random;\nmining may fail. Gem drops are currently disabled at every tier.\n\nSMELT converts ore to its corresponding ingot at Mining 1, 20 or 50,\nrespectively. No pickaxe, furnace room or carried fuel is required for\nsmelting. Carry the ore.\n\nSee HELP MINE, HELP SMELT, HELP JOB GEMCUTTER and HELP FORGING.\n\nJob actions normally cost 1-2 Stamina; ninja levels 1-10 are exempt.\nHeld tools wear with use. At zero durability they return to inventory\nand can be repaired. See HELP HOLD and HELP REPAIR.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

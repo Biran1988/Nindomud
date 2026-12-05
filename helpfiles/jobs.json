@@ -4,19 +4,13 @@
     "jobs",
     "job",
     "job levels",
-    "fishing",
-    "mining",
-    "lumberjack",
     "weaponsmith",
-    "armorsmith",
-    "gemcutter",
-    "cooking",
-    "farming"
+    "armorsmith"
   ],
   "title": "Jobs",
-  "body": "Syntax: jobs\n\nDisplays separate profession levels and XP. Fishing, Mining, Lumberjack, Cooking, Farming and Gemcutter have their own activity and tool gates. Profession XP does not replace ninja XP. Gem mining is suspended; existing raw gems may still be cut. Dedicated MAKE skills use ninja-level gates and practice; see HELP FORGING. Use HELP JOB <profession> for its current progression details.\n\nFarming now requires seeds and real-time growth. Use PLANT, CROPS and HARVEST. Seedless workforce farming is disabled.\n\nRelated help: HELP JOB MINING | HELP JOB FISHING | HELP FORGING.",
+  "body": "Syntax: jobs\n\nDisplays separate profession levels and XP. Fishing, Mining, Lumberjack, Cooking, Farming and Gemcutter have their own activity and tool gates. Profession XP does not replace ninja XP. Gem mining is suspended; existing raw gems may still be cut. Dedicated MAKE skills use ninja-level gates and practice; see HELP FORGING. Use HELP JOB <profession> for its current progression details.\n\nFarming now requires seeds and real-time growth. Use PLANT, CROPS and HARVEST. Seedless workforce farming is disabled.\n\nHELP JOB FISHING | HELP JOB MINING | HELP JOB LUMBERJACK | HELP JOB FARMING | HELP JOB COOKING | HELP JOB GEMCUTTER\n\nRelated help: HELP JOB MINING | HELP JOB FISHING | HELP FORGING.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

@@ -1,12 +1,13 @@
 {
   "primary_keyword": "job cooking",
   "keywords": [
-    "job cooking"
+    "job cooking",
+    "cooking"
   ],
   "title": "Cooking Profession",
-  "body": "Cooking is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Chakra; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "body": "Cooking is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Chakra; bonuses are cumulative.\nProfession XP is separate from ninja level.\n\nSyntax: cook <fish, meat or crop>\n\nHold a cooking pot or stand in your own apartment kitchen.\nCarry the raw ingredient. No carried fuel is required anywhere.\nALL listed ingredients can be cooked at Cooking level 1: the level\ngates below apply to the pot, not to the food. Cooking can burn food;\nhigher job levels and better pots reduce the chance. A burned meal\nconsumes the ingredient and a held pot use.\n\nPot                    | Minimum Cooking level to use\nCopper                 | 1\nIronbound Oak          | 15\nSteel Ironwood         | 35\nChakra Steel Heartwood | 75\nOwn apartment kitchen  | 1 (no pot needed)\n\nRaw ingredient   | Cooked result       | Base Cooking XP\nMinnow           | Cooked Minnow       | 10\nSardine          | Cooked Sardine      | 12\nTrout            | Cooked Trout        | 25\nBass             | Cooked Bass         | 35\nSalmon           | Cooked Salmon       | 60\nSwordfish        | Cooked Swordfish    | 100\nKoi              | Cooked Golden Koi   | 200\nLeviathan        | Leviathan Fillet    | 500\nCarrot           | Cooked Carrot       | 10\nPotato           | Cooked Potato       | 10\nTomato           | Cooked Tomato       | 18\nOnion            | Cooked Onion        | 18\nPumpkin          | Cooked Pumpkin      | 45\nWatermelon       | Cooked Watermelon   | 45\nCorn             | Cooked Corn         | 100\nPepper           | Cooked Pepper       | 250\nRaw Chicken      | Cooked Chicken      | 12\nRaw Lamb         | Cooked Lamb         | 18\nRaw Beef         | Cooked Beef         | 22\n\nFish come from Fishing, crops from Farming, and meat from country\nlivestock. Medicinal herbs and textile crops cannot be cooked.\nSee HELP JOB FISHING and HELP JOB FARMING for ingredient unlocks.\n\nJob actions normally cost 1-2 Stamina; ninja levels 1-10 are exempt.\nHeld tools wear with use. At zero durability they return to inventory\nand can be repaired. See HELP HOLD and HELP REPAIR.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

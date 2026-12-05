@@ -1,12 +1,13 @@
 {
   "primary_keyword": "job fishing",
   "keywords": [
-    "job fishing"
+    "job fishing",
+    "fishing"
   ],
   "title": "Fishing Profession",
-  "body": "Fishing is a separate profession, capped at level 100. Use JOBS to see progress.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "body": "Fishing is a separate profession, capped at level 100. Use JOBS to see progress.\nProfession XP is separate from ninja level.\n\nSyntax: fish\n\nHold a fishing rod in an ocean, river, lake or swamp biome.\n\nMinimum Fishing level | Fish | Minimum rod | Base XP\n  1 | Minnow      | Kindling              | 5\n  1 | Sardine     | Kindling              | 8\n 15 | Trout       | Kindling              | 20\n 25 | Bass        | Ironbound Oak         | 35\n 40 | Salmon      | Ironbound Oak         | 60\n 55 | Swordfish   | Steel Ironwood        | 100\n 75 | Koi         | Steel Ironwood        | 200\n 90 | Leviathan   | Chakra Steel Heartwood| 500\n\nRod              | Level to use | Catch range\nKindling              |  1 | Minnow through Trout\nIronbound Oak         | 15 | Minnow through Salmon\nSteel Ironwood        | 40 | Minnow through Koi\nChakra Steel Heartwood| 75 | Koi and Leviathan ONLY\n\nBoth your Fishing level and rod must qualify. The final rod never\ncatches lower-tier fish and favors Leviathan once level 90 is reached.\nCatches are random; an attempt can fail. Raw fish can be cooked.\n\nSee HELP FISH, HELP JOB COOKING and HELP FORGING.\n\nJob actions normally cost 1-2 Stamina; ninja levels 1-10 are exempt.\nHeld tools wear with use. At zero durability they return to inventory\nand can be repaired. See HELP HOLD and HELP REPAIR.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

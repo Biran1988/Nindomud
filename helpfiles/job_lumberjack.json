@@ -1,12 +1,13 @@
 {
   "primary_keyword": "job lumberjack",
   "keywords": [
-    "job lumberjack"
+    "job lumberjack",
+    "lumberjack"
   ],
   "title": "Lumberjack Profession",
-  "body": "Lumberjack is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Stamina; bonuses are cumulative.\nUse the appropriate activity and tool. Profession XP is separate from ninja level.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
+  "body": "Lumberjack is a separate profession, capped at level 100. Use JOBS to see progress.\nEach gained level contributes its level number x 1 to Max Stamina; bonuses are cumulative.\nProfession XP is separate from ninja level.\n\nSyntax: chop\n\nHold an axe in a forest biome.\n\nMinimum Lumberjack level | Wood | Minimum axe | Base XP\n  1 | Kindling          | Copper                | 5\n  1 | Birch Branch      | Copper                | 8\n 15 | Sturdy Oak Log    | Copper                | 25\n 35 | Ironwood Log      | Ironbound Oak         | 60\n 60 | Elder Oak Log     | Steel Ironwood        | 150\n 85 | Ancient Heartwood | Steel Ironwood        | 400\n 95 | Yew Log           | Chakra Steel Heartwood| 500\n\nAxe                   | Level to use | Wood access\nCopper                |  1 | Kindling through Sturdy Oak\nIronbound Oak         | 15 | Kindling through Ironwood\nSteel Ironwood        | 35 | Kindling through Ancient Heartwood\nChakra Steel Heartwood| 75 | Elder Oak, Ancient Heartwood, Yew ONLY\n\nBoth job level and axe tier must qualify. Steel axes greatly reduce\nstarter wood drops. The final axe excludes Kindling, Birch, Sturdy Oak\nand Ironwood, and favors Ancient Heartwood and Yew when unlocked.\nChopping is random and can fail.\n\nSee HELP CHOP and HELP FORGING.\n\nJob actions normally cost 1-2 Stamina; ninja levels 1-10 are exempt.\nHeld tools wear with use. At zero durability they return to inventory\nand can be repaired. See HELP HOLD and HELP REPAIR.\n\nRelated help: HELP JOBS | HELP MATERIALS | HELP SURVEY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }
