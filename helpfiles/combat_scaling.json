@@ -4,9 +4,9 @@
     "combat scaling"
   ],
   "title": "Combat Scaling",
-  "body": "Syntax: mobscale preview <level> (administrator) | consider <enemy>\n\nOrdinary mobs use a melee-first baseline. Technique damage uses a caster-level/tier budget with diminishing returns; companions, traps and ordinary NPC jutsu have additional balancing rules. Increasing staff HP settings makes fights longer, not more rewarding to damage-based abilities. Custom bosses and PvP are exempt from ordinary PvE direct-damage budgets. See HELP MOBSCALE.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "body": "Syntax: mobscale preview <level> (administrator) | consider <enemy>\n\nOrdinary mobs use a melee-first baseline. Player techniques use their full calculated damage without a level/tier ceiling. Status effects, barriers and other normal defenses still modify damage. Autonomous companion attacks and ordinary NPC jutsu retain separate balancing rules. See HELP MOBSCALE.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

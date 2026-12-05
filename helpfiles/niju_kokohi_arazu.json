@@ -4,9 +4,9 @@
     "niju kokohi arazu"
   ],
   "title": "Niju Kokohi Arazu",
-  "body": "Syntax: perform niju kokohi arazu <carried item>\n\nDescription: Project a false copy of a carried item onto the ground; it cannot be taken or sold. Project a false copy of a carried item on the ground. It cannot be picked up, equipped, or sold. Usable with any chakra nature. Illusion lasts 20 pulses. Unlocks at level 35. Costs 28 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 28 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: NKOK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform niju kokohi arazu <carried item>\n\nDescription: Project a false copy of a carried item onto the ground; it cannot be taken or sold. Project a false copy of a carried item on the ground. It cannot be picked up, equipped, or sold. Usable with any chakra nature. Illusion lasts 20 pulses. Unlocks at level 35. Costs 28 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 28 Chakra, 0 Stamina.\nShortcut: NKOK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

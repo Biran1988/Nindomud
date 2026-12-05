@@ -4,9 +4,9 @@
     "farm"
   ],
   "title": "Farm",
-  "body": "Syntax: plant <crop> | farm <crop> | harvest <crop|number|all> | crops | crops list\n\nBuy crop-specific seeds from village general stores. Hold a suitable hoe in a plains biome. Each successful planting consumes one seed item and one hoe use; costs normal job stamina and takes six seconds. Plant up to ten personal plots across rooms. Each crop grows for its own real-time duration, including during logout and reboot. Higher-tier crops take longer. Harvest only mature crops in their original room; a full inventory leaves the crop intact. Earn Farming XP on harvest, never planting. CROPS shows timers and CROPS LIST lists levels. Medicinal herbs require Farming 20 and medicinal herb seeds. Raw textile crops are new ingredients; textile processing is not yet added. No random crop harvests or seedless clone farming.\n\nAt zero durability, durable gear is unequipped, retained and repairable; see HELP REPAIR.\n\nSee HELP JOB FARMING for crop levels, seeds, growth times and hoe tiers.\n\nRelated help: HELP PLANT | HELP HARVEST | HELP CROPS.",
+  "body": "Syntax: plant <crop> | farm <crop> | harvest <crop|number|all> | crops | crops list\n\nBuy crop-specific seeds from village general stores. Hold a suitable hoe in a plains biome. Each successful planting consumes one seed item and one hoe use; costs normal job stamina and takes six seconds. Plant up to ten personal plots across rooms. Each crop grows for its own real-time duration, including during logout and reboot. Higher-tier crops take longer. Harvest only mature crops in their original room; a full inventory leaves the crop intact. Earn Farming XP on harvest, never planting. CROPS shows timers and CROPS LIST lists levels. Medicinal herbs require Farming 20 and medicinal herb seeds. Raw textile crops are new ingredients; textile processing is not yet added. No random crop harvests or seedless clone farming.\n\nAt zero durability, durable gear is unequipped, retained and repairable; see HELP REPAIR.\n\nRelated help: HELP PLANT | HELP HARVEST | HELP CROPS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
-  "reviewed_revision": "15.544"
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
 }

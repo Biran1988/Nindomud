@@ -4,9 +4,9 @@
     "kumade"
   ],
   "title": "Kumade",
-  "body": "Syntax: kumade <target>\n\nDescription: A clawing strike with a chance to blind the target. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Base damage: 40-48. 35% chance to inflict blinded. Taijutsu unlocks at level 25. Costs 0 Chakra and 13 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: Physical\nBase damage: 40-48\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 13 Stamina | Individual cooldown: 5s.\nShortcut: KUM\nBase effect chance: 35% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: kumade <target>\n\nDescription: A clawing strike with a chance to blind the target. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Base damage: 40-48. 35% chance to inflict blinded. Taijutsu unlocks at level 25. Costs 0 Chakra and 13 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: Physical\nBase damage: 40-48\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 13 Stamina.\nShortcut: KUM\nBase effect chance: 35% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

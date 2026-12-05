@@ -4,9 +4,9 @@
     "gate of pain"
   ],
   "title": "Gate of Pain",
-  "body": "Syntax: gates <number> [confirm]  |  gate of pain [confirm]\n\nDescription: Class/category: Taijutsu. Unlocks at level 90. Tier 2. Cooldown 0 seconds. Base Chakra 0, Stamina 40 before level scaling. Technique kind: eight gate.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 90\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 40 Stamina | Individual cooldown: 0s.\nShortcut: GPAIN\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: gates <number> [confirm]  |  gate of pain [confirm]\n\nDescription: Class/category: Taijutsu. Unlocks at level 90. Tier 2. Base Chakra 0, Stamina 40 before level scaling. Technique kind: eight gate.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 90\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 40 Stamina.\nShortcut: GPAIN\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

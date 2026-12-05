@@ -4,9 +4,9 @@
     "fan techniques"
   ],
   "title": "Fan Techniques",
-  "body": "Syntax: fan techniques <target> [direction]\n\nDescription: A Mighty Fan attack that may knock the target off balance. If a surviving target and an open exit are specified, the gust pushes them through that exit; closed doors and hidden exits block it. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Requires Wind chakra nature. Base damage: 137-161. 35% chance to inflict off balance. Bukijutsu unlocks at level 40. Costs 35 Chakra and 20 Stamina; 7 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: Physical (Wind element)\nBase damage: 137-161\nCategory: Bukijutsu | Tier: 2 | Nature: Wind\nCatalog base cost: 35 Chakra, 20 Stamina | Individual cooldown: 7s.\nShortcut: FAN\nBase effect chance: 35% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: fan techniques <target> [direction]\n\nDescription: A Mighty Fan attack that may knock the target off balance. If a surviving target and an open exit are specified, the gust pushes them through that exit; closed doors and hidden exits block it. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Requires Wind chakra nature. Base damage: 137-161. 35% chance to inflict off balance. Bukijutsu unlocks at level 40. Costs 35 Chakra and 20 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: Physical (Wind element)\nBase damage: 137-161\nCategory: Bukijutsu | Tier: 2 | Nature: Wind\nCatalog base cost: 35 Chakra, 20 Stamina.\nShortcut: FAN\nBase effect chance: 35% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

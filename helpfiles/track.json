@@ -5,9 +5,9 @@
     "tracking"
   ],
   "title": "Track",
-  "body": "Syntax: perform track <mob or player name>\n\nNormal Track (level 30) follows the target automatically within their area. Advanced Tracking is a scroll-learned upgrade available at level 20 that removes area borders. Hidden Tracking unlocks automatically at level 50, letting either version follow hidden exits. Use the same PERFORM TRACK command.\n\nNeither standard nor Advanced Tracking can pass hidden exits before Hidden Tracking unlocks at level 50. Even after that, closed doors and disconnected routes stay impassable. Tracking moves one room per pulse, pauses during combat, and costs 5 Chakra per pulse plus the normal casting cost. Regular Track remains area-limited.\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 15 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: TRK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform track <mob or player name>\n\nNormal Track (level 20) follows the target automatically within their area. Advanced Tracking is a scroll-learned upgrade available at level 20 that removes area borders. Hidden Tracking unlocks automatically at level 50, letting either version follow hidden exits. Use the same PERFORM TRACK command.\n\nNeither standard nor Advanced Tracking can pass hidden exits before Hidden Tracking unlocks at level 50. Even after that, closed doors and disconnected routes stay impassable. Tracking moves one room per pulse, pauses during combat, and costs 5 Chakra per pulse plus the normal casting cost. Regular Track remains area-limited.\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 15 Chakra, 0 Stamina.\nShortcut: TRK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

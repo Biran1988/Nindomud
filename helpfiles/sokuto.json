@@ -4,9 +4,9 @@
     "sokuto"
   ],
   "title": "Sokuto",
-  "body": "Syntax: sokuto <target>\n\nDescription: A driving side kick. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Base damage: 24-29. Taijutsu unlocks at level 15. Costs 0 Chakra and 10 Stamina; 3.5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 15\nDamage type: Physical\nBase damage: 24-29\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 10 Stamina | Individual cooldown: 3.5s.\nShortcut: SOK\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: sokuto <target>\n\nDescription: A driving side kick. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Base damage: 24-29. Taijutsu unlocks at level 15. Costs 0 Chakra and 10 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 15\nDamage type: Physical\nBase damage: 24-29\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 10 Stamina.\nShortcut: SOK\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

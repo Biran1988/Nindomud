@@ -4,9 +4,9 @@
     "barrier"
   ],
   "title": "Barrier (General Defensive Jutsu)",
-  "body": "Syntax: perform barrier\n\nUniversal level 35 defensive technique. Practice before use. Reduces incoming damage by 25% while you remain in the room, with no countdown or upkeep. Any room change removes it. Reinforced Barrier (level 70) reduces 35%; Fortress Barrier (150) reduces 45%. Room-bound tiers replace weaker barriers; personal Sanctuary and Elemental Shield may coexist but only the strongest damage reduction applies.\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 30 Chakra, 0 Stamina | Individual cooldown: 12s.\nShortcut: BAR\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform barrier\n\nUniversal level 35 defensive technique. Practice before use. Reduces incoming damage by 25% while you remain in the room, with no countdown or upkeep. Any room change removes it. Reinforced Barrier (level 70) reduces 35%; Fortress Barrier (150) reduces 45%. Room-bound tiers replace weaker barriers; personal Sanctuary and Elemental Shield may coexist but only the strongest damage reduction applies.\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 30 Chakra, 0 Stamina.\nShortcut: BAR\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

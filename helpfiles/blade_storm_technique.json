@@ -5,9 +5,9 @@
     "bbstorm"
   ],
   "title": "Blade Storm Technique",
-  "body": "Syntax: bbstorm [enemy]\n\nBukijutsu level 125. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. Requires a wielded weapon. Uses normal mastery, resource, cooldown and PvE damage budget rules.\n\nCurrent technique reference:\nLevel gained: 125\nDamage type: Physical\nBase damage: 10,300-10,700\nCategory: Bukijutsu | Tier: 4 | Nature: None\nCatalog base cost: 0 Chakra, 78 Stamina | Individual cooldown: 14s.\nShortcut: BBSTORM\nAccess: class-exclusive; cross-class scroll learning is blocked.\nSecondary mob damage: 65% of the primary hit.\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: bbstorm [enemy]\n\nBukijutsu level 125. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. Requires a wielded weapon. Uses normal mastery, resource, cooldown and PvE damage budget rules.\n\nCurrent technique reference:\nLevel gained: 125\nDamage type: Physical\nBase damage: 10,300-10,700\nCategory: Bukijutsu | Tier: 4 | Nature: None\nCatalog base cost: 0 Chakra, 78 Stamina.\nShortcut: BBSTORM\nAccess: class-exclusive; cross-class scroll learning is blocked.\nSecondary mob damage: 65% of the primary hit.\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

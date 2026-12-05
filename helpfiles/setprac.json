@@ -4,8 +4,9 @@
     "setprac"
   ],
   "title": "Set Player Skill Mastery",
-  "body": "Immortal syntax: setprac <player> <learned skill or jutsu> [1-100] | setprac <player> all [1-100]. Defaults to 100%. Works on exact named online or offline characters; immediately saves existing learned skills and marks them practiced. Does not grant new skills or EXP. See HELP SETALLSKILLS.",
+  "body": "Immortal syntax: setprac <player> <learned skill or jutsu> [1-100] | setprac <player> all [1-100]. Defaults to 100%. Works on exact named online or offline characters; immediately saves existing learned skills and marks them practiced. Does not grant new skills or EXP. See HELP SETALLSKILLS.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
 }

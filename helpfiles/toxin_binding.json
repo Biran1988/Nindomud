@@ -4,9 +4,9 @@
     "toxin binding"
   ],
   "title": "Toxin Binding",
-  "body": "Syntax: toxin binding <weapon>\n\nDescription: Permanently binds Poison to a carried or wielded weapon (including during PvP). On a landed damaging hit, the weapon has a 30% chance to apply Poisoned to the actual target, with a short combat message when it succeeds. Poison persists on the individual weapon until DISENCHANTMENT or the item breaks; it has no limited charges. Only one bound weapon property may be active. EXAMINE reveals Poison and durability; no poison label is added to the displayed weapon name. See HELP POISON and HELP ENCHANTMENTS. Bukijutsu unlocks at level 30. Costs 45 Chakra and 15 Stamina; 8 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 45 Chakra, 15 Stamina | Individual cooldown: 8s.\nShortcut: TOX\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: toxin binding <weapon>\n\nDescription: Permanently binds Poison to a carried or wielded weapon (including during PvP). On a landed damaging hit, the weapon has a 30% chance to apply Poisoned to the actual target, with a short combat message when it succeeds. Poison persists on the individual weapon until DISENCHANTMENT or the item breaks; it has no limited charges. Only one bound weapon property may be active. EXAMINE reveals Poison and durability; no poison label is added to the displayed weapon name. See HELP POISON and HELP ENCHANTMENTS. Bukijutsu unlocks at level 30. Costs 45 Chakra and 15 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 45 Chakra, 15 Stamina.\nShortcut: TOX\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

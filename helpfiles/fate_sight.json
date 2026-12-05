@@ -6,9 +6,9 @@
     "hfate"
   ],
   "title": "Fate Sight",
-  "body": "Syntax: perform fate sight [on|off]\n\nMinimum level 230, Byakugan mastery 90% and inherited Potential 95 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.\n\nCurrent technique reference:\nLevel gained: 230\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 5 | Nature: None\nCatalog base cost: 75 Chakra, 20 Stamina | Individual cooldown: 55s.\nShortcut: HFATE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform fate sight [on|off]\n\nMinimum level 230, Byakugan mastery 90% and inherited Potential 95 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.\n\nCurrent technique reference:\nLevel gained: 230\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 5 | Nature: None\nCatalog base cost: 75 Chakra, 20 Stamina.\nShortcut: HFATE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

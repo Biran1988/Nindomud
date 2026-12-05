@@ -4,9 +4,9 @@
     "ultimate henge"
   ],
   "title": "Ultimate Henge",
-  "body": "Syntax: perform ultimate henge <target>\n\nDescription: The longest-lasting disguise as a person in the room; casting without a target removes it. Take the appearance of a person in this room. Use without a target to release your disguise; higher Henge tiers last longer. Usable with any chakra nature. Illusion lasts 45 pulses. Unlocks at level 55. Costs 45 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 55\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 45 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: UHENGE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform ultimate henge <target>\n\nDescription: The longest-lasting disguise as a person in the room; casting without a target removes it. Take the appearance of a person in this room. Use without a target to release your disguise; higher Henge tiers last longer. Usable with any chakra nature. Illusion lasts 45 pulses. Unlocks at level 55. Costs 45 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 55\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 45 Chakra, 0 Stamina.\nShortcut: UHENGE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

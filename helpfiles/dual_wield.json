@@ -4,9 +4,9 @@
     "dual wield"
   ],
   "title": "Dual Wield",
-  "body": "Syntax: dual wield <carried weapon>  |  remove offhand\n\nDescription: Equip a second weapon in your off hand. Mastery can grant one extra off-hand attack each combat round for 5 Stamina. Bukijutsu unlocks at level 70. Costs 0 Chakra and 5 Stamina; 0 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 5 Stamina | Individual cooldown: 0s.\nShortcut: DW\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: dual wield <carried weapon>  |  remove offhand\n\nDescription: Equip a second weapon in your off hand. Mastery can grant one extra off-hand attack each combat round for 5 Stamina. Bukijutsu unlocks at level 70. Costs 0 Chakra and 5 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 5 Stamina.\nShortcut: DW\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

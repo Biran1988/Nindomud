@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "launch",
+  "keywords": [
+    "launch"
+  ],
+  "title": "Launch",
+  "body": "Syntax: launch\n\nWhile aboard a docked boat, release the moorings and sail 75 ocean units away from the berth at normal cruise speed. You may set a new COURSE immediately. LAUNCH is required before steering away from a dock. Use DOCK to moor again and LEAVE to return to land.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
+}

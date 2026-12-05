@@ -4,9 +4,9 @@
     "kihon dachi"
   ],
   "title": "Kihon Dachi",
-  "body": "Syntax: kihon dachi\n\nDescription: A stance granting +2 damage roll and 2 points of Armor Class protection. Only one stance can be active; switch or leave it outside combat. Using the current stance again ends it. The stance persists through reconnects. Taijutsu unlocks at level 5. Costs 0 Chakra and 10 Stamina; 0 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 5\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 1 | Nature: None\nCatalog base cost: 0 Chakra, 10 Stamina | Individual cooldown: 0s.\nShortcut: KIH\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: kihon dachi\n\nDescription: A stance granting +2 damage roll and 2 points of Armor Class protection. Only one stance can be active; switch or leave it outside combat. Using the current stance again ends it. The stance persists through reconnects. Taijutsu unlocks at level 5. Costs 0 Chakra and 10 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 5\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 1 | Nature: None\nCatalog base cost: 0 Chakra, 10 Stamina.\nShortcut: KIH\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

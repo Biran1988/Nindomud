@@ -4,9 +4,9 @@
     "suigadan"
   ],
   "title": "Suigadan",
-  "body": "Syntax: perform suigadan <target>\n\nDescription: A water attack that requires a natural water source in the room.  Requires Water chakra nature. Requires water in the room (ocean, river, lake, or swamp). Base damage: 62-71. Unlocks at level 30. Costs 28 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Chakra (Water element)\nBase damage: 62-71\nCategory: Ninjutsu | Tier: 2 | Nature: Water\nCatalog base cost: 28 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: SUI\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform suigadan <target>\n\nDescription: A water attack that requires a natural water source in the room.  Requires Water chakra nature. Requires water in the room (ocean, river, lake, or swamp). Base damage: 62-71. Unlocks at level 30. Costs 28 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Chakra (Water element)\nBase damage: 62-71\nCategory: Ninjutsu | Tier: 2 | Nature: Water\nCatalog base cost: 28 Chakra, 0 Stamina.\nShortcut: SUI\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

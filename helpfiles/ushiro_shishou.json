@@ -5,9 +5,9 @@
     "ushiro"
   ],
   "title": "Ushiro Shishou",
-  "body": "Syntax: perform ushiro shishou <target>\n\nDescription: A level 30 Ninjutsu opening strike. Sneak up on an unhurt target before combat starts for increased damage. It costs chakra and cannot be used mid-fight or against an already hurt target. Hidden Mist improves your chance to land the opening strike but does not lift either restriction.\n\nDate: 2026-09-26\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Physical\nBase damage: 62-71\nCategory: Ninjutsu | Tier: 2 | Nature: None\nCatalog base cost: 18 Chakra, 0 Stamina | Individual cooldown: 8s.\nShortcut: USH\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform ushiro shishou <target>\n\nDescription: A level 30 Ninjutsu opening strike. Sneak up on an unhurt target before combat starts for increased damage. It costs chakra and cannot be used mid-fight or against an already hurt target. Hidden Mist improves your chance to land the opening strike but does not lift either restriction.\n\nDate: 2026-09-26\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Physical\nBase damage: 62-71\nCategory: Ninjutsu | Tier: 2 | Nature: None\nCatalog base cost: 18 Chakra, 0 Stamina.\nShortcut: USH\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

@@ -4,9 +4,9 @@
     "atomic dissolution"
   ],
   "title": "Atomic Dissolution",
-  "body": "Syntax: perform atomic dissolution <target>\n\nDescription: A Dust Release (Kekkei Tota) attack that strikes one target. A weakened target deals 15% less damage.  Requires Dust Release (Kekkei Tota) and its revealed chakra natures, without a clan bloodline. Base damage: 10300-10700. 40% chance to inflict weakened. Unlocks at level 100. Costs 150 Chakra and 0 Stamina; 28 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: Chakra\nBase damage: 10,300-10,700\nCategory: Ninjutsu | Tier: 5 | Nature: None\nCatalog base cost: 150 Chakra, 0 Stamina | Individual cooldown: 28s.\nShortcut: ATO\nBase effect chance: 40% (weakened).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform atomic dissolution <target>\n\nDescription: A Dust Release (Kekkei Tota) attack that strikes one target. A weakened target deals 15% less damage.  Requires Dust Release (Kekkei Tota) and its revealed chakra natures, without a clan bloodline. Base damage: 10300-10700. 40% chance to inflict weakened. Unlocks at level 100. Costs 150 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: Chakra\nBase damage: 10,300-10,700\nCategory: Ninjutsu | Tier: 5 | Nature: None\nCatalog base cost: 150 Chakra, 0 Stamina.\nShortcut: ATO\nBase effect chance: 40% (weakened).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

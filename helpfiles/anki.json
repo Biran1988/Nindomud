@@ -4,9 +4,9 @@
     "anki"
   ],
   "title": "Anki",
-  "body": "Syntax: anki\n\nDescription: A General Skill known by every character from the start. Teleports you straight to your own village's Kage room -- unlike 'recall', which takes you home to your apartment. Can't be used while fighting, and has a 5-minute cooldown between uses.\n\nDate: 2026-09-07\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
+  "body": "Syntax: anki\n\nDescription: A General Skill known by every character from the start. Teleports you straight to your own village's Kage room -- unlike 'recall', which takes you home to your apartment. Can't be used while fighting or aboard any boat, even while docked. Dock and leave first..\n\nDate: 2026-09-07\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

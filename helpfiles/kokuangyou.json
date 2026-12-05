@@ -4,9 +4,9 @@
     "kokuangyou"
   ],
   "title": "Kokuangy\u014d",
-  "body": "Syntax: perform kokuangyou <target>\n\nDescription: A darkness illusion that can blind the target.  Usable with any chakra nature. Base damage: 301-357. 75% chance to inflict blinded. The effect lasts 20 seconds before resistance. Unlocks at level 48. Costs 40 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 48\nDamage type: Mental\nBase damage: 301-357\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 40 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: KOKU\nBase effect chance: 75% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform kokuangyou <target>\n\nDescription: A darkness illusion that can blind the target.  Usable with any chakra nature. Base damage: 301-357. 75% chance to inflict blinded. The effect lasts 20 seconds before resistance. Unlocks at level 48. Costs 40 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 48\nDamage type: Mental\nBase damage: 301-357\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 40 Chakra, 0 Stamina.\nShortcut: KOKU\nBase effect chance: 75% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

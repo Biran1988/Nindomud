@@ -4,8 +4,9 @@
     "setallskills"
   ],
   "title": "Master All Learned Skills",
-  "body": "Immortal syntax: setallskills <player>. Sets every currently learned skill of the named online or offline character to 100%, marks it practiced and saves immediately. Does not grant new skills or EXP. See HELP SETPRAC.",
+  "body": "Immortal syntax: setallskills <player>. Sets every currently learned skill of the named online or offline character to 100%, marks it practiced and saves immediately. Does not grant new skills or EXP. See HELP SETPRAC.\n\nRelated help: HELP SCORE | HELP COMMANDS | HELP HELP TOPICS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
 }

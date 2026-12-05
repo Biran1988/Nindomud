@@ -4,9 +4,9 @@
     "chishin"
   ],
   "title": "Chishin",
-  "body": "Syntax: perform chishin <target>\n\nDescription: An earthquake that also strikes other attackable mobs in the room. An earthquake that damages other attackable mobs in the room as well. Requires Earth chakra nature. Base damage: 301-357. Unlocks at level 50. Costs 44 Chakra and 0 Stamina; 9 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 50\nDamage type: Chakra (Earth element)\nBase damage: 301-357\nCategory: Ninjutsu | Tier: 3 | Nature: Earth\nCatalog base cost: 44 Chakra, 0 Stamina | Individual cooldown: 9s.\nShortcut: CHISH\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform chishin <target>\n\nDescription: An earthquake that also strikes other attackable mobs in the room. An earthquake that damages other attackable mobs in the room as well. Requires Earth chakra nature. Base damage: 301-357. Unlocks at level 50. Costs 44 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 50\nDamage type: Chakra (Earth element)\nBase damage: 301-357\nCategory: Ninjutsu | Tier: 3 | Nature: Earth\nCatalog base cost: 44 Chakra, 0 Stamina.\nShortcut: CHISH\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

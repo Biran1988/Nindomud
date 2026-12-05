@@ -3,13 +3,13 @@
   "keywords": [
     "genin exam",
     "student graduation",
-    "iruka",
-    "graduation exam"
+    "graduation exam",
+    "iruka"
   ],
-  "title": "Village Genin Graduation Exam",
-  "body": "Syntax: say Start Genin exam\nAnswer: A, B, C or D, or answer A / answer B / answer C / answer D.\nType cancel to abandon an active exam.\n\nTo qualify: be a Student at level 10 or higher and master all five fundamentals to 100%: Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken, and Strong Fist Style. Strong Fist Style grows through combat, not normal practice.\n\nYour local academy examiner must be present. Each try chooses a fresh set of 10 questions from 20 canonical Naruto anime questions; the four answer positions are shuffled independently. All 10 must be answered correctly. One wrong answer fails the attempt, without rewards. You may retry while qualified. Passing earns Genin rank, the Genin headband, 50 mission points and the global rank-up announcement.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "title": "Genin Graduation Exam",
+  "body": "Syntax: say Start Genin exam | answer A-D or 1-4 | cancel\n\nRequirements: Student rank, level 10, and 100% mastery of all five fundamentals: Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken and Strong Fist Style. Strong Fist Style grows through combat. Find your own village academy instructor, finish any fight or cast, then SAY START GENIN EXAM. Answer all ten Naruto questions correctly. One wrong answer ends the attempt; each retry draws a new selection and shuffles answers. CANCEL forfeits an unfinished paper. Passing awards Genin rank, a Genin headband and 50 mission points. See HELP PROMOTION.\n\nRelated help: HELP EXAM | HELP PROMOTION | HELP SKILLS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

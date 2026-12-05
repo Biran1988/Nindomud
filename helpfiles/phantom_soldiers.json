@@ -4,9 +4,9 @@
     "phantom soldiers"
   ],
   "title": "Phantom Soldiers",
-  "body": "Syntax: perform phantom soldiers <target>\n\nDescription: An illusory assault that deals mental damage.  Usable with any chakra nature. Base damage: 12-16. Unlocks at level 12. Costs 18 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 12\nDamage type: Mental\nBase damage: 12-16\nCategory: Genjutsu | Tier: 1 | Nature: None\nCatalog base cost: 18 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: PHA\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform phantom soldiers <target>\n\nDescription: An illusory assault that deals mental damage.  Usable with any chakra nature. Base damage: 12-16. Unlocks at level 12. Costs 18 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 12\nDamage type: Mental\nBase damage: 12-16\nCategory: Genjutsu | Tier: 1 | Nature: None\nCatalog base cost: 18 Chakra, 0 Stamina.\nShortcut: PHA\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

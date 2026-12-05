@@ -4,9 +4,9 @@
     "devils taunt"
   ],
   "title": "Devil's Taunt",
-  "body": "Syntax: perform devils taunt <target>\n\nDescription: An illusion that can stun and stop an action.  Usable with any chakra nature. Base damage: 24-29. 45% chance to inflict stunned. The effect lasts 10 seconds before resistance. Unlocks at level 20. Costs 20 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: Mental\nBase damage: 24-29\nCategory: Genjutsu | Tier: 1 | Nature: None\nCatalog base cost: 20 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: DEV\nBase effect chance: 45% (stunned).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform devils taunt <target>\n\nDescription: An illusion that can stun and stop an action.  Usable with any chakra nature. Base damage: 24-29. 45% chance to inflict stunned. The effect lasts 10 seconds before resistance. Unlocks at level 20. Costs 20 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: Mental\nBase damage: 24-29\nCategory: Genjutsu | Tier: 1 | Nature: None\nCatalog base cost: 20 Chakra, 0 Stamina.\nShortcut: DEV\nBase effect chance: 45% (stunned).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

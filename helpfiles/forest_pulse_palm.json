@@ -4,9 +4,9 @@
     "forest pulse palm"
   ],
   "title": "Forest Pulse Palm",
-  "body": "Syntax: forest pulse palm <target>  (or use during combat without a target)\n\nDescription: A close-range Wood Release Taijutsu strike. A forceful palm strike disrupts the enemy's chakra. Uses physical damage and no hand signs. A drained target loses Chakra over time.  Requires Wood Release and its revealed chakra natures, without a clan bloodline. Taijutsu class only; learned automatically at the listed level. No scroll or hand signs. Base damage: 1509-1789. 35% chance to inflict drained. Unlocks at level 70. Costs 19 Chakra and 66 Stamina; 18 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: Physical\nBase damage: 1,509-1,789\nCategory: Taijutsu | Tier: 5 | Nature: None\nCatalog base cost: 19 Chakra, 66 Stamina | Individual cooldown: 18s.\nShortcut: TWOOD3\nBase effect chance: 35% (drained).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: forest pulse palm <target>  (or use during combat without a target)\n\nDescription: A close-range Wood Release Taijutsu strike. A forceful palm strike disrupts the enemy's chakra. Uses physical damage and no hand signs. A drained target loses Chakra over time.  Requires Wood Release and its revealed chakra natures, without a clan bloodline. Taijutsu class only; learned automatically at the listed level. No scroll or hand signs. Base damage: 1509-1789. 35% chance to inflict drained. Unlocks at level 70. Costs 19 Chakra and 66 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: Physical\nBase damage: 1,509-1,789\nCategory: Taijutsu | Tier: 5 | Nature: None\nCatalog base cost: 19 Chakra, 66 Stamina.\nShortcut: TWOOD3\nBase effect chance: 35% (drained).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

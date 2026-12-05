@@ -4,9 +4,9 @@
     "endless void stage"
   ],
   "title": "Endless Void Stage",
-  "body": "Syntax: perform endless void stage <target>\n\nA false boundless stage overloads vision and perception.\n\nGenjutsu art. Automatically learned at level 75 by Genjutsu characters; other classes may learn it from a legitimate technique scroll under the normal scroll rules. Returning eligible characters receive it on login. Practice it with a class teacher once before first use.\n\nBase Chakra cost: 76. Cooldown: 14 seconds. Scaled base damage: 1509-1789. 45% chance to inflict blinded on a successful hit. The displayed base cost increases with level under standard jutsu scaling.\n\nOmit <target> during combat to attack your current opponent.\n\nCurrent technique reference:\nLevel gained: 75\nDamage type: Mental\nBase damage: 1,509-1,789\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 76 Chakra, 0 Stamina | Individual cooldown: 14s.\nShortcut: EVSTAGE\nBase effect chance: 45% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform endless void stage <target>\n\nA false boundless stage overloads vision and perception.\n\nGenjutsu art. Automatically learned at level 75 by Genjutsu characters; other classes may learn it from a legitimate technique scroll under the normal scroll rules. Returning eligible characters receive it on login. Practice it with a class teacher once before first use.\n\nBase Chakra cost: 76. Scaled base damage: 1509-1789. 45% chance to inflict blinded on a successful hit. The displayed base cost increases with level under standard jutsu scaling.\n\nOmit <target> during combat to attack your current opponent.\n\nCurrent technique reference:\nLevel gained: 75\nDamage type: Mental\nBase damage: 1,509-1,789\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 76 Chakra, 0 Stamina.\nShortcut: EVSTAGE\nBase effect chance: 45% (blinded).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

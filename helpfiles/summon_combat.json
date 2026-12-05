@@ -4,9 +4,9 @@
     "summon combat"
   ],
   "title": "Summon Combat",
-  "body": "Syntax: summon list | summon <family> [1-5] | order summon status | summon dismiss\n\nLiving partners can take damage and die. Ordinary NPC retaliation may be redirected to a nearby summon instead of the owner (30% chance). Opposing players must satisfy normal PvP authorization to attack a summon; friendly summons are protected. Defeat produces no loot, corpse, XP or Ryo. A shared 60-second cooldown prevents immediate replacement. A Toad Stomach is a fixed barrier and is not a living target.\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
+  "body": "Syntax: summon list | summon <family> [1-5] | order summon status | summon dismiss\n\nLiving partners can take damage and die. Ordinary NPC retaliation may be redirected to a nearby summon instead of the owner (30% chance). Opposing players must satisfy normal PvP authorization to attack a summon; friendly summons are protected. Defeat produces no loot, corpse, XP or Ryo. Immediate replacement is not always available. A Toad Stomach is a fixed barrier and is not a living target.\n\nRelated help: HELP SUMMON | HELP ORDER | HELP SAGE.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

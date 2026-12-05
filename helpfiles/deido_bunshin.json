@@ -4,9 +4,9 @@
     "deido bunshin"
   ],
   "title": "Deido Bunshin",
-  "body": "Syntax: perform deido bunshin\n\nDescription: Summons one Earth clone that fights with you and deals 25% more clone-attack damage. Summons one living clone that fights alongside you and costs an average 3.75 Chakra per round. Requires 100% Shadow Clone Jutsu mastery; recasting any clone replaces the existing clones. Requires Earth chakra nature. Unlocks at level 45. Costs 55 Chakra and 0 Stamina; 10 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 45\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Ninjutsu | Tier: 2 | Nature: Earth\nCatalog base cost: 55 Chakra, 0 Stamina | Individual cooldown: 10s.\nShortcut: ECLONE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform deido bunshin\n\nDescription: Summons one Earth clone that fights with you and deals 25% more clone-attack damage. Summons one living clone that fights alongside you and costs an average 3.75 Chakra per round. Requires 100% Shadow Clone Jutsu mastery; recasting any clone replaces the existing clones. Requires Earth chakra nature. Unlocks at level 45. Costs 55 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 45\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Ninjutsu | Tier: 2 | Nature: Earth\nCatalog base cost: 55 Chakra, 0 Stamina.\nShortcut: ECLONE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "customjutsu",
+  "keywords": [
+    "customjutsu",
+    "custom jutsu",
+    "jutsu create",
+    "personal jutsu"
+  ],
+  "title": "Custom Jutsu Creation (Level 250)",
+  "body": "Level 250 characters may design one exclusive custom jutsu. This is separate from the existing SIGNATURE skill mastery system and cannot be taught, copied, transferred, or purchased from another player. You start with 30 creation points and may gain up to 15 extra points from meaningful drawbacks.\n\nCUSTOMJUTSU CREATE starts a draft. CUSTOMJUTSU OPTIONS shows available attributes, point prices, caps, compatible activation modes, and drawbacks for your class.\nCUSTOMJUTSU NAME <name> names the technique.\nCUSTOMJUTSU MODE <instant|temporary|sustained|reactive|channeled> sets activation. Instant is a hostile attack; temporary is a timed self buff; sustained consumes resources every five seconds until off; reactive arms for up to 60 seconds, then triggers after health loss; channeled consumes upkeep for a limited window and ends when moving.\nCUSTOMJUTSU ELEMENT <none|fire|water|wind|earth|lightning> selects an unlocked nature.\nCUSTOMJUTSU ALLOC <effect> <rank> sets the number of ranks (0 removes the effect).\nCUSTOMJUTSU DRAWBACK <key> toggles a drawback. Conflicting choices and cancellation of weaknesses are rejected.\nCUSTOMJUTSU MESSAGE <text> | HIT_MESSAGE <text> | END_MESSAGE <text> adds optional plain-text messages.\nCUSTOMJUTSU PREVIEW reviews your draft. CUSTOMJUTSU CONFIRM saves it. The first design is free; redesign costs 50,000 ryo and resets mastery to 1%.\nCUSTOMJUTSU USE [target] performs the technique; use its full name or PERFORM <name> as an alternative. CUSTOMJUTSU USE OFF ends a self technique. CUSTOMJUTSU displays your saved design and mastery.\n\nDamage ranks are limited only by the creation point budget. Personal attacks use endgame base damage. All player techniques have uncapped calculated damage; normal defenses and damage reductions still apply. All four classes have different effects. Bukijutsu can choose weapon enhancement, defense, bleed, precision, disarming, or NPC splash. Sustained weapon boosts require an equipped weapon to contribute damage; they do not create permanent gear. Existing PvP protections and the sequential combat jutsu queue still apply. NPC splash follows existing area-jutsu rules; PvP remains single-target. See HELP SENSORY for independent chakra detection.\n\nLevel gained: 250\nDamage type: None (non-damaging skill)\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0,
+  "reviewed_revision": "15.568"
+}

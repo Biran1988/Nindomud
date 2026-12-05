@@ -4,9 +4,9 @@
     "choku zuki"
   ],
   "title": "Choku Zuki",
-  "body": "Syntax: choku zuki <target>\n\nDescription: A direct punch. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Base damage: 2-3. Taijutsu unlocks at level 3. Costs 0 Chakra and 5 Stamina; 2 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 3\nDamage type: Physical\nBase damage: 2-3\nCategory: Taijutsu | Tier: 1 | Nature: None\nCatalog base cost: 0 Chakra, 5 Stamina | Individual cooldown: 2s.\nShortcut: CHOKU\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: choku zuki <target>\n\nDescription: A direct punch. During combat, omitting the target uses your current opponent, including an NPC that attacked you. Base damage: 2-3. Taijutsu unlocks at level 3. Costs 0 Chakra and 5 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 3\nDamage type: Physical\nBase damage: 2-3\nCategory: Taijutsu | Tier: 1 | Nature: None\nCatalog base cost: 0 Chakra, 5 Stamina.\nShortcut: CHOKU\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

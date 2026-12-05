@@ -4,9 +4,9 @@
     "board"
   ],
   "title": "Board",
-  "body": "Syntax: board boat\n\nOwn a boat and return to the registered harbor where it is berthed. Boarding moves you to its helm cabin. Buy a boat at a harbor using BUY BOAT. Use BOAT for status, COURSE to sail and DISEMBARK at a dock.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "body": "Syntax: board <boat name> | boat rent\n\nBOARD <boat name> enters your own named boat at its berth. Use the full name or a unique fragment shown by LOOK; generic BOARD BOAT is no longer used. It never relocates the boat. BOAT RECOVER at another harbor transfers your empty permanent boat for 1,000 ryo, even if underway. BUY BOAT [name] purchases a boat from local stock. BOAT RENT creates and boards a slow public rental for 500 ryo. LAUNCH to depart; COURSE to sail. Rentals vanish at arrival.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

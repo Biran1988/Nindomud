@@ -4,9 +4,9 @@
     "chokkan"
   ],
   "title": "Chokkan",
-  "body": "Syntax: perform chokkan\n\nDescription: Toggle inner intuition on for 25 Chakra. While active, successful mastery checks halve your hand-sign casting delay. Genjutsu unlocks at level 70. Costs 25 Chakra and 0 Stamina; 12 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 25 Chakra, 0 Stamina | Individual cooldown: 12s.\nShortcut: CHOKK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform chokkan\n\nDescription: Toggle inner intuition on for 25 Chakra. While active, successful mastery checks halve your hand-sign casting delay. Genjutsu unlocks at level 70. Costs 25 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 70\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 25 Chakra, 0 Stamina.\nShortcut: CHOKK\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

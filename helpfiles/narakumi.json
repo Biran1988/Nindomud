@@ -4,9 +4,9 @@
     "narakumi"
   ],
   "title": "Narakumi",
-  "body": "Syntax: perform narakumi <target>\n\nDescription: A Genjutsu jutsu, unlocked at level 15. 24-29 mental damage, with a 50% chance to inflict Narakumi for 24 seconds, dulling the target's reflexes and lowering their chance to land hits. Costs 22 Chakra, 4 second cooldown. Active Sharingan resistance shortens the effect.\n\nDate: 2026-08-22\n\nCurrent technique reference:\nLevel gained: 15\nDamage type: Mental\nBase damage: 24-29\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 22 Chakra, 0 Stamina | Individual cooldown: 4s.\nShortcut: NAR\nBase effect chance: 50% (narakumi).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform narakumi <target>\n\nDescription: A Genjutsu jutsu, unlocked at level 15. 24-29 mental damage, with a 50% chance to inflict Narakumi for 24 seconds, dulling the target's reflexes and lowering their chance to land hits. Costs 22 Chakra. Active Sharingan resistance shortens the effect.\n\nDate: 2026-08-22\n\nCurrent technique reference:\nLevel gained: 15\nDamage type: Mental\nBase damage: 24-29\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 22 Chakra, 0 Stamina.\nShortcut: NAR\nBase effect chance: 50% (narakumi).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

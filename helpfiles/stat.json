@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "stat",
+  "keywords": [
+    "stat"
+  ],
+  "title": "Stat",
+  "body": "Syntax: stat | stat boat | stat boat <name>\n\nShows your vessel position, speed, course, distance and ETA. Outside a boat, STAT BOAT <name> inspects a named boat moored at your current port, including owner, current speed, cruise speed and sale price for unsold stock. Unique partial names work. A stationary vessel has zero current speed.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
+}

@@ -4,9 +4,9 @@
     "trap tag placement"
   ],
   "title": "Trap Tag Placement",
-  "body": "Syntax: trap tag placement [target]\n\nDescription: Class/category: Bukijutsu. Unlocks at level 10. Tier 1. Cooldown 10 seconds. Base Chakra 15, Stamina 10 before level scaling. Technique kind: room trap.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 10\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 1 | Nature: None\nCatalog base cost: 15 Chakra, 10 Stamina | Individual cooldown: 10s.\nShortcut: TTAG\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: trap tag placement [target]\n\nDescription: Class/category: Bukijutsu. Unlocks at level 10. Tier 1. Base Chakra 15, Stamina 10 before level scaling. Technique kind: room trap.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 10\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 1 | Nature: None\nCatalog base cost: 15 Chakra, 10 Stamina.\nShortcut: TTAG\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

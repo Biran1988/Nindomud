@@ -4,9 +4,9 @@
     "weapon expert"
   ],
   "title": "Weapon Expert",
-  "body": "Syntax: help weapon expert (passive)\n\nDescription: A passive Bukijutsu weapon skill. Armed ordinary attacks can deal 50% extra damage, with a chance based on mastery. Bukijutsu unlocks at level 36. Costs 0 Chakra and 0 Stamina; 0 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 36\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 0 Stamina | Individual cooldown: 0s.\nShortcut: WEXP\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: help weapon expert (passive)\n\nDescription: A passive Bukijutsu weapon skill. Armed ordinary attacks can deal 50% extra damage, with a chance based on mastery. Bukijutsu unlocks at level 36. Costs 0 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 36\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 0 Stamina.\nShortcut: WEXP\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

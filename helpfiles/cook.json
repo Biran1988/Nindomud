@@ -4,9 +4,9 @@
     "cook"
   ],
   "title": "Cook",
-  "body": "Syntax: cook <fish, meat or crop>\n\nHold a suitable pot or use your own apartment kitchen. No carried fuel is needed. All cookable ingredients are available at Cooking level 1; pot tiers unlock at 1, 15, 35 and 75. See HELP JOB COOKING for the full ingredient and tool tables.\n\nRelated help: HELP INVENTORY | HELP EQUIPMENT | HELP EXAMINE.",
+  "body": "Syntax: cook <fish, meat or crop>\n\nDescription: Cooks raw fish, edible farm crops and regional livestock meat into dishes for the Cooking job. Use COOK CHICKEN, COOK LAMB or COOK BEEF to prepare raw meat looted from livestock. Each successful dish consumes one raw ingredient and grants Cooking XP. Cooked chicken, lamb and beef restore 20, 25 and 30 Stamina respectively outside combat; cooked meat shares a 30-second eating timer. Hold a Copper Cooking Pot, or stand in your own apartment kitchen to cook without one. Costs 1-2 Stamina and takes a few seconds. Meals can burn. Each pot used loses one use per attempt, even when a meal burns, and reaches zero after 250 uses by default and is returned to inventory. Cooking in your own kitchen without a pot uses no tool. Cooking requires no carried fuel in any room.\n\nCooking also raises your Max Chakra -- each Cooking level adds its own level number, stacking cumulatively, same math as Farming uses for Max Stamina. See 'help farm' for the exact math.\n\nDate: 2026-08-17\n\nAt zero durability, durable gear is unequipped, retained and repairable; see HELP REPAIR.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
-  "reviewed_revision": "15.544"
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
 }

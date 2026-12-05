@@ -4,9 +4,9 @@
     "wind rasengan"
   ],
   "title": "Wind Rasengan",
-  "body": "Syntax: perform wind rasengan <target>\n\nDescription: A Wind Rasengan that can knock the target off balance.  Requires Wind chakra nature. Base damage: 137-161. 25% chance to inflict off balance. Unlocks at level 40. Costs 38 Chakra and 0 Stamina; 7 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: Chakra (Wind element)\nBase damage: 137-161\nCategory: Ninjutsu | Tier: 2 | Nature: Wind\nCatalog base cost: 38 Chakra, 0 Stamina | Individual cooldown: 7s.\nShortcut: WIRAS\nBase effect chance: 25% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform wind rasengan <target>\n\nDescription: A Wind Rasengan that can knock the target off balance.  Requires Wind chakra nature. Base damage: 137-161. 25% chance to inflict off balance. Unlocks at level 40. Costs 38 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: Chakra (Wind element)\nBase damage: 137-161\nCategory: Ninjutsu | Tier: 2 | Nature: Wind\nCatalog base cost: 38 Chakra, 0 Stamina.\nShortcut: WIRAS\nBase effect chance: 25% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

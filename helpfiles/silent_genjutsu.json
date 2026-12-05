@@ -5,9 +5,9 @@
     "silent"
   ],
   "title": "Silent Genjutsu",
-  "body": "Syntax: (a passive skill -- learned automatically at level 75, never used directly)\n\nDescription: Once learned, every Genjutsu you already know can be cast by its bare name alone, with no 'perform' needed, and lands instantly with no hand-sign delay at all -- this works whether you're casting on a mob or another player.\n\nAt full (100%) mastery of this skill specifically, casting on another player stops showing them any sign a jutsu was used at all -- no name, no cast message, nothing beyond the real effect actually landing (the damage, the fear, whatever the technique does). You yourself always see your own full, normal cast message regardless of your mastery level.\n\nDate: 2026-09-05\n\nCurrent technique reference:\nLevel gained: 75\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 0 Stamina | Individual cooldown: 0s.\nShortcut: SGEN\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: (a passive skill -- learned automatically at level 75, never used directly)\n\nDescription: Once learned, every Genjutsu you already know can be cast by its bare name alone, with no 'perform' needed, and lands instantly with no hand-sign delay at all -- this works whether you're casting on a mob or another player.\n\nAt full (100%) mastery of this skill specifically, casting on another player stops showing them any sign a jutsu was used at all -- no name, no cast message, nothing beyond the real effect actually landing (the damage, the fear, whatever the technique does). You yourself always see your own full, normal cast message regardless of your mastery level.\n\nDate: 2026-09-05\n\nCurrent technique reference:\nLevel gained: 75\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 0 Stamina.\nShortcut: SGEN\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

@@ -7,9 +7,9 @@
     "ports"
   ],
   "title": "Docking and Port Discovery",
-  "body": "Syntax: DOCK | DOCK <port name> | DISEMBARK | BOARD BOAT\n\nDOCK detects registered harbors within 100 X/Z units of your current position. When within 50 units, use DOCK <port name> to moor. You stay in the ship cabin until DISEMBARK transfers you into the actual port room. Only nearby ports appear on the DOCK scan. Your discovered port names are stored on your boat. BUY BOAT and BOARD BOAT are only usable while in a registered port's room.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "body": "Syntax: dock | dock <port name or unique fragment>\n\nAutomatic alerts announce ports within 100 units and docking range within 50 units. DOCK alone scans nearby ports. Within 50 units, use DOCK with the full or unique partial name. Ambiguous names require clarification. Private boats stay moored until you LEAVE; public rentals automatically return you to land and disappear on docking or course arrival at a harbor.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

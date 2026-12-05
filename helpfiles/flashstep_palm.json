@@ -4,9 +4,9 @@
     "flashstep palm"
   ],
   "title": "Flashstep Palm",
-  "body": "Syntax: flashstep palm <target>\n\nAn explosive footwork burst ends in an unarmed palm strike.\n\nTaijutsu art. Automatically learned at level 25 by Taijutsu characters; other classes may learn it from a legitimate technique scroll under the normal scroll rules. Returning eligible characters receive it on login. Practice it with a class teacher once before first use.\n\nBase Stamina cost: 18. Cooldown: 6 seconds. Scaled base damage: 40-48. 35% chance to inflict off balance on a successful hit. The displayed base cost increases with level under standard jutsu scaling.\n\nOmit <target> during combat to attack your current opponent.\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: Physical\nBase damage: 40-48\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 18 Stamina | Individual cooldown: 6s.\nShortcut: FSTEP\nBase effect chance: 35% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: flashstep palm <target>\n\nAn explosive footwork burst ends in an unarmed palm strike.\n\nTaijutsu art. Automatically learned at level 25 by Taijutsu characters; other classes may learn it from a legitimate technique scroll under the normal scroll rules. Returning eligible characters receive it on login. Practice it with a class teacher once before first use.\n\nBase Stamina cost: 18. Scaled base damage: 40-48. 35% chance to inflict off balance on a successful hit. The displayed base cost increases with level under standard jutsu scaling.\n\nOmit <target> during combat to attack your current opponent.\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: Physical\nBase damage: 40-48\nCategory: Taijutsu | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 18 Stamina.\nShortcut: FSTEP\nBase effect chance: 35% (off_balance).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

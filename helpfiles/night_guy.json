@@ -4,9 +4,9 @@
     "night guy"
   ],
   "title": "Night Guy",
-  "body": "Syntax: night guy [target]\n\nDescription: Class/category: Taijutsu. Unlocks at level 250. Tier 5. Cooldown 60 seconds. Base Chakra 0, Stamina 250 before level scaling. Base physical damage 1400-1750 before the power boost. Can inflict stunned. Technique kind: gate strike.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 250\nDamage type: Physical\nBase damage: 1,400-1,750\nCategory: Taijutsu | Tier: 5 | Nature: None\nCatalog base cost: 0 Chakra, 250 Stamina | Individual cooldown: 60s.\nShortcut: NGUY\nBase effect chance: 35% (stunned).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: night guy [target]\n\nDescription: Class/category: Taijutsu. Unlocks at level 250. Tier 5. Base Chakra 0, Stamina 250 before level scaling. Base physical damage 1400-1750 before the power boost. Can inflict stunned. Technique kind: gate strike.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 250\nDamage type: Physical\nBase damage: 1,400-1,750\nCategory: Taijutsu | Tier: 5 | Nature: None\nCatalog base cost: 0 Chakra, 250 Stamina.\nShortcut: NGUY\nBase effect chance: 35% (stunned).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

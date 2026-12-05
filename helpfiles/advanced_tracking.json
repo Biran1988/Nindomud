@@ -5,9 +5,9 @@
     "advanced track"
   ],
   "title": "Advanced Tracking",
-  "body": "Scroll-only upgrade, level 20 minimum. READ an Advanced Tracking Scroll, then keep using PERFORM TRACK <mob or player>. This passive upgrade removes area borders but not closed doors or hidden passages. Hidden Tracking at level 50 independently unlocks secret passages. Upkeep remains 5 Chakra per pulse.\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 0 Stamina | Individual cooldown: 0s.\nAccess: teaching scroll required; normal restrictions apply.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Scroll-only upgrade, level 20 minimum. READ an Advanced Tracking Scroll, then keep using PERFORM TRACK <mob or player>. This passive upgrade removes area borders but not closed doors or hidden passages. Hidden Tracking at level 50 independently unlocks secret passages. Upkeep remains 5 Chakra per pulse.\n\nCurrent technique reference:\nLevel gained: 20\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 2 | Nature: None\nCatalog base cost: 0 Chakra, 0 Stamina.\nAccess: teaching scroll required; normal restrictions apply.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

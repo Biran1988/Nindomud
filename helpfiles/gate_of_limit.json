@@ -4,9 +4,9 @@
     "gate of limit"
   ],
   "title": "Gate of Limit",
-  "body": "Syntax: gates <number> [confirm]  |  gate of limit [confirm]\n\nDescription: Class/category: Taijutsu. Unlocks at level 120. Tier 3. Cooldown 0 seconds. Base Chakra 0, Stamina 55 before level scaling. Technique kind: eight gate.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 120\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 55 Stamina | Individual cooldown: 0s.\nShortcut: GLIMIT\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: gates <number> [confirm]  |  gate of limit [confirm]\n\nDescription: Class/category: Taijutsu. Unlocks at level 120. Tier 3. Base Chakra 0, Stamina 55 before level scaling. Technique kind: eight gate.\n\nDamage and duration bonuses are technique-specific; actual cast cost increases with ninja level and maximum resource pool.\n\nCurrent technique reference:\nLevel gained: 120\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Taijutsu | Tier: 3 | Nature: None\nCatalog base cost: 0 Chakra, 55 Stamina.\nShortcut: GLIMIT\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

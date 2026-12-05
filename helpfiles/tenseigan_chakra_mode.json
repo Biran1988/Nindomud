@@ -6,9 +6,9 @@
     "tmode"
   ],
   "title": "Tenseigan Chakra Mode",
-  "body": "Syntax: perform tenseigan chakra mode [on|off]\n\nMinimum level 240, Byakugan mastery 100% and inherited Potential 100 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.\n\nCurrent technique reference:\nLevel gained: 240\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 5 | Nature: None\nCatalog base cost: 180 Chakra, 30 Stamina | Individual cooldown: 90s.\nShortcut: TMODE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform tenseigan chakra mode [on|off]\n\nMinimum level 240, Byakugan mastery 100% and inherited Potential 100 or higher. This toggles Byakugan or a short-lived defensive/celestial form. Higher modes have higher chakra upkeep. See 'help hyuga' for full bloodline rules. A technique only becomes available when level, mastery, and the character's permanent bloodline potential all qualify.\n\nCurrent technique reference:\nLevel gained: 240\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: General | Tier: 5 | Nature: None\nCatalog base cost: 180 Chakra, 30 Stamina.\nShortcut: TMODE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

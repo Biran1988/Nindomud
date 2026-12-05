@@ -5,9 +5,9 @@
     "kill"
   ],
   "title": "Attack",
-  "body": "Syntax: attack <target>  (alias: kill)\n\nDescription: Starts a fight with a mob in the room, or with a member of a rival PvP organization while you are also a member. Unaffiliated players and members of your own organization are protected. Once combat starts, your basic attack resolves automatically every pulse until the fight ends -- you don't need to re-type it each round. The verb shown (slash/stab/punch/etc.) matches whatever you're wielding. See 'help combatstats' for how Hit Roll, Armor Class, Dodge, and Critical Chance factor into each swing.\n\nDate: 2026-08-17\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Active casts execute in sequence, with one follow-up technique queued. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS.\n\nRelated help: HELP MELEE COMBAT | HELP CONSIDER | HELP FLEE.",
+  "body": "Syntax: attack <target>  (alias: kill)\n\nDescription: Starts a fight with a mob in the room, or with a member of a rival PvP organization while you are also a member. Unaffiliated players and members of your own organization are protected. Once combat starts, your basic attack resolves automatically every pulse until the fight ends -- you don't need to re-type it each round. The verb shown (slash/stab/punch/etc.) matches whatever you're wielding. See 'help combatstats' for how Hit Roll, Armor Class, Dodge, and Critical Chance factor into each swing.\n\nDate: 2026-08-17\n\nEvery hostile NPC you engage, including surviving area-attack victims, retaliates in the same combat round. Your normal attacks focus on one foe; ATTACK <enemy> changes focus without ending other fights. Defeating your focus automatically selects a remaining foe. FLEE ends the encounter if successful. Protected NPCs remain excluded.\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Active casts execute in sequence, with an unlimited FIFO queue. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS.\n\nRelated help: HELP MELEE COMBAT | HELP CONSIDER | HELP FLEE.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

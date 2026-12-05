@@ -4,9 +4,9 @@
     "snakes embrace"
   ],
   "title": "Snake's Embrace",
-  "body": "Syntax: perform snakes embrace <target>\n\nDescription: An illusion of snakes that can weaken the target's outgoing damage.  Its weakening reduces outgoing damage by 15%. Usable with any chakra nature. Base damage: 62-71. 65% chance to inflict weakened. The effect lasts 24 seconds before resistance. Unlocks at level 30. Costs 28 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Mental\nBase damage: 62-71\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 28 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: SNA\nBase effect chance: 65% (weakened).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform snakes embrace <target>\n\nDescription: An illusion of snakes that can weaken the target's outgoing damage.  Its weakening reduces outgoing damage by 15%. Usable with any chakra nature. Base damage: 62-71. 65% chance to inflict weakened. The effect lasts 24 seconds before resistance. Unlocks at level 30. Costs 28 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 30\nDamage type: Mental\nBase damage: 62-71\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 28 Chakra, 0 Stamina.\nShortcut: SNA\nBase effect chance: 65% (weakened).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

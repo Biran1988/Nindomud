@@ -4,9 +4,9 @@
     "chisei"
   ],
   "title": "Chisei",
-  "body": "Syntax: perform chisei [on|off]\n\nDescription: Toggle heightened Genjutsu focus and temporary maximum Chakra, maintained for 1 Chakra every 5 seconds. Gain temporary maximum Chakra and +12 accuracy for Genjutsu attacks until toggled off or upkeep fails. Off, defeat and disconnect remove the temporary bonuses; on cannot stack them. Upkeep: 1 Chakra every 5 seconds. The bare technique toggles it; on/off are also accepted. Usable with any chakra nature. Unlocks at level 40. Costs 30 Chakra and 0 Stamina; 15 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 30 Chakra, 0 Stamina | Individual cooldown: 15s.\nShortcut: CHISE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform chisei [on|off]\n\nDescription: Toggle heightened Genjutsu focus and temporary maximum Chakra, maintained for 1 Chakra every 5 seconds. Gain temporary maximum Chakra and +12 accuracy for Genjutsu attacks until toggled off or upkeep fails. Off, defeat and disconnect remove the temporary bonuses; on cannot stack them. Upkeep: 1 Chakra every 5 seconds. The bare technique toggles it; on/off are also accepted. Usable with any chakra nature. Unlocks at level 40. Costs 30 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 30 Chakra, 0 Stamina.\nShortcut: CHISE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

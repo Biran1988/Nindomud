@@ -5,9 +5,9 @@
     "gterror"
   ],
   "title": "Phantom Terror Field",
-  "body": "Syntax: gterror [enemy]\n\nGenjutsu level 125. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. May confuse enemies. Uses normal mastery, resource, cooldown and PvE damage budget rules.\n\nCurrent technique reference:\nLevel gained: 125\nDamage type: Mental\nBase damage: 10,300-10,700\nCategory: Genjutsu | Tier: 4 | Nature: None\nCatalog base cost: 88 Chakra, 0 Stamina | Individual cooldown: 14s.\nShortcut: GTERROR\nAccess: class-exclusive; cross-class scroll learning is blocked.\nSecondary mob damage: 65% of the primary hit.\nBase effect chance: 65% (confused).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: gterror [enemy]\n\nGenjutsu level 125. Non-elemental area attack. Primary target takes normal technique damage, eligible secondary mobs take 65% damage. Protects friendly summons, teachers and protected NPCs. Direct PvP remains single-target and subject to organization rules. May confuse enemies. Uses normal mastery, resource, cooldown and PvE damage budget rules.\n\nCurrent technique reference:\nLevel gained: 125\nDamage type: Mental\nBase damage: 10,300-10,700\nCategory: Genjutsu | Tier: 4 | Nature: None\nCatalog base cost: 88 Chakra, 0 Stamina.\nShortcut: GTERROR\nAccess: class-exclusive; cross-class scroll learning is blocked.\nSecondary mob damage: 65% of the primary hit.\nBase effect chance: 65% (confused).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

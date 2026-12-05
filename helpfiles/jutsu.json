@@ -4,9 +4,9 @@
     "jutsu"
   ],
   "title": "Jutsu",
-  "body": "Syntax: jutsu all | jutsu shorts  (also: skills all)\n\nDescription: ALL browses your primary class's current/future jutsu, shared abilities and any personally acquired techniques from other classes. Bukijutsu also lists its Make crafting skills at their unlock levels. SHORTS lists learned one-word shortcuts. Learned off-class scroll techniques appear under their original category. An entry's level indicates minimum unlock level, not guaranteed access. See HELP READ.\n\nDate: 2026-11-10\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Active casts execute in sequence, with an unlimited FIFO queue. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "body": "Syntax: jutsu all | jutsu shorts  (also: skills all)\n\nDescription: ALL browses your primary class's current/future jutsu, shared abilities and any personally acquired techniques from other classes. SHORTS lists learned one-word shortcuts. Learned off-class scroll techniques appear under their original category. An entry's level indicates minimum unlock level, not guaranteed access. See HELP READ.\n\nDate: 2026-11-10\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Active casts execute in sequence, with an unlimited FIFO queue. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

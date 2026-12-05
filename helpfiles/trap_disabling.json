@@ -4,9 +4,9 @@
     "trap disabling"
   ],
   "title": "Trap Disabling",
-  "body": "Syntax: trap disabling [target]\n\nDescription: Disarms attached traps on the selected target (or yourself when no target is given). Failure triggers the trap against you. Bukijutsu unlocks at level 25. Costs 15 Chakra and 10 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 15 Chakra, 10 Stamina | Individual cooldown: 5s.\nShortcut: TD\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: trap disabling [target]\n\nDescription: Disarms attached traps on the selected target (or yourself when no target is given). Failure triggers the trap against you. Bukijutsu unlocks at level 25. Costs 15 Chakra and 10 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 25\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 15 Chakra, 10 Stamina.\nShortcut: TD\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

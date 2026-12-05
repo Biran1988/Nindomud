@@ -4,9 +4,9 @@
     "kasumi juusha"
   ],
   "title": "Kasumi J\u016bsha",
-  "body": "Syntax: perform kasumi juusha <target>\n\nDescription: Haze-like illusory warriors that sharply reduce accuracy.  Its haze sharply lowers the victim's accuracy. Usable with any chakra nature. Base damage: 203-235. 75% chance to inflict haze. The effect lasts 24 seconds before resistance. Unlocks at level 43. Costs 34 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 43\nDamage type: Mental\nBase damage: 203-235\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 34 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: KAS\nBase effect chance: 75% (haze).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform kasumi juusha <target>\n\nDescription: Haze-like illusory warriors that sharply reduce accuracy.  Its haze sharply lowers the victim's accuracy. Usable with any chakra nature. Base damage: 203-235. 75% chance to inflict haze. The effect lasts 24 seconds before resistance. Unlocks at level 43. Costs 34 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 43\nDamage type: Mental\nBase damage: 203-235\nCategory: Genjutsu | Tier: 2 | Nature: None\nCatalog base cost: 34 Chakra, 0 Stamina.\nShortcut: KAS\nBase effect chance: 75% (haze).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

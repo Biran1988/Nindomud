@@ -4,9 +4,9 @@
     "samurai sabre"
   ],
   "title": "Samurai Sabre",
-  "body": "Syntax: samurai sabre\n\nDescription: Activate the chakra edge on a wielded sword for +5% damage at level 35. Passive Samurai Sabre 2/3/4/5 automatically unlock at levels 85/140/195/250 and each adds another +5%, reaching +25% at level 250. The passives require no scroll, practice or extra command, but only work while Samurai Sabre is active on a sword. Costs 4 Chakra per idle 10 seconds, or 6 Chakra and 2 Stamina per combat round. Switch weapons or toggle again to turn it off. Requires a wielded sword. Bukijutsu unlocks at level 35. Costs 35 Chakra and 10 Stamina; 25 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 35 Chakra, 10 Stamina | Individual cooldown: 25s.\nShortcut: SAM\nWeapon requirement: sword\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: samurai sabre\n\nDescription: Activate the chakra edge on a wielded sword for +5% damage at level 35. Passive Samurai Sabre 2/3/4/5 automatically unlock at levels 85/140/195/250 and each adds another +5%, reaching +25% at level 250. The passives require no scroll, practice or extra command, but only work while Samurai Sabre is active on a sword. Costs 4 Chakra per idle 10 seconds, or 6 Chakra and 2 Stamina per combat round. Switch weapons or toggle again to turn it off. Requires a wielded sword. Bukijutsu unlocks at level 35. Costs 35 Chakra and 10 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 35\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Bukijutsu | Tier: 2 | Nature: None\nCatalog base cost: 35 Chakra, 10 Stamina.\nShortcut: SAM\nWeapon requirement: sword\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

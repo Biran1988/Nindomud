@@ -4,9 +4,9 @@
     "kamui intangibility"
   ],
   "title": "Kamui: Intangibility",
-  "body": "Syntax: perform kamui intangibility\n\nDescription: Kamui phases the caster through incoming attacks for three rounds. Requires an active Sharingan and this Mangekyo eye technique assigned; authenticated immortals can test every Mangekyo technique without those gates. It is not a normal level unlock. Costs 40 Chakra and 0 Stamina; 60 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 1\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Ninjutsu | Tier: 5 | Nature: None\nCatalog base cost: 40 Chakra, 0 Stamina | Individual cooldown: 60s.\nShortcut: KPHASE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform kamui intangibility\n\nDescription: Kamui phases the caster through incoming attacks for three rounds. Requires an active Sharingan and this Mangekyo eye technique assigned; authenticated immortals can test every Mangekyo technique without those gates. It is not a normal level unlock. Costs 40 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 1\nDamage type: None (utility / defense / non-damaging)\nBase damage: None\nCategory: Ninjutsu | Tier: 5 | Nature: None\nCatalog base cost: 40 Chakra, 0 Stamina.\nShortcut: KPHASE\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

@@ -7,9 +7,9 @@
     "anchor"
   ],
   "title": "Course and Vector Navigation",
-  "body": "Syntax: COURSE <x> <z> | VECTOR <x> <z> | ANCHOR\n\nUse these commands inside your single-room boat cabin. X and Z are target coordinates on a 0 to 20,000 ocean square; no Y axis. The boat sails automatically at 25 units per second as the server pulses. COURSE does not warp the vessel: it steers toward the requested point. ANCHOR cancels the course. Boundary contact automatically turns the boat around and steers 500 units back into the sea.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "body": "Syntax: course <x> <z> | vector <x> <z> | anchor\n\nLAUNCH before setting a course. Speed depends on the boat: basic 25 units/sec, public rental 5, named boats as listed in BOAT LIST. ANCHOR stops movement. Boundaries turn boats 500 units toward open water.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

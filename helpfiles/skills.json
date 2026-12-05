@@ -4,9 +4,9 @@
     "skills"
   ],
   "title": "Skills",
-  "body": "Syntax: skills | skills all\n\nDescription: Lists every jutsu and passive skill you know, ordered by the level you unlocked it at (lowest first), each colored by its class (Ninjutsu, Taijutsu, Genjutsu, Bukijutsu, or General Skills). Only applicable learned jutsu are shown. Use skills all for the same obtainable-technique catalog as jutsu all; Bukijutsu also lists its Make crafting skills and their unlock levels. Newly revealed natures and acquired abilities update the list automatically. Doesn't show proficiency -- see 'prac' for that.\n\nDate: 2026-09-02\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Active casts execute in sequence, with an unlimited FIFO queue. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "body": "Syntax: skills | skills all\n\nDescription: Both commands list all eligible class and general jutsu and skills, including learned and future unlocks, with level, class color and learning status. Includes passive and weapon skills, crafting, and regional arts for eligible characters. Secret and unacquired special powers retain their access restrictions. Use PRAC for proficiency or JUTSU SHORTS for learned shortcuts.\n\nDate: 2026-09-02\n\nOrdinary PvE is melee-first. Active casts are advantages, not requirements; see HELP MELEE COMBAT. Active casts execute in sequence, with an unlimited FIFO queue. See HELP JUTSU COOLDOWNS and HELP AREA ATTACKS.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

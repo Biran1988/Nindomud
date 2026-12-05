@@ -4,9 +4,9 @@
     "nanairo no rasengan"
   ],
   "title": "Nanairo no Rasengan",
-  "body": "Syntax: perform nanairo no rasengan <target>\n\nDescription: Seven independently rolled colors strike the target. The caster's matching chakra nature strengthens that one color; soul can poison and dark can blind. A level-cap Rasengan with seven separate strike rolls: fire, water, earth, wind, lightning, soul, and dark. A matching chakra nature strengthens its own color. Soul can poison and dark can blind; one cast pays one Chakra cost. Usable with any chakra nature. Base damage: 1471-1528. Unlocks at level 100. Costs 120 Chakra and 0 Stamina; 25 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: Chakra\nBase damage: 1,471-1,528\nCategory: Ninjutsu | Tier: 3 | Nature: None\nCatalog base cost: 120 Chakra, 0 Stamina | Individual cooldown: 25s.\nShortcut: RAINRA\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform nanairo no rasengan <target>\n\nDescription: Seven independently rolled colors strike the target. The caster's matching chakra nature strengthens that one color; soul can poison and dark can blind. A level-cap Rasengan with seven separate strike rolls: fire, water, earth, wind, lightning, soul, and dark. A matching chakra nature strengthens its own color. Soul can poison and dark can blind; one cast pays one Chakra cost. Usable with any chakra nature. Base damage: 1471-1528. Unlocks at level 100. Costs 120 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: Chakra\nBase damage: 1,471-1,528\nCategory: Ninjutsu | Tier: 3 | Nature: None\nCatalog base cost: 120 Chakra, 0 Stamina.\nShortcut: RAINRA\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

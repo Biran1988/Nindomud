@@ -4,9 +4,9 @@
     "retsudotensho"
   ],
   "title": "Retsudotensho",
-  "body": "Syntax: perform retsudotensho <target>\n\nDescription: A heavy Earth attack.  Requires Earth chakra nature. Base damage: 137-161. Unlocks at level 40. Costs 36 Chakra and 0 Stamina; 5 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: Chakra (Earth element)\nBase damage: 137-161\nCategory: Ninjutsu | Tier: 2 | Nature: Earth\nCatalog base cost: 36 Chakra, 0 Stamina | Individual cooldown: 5s.\nShortcut: RETS\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: perform retsudotensho <target>\n\nDescription: A heavy Earth attack.  Requires Earth chakra nature. Base damage: 137-161. Unlocks at level 40. Costs 36 Chakra and 0 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 40\nDamage type: Chakra (Earth element)\nBase damage: 137-161\nCategory: Ninjutsu | Tier: 2 | Nature: Earth\nCatalog base cost: 36 Chakra, 0 Stamina.\nShortcut: RETS\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }

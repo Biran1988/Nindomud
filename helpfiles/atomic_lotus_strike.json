@@ -4,9 +4,9 @@
     "atomic lotus strike"
   ],
   "title": "Atomic Lotus Strike",
-  "body": "Syntax: atomic lotus strike <target>  (or use during combat without a target)\n\nDescription: A close-range Dust Release (Kekkei Tota) Taijutsu strike. A precise cascade of particle-charged blows weakens. Uses physical damage and no hand signs. A weakened target deals 15% less damage.  Requires Dust Release (Kekkei Tota) and its revealed chakra natures, without a clan bloodline. Taijutsu class only; learned automatically at the listed level. No scroll or hand signs. Base damage: 10300-10700. 40% chance to inflict weakened. Unlocks at level 100. Costs 37 Chakra and 128 Stamina; 21 second cooldown.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: Physical\nBase damage: 10,300-10,700\nCategory: Taijutsu | Tier: 5 | Nature: None\nCatalog base cost: 37 Chakra, 128 Stamina | Individual cooldown: 21s.\nShortcut: TDUST3\nBase effect chance: 40% (weakened).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
+  "body": "Syntax: atomic lotus strike <target>  (or use during combat without a target)\n\nDescription: A close-range Dust Release (Kekkei Tota) Taijutsu strike. A precise cascade of particle-charged blows weakens. Uses physical damage and no hand signs. A weakened target deals 15% less damage.  Requires Dust Release (Kekkei Tota) and its revealed chakra natures, without a clan bloodline. Taijutsu class only; learned automatically at the listed level. No scroll or hand signs. Base damage: 10300-10700. 40% chance to inflict weakened. Unlocks at level 100. Costs 37 Chakra and 128 Stamina.\n\nDate: 2026-09-27\n\nCurrent technique reference:\nLevel gained: 100\nDamage type: Physical\nBase damage: 10,300-10,700\nCategory: Taijutsu | Tier: 5 | Nature: None\nCatalog base cost: 37 Chakra, 128 Stamina.\nShortcut: TDUST3\nBase effect chance: 40% (weakened).\nActual damage and cost depend on mastery, resources, level, targets and applicable PvE/PvP rules.\n\nRelated help: HELP JUTSU | HELP PRAC | HELP JUTSU COOLDOWNS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.544"
+  "reviewed_revision": "15.568"
 }
