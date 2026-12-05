@@ -220,7 +220,8 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
             session.send(f"{speaker_name} sends you elsewhere in a flash of light.")
     elif action == "exam_scroll_drop":
         import chunin_exam
-        if (mob is not None and player.in_chunin_exam and mob.room_vnum in chunin_exam.rooms_for(player)
+        if (mob is not None and getattr(player, "in_chunin_exam", False)
+                and mob.room_vnum in chunin_exam.rooms_for(player)
                 and args.strip() in ("5", "10") and random.randint(1, 100) <= int(args)):
             item = random.choice(chunin_exam.SCROLLS)
             ok, reason = inventory.add_item(player.inventory, item)
@@ -534,7 +535,7 @@ def fire_mob_entry(mob) -> None:
     for s in list(session_module.ACTIVE_SESSIONS):
         if s.player and s.player.room_vnum == mob.room_vnum:
             fire_programs(s, template["mob_programs"], "entry",
-                          speaker_name=mob.name.capitalize(), mob=mob)
+                          speaker_name=mob.name[:1].upper() + mob.name[1:], mob=mob)
 
 
 def process_random_triggers() -> None:
@@ -562,4 +563,4 @@ def process_random_triggers() -> None:
         for mob in combat.mobs_in_room(s.player.room_vnum):
             t = combat.MOB_TEMPLATES.get(mob.template_vnum)
             if t and t.get("mob_programs") and random.randint(1, 100) <= RANDOM_TRIGGER_CHANCE_PCT:
-                fire_programs(s, t["mob_programs"], "random", speaker_name=mob.name.capitalize(), mob=mob)
+                fire_programs(s, t["mob_programs"], "random", speaker_name=mob.name[:1].upper() + mob.name[1:], mob=mob)

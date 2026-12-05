@@ -155,7 +155,7 @@ def is_healing_room(room) -> bool:
 
 def tick_player(player) -> list:
     """Apply a natural regeneration tick silently outside combat."""
-    if player.health <= 0:
+    if player.health <= 0 or "personal_no_regen" in getattr(player, "active_status_effects", {}):
         return []
 
     multiplier = POSITION_MULTIPLIER.get(player.position, 1.0)

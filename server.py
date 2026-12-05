@@ -308,9 +308,7 @@ async def pulse_loop() -> None:
                     if susanoo.combat_upkeep(session):
                         session.send_prompt()
                 if session.state == State.PLAYING and session.combat_target is not None:
-                    mob = session.combat_target
-                    combat.resolve_pulse(session, retaliate=id(mob) not in mob_turns_taken)
-                    mob_turns_taken.add(id(mob))
+                    combat.resolve_pulse(session, mob_turns_taken=mob_turns_taken)
                     session.send_prompt()
                 if session.state == State.PLAYING and session.pvp_target is not None:
                     combat.resolve_pvp_pulse(session)

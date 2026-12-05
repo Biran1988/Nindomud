@@ -70,7 +70,8 @@ class VitalSurgeTests(unittest.TestCase):
         self.cast()
         self.assertEqual(restored.to_dict(), state)
         with patch("time.time", return_value=1120):
-            commands.cmd_use_jutsu(self.s, KEY, [])
+            import jutsu_global_cooldown
+            jutsu_global_cooldown.process(self.s, now=1120)
         self.assertEqual(restored.chakra, 1000 - 2 * jutsu_balance.cast_cost(
             restored, data_jutsu.JUTSU[KEY], "chakra"))
 

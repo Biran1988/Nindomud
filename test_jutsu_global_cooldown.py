@@ -162,8 +162,8 @@ class GlobalJutsuQueueTests(unittest.TestCase):
         with patch.object(combat, "mobs_in_room", return_value=[old, new]):
             self.session.combat_target = old
             self.use("dynamic entry")
-            self.use("mae geri")
-            self.use("choku zuki")
+            commands.cmd_use_jutsu(self.session, "mae geri", [])
+            commands.cmd_use_jutsu(self.session, "choku zuki", [])
             old.health = 0
             self.session.combat_target = None
             self.at(1002)
@@ -179,7 +179,7 @@ class GlobalJutsuQueueTests(unittest.TestCase):
         with patch.object(combat, "mobs_in_room", return_value=[mob]):
             self.session.combat_target = mob
             self.use("dynamic entry")
-            self.use("mae geri")
+            commands.cmd_use_jutsu(self.session, "mae geri", [])
             mob.health = 0
             self.session.combat_target = None
             self.clock.return_value = 1001
@@ -251,6 +251,64 @@ class GlobalJutsuQueueTests(unittest.TestCase):
             self.at(1002)
             self.at(1004)
             self.assertEqual(self.calls[-1], ("dynamic entry", ("1.Bandit",)))
+
+    def test_explicit_second_target_survives_first_target_death(self):
+        room = self.player.room_vnum
+        old = combat.Mob(10001, 99991, "Bandit", 1, 10, 10, room, 1, 0)
+        new = combat.Mob(10002, 99992, "Bandit", 1, 10, 10, room, 1, 0)
+        mobs = [old, new]
+        with patch.object(combat, "mobs_in_room", return_value=mobs):
+            self.session.combat_target = old
+            self.use("dynamic entry")
+            commands.cmd_use_jutsu(self.session, "mae geri", [])
+            self.use("choku zuki", ["2.bandit"])
+            old.health = 0
+            mobs.remove(old)
+            self.session.combat_target = None
+            self.at(1002)
+            self.assertEqual(self.calls[-1], ("choku zuki", ("1.Bandit",)))
+            self.assertIsNone(self.session.queued_jutsu)
+
+    def test_self_technique_survives_opponent_death(self):
+        room = self.player.room_vnum
+        mob = combat.Mob(10001, 99991, "Bandit", 1, 10, 10, room, 1, 0)
+        with patch.object(combat, "mobs_in_room", return_value=[mob]):
+            self.session.combat_target = mob
+            self.use("dynamic entry")
+            commands.cmd_use_jutsu(self.session, "barrier", [])
+            mob.health = 0
+            self.session.combat_target = None
+            self.at(1002)
+            self.assertEqual(self.calls[-1], ("barrier", ()))
+
+    def test_ninjutsu_seal_holds_head_until_expiry(self):
+        self.use("water dragon jutsu")
+        self.use("fireball jutsu")
+        self.session.pending_cast = None
+        self.player.active_status_effects["fuinjutsu_no_ninjutsu"] = {"expires_at": 1005}
+        self.at(1002)
+        self.assertEqual(len(self.session.queued_jutsu), 1)
+        self.assertIsNone(self.session.pending_cast)
+        self.at(1005)
+        self.assertEqual(self.session.pending_cast.jutsu_key, "fireball jutsu")
+
+    def test_hand_sign_seal_does_not_block_taijutsu(self):
+        self.use("dynamic entry")
+        self.use("mae geri")
+        self.player.active_status_effects["fuinjutsu_no_handsigns"] = {"expires_at": 1010}
+        self.at(1002)
+        self.assertEqual(self.calls[-1][0], "mae geri")
+        self.assertIsNone(self.session.queued_jutsu)
+
+    def test_healing_channel_holds_waiting_command(self):
+        self.use("dynamic entry")
+        self.use("mae geri")
+        self.session.chakra_charge = {"kind": "healing"}
+        self.at(1002)
+        self.assertEqual(len(self.session.queued_jutsu), 1)
+        self.session.chakra_charge = None
+        self.at(1003)
+        self.assertEqual(self.calls[-1][0], "mae geri")
 
     def test_passives_and_toggles_exempt(self):
         for key in ("soto uke", "hidden mist jutsu", "dual wield"):

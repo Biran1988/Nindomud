@@ -450,11 +450,17 @@ def process_amaterasu_room_fires(combat_module, world_module) -> None:
         for mob in list(combat_module.MOBS_BY_ROOM.get(room.vnum, [])):
             if mob.tailed_beast_key and mob.tailed_beast_downed_until:
                 continue  # keep the beast sealable for its full capture window
-            mob.health -= status_effects.reduce_incoming_damage(
+            owner = next((s for s in session_module.ACTIVE_SESSIONS
+                          if s.player and s.player.name == room.amaterasu_fire_caster), None)
+            damage = status_effects.reduce_incoming_damage(
                 mob.active_status_effects, random.randint(*data_mangekyo.AMATERASU_ROOM_BURN_PER_TICK))
+            mob.health -= damage
+            if damage > 0 and mob.health > 0 and owner and owner.player.room_vnum == room.vnum and owner.state == session_module.State.PLAYING:
+                import summon_combat
+                if (summon_combat.area_target(owner, mob) and not combat_module.is_training_dummy(mob)
+                        and not combat_module.is_engaged(owner, mob)):
+                    combat_module.start_attack(owner, mob, focus=False)
             if mob.health <= 0:
-                owner = next((s for s in session_module.ACTIVE_SESSIONS
-                              if s.player and s.player.name == room.amaterasu_fire_caster), None)
                 if owner:
                     combat_module.handle_mob_defeat(owner, mob)
                 else:

@@ -105,6 +105,23 @@ class _PvpEnemyAdapter:
 
 
 class Session:
+    @property
+    def combat_target(self):
+        return self._combat_target
+
+    @combat_target.setter
+    def combat_target(self, mob):
+        # Legacy assignments of None (flee, defeat, logout, travel) end
+        # the entire encounter. Changing focus retains the other foes.
+        if mob is None:
+            self.combat_enemies = []
+        else:
+            if not hasattr(self, "combat_enemies"):
+                self.combat_enemies = []
+            if not any(enemy is mob for enemy in self.combat_enemies):
+                self.combat_enemies.append(mob)
+        self._combat_target = mob
+
     def __init__(self, send_raw: Callable[[str], None], close_callback: Callable[[], None],
                  *, connection_ip=None, connection_port=None, connection_country=None):
         self.send_raw = send_raw

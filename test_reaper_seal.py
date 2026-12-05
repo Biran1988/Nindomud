@@ -92,7 +92,8 @@ class ReaperSealTests(unittest.TestCase):
         p.village, p.clan, p.level = "whirlpool", "uzumaki", 25
         leveling.sync_universal_skills(p)
         self.assertNotIn("Reaper Death Seal", p.learned_skills)
-        self.assertNotIn("Reaper Death Seal", "\n".join(commands.build_jutsu_catalog_lines(p)))
+        self.assertIn("Reaper Death Seal", "\n".join(commands.build_jutsu_catalog_lines(p)))
+        # The complete eligible catalog exposes the name, not access or mastery.
         self.assertFalse(any("reaper" in str(entry).lower() for entry in help_system.DEFAULT_HELP_ENTRIES))
         import changelog
         self.assertFalse(any("reaper" in message.lower() or "shikigami" in message.lower()

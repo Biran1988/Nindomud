@@ -1,13 +1,12 @@
 {
   "primary_keyword": "rank chunin",
   "keywords": [
-    "rank chunin",
-    "rank chuunin"
+    "rank chunin"
   ],
   "title": "Chuunin Ninja Rank",
-  "body": "Rank: Chuunin. Maximum ninja level 65. Rank caps prevent earning new ninja experience past your current rank's ceiling. Earn the normal required exam, promotion or rank requirements.\nSee HELP PROMOTION for the exact exam, mission and advancement requirements. Kage is an appointment, not a higher earned level cap.\n\nEarn Chuunin rank by passing the Chuunin Exam: obtain both Heaven and Earth scrolls in the dangerous trial grounds and defeat the stronger mirror opponent.\n\nRelated help: HELP EXAM | HELP PROMOTION | HELP EXPERIENCE.",
+  "body": "Rank: Chuunin. Maximum ninja level 65. Rank caps prevent earning new ninja experience past your current rank's ceiling. Earn the normal required exam, promotion or rank requirements.\n\nSee HELP CHUUNIN EXAM for the dangerous scroll trial and final battle.\nSee HELP PROMOTION for the exact exam, mission and advancement requirements. Kage is an appointment, not a higher earned level cap.\n\nRelated help: HELP PROMOTION | HELP EXPERIENCE | HELP SCORE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
-  "reviewed_revision": "15.544"
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
 }

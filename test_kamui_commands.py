@@ -157,6 +157,8 @@ class KamuiCommandTests(unittest.TestCase):
         self.caster.handle_line("perform kamui: pocket dimension Target")
         self.assertEqual(self.target.player.room_vnum, 1)
         self.assertEqual(self.caster.queued_jutsu[0][0], "kamui pocket dimension")
+        # Simulate the limb-removal completion without damage to keep this
+        # command-name test independent of the attack damage roll.
         self.caster.pending_cast = None
         import jutsu_global_cooldown
         jutsu_global_cooldown.process(self.caster)

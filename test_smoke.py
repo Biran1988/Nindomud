@@ -1077,6 +1077,9 @@ def test_intelligence_scaled_practice():
     combat_module.MOB_TEMPLATES[9963]["hit_dice"] = "1d1+9999"
     sensei1 = combat_module.spawn_mob(9963, s1.player.room_vnum)
     feed1("practice dynamic entry")
+    assert s1.player.skill_proficiencies["Dynamic Entry"] == 25
+    before1 = 25
+    feed1("practice dynamic entry")
     gain_low = s1.player.skill_proficiencies["Dynamic Entry"] - before1
     combat_module.remove_mob(sensei1)
     combat_module._respawn_queue[:] = [e for e in combat_module._respawn_queue if e[1] != 9963]
@@ -1089,6 +1092,9 @@ def test_intelligence_scaled_practice():
     combat_module.MOB_TEMPLATES[9964]["teacher"] = "taijutsu"
     combat_module.MOB_TEMPLATES[9964]["hit_dice"] = "1d1+9999"
     sensei2 = combat_module.spawn_mob(9964, s2.player.room_vnum)
+    feed2("practice dynamic entry")
+    assert s2.player.skill_proficiencies["Dynamic Entry"] == 25
+    before2 = 25
     feed2("practice dynamic entry")
     gain_high = s2.player.skill_proficiencies["Dynamic Entry"] - before2
     combat_module.remove_mob(sensei2)
@@ -11221,7 +11227,7 @@ def test_shadow_clone_jutsu():
     # --- Mastery grows from casting (confirmed design) ---
     assert s.player.skill_proficiencies["Shadow Clone Jutsu"] == combat.SHADOW_CLONE_MASTERY_GAIN_PER_CAST
 
-    # --- Practice can raise mastery, but only up to the confirmed 20% cap ---
+    # --- Practice can raise mastery, but only up to the confirmed 25% cap ---
     s.player.skill_proficiencies["Shadow Clone Jutsu"] = 0
     s.player.practice_points = 100
     s.player.intelligence = 10
@@ -11231,15 +11237,15 @@ def test_shadow_clone_jutsu():
     combat.MOB_TEMPLATES[9965]["hit_dice"] = "1d1+9999"
     sensei = combat.spawn_mob(9965, s.player.room_vnum)
     for _ in range(30):
-        if s.player.skill_proficiencies["Shadow Clone Jutsu"] >= 20:
+        if s.player.skill_proficiencies["Shadow Clone Jutsu"] >= 25:
             break
         s.handle_line("practice shadow clone jutsu")
         out.clear()
-    assert s.player.skill_proficiencies["Shadow Clone Jutsu"] == 20
+    assert s.player.skill_proficiencies["Shadow Clone Jutsu"] == 25
     s.handle_line("practice shadow clone jutsu")
     text_cap = "".join(out)
     out.clear()
-    assert "20%" in text_cap and "landing a hit with it in combat" in text_cap.lower()
+    assert "25%" in text_cap and "landing a hit with it in combat" in text_cap.lower()
     combat.remove_mob(sensei)
     combat._respawn_queue[:] = [e for e in combat._respawn_queue if e[1] != 9965]
 
@@ -11470,7 +11476,7 @@ def test_universal_fifty_percent_practice_cap():
     """Per direct request ("Make it so every skill/jutsu can only be
     practiced up to 50% after that they must raise it via usage").
     Generalizes what used to be a single, one-off exception (Shadow
-    Clone Jutsu's own 20% practice cap, confirmed as a genuine
+    Clone Jutsu's own 25% practice cap, confirmed as a genuine
     Kage-tier-difficulty exception) into a real, universal default
     covering every jutsu AND every weapon skill -- confirmed as two
     separate real design forks: for jutsu, "usage" means landing an
@@ -11486,7 +11492,7 @@ def test_universal_fifty_percent_practice_cap():
     Below the 50% cap, usage growth deliberately does nothing at all
     -- practice remains the intended, faster path there; growing from
     usage below the cap too would make practice pointless. Shadow
-    Clone Jutsu's own harder 20% cap is preserved as a genuine
+    Clone Jutsu's own harder 25% cap is preserved as a genuine
     override on top of the new universal default, not silently raised
     to match it."""
     import combat
@@ -11494,7 +11500,7 @@ def test_universal_fifty_percent_practice_cap():
 
     # --- The universal default is genuinely 50%, and Shadow Clone Jutsu's own harder cap survives ---
     assert data_jutsu.DEFAULT_PRACTICE_CAP_PERCENT == 50
-    assert data_jutsu.PRACTICE_CAP_PERCENT.get("Shadow Clone Jutsu") == 20
+    assert data_jutsu.PRACTICE_CAP_PERCENT.get("Shadow Clone Jutsu") == 25
     assert data_jutsu.PRACTICE_CAP_PERCENT.get("Dynamic Entry", data_jutsu.DEFAULT_PRACTICE_CAP_PERCENT) == 50
 
     out = []

@@ -104,9 +104,22 @@ class AdvancedTrackingTests(unittest.TestCase):
         self.assertIsNone(self.actor.player.tracking_target_mob_id)
         self.assertIn("caught up", "\n".join(self.sent))
 
+    def test_basic_track_unlocks_at_20(self):
+        p = self.actor.player
+        p.learned_skills = ["Track"]
+        self.assertEqual(data_jutsu.JUTSU["track"]["level_requirement"], 20)
+        self.mob.room_vnum = 997002
+        with patch.object(tracking, "find_mob_anywhere_in_world", return_value=self.mob):
+            p.level = 19
+            commands.cmd_perform(self.actor, ["track", "highway", "rogue"])
+            self.assertIsNone(p.tracking_target_mob_id)
+            p.level = 20
+            commands.cmd_perform(self.actor, ["track", "highway", "rogue"])
+            self.assertEqual(p.tracking_target_mob_id, self.mob.instance_id)
+
     def test_normal_track_still_cannot_cross_area_boundary(self):
         p = self.actor.player
-        p.level = 30
+        p.level = 20
         p.learned_skills = ["Track"]
         tracking.start_tracking(p, target_mob=self.mob, area_name="Road")
         tracking.tick_tracking(self.actor)

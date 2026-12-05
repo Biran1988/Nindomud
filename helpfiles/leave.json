@@ -4,10 +4,10 @@
     "leave",
     "leave exam"
   ],
-  "title": "Leave (Chuunin Exam)",
-  "body": "Syntax: leave confirm\n\nForfeits your Chuunin Exam, removes all Heaven and Earth scrolls including duplicates in backpacks, resets the final opponent and returns you to your village. Death also fails the exam. Type EXAM to start another attempt with neither scroll.\n\nDate: 2026-12-05\n\nRelated help: HELP EXAM | HELP SUBMIT.",
+  "title": "Leave (Boat or Chuunin Exam)",
+  "body": "Syntax: leave | leave boat | leave confirm\n\nAboard your boat, LEAVE or LEAVE BOAT disembarks only at a registered dock. On land, LEAVE CONFIRM retains its original Chuunin Exam forfeiture behavior.\n\nFor exams, LEAVE CONFIRM removes all Heaven and Earth Scrolls, including duplicates in backpacks. The next EXAM starts with neither scroll.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
-  "reviewed_revision": "15.544"
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
 }

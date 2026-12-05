@@ -176,7 +176,7 @@ class BuilderShortcutTests(unittest.TestCase):
         olc.cmd_oset(self.session, ["9003", "damage", "12"])
         self.assertEqual(self.item["stat_bonuses"], {"hitroll": 4, "damroll": 7})
         self.assertEqual(self.item["damage"], 12)
-        player = NS(equipment={"wielded": "training kunai"})
+        player = NS(equipment={"wielded": "training kunai"}, active_status_effects={})
         self.assertEqual(commands.equipped_weapon_hitroll_bonus(player), 4)
         self.assertEqual(commands.equipped_weapon_damroll_bonus(player), 7)
         self.assertEqual(commands.equipped_weapon_type_damage_bonus(player), 12)

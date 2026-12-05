@@ -716,6 +716,9 @@ def populate() -> None:
                     and _ITEM_VNUMS["info_scroll"] not in stock):
                 stock.append(_ITEM_VNUMS["info_scroll"])
 
+    import village_shop_roads
+    village_shop_roads.stock_general_stores()
+
     # Persistent Teams (Section 82, per explicit request) -- loads
     # whatever teams already exist in teams.json back into memory.
     # Order relative to the rest of populate() doesn't actually

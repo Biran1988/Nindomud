@@ -3,9 +3,8 @@ Chuunin Exam -- the Forest of Death scroll mechanic.
 
 Per explicit design discussion: the simple "ask the Kage, meet a
 level/mission threshold" Genin -> Chuunin promotion is replaced by a
-real trial, modeled on canon's Forest of Death -- a genin enters with
-no scrolls and must obtain both Heaven and Earth by defeating roaming
-wildlife, rival ninja, or another candidate. At the central tower a protected proctor accepts both scrolls and sends
+real trial, modeled on canon's Forest of Death -- a genin enters without scrolls and must obtain both Heaven and Earth
+through hostile wildlife, rival ninja, or eligible PvP victories. At the central tower a protected proctor accepts both scrolls and sends
 the candidate to a single-room VNUM 670 final 1v1. Victory earns Chuunin rank.
 
 The entry gate itself is UNCHANGED from the old Genin -> Chuunin
@@ -21,7 +20,8 @@ module. See kage.py's own PROMOTION_LADDER, which no longer has a
 Chuunin entry, and its handle_promotion_request, which now redirects a
 Genin asking about promotion to come here instead.
 
-Installed village-specific trial grids are used when available; older worlds retain the shared Forest of Death.
+Each constructed village uses its own trial and final arena. Legacy attempts
+retain the trial they are already inside.
 """
 
 from typing import Optional
@@ -33,34 +33,13 @@ EXAM_PROCTOR_VNUM = 6902
 FOREST_VNUMS = [v for v in range(46, 670) if v != TOWER_VNUM]
 
 def local_routes():
-    """The optional world-data village rollout supplies local exam zones."""
     import country_runtime
-    routes = dict((country_runtime.active() or {}).get("village_clones", {}))
-    from data_villages import VILLAGES
-    import world
-    for village, info in VILLAGES.items():
-        if village == "leaf" or village in routes:
-            continue
-        offset = info["starting_room_vnum"] - 1
-        entrance, tower, arena = (offset + v for v in (ENTRANCE_VNUM, TOWER_VNUM, FINAL_ARENA_VNUM))
-        first, middle, final = (world.WORLD.get(v) for v in (entrance, tower, arena))
-        if not all((first, middle, final)):
-            continue
-        if not ("tower" in middle.name.casefold() and ("trial" in final.name.casefold() or "chamber" in final.name.casefold())):
-            continue
-        rooms = [v for v in range(entrance, arena + 1) if world.WORLD.get(v)]
-        if len(rooms) < 600:
-            continue
-        routes[village] = dict(entrance=entrance, tower=tower, arena=arena,
-                               exam_rooms=rooms, theme=first.name.split(" -- ")[0], kage=info["kage_title"])
-    return routes
+    return (country_runtime.active() or {}).get("village_clones", {})
 
 
 def route_for(player):
-    # Preserve a candidate already inside any existing trial on reconnect.
-    base = {"entrance": ENTRANCE_VNUM, "tower": TOWER_VNUM,
-            "arena": FINAL_ARENA_VNUM, "exam_rooms": list(range(45, 671)),
-            "theme": "Forest of Death", "kage": "Hokage"}
+    base = dict(entrance=ENTRANCE_VNUM, tower=TOWER_VNUM, arena=FINAL_ARENA_VNUM,
+                exam_rooms=list(range(45, 671)), theme="Forest of Death", kage="Third Hokage")
     routes = local_routes()
     if getattr(player, "in_chunin_exam", False):
         for route in (base, *routes.values()):
@@ -69,24 +48,11 @@ def route_for(player):
     return routes.get(getattr(player, "village", "leaf"), base)
 
 
-def entrance_for(player):
-    return route_for(player)["entrance"]
-
-
-def tower_for(player):
-    return route_for(player)["tower"]
-
-
-def arena_for(player):
-    return route_for(player)["arena"]
-
-
-def rooms_for(player):
-    return route_for(player)["exam_rooms"]
-
-
-def theme_for(player):
-    return route_for(player)["theme"]
+def entrance_for(player): return route_for(player)["entrance"]
+def tower_for(player): return route_for(player)["tower"]
+def arena_for(player): return route_for(player)["arena"]
+def rooms_for(player): return route_for(player)["exam_rooms"]
+def theme_for(player): return route_for(player)["theme"]
 
 
 HEAVEN_SCROLL = "A Heaven Scroll"
@@ -147,7 +113,7 @@ def consume_both_scrolls(player):
 
 
 def clear_scrolls(player):
-    """Remove every exam scroll, including duplicates and old saved aliases."""
+    """Confiscate every exam scroll, including duplicates in backpacks."""
     names = {name.casefold() for aliases in SCROLL_ALIASES.values() for name in aliases}
     for container in scroll_containers(player):
         container[:] = [item for item in container if not (isinstance(item, str) and item.casefold() in names)]
@@ -203,8 +169,7 @@ def ensure_proctor() -> None:
     template["no_wander"] = True
     import world
     for tower in (TOWER_VNUM, *(r["tower"] for r in local_routes().values())):
-        if world.WORLD.get(tower) and not any(m.template_vnum == EXAM_PROCTOR_VNUM
-                   for m in combat.mobs_in_room(tower)):
+        if world.WORLD.get(tower) and not any(m.template_vnum == EXAM_PROCTOR_VNUM for m in combat.mobs_in_room(tower)):
             combat.spawn_mob(EXAM_PROCTOR_VNUM, tower)
 
 
@@ -234,7 +199,7 @@ def start_final_trial(session) -> bool:
 
     player = session.player
     if player.room_vnum != tower_for(player):
-        session.send(f"The final-trial proctor is at your trial tower (VNUM {tower_for(player)}).")
+        session.send("The final-trial proctor is at your trial tower.")
         return False
     if not player.in_chunin_exam or player.village_rank != "genin":
         session.send("Only Genin actively taking the Chuunin Exam can enter the final trial.")

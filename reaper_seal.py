@@ -319,7 +319,10 @@ def cast(session, key, words):
         return
     import jutsu_balance
     actual_cost = jutsu_balance.cast_cost(player, info, "chakra")
-    if not staff_cast and (player.chakra < actual_cost or time.time() < player.cooldowns.get(key, 0)):
+    if not staff_cast and time.time() < player.cooldowns.get(key, 0):
+        return
+    if not staff_cast and player.chakra < actual_cost:
+        session.send("You lack the Chakra for the rite.")
         return
     if key == REVERSE_KEY:
         _reverse(session, words)

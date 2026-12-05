@@ -57,12 +57,11 @@ def defeat(mob, attacker_session=None):
     if attacker_session is not None and attacker_session is not owner:
         attacker_session.send(f"&YYou defeat {mob.name}; the summon returns to its realm.&x")
     for s in ACTIVE_SESSIONS:
-        if getattr(s,"combat_target",None) is mob:
-            s.combat_target=None
+        combat.disengage_mob(s,mob)
         if getattr(getattr(s,"pending_cast",None),"target",None) is mob:
             s.pending_cast=None
-    if attacker_session is not None and getattr(attacker_session,"combat_target",None) is mob:
-        attacker_session.combat_target=None
+    if attacker_session is not None:
+        combat.disengage_mob(attacker_session,mob)
     mob.health=0
     mob.respawns=False
     combat.remove_mob(mob)

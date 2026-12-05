@@ -147,6 +147,9 @@ def break_camouflage(session):
 
 
 def activate(session, key, words):
+    if key == "sensory detect" and words == ["scan"]:
+        import sensory
+        return sensory.command(session, words)
     if key in DEFENSIVE_TOGGLES:
         return activate_defense(session, key, words)
     import combat
@@ -217,6 +220,9 @@ def activate(session, key, words):
     state = ("is ON until released or upkeep fails" if key == "camouflage" else
              "is ON until you toggle it off or run out of Stamina") if toggled else f"is active for {duration} seconds"
     session.send(f"&G{info['display_name']} {state}.&x {descriptions[key]}")
+    if key == "sensory detect":
+        import sensory
+        sensory.report(session)
 
 
 def upkeep(session):

@@ -142,7 +142,7 @@ class Mob:
         if name == "health" and "max_health" in self.__dict__:
             template_vnum = self.__dict__.get("template_vnum")
             flags = (MOB_TEMPLATES.get(template_vnum) or {}).get("act_flags", ())
-            if (template_vnum == 6 or any(flag in flags for flag in
+            if (is_training_dummy_template(template_vnum) or any(flag in flags for flag in
                     ("Immortal", "SummonElder", "Trainer"))):
                 value = max(1, self.__dict__["max_health"])
         object.__setattr__(self, name, value)
@@ -353,8 +353,12 @@ TRAINING_DUMMY_VNUM = 6
 TRAINING_DUMMY_HEALTH = 1_000_000
 
 
+def is_training_dummy_template(vnum: int) -> bool:
+    return vnum == TRAINING_DUMMY_VNUM or bool(MOB_TEMPLATES.get(vnum, {}).get("training_dummy"))
+
+
 def is_training_dummy(mob: Mob) -> bool:
-    return mob.template_vnum == TRAINING_DUMMY_VNUM
+    return is_training_dummy_template(mob.template_vnum)
 
 
 def mob_attacks_at_level(level: int, template_attacks: int = 1) -> int:
@@ -369,11 +373,11 @@ def mob_attacks_at_level(level: int, template_attacks: int = 1) -> int:
 
 def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
     t = MOB_TEMPLATES[template_vnum]
-    if not t.get("enabled", True) and template_vnum != TRAINING_DUMMY_VNUM:
+    if not t.get("enabled", True) and not is_training_dummy_template(template_vnum):
         return None
     # A runtime safeguard even if a holiday template gets edited above 50.
     level = (min(t["level"], MAX_KILLABLE_EVENT_MOB_LEVEL)
-             if template_vnum != TRAINING_DUMMY_VNUM and t.get(EVENT_KILLABLE_TAG)
+             if not is_training_dummy_template(template_vnum) and t.get(EVENT_KILLABLE_TAG)
              else t["level"])
     # Guard the nine canonical bijuu VNUMs even if a saved or builder-edited
     # template accidentally re-enables auto_balance. Their hand-tuned health
@@ -383,13 +387,13 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
                        < tailed_beasts.BEAST_TEMPLATE_VNUM_BASE + 9)
     # Preserve deliberately scripted event encounters; ordinary mobs get
     # identical baseline HP and expected damage for the same level.
-    auto_balance = (template_vnum != TRAINING_DUMMY_VNUM and not is_tailed_beast
+    auto_balance = (not is_training_dummy_template(template_vnum) and not is_tailed_beast
                     and t.get("auto_balance", True)
                     and not t.get("_custom_boss_balance"))
-    max_hp = (TRAINING_DUMMY_HEALTH if template_vnum == TRAINING_DUMMY_VNUM
+    max_hp = (TRAINING_DUMMY_HEALTH if is_training_dummy_template(template_vnum)
               else mob_balance.hp_for_level(level) if auto_balance
               else max(1, dice.roll(t["hit_dice"])))
-    effective_damage_dice = ("0d1+0" if template_vnum == TRAINING_DUMMY_VNUM
+    effective_damage_dice = ("0d1+0" if is_training_dummy_template(template_vnum)
                              else mob_balance.damage_dice_for_level(level) if auto_balance
                              else t["damage_dice"])
     max_chakra = mob_chakra_for_level(level)
@@ -406,10 +410,10 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
         instance_id=next(_id_counter), template_vnum=template_vnum,
         name=t.get("short_desc") or f"mob {template_vnum}",
         level=level, health=max_hp, max_health=max_hp, room_vnum=room_vnum,
-        experience_reward=(0 if template_vnum == TRAINING_DUMMY_VNUM else t["experience_reward"]),
-        ryo_reward=(0 if template_vnum == TRAINING_DUMMY_VNUM else t["ryo_reward"]),
+        experience_reward=(0 if is_training_dummy_template(template_vnum) else t["experience_reward"]),
+        ryo_reward=(0 if is_training_dummy_template(template_vnum) else t["ryo_reward"]),
         damage_dice=effective_damage_dice,
-        attacks=(1 if template_vnum == TRAINING_DUMMY_VNUM else mob_attacks_at_level(level, t.get("attacks", 1))),
+        attacks=(1 if is_training_dummy_template(template_vnum) else mob_attacks_at_level(level, t.get("attacks", 1))),
         armor_class=t.get("armor_class", 0), hit_roll=effective_hit_roll,
         respawns=t.get("respawns", True), loot_items=list(t.get("loot_items", [])),
         chakra=max_chakra, maximum_chakra=max_chakra,
@@ -417,7 +421,7 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
         # Below level 10, preserve the old no-class default; these mobs
         # cannot cast. Combat mobs at 10+ without a builder-assigned class
         # roll one of the four normal ninja classes on spawn.
-        primary_class=(None if template_vnum == TRAINING_DUMMY_VNUM or t.get("country_animal")
+        primary_class=(None if is_training_dummy_template(template_vnum) or t.get("country_animal")
                        else t.get("primary_class") if t.get("primary_class") in data_classes.CLASSES
                        else random.choice(tuple(data_classes.CLASSES)) if level >= 10
                        else None),
@@ -549,9 +553,47 @@ def is_wandering(mob: Mob) -> bool:
     return "Wander" in act_flags
 
 
+def engaged_mobs(session):
+    """Identity-based list; legacy lightweight test sessions still work."""
+    enemies = list(getattr(session, "combat_enemies", ()))
+    primary = getattr(session, "combat_target", None)
+    if primary is not None and not any(m is primary for m in enemies):
+        enemies.insert(0, primary)
+    return enemies
+
+
+def is_engaged(session, mob):
+    return any(enemy is mob for enemy in engaged_mobs(session))
+
+
+def add_enemy(session, mob, *, focus=False):
+    enemies = engaged_mobs(session)
+    if not any(enemy is mob for enemy in enemies):
+        enemies.append(mob)
+    session.combat_enemies = enemies
+    if focus or getattr(session, "combat_target", None) is None:
+        session.combat_target = mob
+
+
+def disengage_mob(session, mob):
+    """Remove one opponent, automatically focusing a surviving foe."""
+    if not is_engaged(session, mob):
+        return
+    enemies = [enemy for enemy in engaged_mobs(session) if enemy is not mob]
+    session.combat_enemies = enemies
+    if getattr(session, "combat_target", None) is mob:
+        session.combat_target = enemies[0] if enemies else None
+
+
+def _valid_engaged_enemy(session, mob):
+    import summon_combat
+    return (mob.health > 0 and mob.room_vnum == session.player.room_vnum
+            and not is_immortal_mob(mob) and summon_combat.can_attack(session, mob))
+
+
 def _mob_is_being_fought(mob: Mob) -> bool:
     import session as session_module  # local import -- avoids a circular dependency at module load
-    return any(s.combat_target is mob for s in session_module.ACTIVE_SESSIONS)
+    return any(is_engaged(s, mob) for s in session_module.ACTIVE_SESSIONS)
 
 
 def _broadcast_to_room(room_vnum: int, text: str, *, exclude_session=None) -> None:
@@ -663,11 +705,11 @@ def process_wander() -> None:
 
         direction, destination = mob.wander_rng.choice(candidates)
         origin = mob.room_vnum
-        _broadcast_to_room(origin, f"{mob.name.capitalize()} leaves {direction}.")
+        _broadcast_to_room(origin, f"{mob.name[:1].upper() + mob.name[1:]} leaves {direction}.")
         MOBS_BY_ROOM[origin].remove(mob)
         mob.room_vnum = destination
         MOBS_BY_ROOM.setdefault(destination, []).append(mob)
-        _broadcast_to_room(destination, f"{mob.name.capitalize()} arrives from the {world.OPPOSITE_DIRECTION.get(direction, direction)}.")
+        _broadcast_to_room(destination, f"{mob.name[:1].upper() + mob.name[1:]} arrives from the {world.OPPOSITE_DIRECTION.get(direction, direction)}.")
         moved_from_rooms.add(origin)
         _schedule_next_wander(mob, now)
         import programs
@@ -715,6 +757,9 @@ def find_mob(room_vnum: int, query: str) -> Optional[Mob]:
 
 
 def remove_mob(mob: Mob) -> None:
+    from session import ACTIVE_SESSIONS
+    for participant in ACTIVE_SESSIONS:
+        disengage_mob(participant, mob)
     mob.mangekyo_amaterasu_caster = None
     if is_shadow_clone(mob):
         import clone_control
@@ -723,7 +768,6 @@ def remove_mob(mob: Mob) -> None:
     if mob in room_mobs:
         room_mobs.remove(mob)
     if mob.respawns and MOB_TEMPLATES.get(mob.template_vnum, {}).get("exam_encounter"):
-        # Respawn at the original patrol anchor, not wherever a wanderer died.
         _respawn_queue.append((time.time() + config.MOB_RESPAWN_SECONDS, mob.template_vnum,
                                getattr(mob, "exam_spawn_room", mob.room_vnum)))
     elif mob.respawns:
@@ -753,7 +797,9 @@ def process_respawns() -> None:
     ready = [r for r in _respawn_queue if r[0] <= now]
     for r in ready:
         _respawn_queue.remove(r)
-        spawn_mob(r[1], r[2])
+        template = MOB_TEMPLATES.get(r[1])
+        if template and template.get("enabled", True) and world.WORLD.get(r[2]):
+            spawn_mob(r[1], r[2])
 
 
 # --- Damage / attack resolution ------------------------------------------
@@ -779,7 +825,9 @@ def _mastery_damage(player: Player, damage: int) -> int:
 
 def _mastery_dodge(player: Player, chance: float) -> float:
     # Do not create guaranteed evasion or reduce existing higher chances.
-    return max(chance, min(95, chance + _mastery_bonus(player)))
+    import custom_jutsu
+    penalty = (15 if "personal_weak_dodge" in player.active_status_effects else 0) + player.active_status_effects.get("personal_vulnerable", {}).get("dodge", 0)
+    return max(0, min(95, chance + _mastery_bonus(player) + custom_jutsu.boost(player, "dodge") - penalty)) if penalty or custom_jutsu.boost(player,"dodge") else max(chance, min(95, chance + _mastery_bonus(player)))
 
 
 def _player_attack_damage(player: Player) -> int:
@@ -805,6 +853,8 @@ def _player_attack_damage(player: Player) -> int:
     import village_perks
     dmg = int(dmg * village_perks.damage_multiplier(player.village))
     dmg = _mastery_damage(player, dmg)
+    import custom_jutsu
+    dmg = dmg * (100 + custom_jutsu.boost(player,"melee")) // 100
     import sage_mode
     import susanoo
     return eight_gates.physical_damage(player, susanoo.outgoing_damage(
@@ -823,19 +873,19 @@ def _mob_attack_damage(mob: Mob) -> int:
     return status_effects.reduce_outgoing_damage(mob.active_status_effects, max(0, base + strength_bonus + equipment_bonus))
 
 
-def start_attack(session, mob: Mob) -> None:
+def start_attack(session, mob: Mob, *, focus=True) -> None:
     import summon_combat
     if not summon_combat.can_attack(session,mob,notify=True):
         return
     if is_immortal_mob(mob):
-        session.combat_target = None
-        session.send(f"{mob.name.capitalize()} is protected and cannot be attacked.")
+        disengage_mob(session, mob)
+        session.send(f"{mob.name[:1].upper() + mob.name[1:]} is protected and cannot be attacked.")
         return
     import general_skills
     general_skills.break_camouflage(session)
     import healing_channel
     healing_channel.finish(session, interrupted=True)
-    session.combat_target = mob
+    add_enemy(session, mob, focus=focus)
     session.player.recently_defeated_timer = 0.0
     import groups
     groups.assist_group_attack(session, mob)
@@ -1435,6 +1485,8 @@ def tick_effects_pulse(session) -> None:
     genjutsu.tick_player(session)
     import general_skills
     general_skills.upkeep(session)
+    import custom_jutsu
+    custom_jutsu.tick(session)
     if "burning" in player.active_status_effects:
         dmg = status_effects.burning_damage()
         dmg = status_effects.reduce_incoming_damage(player.active_status_effects, dmg)
@@ -1473,6 +1525,8 @@ def tick_effects_pulse(session) -> None:
             player.maximum_chakra -= player.chisei_chakra_bonus
             player.chakra = min(player.chakra, player.maximum_chakra)
             player.chisei_chakra_bonus = 0
+        if name == "personal_jutsu_buff" and player.custom_jutsu.get("end_message"):
+            session.send(player.custom_jutsu["end_message"])
         session.send(f"You are no longer {status_effects.EFFECT_DEFS[name]['display_name'].lower()}.")
     if player.health <= 0:
         if not try_trigger_izanagi(session) and not is_immortal_immune_to_defeat(session):
@@ -1531,6 +1585,7 @@ def tick_all_mob_effects(sessions=None) -> None:
                 state = mob.active_status_effects.get(trap)
                 if state and state["duration"] <= 1:
                     mob.active_status_effects.pop(trap)
+                    import summon_combat
                     dmg = ninja_arts.detonate_trap(mob, trap, owner_level=state.get("owner_level"))
                     if sessions:
                         for owner in sessions:
@@ -1538,6 +1593,11 @@ def tick_all_mob_effects(sessions=None) -> None:
                                 owner.send(f"&R{trap.title()} detonates on {mob.name} for {damage_messages.describe_damage(dmg, owner.player)} damage!&x")
                                 if mob.health <= 0 and mob in room_mobs:
                                     handle_mob_defeat(owner, mob)
+                                elif (dmg > 0 and owner.player.room_vnum == mob.room_vnum
+                                      and getattr(getattr(owner, "state", None), "name", "PLAYING") == "PLAYING"
+                                      and summon_combat.area_target(owner, mob)
+                                      and not is_training_dummy(mob) and not is_engaged(owner, mob)):
+                                    start_attack(owner, mob, focus=False)
                                 break
             status_effects.tick_effects(mob.active_status_effects)
             # A mob's casting Chakra/Stamina slowly regenerate between
@@ -1552,7 +1612,7 @@ def tick_all_mob_effects(sessions=None) -> None:
                 continue
             if mob.health <= 0 and sessions and mob in room_mobs:
                 owner = next((s for s in sessions if s.player and
-                              (s.combat_target is mob or s.player.name == mob.mangekyo_amaterasu_caster)), None)
+                              (is_engaged(s, mob) or s.player.name == mob.mangekyo_amaterasu_caster)), None)
                 if owner:
                     handle_mob_defeat(owner, mob)
                 else:
@@ -1892,6 +1952,9 @@ def dismiss_summon(player) -> int:
         removed_here = 0
         for mob in room_mobs:
             if mob.summon_owner == player.name:
+                from session import ACTIVE_SESSIONS
+                for participant in ACTIVE_SESSIONS:
+                    disengage_mob(participant, mob)
                 removed_here += 1
             else:
                 still_here.append(mob)
@@ -1970,6 +2033,8 @@ def tick_summon_upkeep(session) -> None:
             return
         import pve_balance
         damage = pve_balance.stomach_damage(player,target,max(2,target.max_health//25))
+        damage = status_effects.reduce_outgoing_damage(player.active_status_effects, damage)
+        damage = status_effects.reduce_incoming_damage(target.active_status_effects, damage)
         target.health -= damage
         session.send(f"&RThe living stomach devours {target.name} for {damage} damage!&x")
         if target.health <= 0:
@@ -2362,7 +2427,8 @@ def _accuracy_penalty_from_effects(attacker) -> int:
     to_hit modifier here is a plain additive term (this one's just
     negative). Works for both a player attacker and a mob attacker --
     both carry active_status_effects in the same shape."""
-    total = 0
+    import custom_jutsu
+    total = -custom_jutsu.boost(attacker,"accuracy")
     for name, effect_state in attacker.active_status_effects.items():
         defn = status_effects.EFFECT_DEFS.get(name, {})
         penalty = defn.get("accuracy_penalty", 0)
@@ -2484,6 +2550,9 @@ def _roll_extra_attacks(player) -> int:
             extra += 1
         else:
             break
+    import custom_jutsu
+    if custom_jutsu.active(player).get("alloc", {}).get("unrelenting_assault") and not custom_jutsu.active(player).get("armed") and random.randint(1,100)<=25:
+        extra += 1
     return extra
 
 
@@ -2648,7 +2717,7 @@ def _clone_attack_mob_once(session, player, mob, clone=None) -> None:
     clone_effect = {"lightning": "paralyzed", "water": "drained", "sand": "entangled"}.get(element)
     if clone_effect and random.randint(1, 100) <= 20:
         status_effects.apply_effect(mob.active_status_effects, clone_effect, source=f"{element} clone", duration_override=2)
-        session.send(status_effects.EFFECT_DEFS[clone_effect]["message"].format(target=mob.name))
+        session.send(status_effects.effect_message(clone_effect, mob.name))
     if "bleeding" in mob.active_status_effects and not __import__("pve_balance").ordinary(mob):
         bleed = status_effects.bleeding_damage()
         mob.health -= bleed
@@ -2782,7 +2851,46 @@ def _resolve_summon_round(session, player, mob) -> None:
         player.summon_weapon_buff_active = True
 
 
-def resolve_pulse(session, *, retaliate: bool = True) -> None:
+def resolve_pulse(session, *, retaliate: bool = True, mob_turns_taken=None) -> None:
+    """One player attack round, then one retaliation per surviving enemy."""
+    if mob_turns_taken is None:
+        mob_turns_taken = set()
+    for mob in engaged_mobs(session):
+        if not _valid_engaged_enemy(session, mob):
+            disengage_mob(session, mob)
+    primary = session.combat_target
+    if primary is None:
+        reset_summon_round_state(session.player)
+        return
+    room = session.player.room_vnum
+    _resolve_primary_pulse(session, retaliate=False)
+    if not retaliate or session.player.room_vnum != room or session.player.health <= 0:
+        return
+    for mob in engaged_mobs(session):
+        if session.player.room_vnum != room or session.player.health <= 0:
+            break
+        if not is_engaged(session, mob):
+            continue
+        if not _valid_engaged_enemy(session, mob):
+            disengage_mob(session, mob)
+            continue
+        if id(mob) in mob_turns_taken:
+            continue
+        mob_turns_taken.add(id(mob))
+        if mob is not primary:
+            template = MOB_TEMPLATES.get(mob.template_vnum)
+            if (not is_training_dummy(mob) and template
+                    and any(p.get("trigger") == "fight" for p in template.get("mob_programs", ()))):
+                import programs
+                programs.fire_programs(session, template["mob_programs"], "fight",
+                                       speaker_name=mob.name.capitalize(), mob=mob)
+                if not _valid_engaged_enemy(session, mob):
+                    disengage_mob(session, mob)
+                    continue
+        _retaliate_mob(session, mob)
+
+
+def _resolve_primary_pulse(session, *, retaliate: bool = True) -> None:
     """One automatic-attack round for a session actively fighting a mob.
     Assumes tick_effects_pulse()/tick_all_mob_effects() have already run
     for this pulse (server.py's pulse_loop does this before calling here;
@@ -2800,16 +2908,16 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
         return
     import summon_combat
     if not summon_combat.can_attack(session,mob):
-        session.combat_target=None
+        disengage_mob(session, mob)
         reset_summon_round_state(player)
         return
     if is_immortal_mob(mob):
         mob.health = mob.max_health
-        session.combat_target = None
+        disengage_mob(session, mob)
         reset_summon_round_state(player)
         return
     if mob.room_vnum != player.room_vnum or mob.health <= 0:
-        session.combat_target = None
+        disengage_mob(session, mob)
         reset_summon_round_state(player)
         return
     import groups
@@ -2824,9 +2932,9 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
             and any(p.get("trigger") == "fight" for p in template.get("mob_programs", ()))):
         import programs
         programs.fire_programs(session, template["mob_programs"], "fight",
-                               speaker_name=mob.name.capitalize(), mob=mob)
+                               speaker_name=mob.name[:1].upper() + mob.name[1:], mob=mob)
         if mob.room_vnum != player.room_vnum or mob.health <= 0:
-            session.combat_target = None
+            disengage_mob(session, mob)
             reset_summon_round_state(player)
             return
 
@@ -2892,6 +3000,13 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
     if mob.health <= 0:
         handle_mob_defeat(session, mob)
         return
+    if retaliate:
+        _retaliate_mob(session, mob)
+
+
+def _retaliate_mob(session, mob):
+    player = session.player
+    import sage_mode, summon_combat
     if getattr(mob,"summon_owner",None):
         import data_summons
         tier = data_summons.tier_by_key(mob.summon_tier_key) or {}
@@ -2903,8 +3018,6 @@ def resolve_pulse(session, *, retaliate: bool = True) -> None:
         return
     # Shared enemies retaliate once per server round even when multiple
     # grouped characters each make their normal full round of attacks.
-    if not retaliate:
-        return
     if _is_action_blocked(mob):
         session.send(f"{mob.name} is trapped in the illusion and cannot attack this round.")
         return
@@ -3033,6 +3146,8 @@ def _can_use_jutsu(player, jutsu, jutsu_key: str = None) -> bool:
     import whirlpool_fuinjutsu
     if whirlpool_fuinjutsu.blocked_jutsu(player, jutsu):
         return False
+    if jutsu.get("personal"):
+        return player.level >= 250 and jutsu.get("personal_owner") == player.name and jutsu.get("class_requirement") == player.primary_class and bool(player.custom_jutsu)
     if jutsu.get("jinchuriki_only"):
         return (bool(player.jinchuriki_beast_key)
                 and player.jinchuriki_mastery >= 100
@@ -3253,7 +3368,7 @@ def use_barrier(session, jutsu_key: str = "barrier") -> None:
 
 def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> None:
     if is_immortal_mob(mob):
-        session.send(f"{mob.name.capitalize()} is protected and cannot be attacked.")
+        session.send(f"{mob.name[:1].upper() + mob.name[1:]} is protected and cannot be attacked.")
         return
     player = session.player
     if player.reaper_seal_id:
@@ -3398,11 +3513,16 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
     import elemental_mastery
     dmg = max(1, round(dmg * elemental_mastery.damage_multiplier(player, jutsu)))
     dmg = signature_moves.amount(player, jutsu, jutsu_balance.boosted_damage(player, jutsu, dmg))
+    import custom_jutsu
+    dmg = custom_jutsu.elemental_damage(player, mob, jutsu,dmg)
     dmg = _mastery_damage(player, dmg)
     import pve_balance
     raw_damage = dmg
     dmg = pve_balance.player_jutsu_damage(player,jutsu,mob,raw_damage)
+    dmg = status_effects.reduce_incoming_damage(mob.active_status_effects, dmg, jutsu.get("personal_penetration", 0))
+    personal_damage = min(mob.health,dmg)
     mob.health -= dmg
+    custom_jutsu.after_hit(session,mob,jutsu,personal_damage)
     hyuga.on_strike(session, mob, jutsu)
     _genjutsu_impact(jutsu, mob)
     grow_skill_from_usage(player, jutsu["display_name"], session=session)
@@ -3426,13 +3546,13 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
             player, jutsu, duration, effect=jutsu["effect"]))
         status_effects.apply_effect(mob.active_status_effects, jutsu["effect"], source=jutsu_key,
                                     duration_override=duration, genjutsu=jutsu["class_requirement"] == "genjutsu")
-        jutsu_colors.send(session, status_effects.EFFECT_DEFS[jutsu["effect"]]["message"].format(target=mob.name))
+        jutsu_colors.send(session, status_effects.effect_message(jutsu["effect"], mob.name))
     for effect in sevenfold_effects:
         duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
             player, jutsu, status_effects.EFFECT_DEFS[effect]["duration"], effect=effect))
         status_effects.apply_effect(mob.active_status_effects, effect, source=jutsu_key,
                                     duration_override=duration)
-        jutsu_colors.send(session, status_effects.EFFECT_DEFS[effect]["message"].format(target=mob.name))
+        jutsu_colors.send(session, status_effects.effect_message(effect, mob.name))
 
     if jutsu.get("jutsu_type") == "area":
         import summon_combat
@@ -3444,7 +3564,9 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
                 continue
             splash = pve_balance.player_jutsu_damage(player,jutsu,other,raw_damage)
             splash = max(1,splash*jutsu.get("area_splash_percent",100)//100)
-            splash = status_effects.reduce_incoming_damage(other.active_status_effects,splash)
+            splash = status_effects.reduce_incoming_damage(other.active_status_effects, splash, jutsu.get("personal_penetration", 0))
+            if splash > 0 and not is_training_dummy(other) and not is_engaged(session, other):
+                start_attack(session, other, focus=False)
             other.health -= splash
             jutsu_colors.send(session, f"{jutsu['display_name']} also strikes {other.name} for {damage_messages.describe_damage(splash, player)} damage!")
             if other.health > 0 and jutsu.get("area_splash_percent") and jutsu.get("effect") and random.randint(1,100) <= jutsu_balance.effect_chance(player,jutsu):
@@ -3454,8 +3576,6 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
                 status_effects.apply_effect(other.active_status_effects,effect,source=jutsu_key,duration_override=duration,genjutsu=jutsu["class_requirement"]=="genjutsu")
             if other.health <= 0:
                 handle_mob_defeat(session, other)
-                if player.room_vnum==cast_room and mob.health>0 and session.combat_target is None:
-                    session.combat_target=mob
 
     if jutsu.get("jutsu_type") == "fan_art" and fan_direction and mob.health > 0:
         ninja_arts.fan_push(session, mob, fan_direction)
@@ -3681,11 +3801,16 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
     import elemental_mastery
     dmg = max(1, round(dmg * elemental_mastery.damage_multiplier(player, jutsu)))
     dmg = signature_moves.amount(player, jutsu, jutsu_balance.boosted_damage(player, jutsu, dmg))
+    import custom_jutsu
+    dmg = custom_jutsu.elemental_damage(player,target,jutsu,dmg)
     dmg = _mastery_damage(player, dmg)
-    dmg = sage_mode.incoming(target, status_effects.reduce_incoming_damage(target.active_status_effects, dmg))
+    dmg = sage_mode.incoming(target, status_effects.reduce_incoming_damage(target.active_status_effects, dmg, jutsu.get("personal_penetration",0)))
     # A fire inlay resists water, earth resists lightning, etc.
     dmg = gem_inlays.reduce_counter_damage(target, jutsu.get("element", "none"), dmg)
+    personal_damage = min(target.health,dmg)
     target.health -= dmg
+    import custom_jutsu
+    custom_jutsu.after_hit(session,target,jutsu,personal_damage)
     import combat_tactics
     combat_tactics.interrupt_on_hit(target_session, dmg, jutsu.get("class_requirement"))
     hyuga.on_strike(session, target, jutsu)
@@ -3731,15 +3856,15 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
                 player, jutsu, effect_duration, is_pvp=True, effect=jutsu["effect"]))
             status_effects.apply_effect(target.active_status_effects, jutsu["effect"], source=jutsu_key,
                                              duration_override=effect_duration, genjutsu=jutsu["class_requirement"] == "genjutsu")
-            jutsu_colors.send(target_session, status_effects.EFFECT_DEFS[jutsu["effect"]]["message"].format(target="You"))
-            jutsu_colors.send(session, status_effects.EFFECT_DEFS[jutsu["effect"]]["message"].format(target=target.name))
+            jutsu_colors.send(target_session, status_effects.effect_message(jutsu["effect"]))
+            jutsu_colors.send(session, status_effects.effect_message(jutsu["effect"], target.name))
     for effect in sevenfold_effects:
         duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
             player, jutsu, status_effects.EFFECT_DEFS[effect]["duration"], is_pvp=True, effect=effect))
         status_effects.apply_effect(target.active_status_effects, effect, source=jutsu_key,
                                     duration_override=duration)
-        jutsu_colors.send(target_session, status_effects.EFFECT_DEFS[effect]["message"].format(target="You"))
-        jutsu_colors.send(session, status_effects.EFFECT_DEFS[effect]["message"].format(target=target.name))
+        jutsu_colors.send(target_session, status_effects.effect_message(effect))
+        jutsu_colors.send(session, status_effects.effect_message(effect, target.name))
 
     if jutsu.get("jutsu_type") == "fan_art" and fan_direction and target.health > 0:
         ninja_arts.fan_push(session, target, fan_direction, target_session)
@@ -3753,7 +3878,7 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
     # target) paid, so it can never drift if the source jutsu's own
     # cost changes later, and is explicitly NOT the target's own
     # normal cost for that jutsu.
-    if target.sharingan_active and target.bloodline_tomoe >= 5 and target.health > 0:
+    if not jutsu.get("personal") and target.sharingan_active and target.bloodline_tomoe >= 5 and target.health > 0:
         if random.randint(1, 100) <= commands_module.SHARINGAN_COPY_JUTSU_CHANCE_PERCENT:
             target.copied_jutsu_key = jutsu_key
             target.copied_jutsu_cost = caster_chakra_cost * 2
@@ -3792,8 +3917,7 @@ def handle_mob_defeat(session, mob: Mob) -> None:
         # Protect even against effects and scripts that call defeat directly.
         # No corpse, rewards, rank/quest credit or despawn are produced.
         mob.health = mob.max_health
-        if getattr(session, "combat_target", None) is mob:
-            session.combat_target = None
+        disengage_mob(session, mob)
         return
     if is_training_dummy(mob):
         mob.health = mob.max_health
@@ -3808,7 +3932,7 @@ def handle_mob_defeat(session, mob: Mob) -> None:
         if chunin_exam.finish_final_match(session, mob):
             return
         remove_mob(mob)
-        session.combat_target = None
+        disengage_mob(session, mob)
         return
     if is_shadow_clone(mob):
         # A defeated shadow clone bypasses XP/ryo/bounty/corpse/mob-
@@ -3825,13 +3949,13 @@ def handle_mob_defeat(session, mob: Mob) -> None:
         room_mobs = MOBS_BY_ROOM.get(mob.room_vnum, [])
         if mob in room_mobs:
             room_mobs.remove(mob)
-        session.combat_target = None
+        disengage_mob(session, mob)
         reset_summon_round_state(player)
         return
 
     if getattr(mob, "tailed_beast_key", None):
         mob.health = 0
-        session.combat_target = None
+        disengage_mob(session, mob)
         reset_summon_round_state(player)
         # Multiple attackers or lingering damage can report this defeat
         # again. Never turn it into an ordinary death or restart its timer.
@@ -3850,7 +3974,7 @@ def handle_mob_defeat(session, mob: Mob) -> None:
 
     player.npc_kills += 1
     session.send(f"&GYou have defeated {mob.name}!&x")
-    session.send(f"&r{mob.name.capitalize()} is DEAD!&x")
+    session.send(f"&r{mob.name[:1].upper() + mob.name[1:]} is DEAD!&x")
     import iron_ascension
 
     t = MOB_TEMPLATES.get(mob.template_vnum)
@@ -3858,7 +3982,7 @@ def handle_mob_defeat(session, mob: Mob) -> None:
     criminal_reputation.mob_defeat(session,mob,t)
     if t and t.get("mob_programs"):
         import programs
-        programs.fire_programs(session, t["mob_programs"], "death", speaker_name=mob.name.capitalize(), mob=mob)
+        programs.fire_programs(session, t["mob_programs"], "death", speaker_name=mob.name[:1].upper() + mob.name[1:], mob=mob)
 
     import bounties
     bounty_id, bounty_entry = bounties.find_bounty_for_mob(mob.template_vnum)
@@ -3879,7 +4003,7 @@ def handle_mob_defeat(session, mob: Mob) -> None:
     drops = [loot_bonuses.roll(item) for item in seasonal_events.mob_loot(mob)]
     corpse = corpses.spawn_corpse(mob.name, mob.room_vnum, corpse_ryo, drops)
     if not corpse.is_empty():
-        session.send(f"{mob.name.capitalize()} leaves behind a corpse." + (f" &Y(x{ryo_mult:g} ryo village perk)&x" if ryo_mult != 1.0 else ""))
+        session.send(f"{mob.name[:1].upper() + mob.name[1:]} leaves behind a corpse." + (f" &Y(x{ryo_mult:g} ryo village perk)&x" if ryo_mult != 1.0 else ""))
 
     if player.auto_loot_ryo and corpse.ryo > 0:
         taken = corpses.loot_ryo(player, corpse)
@@ -3900,7 +4024,7 @@ def handle_mob_defeat(session, mob: Mob) -> None:
             msg += f" ({' and '.join(parts)} left on it were forfeited.)"
         session.send(msg)
 
-    session.combat_target = None
+    disengage_mob(session, mob)
     reset_summon_round_state(player)
     seasonal_events.turkey_defeated(mob)
     import halloween_event
@@ -4192,9 +4316,9 @@ def engage_damage_attack(session, victim, victim_session=None) -> bool:
             or is_gambler(victim) or is_teacher(victim)):
         session.send(f"{victim.name.capitalize()} is protected or cannot be reached.")
         return False
-    if getattr(session, "combat_target", None) is not victim:
-        start_attack(session, victim)
-    return getattr(session, "combat_target", None) is victim
+    if not is_engaged(session, victim):
+        start_attack(session, victim, focus=False)
+    return is_engaged(session, victim)
 
 
 def _player_attack_target_once(session, player, target_session, target, guaranteed_hit=False, signature_skill=None) -> bool:
@@ -4337,7 +4461,7 @@ def _clone_attack_target_once(session, player, target_session, target, clone) ->
     clone_effect = {"lightning": "paralyzed", "water": "drained", "sand": "entangled"}.get(element)
     if clone_effect and random.randint(1, 100) <= 20:
         status_effects.apply_effect(target.active_status_effects, clone_effect, source=f"{element} clone", duration_override=2)
-        target_session.send(status_effects.EFFECT_DEFS[clone_effect]["message"].format(target="you"))
+        target_session.send(status_effects.effect_message(clone_effect))
 
 
 def _resolve_ninken_flee_lock(session, player, target_session, target) -> None:

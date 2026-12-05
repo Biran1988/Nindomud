@@ -94,7 +94,7 @@ class RoomTrapTagTests(unittest.TestCase):
         self.assertNotIn(tags.TAGS["explosive"][1], p.inventory)
         self.assertIn("conceal", "\n".join(logs))
         before = p.chakra
-        self.assertLess(before, 50000)
+        self.assertEqual(before, 50000)  # Level 10 pays no jutsu Chakra.
         self.assertTrue(os.path.isfile(tags._path()))
         tags._loaded_path = None
         tags._records = {}

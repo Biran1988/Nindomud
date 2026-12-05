@@ -112,6 +112,41 @@ def _alive_in_room(target, room):
             and any(m is target for m in combat.mobs_in_room(room)))
 
 
+def _queue_art(session, key):
+    import data_jutsu
+    if key == "_personal_jutsu":
+        import custom_jutsu
+        design = getattr(session.player, "custom_jutsu", None)
+        if design:
+            return custom_jutsu.tech(session.player, design)
+    return data_jutsu.JUTSU.get(key, {})
+
+
+def _needs_opponent(session, key):
+    if key == "_personal_jutsu":
+        return (getattr(session.player, "custom_jutsu", None) or {}).get("mode") == "instant"
+    art = _queue_art(session, key)
+    return (art.get("damage") is not None or art.get("jutsu_type") in {
+        "attack", "ambush", "area", "thrown", "blade_strike", "fan_art",
+        "instant_kill", "sealing", "beast_bomb", "illusion_walk", "trap",
+        "mangekyo_tsukuyomi", "mangekyo_amaterasu", "mangekyo_kamui_pocket_dimension",
+        "mangekyo_kamui_limb_removal", "mangekyo_izanami", "mirror", "sevenfold",
+    } or key == "reaper death seal")
+
+
+def _explicit_mob(session, key, words):
+    # These ordinary combat routes use the same mob-first indexed lookup
+    # as the command handler. Special syntax (fan directions, seals, etc.)
+    # remains with its own handler.
+    art = _queue_art(session, key)
+    if not words or not _needs_opponent(session, key) or art.get("jutsu_type") not in {
+        None, "attack", "ambush", "area", "thrown", "blade_strike",
+    } or key == "_personal_jutsu":
+        return None
+    import combat
+    return combat.find_mob(session.player.room_vnum, " ".join(words))
+
+
 def _discard_stale_heads(session):
     """A dead/departed opponent must not strand a later, valid command.
 
@@ -123,13 +158,15 @@ def _discard_stale_heads(session):
     if not waiting:
         return
     room = session.player.room_vnum
+    import combat
     while waiting:
-        _, _, _, queued_room, opponent = waiting[0]
+        key, words, _, queued_room, opponent = waiting[0]
         if queued_room != room:
             clear(session)
             return
         if opponent is None or (_alive_in_room(opponent, room)
-                and (busy(session) or _opponent(session) is None or _opponent(session) is opponent)):
+                and (words or busy(session) or _opponent(session) is None or _opponent(session) is opponent
+                     or (not hasattr(opponent, "player") and combat.is_engaged(session, opponent)))):
             return
         waiting.popleft()
     clear(session)
@@ -139,16 +176,28 @@ def queue_or_wait(session, key, words, callback):
     """Return True when the input was queued, never emit countdown chatter."""
     if getattr(session, "_dispatching_queued_jutsu", False):
         return False
+    # Preserve the rite handler's staff exemption and emergency release
+    # path. The handler still enforces all normal mortal restrictions.
+    if key in {"reaper death seal", "reverse reaper seal"}:
+        import reaper_seal
+        if reaper_seal._immortal(session) or (key == "reverse reaper seal"
+                and reaper_seal.imprisoned(session.player)):
+            return False
     _discard_stale_heads(session)
     if ready(session, key=key) and not getattr(session, "queued_jutsu", None):
         return False
-    opponent = _opponent(session)
-    cast = getattr(session, "pending_cast", None)
-    target = getattr(cast, "target", None)
-    if not _alive_in_room(opponent, session.player.room_vnum):
-        opponent = None
-    if not opponent and getattr(cast, "start_combat_on_resolve", False) and _alive_in_room(target, session.player.room_vnum):
-        opponent = target
+    opponent = None
+    if _needs_opponent(session, key):
+        if words:
+            opponent = _explicit_mob(session, key, words)
+        else:
+            opponent = _opponent(session)
+            cast = getattr(session, "pending_cast", None)
+            target = getattr(cast, "target", None)
+            if not _alive_in_room(opponent, session.player.room_vnum):
+                opponent = None
+            if not opponent and getattr(cast, "start_combat_on_resolve", False) and _alive_in_room(target, session.player.room_vnum):
+                opponent = target
     if getattr(session, "queued_jutsu", None) is None:
         session.queued_jutsu = deque()
     session.queued_jutsu.append((key, list(words), callback, session.player.room_vnum, opponent))
@@ -177,7 +226,7 @@ def process(session, now=None):
         return
     key, words, callback, room, opponent = waiting[0]
     player = session.player
-    import combat, status_effects
+    import combat, status_effects, whirlpool_fuinjutsu, healing_channel
     if (player.room_vnum != room or player.health <= 0 or player.downed_by
             or player.reaper_seal_id):
         clear(session)
@@ -187,14 +236,16 @@ def process(session, now=None):
             or combat._is_action_blocked(player)
             or any(status_effects.EFFECT_DEFS.get(name, {}).get("blocks_jutsu")
                    for name in player.active_status_effects)
-            or "fuinjutsu_no_handsigns" in player.active_status_effects
+            or whirlpool_fuinjutsu.blocked_jutsu(player, _queue_art(session, key), now=now)
             or status_effects.has_effect(player.active_status_effects, "silenced")):
+        return
+    if healing_channel.active(session) and key not in healing_channel.KEYS.values():
         return
     if not ready(session, now, key):
         return
     # An interrupted opening cast may not have started combat yet. Restore
     # the captured target only for a queued offensive command with no explicit target.
-    if not words and opponent is not None and _opponent(session) is None:
+    if not words and opponent is not None and _opponent(session) is not opponent:
         import data_jutsu
         art = data_jutsu.JUTSU.get(key, {})
         if art.get("damage") is not None or art.get("jutsu_type") in {"attack", "ambush", "area", "thrown", "blade_strike", "fan_art", "instant_kill"}:
@@ -206,6 +257,14 @@ def process(session, now=None):
                 index = next((i for i, mob in enumerate(matches, 1) if mob is opponent), None)
                 if index is not None:
                     words = [f"{index}.{opponent.name}"]
+    if words and opponent is not None and not hasattr(opponent, "player"):
+        # The original indexed target may have shifted when another mob died.
+        # Rebuild the argument from the stored live instance, not its old index.
+        matches = [mob for mob in combat.mobs_in_room(room)
+                   if opponent.name.casefold() in mob.name.casefold()]
+        index = next((i for i, mob in enumerate(matches, 1) if mob is opponent), None)
+        if index is not None:
+            words = [f"{index}.{opponent.name}"]
     waiting.popleft()
     if not waiting:
         clear(session)

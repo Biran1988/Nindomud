@@ -1,4 +1,4 @@
-"""End-to-end command tests for fuel-free cooking and smelting, plus legacy fuel helpers."""
+"""End-to-end command tests for lumber fuel and builder furnace exceptions."""
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -44,17 +44,15 @@ class WoodFuelTests(unittest.TestCase):
 
     def test_smelting_without_wood_outside_furnace(self):
         self.player.inventory = ["An Iron Ore"]
-        with patch.object(commands.world.WORLD, "get", return_value=SimpleNamespace(flags=[])):
-            commands.cmd_smelt(self.session, ["iron", "ore"])
-            self.resolve()
+        commands.cmd_smelt(self.session, ["iron", "ore"])
+        self.resolve()
         self.assertEqual(self.player.inventory, ["An Iron Ingot"])
 
 
     def test_smelting_preserves_all_wood(self):
         self.player.inventory = ["A Yew Log", "A Sturdy Oak Log", "An Iron Ore"]
-        with patch.object(commands.world.WORLD, "get", return_value=SimpleNamespace(flags=[])):
-            commands.cmd_smelt(self.session, ["iron", "ore"])
-            self.resolve()
+        commands.cmd_smelt(self.session, ["iron", "ore"])
+        self.resolve()
         self.assertCountEqual(self.player.inventory, ["A Yew Log", "A Sturdy Oak Log", "An Iron Ingot"])
 
 
@@ -70,10 +68,9 @@ class WoodFuelTests(unittest.TestCase):
 
     def test_disappearing_log_does_not_cancel_smelt(self):
         self.player.inventory = ["A Sturdy Oak Log", "A Steel Ore"]
-        with patch.object(commands.world.WORLD, "get", return_value=SimpleNamespace(flags=[])):
-            commands.cmd_smelt(self.session, ["steel", "ore"])
-            self.player.inventory.remove("A Sturdy Oak Log")
-            self.resolve()
+        commands.cmd_smelt(self.session, ["steel", "ore"])
+        self.player.inventory.remove("A Sturdy Oak Log")
+        self.resolve()
         self.assertEqual(self.player.inventory, ["A Steel Ingot"])
 
 
@@ -102,8 +99,7 @@ class WoodFuelTests(unittest.TestCase):
             with self.subTest(wood=wood):
                 self.player.inventory = ["A Minnow"] + wood
                 with (patch.object(commands.world.WORLD, "get", return_value=kitchen),
-                      patch.object(cooking, "attempt_cook", return_value={"burned": False,
-                                                                           "name": "A Cooked Minnow", "xp": 10}),
+                      patch.object(cooking, "attempt_cook", return_value={"burned": False, "name": "A Cooked Minnow", "xp": 10}),
                       patch.object(commands, "_award_job_action_xp")):
                     commands.cmd_cook(self.session, ["minnow"])
                     self.resolve()
@@ -128,6 +124,7 @@ class WoodFuelTests(unittest.TestCase):
             get_room.return_value = None
             self.resolve()
         self.assertEqual(self.player.inventory, ["A Minnow", "A Birch Branch"])
+
 
     def test_cooking_missing_wood_during_delay_still_succeeds(self):
         self.player.inventory = ["A Minnow", "A Bundle of Kindling"]

@@ -698,7 +698,7 @@ DEFAULT_HELP_ENTRIES = [
             "&CFishing&x - Buy a starter rod from any village General Store, then 'fish' at a water biome (e.g. Konoha Riverside, off the Outskirts). Higher rod tiers are crafted, not bought.\n"
             "  &G[Active]&x\n"
             "\n"
-            "&CCooking&x - Buy a cooking pot (6 tiers, levels 1-99), hold it, then 'cook <fish>' -- no biome needed. Real chance to burn the dish; a successful one gets a quality tier (Common/Uncommon/Rare/Epic/Legendary, built around your pot's own tier) that scales its sell price and how much Stamina it restores if eaten.\n"
+            "&CCooking&x - Hold a cooking pot or use your own apartment kitchen, then 'cook <fish, meat or crop>'. No biome or fuel needed. Successful meals have fixed values and grant Cooking XP; better pots reduce burn chance.\n"
             "  &G[Active]&x\n"
             "\n"
             "&CFarming&x - Buy a hoe, hold it, then 'farm' at a plains biome (e.g. a village Farmland, off the Villager's House). Real chance to come up with nothing; crops are sellable.\n"
@@ -900,7 +900,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: anki\n"
             "\n"
-            "Description: A General Skill known by every character from the start. Teleports you straight to your own village's Kage room -- unlike 'recall', which takes you home to your apartment. Can't be used while fighting, and has a 5-minute cooldown between uses.\n"
+            "Description: A General Skill known by every character from the start. Teleports you straight to your own village's Kage room -- unlike 'recall', which takes you home to your apartment. Can't be used while fighting or aboard any boat, even while docked. Dock and leave first. Has a 5-minute cooldown between uses.\n"
             "\n"
             "Date: 2026-09-07"
         ),
@@ -1048,7 +1048,7 @@ DEFAULT_HELP_ENTRIES = [
         "keywords": ["promotion", "promote", "rank"],
         "title": "Promotion",
         "body": (
-            "Syntax: ask <kage> about promotion\n\nDescription: Every character starts as a Student. Normal progression: Student -> Genin -> Chunin -> Special Jonin -> Jonin. Jonin is the highest earnable ninja rank; Kage is a separate Implementor-only village appointment, never part of level progression.\n\nRank caps: Student 10, Genin 35, Chunin 65, Special Jonin 200, Jonin 250. Kage appointment does not change the earned rank or its level cap.\n\nStudent -> Genin: at level 10, master the five fundamental skills (Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken, Strong Fist Style) to 100%, then find Iruka (VNUM 11) and say Start Genin exam. Pass all 10 questions to earn the Genin headband and 50 mission points.\n\nGenin -> Chuunin: at level 35 with 25 completed missions, enter your village's Chuunin trial using EXAM. Start with no scrolls; defeat hostile wildlife or rival ninja to collect both Heaven and Earth, submit all scrolls at the tower, then defeat your stronger mirror opponent. Asking the Kage cannot bypass the exam. See HELP CHUUNIN EXAM.\n\nChunin -> Special Jonin: at level 65 with 50 completed missions, ask your village Kage about promotion.\n\nSpecial Jonin -> Jonin: at level 200 with 100 completed missions, ask your village Kage about promotion.\n\nJonin can continue gaining levels normally up to 250. No Elite Jonin or Village Elder rank remains. The command PROMOTE advances eligible characters by one normal rank only; it cannot grant Kage.\n\nKage appointment and removal use SETKAGE, restricted to Implementors. Only one Kage is allowed per village at a time. Removing a Kage appointment leaves the earned ninja rank unchanged. Older Kage saves recover their prior rank (or Jonin if unavailable).\n\nPromotions update the rank headband and announce rank changes globally. Previously introduced rank caps support a one-time legacy safeguard for old character saves; existing level, experience and proficiencies are preserved. Removed historical ranks are converted to Jonin when their saves load.\n\nDate: 2026-11-12"
+            "Syntax: ask <kage> about promotion\n\nDescription: Every character starts as a Student. Normal progression: Student -> Genin -> Chunin -> Special Jonin -> Jonin. Jonin is the highest earnable ninja rank; Kage is a separate Implementor-only village appointment, never part of level progression.\n\nRank caps: Student 10, Genin 35, Chunin 65, Special Jonin 200, Jonin 250. Kage appointment does not change the earned rank or its level cap.\n\nStudent -> Genin: at level 10, master the five fundamental skills (Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken, Strong Fist Style) to 100%, then find your village academy instructor and say Start Genin exam. Pass all 10 questions to earn the Genin headband and 50 mission points.\n\nGenin -> Chunin: at level 35 with 25 completed missions, pass the local Chuunin Exam ('exam'). Asking the Kage cannot bypass the exam.\n\nChunin -> Special Jonin: at level 65 with 50 completed missions, ask your village Kage about promotion.\n\nSpecial Jonin -> Jonin: at level 200 with 100 completed missions, ask your village Kage about promotion.\n\nJonin can continue gaining levels normally up to 250. No Elite Jonin or Village Elder rank remains. The command PROMOTE advances eligible characters by one normal rank only; it cannot grant Kage.\n\nKage appointment and removal use SETKAGE, restricted to Implementors. Only one Kage is allowed per village at a time. Removing a Kage appointment leaves the earned ninja rank unchanged. Older Kage saves recover their prior rank (or Jonin if unavailable).\n\nPromotions update the rank headband and announce rank changes globally. Previously introduced rank caps support a one-time legacy safeguard for old character saves; existing level, experience and proficiencies are preserved. Removed historical ranks are converted to Jonin when their saves load.\n\nDate: 2026-11-12"
         ),
         "created_by": "System",
         "updated_by": "System",
@@ -1059,7 +1059,7 @@ DEFAULT_HELP_ENTRIES = [
         "keywords": ["exam", "chunin exam", "forest of death"],
         "title": "Chunin Exam",
         "body": (
-            "Syntax: exam\n\nDescription: Enters the Forest of Death for the Chunin Exam, required to advance from Genin to Chunin. Requires level 35 and at least 25 completed missions.\n\nYou enter your village trial grounds without scrolls. Aggressive wandering animals have a 5% chance and rival ninja a 10% chance to drop one randomly selected Heaven or Earth Scroll. Duplicate scrolls are possible. There are no safe rooms in the outdoor trial. Obtain both types and reach the central tower; ASK PROCTOR EXAM or SUBMIT SCROLLS removes all exam scrolls, including extras in backpacks, and sends you to the sealed final arena. Answer YES to summon your final opponent, then ATTACK it or use a jutsu to begin. Answer NO to postpone, or READY to hear the speech again. Win to become Chuunin.\n\nLeaving with LEAVE CONFIRM or dying fails the attempt. Re-enter by typing EXAM.\n\nDate: 2026-11-12"
+            "Syntax: exam\n\nDescription: Enters your home village trial area for the Chunin Exam, required to advance from Genin to Chunin. Requires level 35 and at least 25 completed missions.\n\nYou receive a Heaven Scroll (VNUM 20800) or Earth Scroll (VNUM 20801). Defeat animals and rival ninja to obtain the other scroll. With both scrolls, reach the local central tower and ASK PROCTOR EXAM or SUBMIT SCROLLS. The proctor takes the scrolls and sends you to the local final arena. Hear the village leader's speech; answer YES to summon your final opponent, then ATTACK it or use a jutsu to begin. Answer NO to postpone, or READY to hear the speech again. Win to become Chunin and receive a headband. Old Hell Scrolls still count as Earth Scrolls.\n\nLeaving with LEAVE CONFIRM or dying fails the attempt. Re-enter by typing EXAM.\n\nDate: 2026-11-12"
         ),
         "created_by": "System",
         "updated_by": "System",
@@ -1072,7 +1072,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: submit\n"
             "\n"
-            "Description: At your trial's central tower, bring Heaven and Earth scrolls. ASK PROCTOR EXAM or SUBMIT SCROLLS confiscates all exam scrolls, including duplicates in backpacks, transports you to the sealed final arena, and begins your village leader's speech. Say YES to make the stronger mirror opponent appear, then ATTACK it to start the fight. Say NO to delay, READY to hear the speech again, or LEAVE CONFIRM to forfeit. Win the battle to earn Chunin rank and a global rank announcement.\n"
+            "Description: At the local central tower, bring Heaven and Earth scrolls (older Hell Scrolls accepted). ASK PROCTOR EXAM or SUBMIT SCROLLS consumes both, transports you to your local final arena, and begins the village leader's speech. Say YES to make the stronger mirror opponent appear, then ATTACK it to start the fight. Say NO to delay, READY to hear the speech again, or LEAVE CONFIRM to forfeit. Win the battle to earn Chunin rank and a global rank announcement.\n"
             "\n"
             "Date: 2026-08-17"
         ),
@@ -1592,7 +1592,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: perform track <mob or player name>\n"
             "\n"
-            "Normal Track (level 30) follows the target automatically within their area. Advanced Tracking is a scroll-learned upgrade available at level 20 that removes area borders. Hidden Tracking unlocks automatically at level 50, letting either version follow hidden exits. Use the same PERFORM TRACK command.\n"
+            "Normal Track (level 20) follows the target automatically within their area. Advanced Tracking is a scroll-learned upgrade available at level 20 that removes area borders. Hidden Tracking unlocks automatically at level 50, letting either version follow hidden exits. Use the same PERFORM TRACK command.\n"
             "\n"
             "Neither standard nor Advanced Tracking can pass hidden exits before Hidden Tracking unlocks at level 50. Even after that, closed doors and disconnected routes stay impassable. Tracking moves one room per pulse, pauses during combat, and costs 5 Chakra per pulse plus the normal casting cost. Regular Track remains area-limited.\n"
         ),
@@ -1982,7 +1982,7 @@ DEFAULT_HELP_ENTRIES = [
             "are marked Release, Six Paths, or Scroll; levels alone do not "
             "guarantee they can be learned. Undiscovered scroll-only jutsu "
             "are not revealed to normal characters. The list is paginated "
-            "(Enter for more, q to stop). 'skills' lists learned techniques. Jutsu rows show their one-word shortcut; type it directly or use jutsu shorts for a compact learned list. Bukijutsu Make skills are marked Crafting; see HELP FORGING.\n"
+            "(Enter for more, q to stop). Both SKILLS and SKILLS ALL show learned and future eligible skills, including passive progressions, weapon skills, crafting and class techniques. Jutsu rows show their one-word shortcut; type it directly or use jutsu shorts for a compact learned list. Regional arts appear only for eligible members; all learning and casting restrictions remain. See HELP FORGING.\n"
             "\n"
             "Date: 2026-10-22"
         ),
@@ -1997,7 +1997,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: skills | skills all\n"
             "\n"
-            "Description: Lists every jutsu and passive skill you know, ordered by the level you unlocked it at (lowest first), each colored by its class (Ninjutsu, Taijutsu, Genjutsu, Bukijutsu, or General Skills). Only applicable learned jutsu are shown. Use skills all for the same obtainable-technique catalog as jutsu all; Bukijutsu also lists its Make crafting skills and their unlock levels. Newly revealed natures and acquired abilities update the list automatically. Doesn't show proficiency -- see 'prac' for that.\n"
+            "Description: Both commands list all eligible class and general jutsu and skills, including learned and future unlocks, with level, class color and learning status. Includes passive and weapon skills, crafting, and regional arts for eligible characters. Secret and unacquired special powers retain their access restrictions. Use PRAC for proficiency or JUTSU SHORTS for learned shortcuts.\n"
             "\n"
             "Date: 2026-09-02"
         ),
@@ -2565,9 +2565,9 @@ DEFAULT_HELP_ENTRIES = [
         "keywords": ["cook", "cooking"],
         "title": "Cook",
         "body": (
-            "Syntax: cook <fish>\n"
+            "Syntax: cook <fish, meat or crop>\n"
             "\n"
-            "Description: Cooks a raw fish into a dish for the Cooking job. Hold a Copper Cooking Pot, or stand in your own apartment kitchen to cook without one. Costs 1-2 Stamina and takes a few seconds. Meals can burn. Each pot used loses one use per attempt, even when a meal burns, and breaks after 250 uses by default. Cooking in your own kitchen without a pot uses no tool. Cooking requires no carried fuel in any room.\n"
+            "Description: Cooks raw fish, edible farm crops and regional livestock meat into dishes for the Cooking job. Use COOK CHICKEN, COOK LAMB or COOK BEEF to prepare raw meat looted from livestock. Each successful dish consumes one raw ingredient and grants Cooking XP. Cooked chicken, lamb and beef restore 20, 25 and 30 Stamina respectively outside combat; cooked meat shares a 30-second eating timer. Hold a Copper Cooking Pot, or stand in your own apartment kitchen to cook without one. Costs 1-2 Stamina and takes a few seconds. Meals can burn. Each pot used loses one use per attempt, even when a meal burns, and breaks after 250 uses by default. Cooking in your own kitchen without a pot uses no tool. Cooking requires no carried fuel in any room.\n"
             "\n"
             "Cooking also raises your Max Chakra -- each Cooking level adds its own level number, stacking cumulatively, same math as Farming uses for Max Stamina. See 'help farm' for the exact math.\n"
             "\n"
@@ -2789,7 +2789,7 @@ DEFAULT_HELP_ENTRIES = [
             "\n"
             "Description: With no argument, lists every skill and jutsu you've already learned, each with your current proficiency percentage. Skills you haven't learned yet don't show up at all -- this part works from anywhere, no teacher needed. With a skill name and practice sessions available, spends one to raise that skill's proficiency and permanently unlock normal skills for use. New ordinary skills must be practiced at least once with a teacher before they can be used. Passives, scroll-learned jutsu, and abilities directly granted by special powers are exempt, and first-practice unlocks persist even after proficiency is reduced. Training requires a real teacher-flagged mob (see 'help teacher') sharing your room, one whose own class matches the skill's class (a Genjutsu teacher can't teach a Bukijutsu skill). Any teacher can teach a General Skills-category skill (universal starting skills, weapon skills, Handsigns, Examine), since those aren't tied to a class at all.\n"
             "\n"
-            "Practicing with a teacher raises skills up to 50% (Shadow Clone Jutsu has a lower 20% cap, and Handsigns 1%). Qualifying combat use can improve learned skills at ANY percentage, including below the practice cap. Once the cap is reached, only usage can raise them further, all the way to 100%: a jutsu needs to genuinely land a hit (a miss doesn't count), while a weapon skill (Sword, Kunai, etc.) can grow from any attack made while that weapon is equipped, hit or miss. Usage growth needs no teacher at all -- only the deliberate practice command does.\n"
+            "The first teacher practice of a jutsu raises it to 25% for one practice point. Subsequent practices raise skills up to 50% (Shadow Clone Jutsu has a lower 25% cap, and Handsigns 1%). Qualifying combat use can improve learned skills at ANY percentage, including below the practice cap. Once the cap is reached, only usage can raise them further, all the way to 100%: a jutsu needs to genuinely land a hit (a miss doesn't count), while a weapon skill (Sword, Kunai, etc.) can grow from any attack made while that weapon is equipped, hit or miss. Usage growth needs no teacher at all -- only the deliberate practice command does.\n"
             "\n"
             "At any proficiency below 100%, each qualifying use gives a chance to improve; the chance shrinks the closer you are to mastery. Sword at 7% can improve simply by attacking while wielding a sword, whether the attack hits or misses.\n"
             "\n"
@@ -4027,7 +4027,7 @@ DEFAULT_HELP_ENTRIES = [
             "\n"
             "Active clones drain an average 3.75 Chakra per clone every one-second pulse (15% of the previous 25), combat or not. Fractional costs carry forward and are charged as whole Chakra over subsequent pulses. If you can't afford the full upkeep, clones dispel one at a time rather than all at once. The charge is summarized with other upkeep every six minutes. Recasting dismisses any clones you already have and resummons fresh at your current mastery, rather than stacking more on top.\n"
             "\n"
-            "Mastery can be raised by 'practice' up to 20%; casting and successful paid clone maintenance can improve it above that cap, even outside combat, all the way to 100%.\n"
+            "Mastery can be raised by 'practice' up to 25%; casting and successful paid clone maintenance can improve it above that cap, even outside combat, all the way to 100%.\n"
             "\n"
             "Date: 2026-08-24"
         ),
@@ -5065,7 +5065,7 @@ DEFAULT_HELP_ENTRIES.append({
 DEFAULT_HELP_ENTRIES.append({
     "primary_keyword": "genin exam",
     "keywords": ["genin exam", "student graduation", "iruka", "graduation exam"],
-    "title": "Village Genin Graduation Exam",
+    "title": "Genin Graduation Exam",
     "body": (
         "Syntax: say Start Genin exam\n"
         "Answer: A, B, C or D, or answer A / answer B / answer C / answer D.\n"
@@ -5075,7 +5075,7 @@ DEFAULT_HELP_ENTRIES.append({
         "Dynamic Entry, Demonic Illusion: Hell Viewing Technique, "
         "Throw Shuriken, and Strong Fist Style. Strong Fist Style grows "
         "through combat, not normal practice.\n\n"
-        "Your local academy examiner must be present. Each try chooses a fresh "
+        "Your home village academy instructor must be present. Each try chooses a fresh "
         "set of 10 questions from 20 canonical Naruto anime questions; "
         "the four answer positions are shuffled independently. "
         "All 10 must be answered correctly. One wrong answer fails "
@@ -5670,3 +5670,27 @@ for _new_help_page in [{"primary_keyword":"chakra burst field","keywords":["chak
     if not any(_page.get("primary_keyword") == _new_help_page["primary_keyword"]
                for _page in DEFAULT_HELP_ENTRIES):
         DEFAULT_HELP_ENTRIES.append(_new_help_page)
+
+
+# Private level-cap techniques and expanded General sensory utility.
+DEFAULT_HELP_ENTRIES.append({
+    "primary_keyword":"customjutsu", "keywords":["customjutsu","custom jutsu","jutsu create","personal jutsu"],
+    "title":"Custom Jutsu Creation (Level 250)",
+    "body":"""Level 250 characters may design one exclusive custom jutsu. This is separate from the existing SIGNATURE skill mastery system and cannot be taught, copied, transferred, or purchased from another player. You start with 30 creation points and may gain up to 15 extra points from meaningful drawbacks.
+
+CUSTOMJUTSU CREATE starts a draft. CUSTOMJUTSU OPTIONS shows available attributes, point prices, caps, compatible activation modes, and drawbacks for your class.
+CUSTOMJUTSU NAME <name> names the technique.
+CUSTOMJUTSU MODE <instant|temporary|sustained|reactive|channeled> sets activation. Instant is a hostile attack; temporary is a timed self buff; sustained consumes resources every five seconds until off; reactive arms for up to 60 seconds, then triggers after health loss; channeled consumes upkeep for a limited window and ends when moving.
+CUSTOMJUTSU ELEMENT <none|fire|water|wind|earth|lightning> selects an unlocked nature.
+CUSTOMJUTSU ALLOC <effect> <rank> sets the number of ranks (0 removes the effect).
+CUSTOMJUTSU DRAWBACK <key> toggles a drawback. Conflicting choices and cancellation of weaknesses are rejected.
+CUSTOMJUTSU MESSAGE <text> | HIT_MESSAGE <text> | END_MESSAGE <text> adds optional plain-text messages.
+CUSTOMJUTSU PREVIEW reviews your draft. CUSTOMJUTSU CONFIRM saves it. The first design is free; redesign costs 50,000 ryo and resets mastery to 1%.
+CUSTOMJUTSU USE [target] performs the technique; use its full name or PERFORM <name> as an alternative. CUSTOMJUTSU USE OFF ends a self technique. CUSTOMJUTSU displays your saved design and mastery.
+
+Damage ranks are limited only by the creation point budget. Personal attacks use endgame base damage. All player techniques have uncapped calculated damage; normal defenses and damage reductions still apply. All four classes have different effects. Bukijutsu can choose weapon enhancement, defense, bleed, precision, disarming, or NPC splash. Sustained weapon boosts require an equipped weapon to contribute damage; they do not create permanent gear. Existing PvP protections and the sequential combat jutsu queue still apply. NPC splash follows existing area-jutsu rules; PvP remains single-target. See HELP SENSORY for independent chakra detection.""",
+    "created_by":"System", "updated_by":"System", "updated_at":0,
+})
+for _personal_help in DEFAULT_HELP_ENTRIES:
+    if _personal_help.get("primary_keyword")=="sensory detect":
+        _personal_help["body"] += "\n\nSENSORY or SENSORY SCAN (also PERFORM SENSORY or SENSORY DETECT SCAN) sends a separate chakra pulse and lists every connected player in range by shortest room distance, including camouflage, ordinary invisibility and Hidden Mist. The original SENSORY DETECT toggle still works and lists nearby players when activated. The pulse costs the normal Sensory Detect Chakra price, has its own 15-second cooldown, and improves Sensory Detect mastery through use. Rank I: 1–24% mastery, 5 rooms; II: 25–49%, 10 rooms; III: 50–74%, 15 rooms; IV: 75–99%, 20 rooms; V: 100%+, 25 rooms. This is a branching room-graph radius, not a straight-line scan. Disabled/disconnected rooms and wizard-invisible staff are excluded. It does not let you attack players remotely. All classes learn Sensory Detect at level 20; no custom jutsu points are required."

@@ -42,6 +42,9 @@ def start(session,key,args):
         else:
             session.send("You are not channeling healing.")
         return
+    if "personal_sealed" in player.active_status_effects:
+        session.send("Your custom jutsu drawback prevents healing jutsu.")
+        return
     if fighting(session):
         session.send("You cannot channel healing during combat.")
         return

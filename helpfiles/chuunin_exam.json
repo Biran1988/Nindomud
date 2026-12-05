@@ -1,0 +1,18 @@
+{
+  "primary_keyword": "chuunin exam",
+  "keywords": [
+    "chuunin exam",
+    "chunin exam",
+    "forest of death",
+    "final trial",
+    "exam scrolls",
+    "heaven scroll",
+    "earth scroll"
+  ],
+  "title": "Chuunin Exam",
+  "body": "Syntax: exam | ask proctor exam | submit scrolls | yes | no | ready | leave confirm\n\nRequirements: Genin rank, level 35 and at least 25 completed missions. Type EXAM to enter your home village trial zone. Start with neither scroll.\n\nStage one: survive and obtain both a Heaven Scroll and an Earth Scroll. Regional hostile wildlife (levels 38-42) and rival ninja (43-51, including squad leaders) wander and attack without warning. About 313 enemies initially populate a full 625-room trial, and defeated mobs respawn after 15 minutes. No outdoor safe zones, including the entrance and tower.\n\nScroll drops: wildlife 5% per kill, rival ninja 10% per kill. Each successful drop is one equally likely Heaven or Earth Scroll. Duplicate scrolls are possible. Eligible PvP victories can also transfer a needed scroll. Keep inventory space available.\n\nStage two: finish combat and reach your local central tower with both types. ASK PROCTOR EXAM or SUBMIT SCROLLS confiscates ALL exam scrolls, including extras in backpacks, and sends you to the sealed final chamber if it is vacant.\n\nStage three: say YES to summon a stronger mirror opponent of a different class, then ATTACK SHADOW or use a jutsu. NO postpones; READY repeats the speech. Defeat the shadow to become Chuunin. Death or LEAVE CONFIRM forfeits the attempt and removes all exam scrolls. Restart with EXAM. Prepare equipment and master techniques before entering.\n\nRelated help: HELP EXAM | HELP SUBMIT | HELP LEAVE | HELP PROMOTION | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
+}

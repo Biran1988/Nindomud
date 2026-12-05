@@ -14,18 +14,17 @@ class PvEBudgetTests(unittest.TestCase):
                      damage_dice="1d4+3",strength=15)
         self.art={"level_requirement":250,"tier":5}
 
-    def test_jutsu_diminishing_returns_and_no_staff_hp_scaling_exploit(self):
-        budget=balance.technique_budget(250,self.art)
-        self.assertEqual(budget,mob_balance.base_hp(250)*30//100)
-        self.assertEqual(balance.player_jutsu_damage(self.actor,self.art,self.mob,50),50)
-        high=balance.player_jutsu_damage(self.actor,self.art,self.mob,100000)
-        self.assertLessEqual(high,budget)
-        self.assertGreater(high,budget//2)
-        self.mob.max_health*=4
-        self.assertEqual(balance.player_jutsu_damage(self.actor,self.art,self.mob,100000),high)
-        self.assertEqual(balance.player_jutsu_damage(self.actor,self.art,self.boss,100000),100000)
-        self.assertEqual(balance.player_jutsu_damage(self.actor,self.art,self.mob,0),0)
-        self.assertLess(balance.technique_budget(250,{"level_requirement":10,"tier":1}),budget)
+    def test_player_jutsu_have_no_damage_ceiling(self):
+        for level in (1, 20, 250):
+            self.actor.level = level
+            for klass in ('ninjutsu', 'taijutsu', 'genjutsu', 'bukijutsu'):
+                for tier in range(1, 6):
+                    art = {'class_requirement': klass, 'tier': tier, 'level_requirement': 1}
+                    for target in (self.mob, self.boss):
+                        for damage in (0, 50, 100000, 10000000):
+                            self.assertEqual(balance.player_jutsu_damage(self.actor, art, target, damage), damage)
+        self.mob.max_health *= 4
+        self.assertEqual(balance.player_jutsu_damage(self.actor,self.art,self.mob,100000),100000)
 
     def test_companions_and_stomach(self):
         self.assertEqual(balance.companion_damage(self.actor,self.mob,100000,clone=True),
@@ -33,7 +32,7 @@ class PvEBudgetTests(unittest.TestCase):
         self.assertEqual(balance.companion_damage(self.actor,self.mob,100000),
                          mob_balance.base_hp(250)*4//100)
         self.assertEqual(balance.companion_damage(self.actor,self.boss,100000),100000)
-        self.assertLessEqual(balance.stomach_damage(self.actor,self.mob,100000),self.mob.max_health//100)
+        self.assertEqual(balance.stomach_damage(self.actor,self.mob,100000),100000)
 
     def test_slug_healing_is_bounded_and_charged_only_for_actual_healing(self):
         self.assertEqual(balance.slug_healing(self.actor,32),(300,150))
@@ -53,6 +52,7 @@ class PvEBudgetTests(unittest.TestCase):
 
     def test_traps_and_lingering_damage_keep_custom_encounters(self):
         self.assertGreater(balance.delayed_trap_damage(self.mob,250,45),45)
+        self.assertEqual(balance.delayed_trap_damage(self.mob,250,200),mob_balance.base_hp(250)*200//1000)
         self.assertEqual(balance.delayed_trap_damage(self.boss,250,45),45)
         self.assertEqual(balance.delayed_trap_damage(self.mob,None,45),45)
         self.assertEqual(balance.lingering_damage(self.mob,4),13)

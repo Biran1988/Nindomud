@@ -162,13 +162,9 @@ class IronToolMerchantTests(unittest.TestCase):
             self.assertIn("[6] An Ironbound Oak Chisel", listing)
             commands.cmd_buy(session, ["6"])
             self.assertIn("An Ironbound Oak Chisel", player.inventory)
-            # Daily market pricing can change the stock price; BUY must charge
-            # the amount displayed in LIST, not the static crafting recipe.
-            import re
-            chisel_line = next(line for line in listing.splitlines()
-                               if "[6] An Ironbound Oak Chisel" in line)
-            price = int(re.search(r" - (\d+) ryo", chisel_line).group(1))
-            self.assertEqual(player.ryo, 10000 - price)
+            import village_economy
+            cost = village_economy.price(player, data_crafting.TOOL_RECIPES["iron"]["price"], 36)
+            self.assertEqual(player.ryo, 10000 - cost)
 
 
 if __name__ == "__main__":

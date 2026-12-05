@@ -6,7 +6,7 @@ import data_jutsu
 
 class HealingChannelTests(unittest.TestCase):
     def setUp(self):
-        self.p=NS(primary_class="ninjutsu",health=100,maximum_health=1000,chakra=1000,room_vnum=1)
+        self.p=NS(primary_class="ninjutsu",health=100,maximum_health=1000,chakra=1000,room_vnum=1,active_status_effects={})
         self.s=NS(player=self.p,chakra_charge=None,pending_cast=None,is_busy=lambda:False,send=Mock())
     def begin(self,args):
         with patch("combat._can_use_jutsu",return_value=True),patch("healing_channel.blocked",return_value=False),patch("healing_channel.time.time",return_value=100):

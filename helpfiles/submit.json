@@ -4,10 +4,10 @@
     "submit",
     "submit scrolls"
   ],
-  "title": "Submit Exam Scrolls",
-  "body": "Syntax: submit | submit scrolls | ask proctor exam\n\nAt your trial's central tower, bring at least one Heaven Scroll and one Earth Scroll. Duplicates do not substitute for the other type. Finish any active fight first. When admitted to the final arena, every exam scroll in your inventory and backpacks is confiscated. The outdoor tower is not a safe room.\n\nSay YES to summon your stronger mirror opponent with a different ninja class, then ATTACK SHADOW or use a targeted jutsu. Say NO to postpone or READY to hear the leader's speech again. Win to earn Chuunin rank. Death or LEAVE CONFIRM forfeits the trial.\n\nDate: 2026-12-05\n\nRelated help: HELP EXAM | HELP LEAVE | HELP PROMOTION.",
+  "title": "Submit",
+  "body": "Syntax: submit | submit scrolls | ask proctor exam\n\nBring one Heaven and one Earth Scroll to your local tower; finish combat before submitting. All exam scrolls, including duplicate scrolls in backpacks, are confiscated upon admission. YES summons your stronger mirror; ATTACK SHADOW or cast to fight. NO postpones; READY repeats the speech. See HELP CHUUNIN EXAM.\n\nRelated help: HELP CHUUNIN EXAM | HELP LEAVE | HELP PROMOTION.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
-  "reviewed_revision": "15.544"
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
 }

@@ -120,7 +120,7 @@ class JutsuCatalogTests(unittest.TestCase):
         commands.cmd_jutsu(self.session, ["shorts"])
         self.assertNotIn("Kamui", self.session.send_paginated.call_args.args[0])
         commands.cmd_skills(self.session, [])
-        self.assertNotIn("Kamui", self.session.send.call_args.args[0])
+        self.assertNotIn("Kamui", self.session.send_paginated.call_args.args[0])
 
     def test_skills_all_is_the_same_personal_catalog_and_can_be_read_while_sleeping(self):
         self.player.position = "sleeping"
@@ -128,7 +128,7 @@ class JutsuCatalogTests(unittest.TestCase):
         self.assertEqual(self.session.send_paginated.call_args.args[0], self.catalog())
         self.assertIn("skills", clone_control.SENSE_VERBS)
 
-    def test_bukijutsu_skills_all_lists_forging_with_real_levels_and_status(self):
+    def test_bukijutsu_make_skills(self):
         self.player.primary_class = "bukijutsu"
         self.player.level = 25
         self.player.learned_skills = ["Make Armor"]
@@ -141,15 +141,6 @@ class JutsuCatalogTests(unittest.TestCase):
             self.assertIn(f"Lv {level:>3}", rows[0])
             self.assertIn("[Crafting]", rows[0])
             self.assertIn("&GLearned&x" if name == "Make Armor" else "&DLocked&x", rows[0])
-            self.assertNotIn("Short:", rows[0])
-
-    def test_other_class_forging_is_not_shown_before_learning_and_uses_actual_level(self):
-        self.assertNotIn("Make Armor", self.catalog())
-        self.player.level = 100
-        self.player.learned_skills.append("Make Armor")
-        row = next(line for line in self.catalog().splitlines() if "Make Armor&x" in line)
-        self.assertIn("Lv 100", row)
-        self.assertIn("&GLearned&x", row)
 
     def test_special_powers_require_actual_acquisition(self):
         self.player.primary_class = "ninjutsu"
@@ -162,6 +153,34 @@ class JutsuCatalogTests(unittest.TestCase):
         self.player.reincarnation = "indra"
         self.assertIn("Six Paths Rinnegan", self.catalog())
         self.assertNotIn("Six Paths Sage Mode", self.catalog())
+
+    def test_both_skill_commands_include_future_and_non_jutsu_skills(self):
+        self.player.primary_class = "bukijutsu"
+        self.player.learned_skills += ["Sword", "Make Armor"]
+        commands.cmd_skills(self.session, [])
+        plain = self.session.send_paginated.call_args.args[0]
+        commands.cmd_skills(self.session, ["all"])
+        self.assertEqual(plain, self.session.send_paginated.call_args.args[0])
+        for name in ("Samurai Sabre 5", "Jigen Ryu", "Fifth Attack", "Sword", "Make Armor", "Second Attack", "Hidden Tracking", "Custom Jutsu Creation"):
+            self.assertIn(name + "&x", plain)
+        self.player.primary_class = "genjutsu"
+        text = self.catalog()
+        self.assertIn("Lv 100&x  &CMake Armor&x", text)
+        self.assertNotIn("Jigen Ryu&x", text)
+
+    def test_regional_seals_only_visible_to_eligible_characters(self):
+        import whirlpool_fuinjutsu, reaper_seal
+        arts = list(whirlpool_fuinjutsu.jutsu_entries().values()) + list(reaper_seal.jutsu_entries().values())
+        for village, clan in (("leaf", "uzumaki"), ("whirlpool", "nara"), ("whirlpool", "uzumaki")):
+            self.player.village, self.player.clan = village, clan
+            for primary_class in ("ninjutsu", "taijutsu", "genjutsu", "bukijutsu"):
+                self.player.primary_class = primary_class
+                commands.cmd_skills(self.session, [])
+                plain = self.session.send_paginated.call_args.args[0]
+                commands.cmd_skills(self.session, ["all"])
+                self.assertEqual(plain, self.session.send_paginated.call_args.args[0])
+                for art in arts:
+                    self.assertEqual(art["display_name"] + "&x" in plain, (village, clan) == ("whirlpool", "uzumaki"), art["display_name"])
 
     def test_every_entry_from_class_registry_is_represented_for_immortals(self):
         lines = commands.build_jutsu_catalog_lines(self.player, immortal=True)

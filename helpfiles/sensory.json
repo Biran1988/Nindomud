@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "sensory",
+  "keywords": [
+    "sensory"
+  ],
+  "title": "Sensory",
+  "body": "Syntax: sensory [scan|on|off]\n\nLearn Sensory Detect at level 20 and practice it. SENSORY or SENSORY SCAN pulses chakra detection around your location: ranks 1-5 sense 5, 10, 15, 20 or 25 rooms, unlocked at proficiency 0, 25, 50, 75 and 100%. Concealed players can be detected, but protected staff invisibility remains. ON/OFF controls the existing detection toggle. See HELP SENSORY DETECT.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
+}

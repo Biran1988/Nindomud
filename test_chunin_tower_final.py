@@ -63,7 +63,7 @@ class ChuninTowerFinalTests(unittest.TestCase):
         self.assertIsNone(self.session.combat_target)
         self.assertEqual(combat.mobs_in_room(670), [])
         speech = "\n".join(str(call.args[0]) for call in self.session.send.call_args_list)
-        self.assertIn("Hokage", speech)
+        self.assertIn("Third Hokage", speech)
         self.assertIn("Heaven", speech)
         self.assertIn("Earth", speech)
         self.assertIn("yes/no", speech)

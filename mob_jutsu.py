@@ -143,8 +143,8 @@ def try_cast(session, mob):
     import gem_inlays
     damage = gem_inlays.reduce_counter_damage(player, art.get("element", "none"), damage)
     damage = max(1, damage)
-    if getattr(session, "combat_target", None) is not mob:
-        combat.start_attack(session, mob)
+    if not combat.is_engaged(session, mob):
+        combat.start_attack(session, mob, focus=False)
     import iron_ascension
     damage = iron_ascension.reduce_incoming(session, mob, damage)
     player.health -= damage
@@ -164,9 +164,9 @@ def try_cast(session, mob):
             status_effects.apply_effect(
                 player.active_status_effects, effect, source=mob.name,
                 duration_override=duration, genjutsu=genjutsu)
-            msg = status_effects.EFFECT_DEFS[effect].get("message")
+            msg = status_effects.effect_message(effect)
             if msg:
-                session.send(f"&R{msg.format(target='You')}&x")
+                session.send(f"&R{msg}&x")
 
     if player.health <= 0:
         if combat.try_trigger_izanagi(session):

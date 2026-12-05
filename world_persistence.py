@@ -82,6 +82,7 @@ def snapshot_world() -> dict:
                         if key != "ground_ryo"}
             for vnum, room in world.WORLD.rooms.items()
             if not halloween_event.owns_room(vnum, room) and not room.reaper_prison
+            and not ("boat" in room.flags and room.name.startswith("Public Rental ("))
         },
         "mobs": {
             str(vnum): dict(template)

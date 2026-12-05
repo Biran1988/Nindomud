@@ -75,7 +75,6 @@ def _tier(jutsu):
     return max(1, min(5, int(jutsu.get("tier", 1) or 1)))
 
 def starter_stamina_exempt(actor):
-    """Only player characters at levels 1-10 get free jutsu resource costs."""
     from models import Player
     return isinstance(actor, Player) and actor.level < 11
 
@@ -112,7 +111,7 @@ def cast_cost(actor, jutsu, resource="chakra", *, base_override=None, apply_cont
         cost = max(1, math.ceil(cost * (100 - reduction) / 100))
     if resource == "chakra" and genjutsu_specialist(actor, jutsu):
         cost = max(1, math.ceil(cost * GENJUTSU_CHAKRA_MULTIPLIER))
-    return cost
+    return max(1, math.ceil(cost * float(jutsu.get("balance_cost_multiplier", 1))))
 
 def boosted_damage(actor, jutsu, damage):
     """Apply a per-jutsu offensive boost to damage, preserving zero damage."""

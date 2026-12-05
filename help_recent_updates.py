@@ -460,7 +460,7 @@ PAGES.append(page("country travel", "Country Travel and Exploration",
     "Academy Students must earn Genin to leave their village; country border guards "
     "require Chuunin before outbound mainland travel. Returning home is unrestricted. "
     "Regional animals provide normal combat experience and livestock drop raw chicken, "
-    "lamb or beef. Cook them with a pot, wood or a permanent roadside campfire. "
+    "lamb or beef. Use COOK CHICKEN, COOK LAMB or COOK BEEF while holding a cooking pot or in your own apartment kitchen; no wood or other fuel is required. "
     "Cooked meat restores Stamina outside combat and has a shared 30-second eating timer. "
     "Environmental items occasionally appear on the ground; GET collects them without "
     "changing any job reward tables. Wandering caravan merchants sell goods on regular "

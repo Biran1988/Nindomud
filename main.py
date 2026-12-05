@@ -16,11 +16,22 @@ def main():
     # Restore globally saved room colors before anyone can enter the MUD.
     import ui_palette
     ui_palette.load()
+    import village_world_migration
+    village_world_migration.install_once()
+    import local_exam_migration
+    local_exam_migration.install_once()
+    import village_npc_audit
+    village_npc_audit.install_once()
+    import village_shop_roads
+    village_shop_roads.install_once()
     content.populate()
     # Merge the commissioned VNUM 45-669 forest into existing /data once.
     import forest_of_death_grid
-    forest_of_death_grid.install_once()
-    forest_of_death_grid.install_final_room_once()
+    # The commissioned snapshot already includes the existing Leaf trial.
+    # Do not run legacy one-time installers over those saved builder rooms.
+    if not village_world_migration.installed():
+        forest_of_death_grid.install_once()
+        forest_of_death_grid.install_final_room_once()
     import country_runtime
     import roadside_encounters
     if not country_runtime.installed():
@@ -64,7 +75,7 @@ def main():
                 print(f"[Roadside encounters] Restored: {repaired}")
         except roadside_encounters.RoadsideInstallationError as error:
             print(f"[Roadside encounters] Repair safely skipped: {error}")
-    else:
+    elif not village_world_migration.installed():
         # Expansion metadata is not proof that its shortened highway survived.
         import shortened_road_recovery
         try:
@@ -92,9 +103,9 @@ def main():
     if activated:
         print(f"[Areas] Released {activated} existing prototype areas.")
     import chunin_exam
-    chunin_exam.ensure_proctor()
     import exam_encounters
     exam_encounters.install()
+    chunin_exam.ensure_proctor()
     import commands
     commands.COMMANDS["inn"] = roadside_encounters.cmd_inn
     commands.COMMANDS["ascension"] = iron_ascension.command

@@ -433,7 +433,6 @@ def fan_push(session, target, direction, target_session=None):
         if target in combat.MOBS_BY_ROOM.get(old, []):
             combat.MOBS_BY_ROOM[old].remove(target)
             combat.MOBS_BY_ROOM.setdefault(target.room_vnum, []).append(target)
-        if session.combat_target is target:
-            session.combat_target = None
+        combat.disengage_mob(session, target)
     session.send(f"&CThe fan's gust sends {target.name} {direction}!&x")
     return True

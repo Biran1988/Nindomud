@@ -81,7 +81,7 @@ class StudentVillageGuardTests(unittest.TestCase):
              patch.object(commands.groups, "follow_leader_step"):
             commands.cmd_move(session, "south")
         self.assertEqual(player.room_vnum, 91902)
-        self.assertEqual(player.stamina, 100)
+        self.assertEqual(player.stamina, 100)  # Starter protection applies through level 10.
         self.assertNotIn("blocks your way", " ".join(
             call.args[0] for call in session.send.call_args_list))
 

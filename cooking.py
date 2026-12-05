@@ -1,6 +1,6 @@
 """
 Cooking (Section 67) -- a job on jobs.py's framework. Takes a raw
-fish (Fishing's own catches) or edible Farming produce and makes a cooked dish.
+fish (Fishing's own catches), regional livestock meat or edible Farming produce and makes a cooked dish.
 
 Cooking uses copper, iron, steel and chakra-steel pots, with higher
 tiers reducing burn chance. There are no quality tiers on the output -- a raw fish always produces the same
@@ -9,7 +9,7 @@ fish (which Fishing's own level gating unlocks) produce more valuable
 dishes, not a quality roll on the same dish.
 
 Requires a cooking pot held (or standing in own apartment kitchen),
-and a raw fish or farm crop in inventory. No carried fuel is required anywhere.
+and a raw ingredient in inventory. No carried fuel is required anywhere.
 """
 
 import random
@@ -70,6 +70,23 @@ for _raw, (_dish, _cost, _xp, _stamina) in _COUNTRY_MEALS.items():
     COOKING_XP[_raw.casefold()] = _xp
 
 
+# Older or builder-created livestock drops can omit the article or the
+# word "raw". Only accept exact meat names; cooked dishes and unrelated
+# items containing a meat keyword are not ingredients.
+MEAT_ALIASES = {}
+for _raw in _COUNTRY_MEALS:
+    _key = _raw.casefold()
+    _meat = _key.removeprefix("a raw ")
+    for _alias in (_meat, f"raw {_meat}", f"a {_meat}", _key):
+        MEAT_ALIASES[_alias] = _key
+
+
+def ingredient_key(item_name: str):
+    """Resolve a carried raw ingredient without changing its saved name."""
+    key = " ".join(item_name.casefold().split())
+    return MEAT_ALIASES.get(key, key) if key in MEAT_ALIASES or key in INGREDIENTS else None
+
+
 def pot_required_level(pot_name: str):
     pot = POTS.get(pot_name.lower() if pot_name else "")
     return pot["required_level"] if pot else None
@@ -88,12 +105,13 @@ def _burn_chance(job_level: int, pot_name: str = "a copper cooking pot") -> int:
 def attempt_cook(job_level: int, ingredient_name: str, pot_name: str) -> dict:
     """Resolves one cooking attempt. Returns {"burned": True} on a
     burnt attempt, or {"burned": False, "name", "xp"} on success."""
-    ingredient = INGREDIENTS.get(ingredient_name.lower())
+    key = ingredient_key(ingredient_name)
+    ingredient = INGREDIENTS.get(key)
     if ingredient is None:
         return {"burned": True}
     if random.randint(1, 100) <= _burn_chance(job_level, pot_name):
         return {"burned": True}
-    xp = COOKING_XP.get(ingredient_name.lower(), 10)
+    xp = COOKING_XP.get(key, 10)
     return {"burned": False, "name": ingredient["dish"], "xp": xp}
 
 

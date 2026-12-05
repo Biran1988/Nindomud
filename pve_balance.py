@@ -3,44 +3,26 @@
 The reference is the NEW unmodified 100% curve, never the target's live
 maximum HP or a staff percentage. Staff increasing HP therefore really
 makes encounters longer. Overlevelled players retain their advantage.
-Custom bosses and PvP are not subject to the ordinary PvE damage budgets.
+Player techniques use their full calculated damage; separate autonomous
+companion and NPC attack budgets remain.
 """
 import mob_balance
 
-TIER_DAMAGE_PERCENT = {1: 12, 2: 16, 3: 20, 4: 25, 5: 30}
 CLONE_HIT_PERCENT = 2
 SUMMON_HIT_PERCENT = 4
+
 
 def ordinary(mob):
     return getattr(mob, "balanced_defense_dexterity", None) is not None
 
+
 def reference_hp(level):
     return mob_balance.base_hp(level)
 
-def technique_budget(level, art):
-    level = max(1, min(250, int(level)))
-    unlock = max(1, min(level, int(art.get("level_requirement", 1))))
-    # Old starter moves remain useful but cannot scale into capstone attacks.
-    reference = min(level, unlock + max(10, (level-unlock)//3))
-    tier = max(1, min(5, int(art.get("tier",1) or 1)))
-    return max(1, reference_hp(reference)*TIER_DAMAGE_PERCENT[tier]//100)
-
-def soft_limit(damage, budget):
-    """Keep low damage unchanged, compress high rolls without flattening all."""
-    if damage <= 0:
-        return damage
-    budget = max(1, int(budget))
-    knee = budget//2
-    if damage <= knee:
-        return damage
-    span = budget-knee
-    excess = damage-knee
-    return max(1, knee + (span*excess)//(span+excess))
 
 def player_jutsu_damage(actor, art, mob, damage):
-    if not ordinary(mob) or damage <= 0:
-        return damage
-    return soft_limit(damage, technique_budget(actor.level, art))
+    """No level/tier/target-HP compression on player technique damage."""
+    return damage
 
 def companion_damage(actor, mob, damage, *, clone=False, tier_number=5):
     if not ordinary(mob) or damage <= 0:
@@ -51,10 +33,7 @@ def companion_damage(actor, mob, damage, *, clone=False, tier_number=5):
     return min(damage, max(1, reference_hp(actor.level)*per_thousand//1000))
 
 def stomach_damage(actor, mob, damage):
-    if not ordinary(mob):
-        return damage
-    return min(damage, max(1, reference_hp(actor.level)//100),
-               max(1, mob.max_health//100))
+    return damage
 
 def slug_healing(player, percent):
     """Sustained combat recovery is support, not full invulnerability.
@@ -88,10 +67,8 @@ def npc_effect_duration(mob, effect, duration):
 def delayed_trap_damage(mob, owner_level, damage):
     if not ordinary(mob) or not owner_level or damage <= 0:
         return damage
-    # Retain the authored distinctions between smoke, poison and explosive
-    # tags. A capstone trap remains useful without becoming a nuke.
-    scaled = max(damage, reference_hp(owner_level)*damage//1000)
-    return min(scaled, max(damage, reference_hp(owner_level)*8//100))
+    # Keep the authored damage and level scaling without a hard ceiling.
+    return max(damage, reference_hp(owner_level)*damage//1000)
 
 def lingering_damage(mob, damage):
     if not ordinary(mob) or damage <= 0:

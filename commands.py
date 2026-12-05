@@ -8,6 +8,8 @@ missions, Kage interactions, shop buying, and staff OLC commands.
 """
 
 import jutsu_colors
+import custom_jutsu
+import sensory
 import random
 import re
 import time
@@ -206,6 +208,11 @@ def dispatch_line(session, line: str) -> None:
         if not (key and consumed > 1 and data_jutsu.JUTSU[key]["class_requirement"] in BARE_NAME_JUTSU_CATEGORIES):
             dispatch(session, words[0], words[1:])
             return
+    personal = getattr(session.player, "custom_jutsu", {})
+    name_words = personal.get("name", "").lower().split()
+    if name_words and lower_words[:len(name_words)] == name_words:
+        dispatch(session, "customjutsu", ["use", *words[len(name_words):]])
+        return
 
     jutsu_key, consumed = data_jutsu.match_prefix(lower_words)
     if jutsu_key:
@@ -318,7 +325,7 @@ def _fire_enter_triggers(session) -> None:
             import general_skills
             if general_skills.concealed_from(mob, player):
                 continue
-            programs.fire_programs(session, t["mob_programs"], "greet", speaker_name=mob.name.capitalize(), mob=mob)
+            programs.fire_programs(session, t["mob_programs"], "greet", speaker_name=mob.name[:1].upper() + mob.name[1:], mob=mob)
 
     import territory
     trap_message = territory.check_trap_trigger(player)
@@ -413,7 +420,7 @@ def cmd_move(session, direction: str) -> None:
     if whirlpool_fuinjutsu.is_active(player, "fuinjutsu_rooted"):
         session.send("Whirlpool binding script pins your feet in place.")
         return
-    # New ninja through level 10 can explore without spending stamina.
+    # New ninja below level 10 can explore without spending stamina.
     if player.level >= 11 and player.stamina <= 0:
         session.send("&RYou're too exhausted to walk! Rest until you recover stamina.&x")
         return
@@ -435,7 +442,7 @@ def cmd_move(session, direction: str) -> None:
     if not is_staff:
         for mob in combat.mobs_in_room(player.room_vnum):
             t = combat.MOB_TEMPLATES.get(mob.template_vnum)
-            if t and t.get("mob_programs") and programs.check_level_gate(session, t["mob_programs"], direction, speaker_name=mob.name.capitalize()):
+            if t and t.get("mob_programs") and programs.check_level_gate(session, t["mob_programs"], direction, speaker_name=mob.name[:1].upper() + mob.name[1:]):
                 return
 
     import village_diplomacy
@@ -460,7 +467,7 @@ def cmd_move(session, direction: str) -> None:
                 if template and any(p.get("trigger") == "move" and "script" in p
                                     for p in template.get("mob_programs", ())):
                     programs.fire_programs(session, template["mob_programs"], "move",
-                                           speaker_name=mob.name.capitalize(), mob=mob)
+                                           speaker_name=mob.name[:1].upper() + mob.name[1:], mob=mob)
                     if player.room_vnum != room.vnum:
                         return
         finally:
@@ -481,7 +488,7 @@ def cmd_move(session, direction: str) -> None:
         session.send("The door is locked. This is someone's private home.")
         return
 
-    # Levels 1-10 walk free, even at zero stamina. Starting at level 11,
+    # Levels 1-9 walk free, even at zero stamina. Starting at level 10,
     # normal 1-2 stamina movement costs and exhaustion rules apply.
     movement_cost = random.randint(1, 2) if player.level >= 11 else 0
     if player.stamina < movement_cost:
@@ -1345,6 +1352,9 @@ def cmd_look(session, args: List[str]) -> None:
         if ground_match and not _is_invisible_item(ground_match):
             session.send(f"{rarity_colored_name(ground_match)}\nIt's lying here on the ground.")
             return
+        import water_travel
+        if water_travel.inspect_harbor_boat(session, query):
+            return
         import room_jutsu_objects
         jutsu_object = room_jutsu_objects.find(room, query)
         if jutsu_object:
@@ -1463,6 +1473,8 @@ def cmd_look(session, args: List[str]) -> None:
         lines.append(f"  &Y{amount:,} Ryo&x is lying here.")
     for decoy in genjutsu.decoys_in_room(room.vnum):
         lines.append(f"  &M{decoy['name']}&x seems to be lying here.")
+    import water_travel
+    lines.extend(water_travel.port_room_lines(session))
     session.send("\n".join(lines))
 
 
@@ -1665,7 +1677,7 @@ def cmd_say(session, args: List[str]) -> None:
     for mob in combat.mobs_in_room(player.room_vnum):
         t = combat.MOB_TEMPLATES.get(mob.template_vnum)
         if t and t.get("mob_programs"):
-            if programs.fire_speech_programs(session, t["mob_programs"], message, speaker_name=mob.name.capitalize(), mob_template=t, mob=mob):
+            if programs.fire_speech_programs(session, t["mob_programs"], message, speaker_name=mob.name[:1].upper() + mob.name[1:], mob_template=t, mob=mob):
                 break  # only one mob responds per utterance, even if several are listening
 
 
@@ -2964,6 +2976,10 @@ def cmd_anki(session, args: List[str]) -> None:
     1000), the same real room used elsewhere for the Hokage's own
     chamber."""
     player = session.player
+    import water_travel
+    if water_travel.in_boat_room(player):
+        session.send("You cannot use Anki aboard a boat. Dock and leave the boat first.")
+        return
     import mangekyo
     if mangekyo.is_inside_kamui_pocket(player, world):
         session.send("&RAnki cannot escape a Kamui pocket dimension. Only the caster can release you.&x")
@@ -3510,7 +3526,7 @@ def cmd_attack(session, args: List[str]) -> None:
             session.send("That exam shadow is bound to another candidate.")
             return
         if combat.is_shopkeeper(mob) or combat.is_gambler(mob) or combat.is_teacher(mob) or combat.is_immortal_mob(mob):
-            session.send(f"{mob.name.capitalize()} is protected and cannot be attacked.")
+            session.send(f"{mob.name[:1].upper() + mob.name[1:]} is protected and cannot be attacked.")
             return
         _wake_and_stand(session)
         combat.start_attack(session, mob)
@@ -3586,6 +3602,9 @@ def _current_jutsu_opponent(session) -> List[str]:
 
 def cmd_use_jutsu(session, jutsu_key: str, target_words: List[str]) -> None:
     """Serialize active techniques through the unlimited FIFO jutsu queue."""
+    if "personal_sealed" in session.player.active_status_effects:
+        session.send("Your custom jutsu drawback prevents other jutsu.")
+        return
     import healing_channel
     if healing_channel.active(session) and jutsu_key not in healing_channel.KEYS.values():
         session.send("You must finish or stop your healing channel before using another jutsu.")
@@ -4349,7 +4368,7 @@ def _cmd_use_jutsu_unlocked(session, jutsu_key: str, target_words: List[str]) ->
             jutsu_colors.send(session, f"{mob.name} is hurt and alert; you cannot sneak up on them.")
             return
         if combat.is_shopkeeper(mob) or combat.is_gambler(mob) or combat.is_teacher(mob) or combat.is_immortal_mob(mob):
-            jutsu_colors.send(session, f"{mob.name.capitalize()} is protected and cannot be attacked.")
+            jutsu_colors.send(session, f"{mob.name[:1].upper() + mob.name[1:]} is protected and cannot be attacked.")
             return
         if session.pending_cast is not None:
             jutsu_colors.send(session, "You're already in the middle of forming hand signs for another jutsu!")
@@ -4447,6 +4466,12 @@ def cmd_perform(session, args: List[str]) -> None:
         session.send("Perform what?")
         return
     lower_words = [w.lower() for w in args]
+    if lower_words in (["sensory"], ["sensory", "scan"]):
+        return sensory.command(session, ["scan"])
+    personal = getattr(session.player, "custom_jutsu", {})
+    name_words = personal.get("name", "").lower().split()
+    if name_words and lower_words[:len(name_words)] == name_words:
+        return custom_jutsu.cast(session, args[len(name_words):])
     if lower_words == ["reverse", "summoning", "jutsu"]:
         import reverse_summoning
         reverse_summoning.cast(session)
@@ -5152,16 +5177,31 @@ def cmd_chunin_exam(session, args: List[str]) -> None:
 
     entrance = chunin_exam.entrance_for(player)
     theme = chunin_exam.theme_for(player)
+    route = chunin_exam.route_for(player)
+    if any(WORLD.get(route[k]) is None or not WORLD.get(route[k]).enabled for k in ("entrance", "tower", "arena")):
+        session.send("Your village exam area is unavailable. Your progress is unchanged.")
+        return
     player.in_chunin_exam = True
     chunin_exam.clear_scrolls(player)
     player.room_vnum = entrance
     session.send(
         f"&YYou pass through the gate into {theme}.&x\n"
-        "You enter without scrolls. Defeat animals and rival ninja to obtain both "
-        "a Heaven Scroll and an Earth Scroll. Then reach the central tower. "
-        "There are no safe places to rest in the trial grounds."
+        "You enter without scrolls. Defeat wildlife and rival ninja to obtain both a Heaven Scroll and an Earth Scroll. "
+        "Reach the central tower. There are no safe places to rest in the trial grounds."
     )
     storage.save_player(player)
+
+
+def cmd_leave(session, args: List[str]) -> None:
+    """Leave a docked boat; on land retain the existing exam command."""
+    import water_travel
+    if water_travel.is_aboard(session.player):
+        if not args or [a.lower() for a in args] == ["boat"]:
+            water_travel.command_disembark(session, [])
+        else:
+            session.send("Usage aboard a boat: LEAVE or LEAVE BOAT")
+        return
+    cmd_leave_exam(session, args)
 
 
 def cmd_leave_exam(session, args: List[str]) -> None:
@@ -5605,7 +5645,9 @@ def cmd_practice(session, args: List[str]) -> None:
         else:
             session.send(f"{match} is already mastered.")
         return
-    gain = _practice_gain(player)
+    first_jutsu_lesson = current < 25 and match not in getattr(player, "practiced_skills", ()) and any(
+        art["display_name"] == match for art in data_jutsu.JUTSU.values())
+    gain = 25 - current if first_jutsu_lesson else _practice_gain(player)
     new_pct = min(practice_cap, current + gain)
     player.skill_proficiencies[match] = new_pct
     import skill_training
@@ -5617,8 +5659,9 @@ def cmd_practice(session, args: List[str]) -> None:
     player.practice_sessions_used += 1
     import room_actions
     room_actions.emit(session, f"{getattr(player, 'name', 'Someone')} practices {match} with a teacher.")
+    gain_reason = "" if first_jutsu_lesson else " from your Intelligence"
     session.send(
-        f"You practice {match} (+{new_pct - current}% from your Intelligence). "
+        f"You practice {match} (+{new_pct - current}%{gain_reason}). "
         f"Proficiency is now {new_pct}% ({proficiency_level_name(new_pct)})."
     )
     if earned_xp:
@@ -5733,7 +5776,13 @@ JUTSU_CATALOG_CLASSES = ("ninjutsu", "taijutsu", "genjutsu", "bukijutsu")
 def _catalog_jutsu_visible(player, key, info) -> bool:
     """Permanent character access, independent of temporary combat conditions."""
     known = info["display_name"].lower() in {name.lower() for name in player.learned_skills}
-    if (info.get("secret") or info.get("scroll_only")) and not known:
+    # Eligible village/clan members can plan their regional sealing arts,
+    # including scroll-only rites. Keep other undiscovered secrets private.
+    regional_seal = (info.get("required_village") == "whirlpool"
+                     and info.get("required_clan") == "uzumaki"
+                     and getattr(player, "village", "").lower() == "whirlpool"
+                     and getattr(player, "clan", "").lower() == "uzumaki")
+    if (info.get("secret") or info.get("scroll_only")) and not known and not regional_seal:
         return False
     for attribute, required in (("clan", info.get("required_clan")),
                                 ("village", info.get("required_village"))):
@@ -5777,6 +5826,32 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
     classes = tuple(c for c in JUTSU_CATALOG_CLASSES if c in data_classes.CLASSES)
 
     known = set(player.learned_skills)
+    registry_names = {info["display_name"].casefold() for info in data_jutsu.JUTSU.values()}
+    # Include skills outside the jutsu registry (weapon proficiency, passive
+    # progressions, sword styles, crafting and universal utility skills).
+    extras = {category: {} for category in (*classes, "general")}
+    for category in (*classes, "general"):
+        source = "General Skills" if category == "general" else category.capitalize()
+        for name, level in _skill_catalog_for_category(source):
+            if name.casefold() in registry_names:
+                continue
+            if not (immortal or category in (player.primary_class.lower(), "general") or name in known):
+                continue
+            if name in {n for n, _ in data_crafting.FORGE_SKILLS.values()}:
+                continue  # assigned to the correct class section below
+            extras[category][name] = level if level is not None else 1
+    import tracking
+    extras["general"][tracking.HIDDEN_TRACK_SKILL] = tracking.HIDDEN_TRACK_LEVEL
+    for name in data_jutsu.UNIVERSAL_STARTING_SKILLS:
+        if name.casefold() not in registry_names:
+            extras["general"].setdefault(name, 1)
+    for name in known:
+        if name.casefold() in registry_names or name.casefold() == "sharingan genjutsu":
+            continue
+        if any(name in group for group in extras.values()):
+            continue
+        category = _category_for_skill(name).lower()
+        extras[category if category in classes else "general"][name] = _skill_unlock_level(name, player)
     shortcuts = {info["display_name"]: data_jutsu.JUTSU_SHORTCUTS[key]
                  for key, info in data_jutsu.JUTSU.items()
                  if key in data_jutsu.JUTSU_SHORTCUTS}
@@ -5796,17 +5871,21 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
             key=lambda info: (info.get("level_requirement", 1),
                               info["display_name"].casefold()),
         )
-        if category == "bukijutsu":
-            # Forging is a skill family, not an entry in the combat jutsu registry.
-            # Use the real class-specific level gates, without exposing fake jutsu shortcuts.
+        for name, level in extras[category].items():
+            if not any(info["display_name"].casefold() == name.casefold() for info in entries):
+                entries.append({"display_name": name, "level_requirement": level,
+                                "non_jutsu_skill": True, "class_requirement": category,
+                                "scroll_only": name in {"Fourth Attack", "Fifth Attack"}})
+        forge_category = "bukijutsu" if immortal or player.primary_class.lower() == "bukijutsu" else "general"
+        if category == forge_category:
             for kind, (name, base_level) in data_crafting.FORGE_SKILLS.items():
-                if immortal or player.primary_class.lower() == "bukijutsu" or name in known:
-                    level = (base_level if immortal and player.primary_class.lower() != "bukijutsu"
-                             else data_crafting.forge_level(player, kind))
-                    entries.append({"display_name": name, "level_requirement": level,
-                                    "crafting_skill": True, "class_requirement": "bukijutsu"})
-            entries.sort(key=lambda info: (info.get("level_requirement", 1),
-                                           info["display_name"].casefold()))
+                level = base_level if immortal else data_crafting.forge_level(player, kind)
+                entries = [info for info in entries if info["display_name"] != name]
+                entries.append({"display_name": name, "level_requirement": level,
+                                "crafting_skill": True, "class_requirement": category})
+        entries.sort(key=lambda info: (info.get("level_requirement") is None,
+                                       info.get("level_requirement") or 0,
+                                       info["display_name"].casefold()))
         if not entries and not immortal and category not in {player.primary_class.lower(), "general"}:
             continue
         lines.append("")
@@ -5819,13 +5898,17 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
             name = info["display_name"]
             level = info.get("level_requirement", 1)
             is_known = name in known
-            status = "&GLearned&x" if is_known else ("&DLocked&x" if player.level < level else "&YNot learned&x")
+            status = "&GLearned&x" if is_known else ("&DLocked&x" if level is not None and player.level < level else "&YNot learned&x")
             conditions = []
             if info.get("scroll_only"):
                 conditions.append("Scroll")
             if info.get("crafting_skill"):
                 conditions.append("Crafting")
-            if (is_known and not info.get("crafting_skill") and info.get("class_requirement") in JUTSU_CATALOG_CLASSES
+            if info.get("non_jutsu_skill"):
+                conditions.append("Skill")
+            if info.get("required_village"):
+                conditions.append("Village")
+            if (is_known and not info.get("crafting_skill") and not info.get("non_jutsu_skill") and info.get("class_requirement") in JUTSU_CATALOG_CLASSES
                     and info.get("class_requirement") != player.primary_class):
                 conditions.append("Cross-Class")
             if info.get("kkg_gate"):
@@ -5834,17 +5917,25 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
                 conditions.append("Six Paths")
             extra = f" &D[{', '.join(conditions)}]&x" if conditions else ""
             shortcut = f"  &DShort: {shortcuts[name]}&x" if name in shortcuts else ""
-            lines.append(f"  &WLv {level:>3}&x  {color}{name}&x  {status}{extra}{shortcut}")
+            level_label = f"{level:>3}" if level is not None else "  -"
+            lines.append(f"  &WLv {level_label}&x  {color}{name}&x  {status}{extra}{shortcut}")
         lines.append(f"&D{len(entries)} {title.lower()} technique(s)&x")
     lines.append("")
+    personal = getattr(player, "custom_jutsu", {})
+    if personal:
+        lines.append(f"  &WLv 250&x  &C{personal['name']}&x  &GLearned&x &D[Personal, {player.custom_jutsu_mastery}%]&x")
+    else:
+        lines.append("  &WLv 250&x  &CCustom Jutsu Creation&x  " + ("&DLocked&x" if player.level < 250 else "&YAvailable&x"))
     lines.append("&DType a listed shortcut directly. Use 'jutsu shorts' for learned shortcuts, "
-                 "'skills' to see only your learned skills, "
+                 "'skills' or 'skills all' for this full skill catalog, "
                  "or 'help <jutsu name>' for details. See 'help forging' for crafting skills.&x")
     return lines
 
 
 def cmd_jutsu(session, args: List[str]) -> None:
     """Show the full catalog or compact shortcuts for learned jutsu."""
+    if args and args[0].lower() in {"create", "custom"}:
+        return custom_jutsu.command(session, args[1:] or (["create"] if args[0].lower()=="create" else []))
     mode = args[0].lower() if len(args) == 1 else ""
     if mode not in {"all", "shorts", "shortcuts"}:
         session.send("Usage: jutsu all | jutsu shorts  (catalog or learned one-word shortcuts)")
@@ -5872,32 +5963,11 @@ def cmd_jutsu(session, args: List[str]) -> None:
 
 
 def cmd_skills(session, args: List[str]) -> None:
-    player = session.player
-    if args:
-        if len(args) == 1 and args[0].lower() == "all":
-            cmd_jutsu(session, ["all"])
-        else:
-            session.send("Usage: skills [all]")
+    """Both forms list the complete eligible class and skill catalog."""
+    if args and (len(args) != 1 or args[0].lower() != "all"):
+        session.send("Usage: skills [all]")
         return
-    immortal = bool(session.account and session.account.staff_level in WHO_LEADER_STAFF_LEVELS)
-    jutsu_by_name = {info["display_name"].lower(): (key, info)
-                     for key, info in data_jutsu.JUTSU.items()}
-    lines = ["Skills and jutsu:"]
-    ordered_skills = sorted(
-        player.learned_skills,
-        key=lambda name: (_skill_unlock_level(name, player) is None, _skill_unlock_level(name, player) or 0),
-    )
-    for skill in ordered_skills:
-        spec = jutsu_by_name.get(skill.lower())
-        if spec and not immortal and not _catalog_jutsu_visible(player, *spec):
-            continue
-        if skill.lower() == "sharingan genjutsu":
-            continue  # old saved characters may still contain the retired skill
-        level = _skill_unlock_level(skill, player)
-        prefix = f"[Level {level}] " if level is not None else ""
-        color = PRAC_CATEGORY_COLOR[_category_for_skill(skill)]
-        lines.append(f"  {prefix}{color}{skill}&x")
-    session.send("\n".join(lines))
+    cmd_jutsu(session, ["all"])
 
 
 def cmd_examine(session, args: List[str]) -> None:
@@ -5915,6 +5985,9 @@ def cmd_examine(session, args: List[str]) -> None:
     sign = country_runtime.read_sign(WORLD.get(player.room_vnum), query)
     if sign is not None:
         session.send(sign)
+        return
+    import water_travel
+    if water_travel.inspect_harbor_boat(session, query):
         return
     import scroll_writing
     candidates = list(player.inventory) + list(player.equipment.values())
@@ -6453,7 +6526,7 @@ def cmd_buy(session, args: List[str]) -> None:
     player = session.player
     if args and args[0].casefold() == "boat":
         import water_travel
-        water_travel.buy_boat(session)
+        water_travel.buy_boat(session, args[1:])
         return
 
     if args and args[0].lower() != "all" and not args[0].isdigit() and "apartment" in " ".join(args).lower():
@@ -6955,6 +7028,11 @@ def _npc_shop_sale_multiplier(shopkeeper) -> float:
 
 def cmd_sell(session, args: List[str]) -> None:
     player = session.player
+
+    if args and args[0].casefold() == "boat":
+        import water_travel
+        water_travel.sell_boat(session, args[1:])
+        return
 
     if args and args[0].lower() == "shop":
         if player.shop_room_vnum is None:
@@ -7939,11 +8017,11 @@ def cmd_harvest(session,args: List[str]) -> None:
 
 
 def cmd_cook(session, args: List[str]) -> None:
-    """Cook a raw fish or harvested crop with a held pot or owned kitchen.
+    """Cook a raw fish, regional meat or harvested crop with a held pot or owned kitchen.
 
     Ingredients are consumed when the timed action resolves. Cooking uses
     the regular burn chance, costs, tool wear, and Cooking job XP for
-    either kind of ingredient. Cooking requires no carried fuel.
+    all ingredients. Cooking requires no carried fuel.
     Medicinal Herbs are not food.
     """
     player = session.player
@@ -7962,15 +8040,15 @@ def cmd_cook(session, args: List[str]) -> None:
         return
 
     if not args:
-        session.send("Usage: cook <fish, meat or crop>")
+        session.send("Usage: cook <fish, meat or crop> (e.g. cook chicken, cook lamb, cook beef)")
         return
 
     query = " ".join(args).lower()
-    ingredient_name = next(
-        (item for item in player.inventory
-         if _item_matches(query, item) and item.lower() in cooking.INGREDIENTS),
-        None,
-    )
+    index, keyword = inventory.parse_indexed_query(query)
+    eligible = [item for item in player.inventory
+                if (key := cooking.ingredient_key(item)) is not None
+                and (_item_matches(keyword, item) or _item_matches(keyword, key))]
+    ingredient_name = eligible[index - 1] if 1 <= index <= len(eligible) else None
     if not ingredient_name:
         session.send("You don't have that ingredient to cook.")
         return
@@ -8006,7 +8084,7 @@ def cmd_cook(session, args: List[str]) -> None:
 
         result = cooking.attempt_cook(job_level, ingredient_name.lower(), effective_pot)
         if result["burned"]:
-            session.send(f"You burn {ingredient_name} to a crisp! It\'s ruined.")
+            session.send(f"You burn {ingredient_name} to a crisp! It's ruined.")
             return
 
         display_name = result["name"]
@@ -8682,7 +8760,7 @@ def cmd_give(session, args: List[str]) -> None:
             try:
                 template = combat.MOB_TEMPLATES.get(scripted_mob.template_vnum, {})
                 programs.fire_programs(session, template.get("mob_programs", ()),
-                                       "give", speaker_name=scripted_mob.name.capitalize(), mob=scripted_mob)
+                                       "give", speaker_name=scripted_mob.name[:1].upper() + scripted_mob.name[1:], mob=scripted_mob)
             finally:
                 session._mudprog_object_vnum = old_vnum
                 session._mudprog_object_name = old_name
@@ -8831,7 +8909,7 @@ def cmd_bribe(session, args: List[str]) -> None:
         session.send(f"You offer {amount:,} ryo to {mob.name}.")
         template = combat.MOB_TEMPLATES.get(mob.template_vnum, {})
         programs.fire_programs(session, template.get("mob_programs", ()),
-                               "bribe", speaker_name=mob.name.capitalize(), mob=mob)
+                               "bribe", speaker_name=mob.name[:1].upper() + mob.name[1:], mob=mob)
     finally:
         session._mudprog_bribe = old
 
@@ -9418,7 +9496,7 @@ def reduce_weapon_damage(defender, weapon_type: str, damage: int) -> int:
 def equipped_weapon_type_damage_bonus(player) -> int:  # player: Player or combat.Mob
     """The wielded item's set base damage, or the weapon type default."""
     wielded = player.equipment.get("wielded", "")
-    if not wielded:
+    if not wielded or "personal_disarmed" in player.active_status_effects:
         return 0
     proto = _find_object_prototype_by_name(wielded)
     if proto:
@@ -11213,7 +11291,9 @@ COMMANDS = {
     "survey": __import__("country_runtime").cmd_survey,
     # Ocean navigation is coordinate-based; the only real room is the boat interior.
     "board": __import__("water_travel").command_board,
+    "launch": __import__("water_travel").command_launch,
     "boat": __import__("water_travel").command_status,
+    "stat": __import__("water_travel").command_stat,
     "course": __import__("water_travel").command_course,
     "vector": __import__("water_travel").command_course,
     "dock": __import__("water_travel").command_dock,
@@ -11330,7 +11410,7 @@ COMMANDS = {
     "missions": cmd_missions,
     "exam": cmd_chunin_exam,
     "submit": cmd_submit_scrolls,
-    "leave": cmd_leave_exam,
+    "leave": cmd_leave,
     "accept": cmd_accept,
     "request": cmd_request,
     "train": cmd_train,
@@ -11338,6 +11418,8 @@ COMMANDS = {
     "practice": cmd_practice,
     "prac": cmd_prac,
     "signature": cmd_signature,
+    "customjutsu": custom_jutsu.command,
+    "sensory": sensory.command,
     "rest": cmd_rest,
     "sleep": cmd_sleep,
     "stand": cmd_stand, "wake": cmd_stand,

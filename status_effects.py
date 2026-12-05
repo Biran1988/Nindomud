@@ -12,6 +12,15 @@ import random
 from typing import Dict
 
 EFFECT_DEFS = {
+    "personal_jutsu_buff": {"display_name":"Custom Jutsu", "duration":15, "message":None},
+    "personal_weak_defense": {"display_name":"Custom Jutsu Exposure", "duration":20, "message":None},
+    "personal_weak_dodge": {"display_name":"Custom Jutsu Evasion Penalty", "duration":20, "message":None},
+    "personal_no_regen": {"display_name":"Custom Jutsu Recovery Lock", "duration":30, "message":None},
+    "personal_sealed": {"display_name":"Custom Jutsu Exhaustion", "duration":15, "message":None},
+    "personal_vulnerable": {"display_name":"Exposed Reflexes", "duration":5, "message":None},
+    "personal_disarmed": {"display_name":"Disarmed", "duration":5, "message":None},
+    "personal_elemental_weakness": {"display_name":"Elemental Weakness", "duration":5, "message":None},
+    "personal_elemental_suppression": {"display_name":"Elemental Suppression", "duration":5, "message":None},
     # Whirlpool fuinjutsu: distinct temporary locks, not permanent skill loss.
     "fuinjutsu_no_ninjutsu": {"display_name": "Ninjutsu Sealed", "duration": 18, "message": None},
     "fuinjutsu_no_genjutsu": {"display_name": "Genjutsu Sealed", "duration": 18, "message": None},
@@ -165,6 +174,47 @@ EFFECT_DEFS = {
     },
 }
 
+# Explicit recipient-facing wording avoids substituting "You" into a
+# third-person sentence (including possessives and irregular verbs).
+RECIPIENT_MESSAGES = {
+    "samurai_sabre": "Chakra sharpens your sword.",
+    "barrier": "A chakra barrier surrounds you.",
+    "reinforced_barrier": "A layered chakra barrier surrounds you.",
+    "fortress_barrier": "A dense fortress of chakra surrounds you.",
+    "blinded": "Blinding pain disrupts you!",
+    "stunned": "You are stunned and can't act!",
+    "bleeding": "You are bleeding.",
+    "poisoned": "You are poisoned.",
+    "confused": "You look confused.",
+    "frightened": "You are frightened.",
+    "silenced": "You are silenced and cannot use jutsu!",
+    "entangled": "You are entangled and can't move!",
+    "genjutsu_locked": "You are trapped in a genjutsu and can't act!",
+    "narakumi": "You are trapped in Narakumi's grip, your reflexes dulled.",
+    "soundless": "You lose focus in the impossible silence.",
+    "disoriented": "You are disoriented and drained.",
+    "weakened": "You feel weak in the snakes' grip.",
+    "haze": "You lose track of the haze clones.",
+    "ringing": "You stagger at the sound of bells.",
+    "asleep": "You fall asleep beneath illusory feathers.",
+    "chisei": "Your eyes shine with heightened focus.",
+    "burning": "You are burning.",
+    "drained": "Your chakra is being drained away.",
+    "off_balance": "You are knocked off balance.",
+    "paralyzed": "You are paralyzed and can't act!",
+}
+
+
+def effect_message(effect: str, target: str = None):
+    """Return the victim's own message, or a named observer-facing message."""
+    template = EFFECT_DEFS[effect].get("message")
+    if template is None:
+        return None
+    if target is None:
+        return RECIPIENT_MESSAGES[effect]
+    return template.format(target=target)
+
+
 # A pulse is one second. These durations apply only when the status comes
 # from Genjutsu; other attacks using the same status keep EFFECT_DEFS timing.
 GENJUTSU_DURATIONS = {
@@ -281,12 +331,16 @@ def has_effect(effects: Dict[str, dict], name: str) -> bool:
     return name in effects
 
 
-def reduce_incoming_damage(effects: Dict[str, dict], amount: int) -> int:
+def reduce_incoming_damage(effects: Dict[str, dict], amount: int, penetration: int = 0) -> int:
     """Apply the strongest active protection, never multiply stacked shields."""
     if amount <= 0:
         return amount
     reduction = max((EFFECT_DEFS.get(name, {}).get("damage_reduction_pct", 0)
                      for name in effects), default=0)
+    reduction = max(reduction, effects.get("personal_jutsu_buff", {}).get("damage_reduction_pct", 0))
+    reduction = max(0, reduction - penetration)
+    if "personal_weak_defense" in effects:
+        reduction -= 15
     return max(1, amount * (100 - reduction) // 100)
 
 
@@ -304,6 +358,8 @@ def tick_effects(effects: Dict[str, dict]) -> list:
     """Tick timed effects; toggles stay on until explicitly removed."""
     expired = []
     for name in list(effects.keys()):
+        if name == "personal_jutsu_buff" and effects[name].get("mode") == "sustained":
+            continue
         if EFFECT_DEFS.get(name, {}).get("room_bound"):
             # Migrate already-active legacy barriers without any countdown.
             effects[name]["duration"] = 1

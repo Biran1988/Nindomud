@@ -22,11 +22,11 @@ everything") -- these are all level_requirement 1.
 # point below 100%, including before reaching the practice cap.
 # Past the teacher cap only actual usage can raise it further.
 # PRACTICE_CAP_PERCENT holds exceptions to the universal cap -- Shadow
-# Clone Jutsu (20%) and Handsigns (1%).
+# Clone Jutsu (25%) and Handsigns (1%).
 DEFAULT_PRACTICE_CAP_PERCENT = 50
 
 PRACTICE_CAP_PERCENT = {
-    "Shadow Clone Jutsu": 20,
+    "Shadow Clone Jutsu": 25,
     "Handsigns": 1,  # confirmed design ("1% non practiceable") -- see data_handsigns.py
 }
 
@@ -210,7 +210,7 @@ JUTSU = {
     },
     "track": {
         "jutsu_id": "general_track", "display_name": "Track",
-        "class_requirement": "general", "level_requirement": 30,
+        "class_requirement": "general", "level_requirement": 20,
         "chakra_cost": 15, "stamina_cost": 0, "cooldown": 5.0,
         "jutsu_type": "track", "damage": None, "damage_type": None, "effect": None,
         "tier": 2, "element": "none",

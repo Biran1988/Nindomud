@@ -35,6 +35,11 @@ class FirstPracticeGateTests(unittest.TestCase):
     def test_paid_teacher_lesson_permanently_unlocks(self):
         with patch.object(commands, "_find_matching_teacher", return_value=object()):
             commands.cmd_practice(self.s, ["dynamic", "entry"])
+        self.assertEqual(self.p.skill_proficiencies["Dynamic Entry"], 25)
+        self.assertEqual(self.p.practice_points, 2)
+        with patch.object(commands, "_find_matching_teacher", return_value=object()):
+            commands.cmd_practice(self.s, ["dynamic", "entry"])
+        self.assertEqual(self.p.skill_proficiencies["Dynamic Entry"], 25 + commands._practice_gain(self.p))
         self.assertIn("Dynamic Entry", self.p.practiced_skills)
         self.assertFalse(skill_training.needs_first_practice(self.p, "Dynamic Entry"))
         self.p.skill_proficiencies["Dynamic Entry"] = 0
