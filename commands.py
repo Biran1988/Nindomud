@@ -5161,6 +5161,7 @@ def cmd_chunin_exam(session, args: List[str]) -> None:
         "a Heaven Scroll and an Earth Scroll. Then reach the central tower. "
         "There are no safe places to rest in the trial grounds."
     )
+    storage.save_player(player)
 
 
 def cmd_leave_exam(session, args: List[str]) -> None:

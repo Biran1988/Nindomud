@@ -21,10 +21,7 @@ module. See kage.py's own PROMOTION_LADDER, which no longer has a
 Chuunin entry, and its handle_promotion_request, which now redirects a
 Genin asking about promotion to come here instead.
 
-One shared zone (not per-village) -- canon's Chuunin Exams are
-explicitly an inter-village event, and a shared space is what makes
-the "steal another candidate's scroll" mechanic mean anything at all
-(nothing to steal if every village's genin do this in isolation).
+Installed village-specific trial grids are used when available; older worlds retain the shared Forest of Death.
 """
 
 from typing import Optional
