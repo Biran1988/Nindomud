@@ -1059,7 +1059,7 @@ DEFAULT_HELP_ENTRIES = [
         "keywords": ["exam", "chunin exam", "forest of death"],
         "title": "Chunin Exam",
         "body": (
-            "Syntax: exam\n\nDescription: Enters the Forest of Death for the Chunin Exam, required to advance from Genin to Chunin. Requires level 35 and at least 25 completed missions.\n\nYou receive a Heaven Scroll (VNUM 20800) or Earth Scroll (VNUM 20801). Defeat animals and rival ninja to obtain the other scroll. With both scrolls, reach the central tower (VNUM 357) and ASK PROCTOR EXAM or SUBMIT SCROLLS. The proctor takes the scrolls and sends you to the arena (VNUM 670). Hear the Third Hokage's speech; answer YES to summon your final opponent, then ATTACK it or use a jutsu to begin. Answer NO to postpone, or READY to hear the speech again. Win to become Chunin and receive a headband. Old Hell Scrolls still count as Earth Scrolls.\n\nLeaving with LEAVE CONFIRM or dying fails the attempt. Re-enter by typing EXAM.\n\nDate: 2026-11-12"
+            "Syntax: exam\n\nDescription: Enters the Forest of Death for the Chunin Exam, required to advance from Genin to Chunin. Requires level 35 and at least 25 completed missions.\n\nYou enter your village trial grounds without scrolls. Aggressive wandering animals have a 5% chance and rival ninja a 10% chance to drop one randomly selected Heaven or Earth Scroll. Duplicate scrolls are possible. There are no safe rooms in the outdoor trial. Obtain both types and reach the central tower; ASK PROCTOR EXAM or SUBMIT SCROLLS removes all exam scrolls, including extras in backpacks, and sends you to the sealed final arena. Answer YES to summon your final opponent, then ATTACK it or use a jutsu to begin. Answer NO to postpone, or READY to hear the speech again. Win to become Chuunin.\n\nLeaving with LEAVE CONFIRM or dying fails the attempt. Re-enter by typing EXAM.\n\nDate: 2026-11-12"
         ),
         "created_by": "System",
         "updated_by": "System",
@@ -1072,7 +1072,7 @@ DEFAULT_HELP_ENTRIES = [
         "body": (
             "Syntax: submit\n"
             "\n"
-            "Description: At the central tower (357), bring Heaven and Earth scrolls (older Hell Scrolls accepted). ASK PROCTOR EXAM or SUBMIT SCROLLS consumes both, transports you to VNUM 670, and begins the Third Hokage's speech. Say YES to make the stronger mirror opponent appear, then ATTACK it to start the fight. Say NO to delay, READY to hear the speech again, or LEAVE CONFIRM to forfeit. Win the battle to earn Chunin rank and a global rank announcement.\n"
+            "Description: At your trial's central tower, bring Heaven and Earth scrolls. ASK PROCTOR EXAM or SUBMIT SCROLLS confiscates all exam scrolls, including duplicates in backpacks, transports you to the sealed final arena, and begins your village leader's speech. Say YES to make the stronger mirror opponent appear, then ATTACK it to start the fight. Say NO to delay, READY to hear the speech again, or LEAVE CONFIRM to forfeit. Win the battle to earn Chunin rank and a global rank announcement.\n"
             "\n"
             "Date: 2026-08-17"
         ),

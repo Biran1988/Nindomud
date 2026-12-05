@@ -430,6 +430,8 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
     # including post-death respawns, rather than only on first install.
     if t.get("roadside_weapon"):
         mob.equipment["wielded"] = t["roadside_weapon"]
+    if t.get("exam_encounter"):
+        mob.exam_spawn_room = room_vnum
     MOBS_BY_ROOM.setdefault(room_vnum, []).append(mob)
     if is_wandering(mob) and not mob.tailed_beast_key:
         # Startup/area resets may spawn dozens of instances during one
@@ -720,7 +722,11 @@ def remove_mob(mob: Mob) -> None:
     room_mobs = MOBS_BY_ROOM.get(mob.room_vnum, [])
     if mob in room_mobs:
         room_mobs.remove(mob)
-    if mob.respawns:
+    if mob.respawns and MOB_TEMPLATES.get(mob.template_vnum, {}).get("exam_encounter"):
+        # Respawn at the original patrol anchor, not wherever a wanderer died.
+        _respawn_queue.append((time.time() + config.MOB_RESPAWN_SECONDS, mob.template_vnum,
+                               getattr(mob, "exam_spawn_room", mob.room_vnum)))
+    elif mob.respawns:
         # A mob ALSO covered by a real spawn point (Section 102) skips the
         # normal timer-based respawn entirely -- the spawn point's own
         # independent area-reset sweep is the single, sole mechanism

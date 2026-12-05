@@ -4,10 +4,8 @@ Chuunin Exam -- the Forest of Death scroll mechanic.
 Per explicit design discussion: the simple "ask the Kage, meet a
 level/mission threshold" Genin -> Chuunin promotion is replaced by a
 real trial, modeled on canon's Forest of Death -- a genin enters with
-one of two scroll types (Heaven or Earth, with legacy Hell accepted) and must obtain the other to
-pass, either by defeating one of two dangerous "scroll guardian" mobs
-deep in the forest, or by defeating ANOTHER player who's also in the
-exam and taking theirs. At the central tower a protected proctor accepts both scrolls and sends
+no scrolls and must obtain both Heaven and Earth by defeating roaming
+wildlife, rival ninja, or another candidate. At the central tower a protected proctor accepts both scrolls and sends
 the candidate to a single-room VNUM 670 final 1v1. Victory earns Chuunin rank.
 
 The entry gate itself is UNCHANGED from the old Genin -> Chuunin
@@ -40,7 +38,25 @@ FOREST_VNUMS = [v for v in range(46, 670) if v != TOWER_VNUM]
 def local_routes():
     """The optional world-data village rollout supplies local exam zones."""
     import country_runtime
-    return (country_runtime.active() or {}).get("village_clones", {})
+    routes = dict((country_runtime.active() or {}).get("village_clones", {}))
+    from data_villages import VILLAGES
+    import world
+    for village, info in VILLAGES.items():
+        if village == "leaf" or village in routes:
+            continue
+        offset = info["starting_room_vnum"] - 1
+        entrance, tower, arena = (offset + v for v in (ENTRANCE_VNUM, TOWER_VNUM, FINAL_ARENA_VNUM))
+        first, middle, final = (world.WORLD.get(v) for v in (entrance, tower, arena))
+        if not all((first, middle, final)):
+            continue
+        if not ("tower" in middle.name.casefold() and ("trial" in final.name.casefold() or "chamber" in final.name.casefold())):
+            continue
+        rooms = [v for v in range(entrance, arena + 1) if world.WORLD.get(v)]
+        if len(rooms) < 600:
+            continue
+        routes[village] = dict(entrance=entrance, tower=tower, arena=arena,
+                               exam_rooms=rooms, theme=first.name.split(" -- ")[0], kage=info["kage_title"])
+    return routes
 
 
 def route_for(player):
@@ -129,7 +145,15 @@ def consume_both_scrolls(player):
     """Only consume when both distinct scroll classes are present."""
     if not has_both_scrolls(player):
         return False
-    return all(remove_one_scroll(player, scroll) for scroll in SCROLLS)
+    clear_scrolls(player)
+    return True
+
+
+def clear_scrolls(player):
+    """Remove every exam scroll, including duplicates and old saved aliases."""
+    names = {name.casefold() for aliases in SCROLL_ALIASES.values() for name in aliases}
+    for container in scroll_containers(player):
+        container[:] = [item for item in container if not (isinstance(item, str) and item.casefold() in names)]
 
 
 def missing_scroll(player) -> Optional[str]:
@@ -244,7 +268,7 @@ def start_final_trial(session) -> bool:
     combat.dismiss_summon(player)
     session.combat_target = None
     session.pvp_target = None
-    session.send("&CThe proctor accepts both scrolls and seals them away. "
+    session.send("&CThe proctor confiscates all your exam scrolls. "
                  "A transportation seal sends you to the final trial!&x")
     show_hokage_speech(session)
     storage.save_player(player)

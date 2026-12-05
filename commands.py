@@ -5153,15 +5153,13 @@ def cmd_chunin_exam(session, args: List[str]) -> None:
     entrance = chunin_exam.entrance_for(player)
     theme = chunin_exam.theme_for(player)
     player.in_chunin_exam = True
-    starting_scroll = random.choice(chunin_exam.SCROLLS)
-    player.inventory.append(starting_scroll)
+    chunin_exam.clear_scrolls(player)
     player.room_vnum = entrance
     session.send(
         f"&YYou pass through the gate into {theme}.&x\n"
-        f"You've been given {rarity_colored_name(starting_scroll)} -- you'll need to find "
-        f"{'a Hell Scroll' if starting_scroll == chunin_exam.HEAVEN_SCROLL else 'a Heaven Scroll'} "
-        f"to pass. Defeat animals and rival ninja to find the other scroll. "
-        "Then reach the central tower."
+        "You enter without scrolls. Defeat animals and rival ninja to obtain both "
+        "a Heaven Scroll and an Earth Scroll. Then reach the central tower. "
+        "There are no safe places to rest in the trial grounds."
     )
 
 

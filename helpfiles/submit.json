@@ -5,9 +5,9 @@
     "submit scrolls"
   ],
   "title": "Submit",
-  "body": "Syntax: submit\n\nDescription: At the central tower (357), bring Heaven and Earth scrolls (older Hell Scrolls accepted). ASK PROCTOR EXAM or SUBMIT SCROLLS consumes both, transports you to VNUM 670, and begins the Third Hokage's speech. Say YES to make the stronger mirror opponent appear, then ATTACK it to start the fight. Say NO to delay, READY to hear the speech again, or LEAVE CONFIRM to forfeit. Win the battle to earn Chunin rank and a global rank announcement.\n\nDate: 2026-08-17\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "body": "Syntax: submit\n\nDescription: At your trial's central tower, bring Heaven and Earth scrolls. ASK PROCTOR EXAM or SUBMIT SCROLLS confiscates all exam scrolls, including duplicates in backpacks, transports you to the sealed final arena, and begins your village leader's speech. Say YES to make the stronger mirror opponent appear, then ATTACK it to start the fight. Say NO to delay, READY to hear the speech again, or LEAVE CONFIRM to forfeit. Win the battle to earn Chunin rank and a global rank announcement.\n\nDate: 2026-08-17\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0.0,
+  "updated_at": 0,
   "reviewed_revision": "15.544"
 }

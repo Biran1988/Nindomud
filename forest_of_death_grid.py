@@ -64,8 +64,6 @@ def build_rooms() -> dict:
 
             room = Room(vnum, name, description, sector="forest", exits=exits)
             room.biome = "forest"
-            if vnum in (ENTRANCE_VNUM, TOWER_VNUM):
-                room.safe = True
             rooms[vnum] = room
     return rooms
 

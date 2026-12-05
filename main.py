@@ -93,6 +93,8 @@ def main():
         print(f"[Areas] Released {activated} existing prototype areas.")
     import chunin_exam
     chunin_exam.ensure_proctor()
+    import exam_encounters
+    exam_encounters.install()
     import commands
     commands.COMMANDS["inn"] = roadside_encounters.cmd_inn
     commands.COMMANDS["ascension"] = iron_ascension.command

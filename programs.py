@@ -67,7 +67,7 @@ ITEM_TRIGGERS = {"wear", "get"}
 ROOM_TRIGGERS = {"enter", "random"}
 
 ACTIONS = {
-    "say", "emote", "echo", "give", "heal", "teleport", "drop_chance", "give_mission_points", "give_ryo", "set_rank",
+    "say", "emote", "echo", "give", "heal", "teleport", "drop_chance", "exam_scroll_drop", "give_mission_points", "give_ryo", "set_rank",
     "take", "give_xp", "learn_skill", "require_item", "remember_keyword", "min_level", "max_level",
     "wear_message", "iruka_graduation_check", "min_rank", "min_reputation",
 }
@@ -125,6 +125,8 @@ def validate_program(trigger: str, action: str, args: str, valid_triggers: set, 
         errors.append("'heal' needs a number as its argument.")
     if action in ("say", "emote", "echo") and not args.strip():
         errors.append(f"'{action}' needs some text as its argument.")
+    if action == "exam_scroll_drop" and (trigger != "death" or args.strip() not in ("5", "10")):
+        errors.append("Exam scroll drops require a death trigger and a 5 or 10 percent chance.")
     if action == "drop_chance":
         parts = args.split(None, 1)
         if len(parts) != 2 or not parts[0].isdigit() or not (1 <= int(parts[0]) <= 100) or not parts[1].isdigit():
@@ -216,6 +218,16 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
                 return False
             player.room_vnum = vnum
             session.send(f"{speaker_name} sends you elsewhere in a flash of light.")
+    elif action == "exam_scroll_drop":
+        import chunin_exam
+        if (mob is not None and player.in_chunin_exam and mob.room_vnum in chunin_exam.rooms_for(player)
+                and args.strip() in ("5", "10") and random.randint(1, 100) <= int(args)):
+            item = random.choice(chunin_exam.SCROLLS)
+            ok, reason = inventory.add_item(player.inventory, item)
+            if ok:
+                session.send(f"&Y{speaker_name} dropped {item}!&x")
+            else:
+                session.send(inventory.full_message(reason, item))
     elif action == "drop_chance":
         pct_text, vnum_text = args.split(None, 1)
         if random.randint(1, 100) <= int(pct_text):
