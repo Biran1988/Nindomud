@@ -40,8 +40,12 @@ def cleanup(player, mission):
         player.inventory[:] = [item for item in player.inventory if item != parcel]
 
 
-def _reachable_from(start):
+def _reachable_from(start, player=None):
     import world
+    from types import SimpleNamespace
+    import village_diplomacy
+    import village_postal
+    import criminal_reputation
     rooms = world.WORLD
     seen = {start}
     queue = [start]
@@ -49,10 +53,20 @@ def _reachable_from(start):
         room = rooms.get(current)
         if room is None or not room.enabled:
             continue
-        for target in room.exits.values():
+        for direction, target in room.exits.items():
+            if 'hidden' in getattr(room, 'exit_flags', {}).get(direction, []):
+                continue
+            if player is not None:
+                village = village_postal.village_for_room(target) if isinstance(target, int) else None
+                home = getattr(player, 'village', None)
+                if village and village != home and (village_diplomacy.relation(home, village) != 'allied'
+                        or criminal_reputation.points(player, village) >= 250):
+                    continue
+                if village_diplomacy.entry_denial(SimpleNamespace(player=player), target):
+                    continue
             if isinstance(target, int) and target not in seen:
                 dest = rooms.get(target)
-                if dest is not None and dest.enabled:
+                if dest is not None and dest.enabled and not dest.apartment and not dest.player_shop:
                     seen.add(target)
                     queue.append(target)
     return seen
@@ -63,14 +77,19 @@ def _recipients(player, rank):
     import combat
     import world
     allowed = set(VILLAGER_IDS.values())
-    reachable = _reachable_from(player.room_vnum)
+    import village_postal
+    reachable = _reachable_from(player.room_vnum, player)
     candidates = []
     for vnum in sorted(reachable):
         room = world.WORLD.get(vnum)
         if room is None or room.player_shop or room.apartment:
             continue
         for mob in combat.mobs_in_room(vnum):
-            if mob.template_vnum in allowed and mob.health > 0:
+            if village_postal.is_mailman(mob):
+                village = village_postal.village_for_room(vnum)
+                if village:
+                    candidates.append((mob, vnum, room, village))
+            elif mob.template_vnum in allowed and mob.health > 0:
                 village = next((k for k, template in VILLAGER_IDS.items()
                                 if template == mob.template_vnum), None)
                 if village:
@@ -92,6 +111,9 @@ def _recipients(player, rank):
                         or template.get("level", 1) > 10):
                     continue
                 candidates.append((mob, vnum, room, "shinobi world"))
+    postal = [c for c in candidates if village_postal.is_mailman(c[0])]
+    if postal:
+        candidates = postal
     if rank == "D-Rank":
         preferred = [c for c in candidates if c[3] == player.village]
     else:

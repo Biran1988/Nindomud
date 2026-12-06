@@ -102,6 +102,8 @@ def main():
     activated = areas.activate_all_existing_once()
     if activated:
         print(f"[Areas] Released {activated} existing prototype areas.")
+    import village_postal
+    village_postal.ensure_all()
     import chunin_exam
     import exam_encounters
     exam_encounters.install()
