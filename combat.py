@@ -3909,6 +3909,9 @@ def _experience_reward(player: Player, mob: Mob) -> int:
 
 
 def handle_mob_defeat(session, mob: Mob) -> None:
+    import escort_missions
+    if escort_missions.defeated(session, mob):
+        return
     if getattr(mob,"summon_owner",None):
         import summon_combat
         summon_combat.defeat(mob,session)
@@ -4197,6 +4200,9 @@ def handle_player_defeat(session) -> None:
             )
             dismiss_summon(player)
             return
+
+    import escort_missions
+    escort_missions.fail(session, "you were defeated")
 
     # Losing the final exam resets scrolls and the opponent before hospital.
     if player.in_chunin_exam:

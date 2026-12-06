@@ -498,6 +498,9 @@ def cmd_move(session, direction: str) -> None:
         )
         return
 
+    import escort_missions
+    if not escort_missions.before_walk(session, destination_vnum):
+        return
     _wake_and_stand(session)
     import general_skills
     player.stamina -= movement_cost
@@ -506,6 +509,7 @@ def cmd_move(session, direction: str) -> None:
     player.room_vnum = room.exits[direction]
     __import__("jutsu_global_cooldown").clear(session)
     combat.follow_owner_summon(player, room.vnum, player.room_vnum)
+    escort_missions.after_walk(session, room.vnum)
     general_skills.broadcast_movement(session, f"{player.name} arrives from the {world.OPPOSITE_DIRECTION.get(direction, direction)}.")
 
     if session.trade is not None:
@@ -827,6 +831,8 @@ def cmd_flee(session, args: List[str]) -> None:
     direction, destination_vnum = random.choice(valid_exits)
     if not olc._require_assigned_vnum(session, destination_vnum):
         return
+    import escort_missions
+    escort_missions.fail(session, "you fled combat")
 
     if session.pvp_target is not None:
         opponent = session.pvp_target
@@ -5253,7 +5259,7 @@ def cmd_missions(session, args: List[str]) -> None:
                 else:
                     status = f"type 'accept {first_word}' to take it"
             lines.append(f"  &Y{m['title']}&x ({m['rank']}): {m['description']}\n    ({status})")
-        lines.append("\n&D(Request a hunt with 'mission request <rank>', roadside item with 'mission request item <rank>', or delivery with 'mission request delivery <rank>'.)&x")
+        lines.append("\n&D(Request a hunt with 'mission request <rank>', roadside item with 'mission request item <rank>', or delivery with 'mission request delivery <rank> | mission request escort <rank>'.)&x")
         session.send("\n".join(lines))
         return
 
@@ -5305,15 +5311,18 @@ def cmd_mission(session, args: List[str]) -> None:
     if before != after:
         storage.save_player(player)
     if not args:
-        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission info | mission fail [rank]")
+        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission request escort <rank> | mission info | mission fail [rank]")
         return
     action, rest = args[0].lower(), args[1:]
     if action == "request":
         if not rest:
-            session.send("Request which rank? Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank>")
+            session.send("Request which rank? Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission request escort <rank>")
             return
         if rest[0].lower() in ("item", "recover", "recovery"):
             result = missions.request_item_mission(player, " ".join(rest[1:]) or "d")
+        elif rest[0].lower() == "escort":
+            import escort_missions
+            result = escort_missions.request(session, " ".join(rest[1:]) or "d")
         elif rest[0].lower() in ("delivery", "courier", "parcel"):
             result = missions.request_courier_mission(player, " ".join(rest[1:]) or "d")
         else:
@@ -5329,7 +5338,7 @@ def cmd_mission(session, args: List[str]) -> None:
         if result.startswith("&RMission failed:"):
             storage.save_player(player)
     else:
-        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission info | mission fail [rank]")
+        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission request escort <rank> | mission info | mission fail [rank]")
 
 
 def cmd_request(session, args: List[str]) -> None:
@@ -10589,6 +10598,8 @@ def cmd_delete(session, args: List[str]) -> None:
 
 
 def cmd_quit(session, args: List[str]) -> None:
+    import escort_missions
+    escort_missions.fail(session, "you logged out")
     storage.save_player(session.player)
     import shinobi_notices
     session.send(shinobi_notices.farewell(session.player.name))

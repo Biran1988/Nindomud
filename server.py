@@ -262,11 +262,15 @@ async def pulse_loop() -> None:
         combat.tick_all_mob_effects(list(ACTIVE_SESSIONS))
         # The real-time mission timer also runs while idle/outside combat.
         import missions
+        import escort_missions
+        escort_missions.reap(ACTIVE_SESSIONS)
         for session in list(ACTIVE_SESSIONS):
             if session.state == State.PLAYING and session.player:
                 before = [(e.get("mission_id"), e.get("expires_at"))
                           for e in session.player.active_missions]
                 expired = missions.expire_missions(session.player)
+                import escort_missions
+                escort_missions.tick(session)
                 after = [(e.get("mission_id"), e.get("expires_at"))
                          for e in session.player.active_missions]
                 if before != after:

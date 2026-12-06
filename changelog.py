@@ -736,4 +736,5 @@ CHANGELOG = [
     ("15.577", "A first teacher practice of an unpracticed jutsu raises proficiency to 25% for one practice point. Subsequent lessons follow normal practice rules; the Shadow Clone teacher cap is now 25%."),
     ("15.578", "Chuunin trial grounds now feature hundreds of aggressive roaming regional wildlife and rival ninja, including squad leaders. Enter without scrolls; wildlife drop one random Heaven or Earth Scroll at 5%, rival ninja at 10%. Duplicates are possible and all scrolls are confiscated at the tower. Exam areas are kept live on startup; no outdoor safe rooms. Updated exam and promotion help."),
     ("15.579", "Added individual profession help with tool requirements, resource unlock levels, recipes and job experience, linked from HELP JOBS."),
+    ("15.580", "Added rank-based escort missions: guide a living NPC to an inn or mailman, defeat route ambushes, and arrive together. Fleeing or defeat fails the mission."),
 ]

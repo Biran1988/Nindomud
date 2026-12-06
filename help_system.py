@@ -2684,12 +2684,13 @@ DEFAULT_HELP_ENTRIES = [
         "keywords": ["mission", "mission request", "mission info", "mission fail"],
         "title": "Mission",
         "body": (
-            "Syntax: mission request <d|c|b|a|s> | mission request item [rank] | mission request delivery [rank] | mission info | mission fail [rank]\n\n"
+            "Syntax: mission request <d|c|b|a|s> | mission request item [rank] | mission request delivery [rank] | mission request escort [rank] | mission info | mission fail [rank]\n\n"
             "Request a target drawn ONLY from Mission-flagged mobs. Each mob falls into exactly one player-relative rank: D is anything up to 5 levels above you (including weaker mobs), C is 6-20 above, B 21-40, A 41-70 and S 71+ above. As you level up, the same mob shifts toward D-Rank. "
             "D level 1+, C 10+, B 25+, A 50+, S 80+. "
             "Each hunt requires one kill. If no suitable Mission-flagged mob is available, MISSION REQUEST automatically issues either a random roadside recovery mission or a courier delivery, trying the other option if needed. All completed missions award rank-based random mission points: D 1-5, C 4-9, B 7-13, A 11-17, S 15-20. The reward ranges overlap and 20 is the maximum per mission. Recovery missions generate a lost item at a random mainland road or roadside inn, never inside a main village. "
             "Examples include lost jutsu scrolls, research notes and the Hokage's missing underwear. "
             "Use MISSION REQUEST ITEM D to begin a D-Rank recovery, MISSION INFO for the road/inn clue, and GET <item> when found to finish automatically. No mob or NPC delivery is required. "
+            "Use MISSION REQUEST ESCORT D (or C, B, A, S) to escort a living NPC to a reachable inn or mailman. Follow MISSION INFO directions, defeat ambushes, and arrive together for automatic rewards. Fleeing, defeat, losing the client, logout or restart fails the escort. "
             "Each mission expires after 30 real-time minutes (even offline). "
             "Mission info shows the target or recovery clue, progress, and remaining time. "
             "Mission fail abandons the most recently accepted mission, or a specific rank. "

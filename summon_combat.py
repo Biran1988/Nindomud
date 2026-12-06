@@ -20,6 +20,11 @@ def owner_session(mob):
                  and s.player.name.casefold()==name),None)
 
 def can_attack(session,mob,*,notify=False):
+    escort_owner = getattr(mob, "escort_owner", None)
+    if escort_owner and session.player.name.casefold() != escort_owner:
+        if notify:
+            session.send("That NPC belongs to another ninja\'s escort mission.")
+        return False
     if not getattr(mob,"summon_owner",None):
         return True
     import world, pvp_organizations

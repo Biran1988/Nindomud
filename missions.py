@@ -488,6 +488,8 @@ def expire_missions(player: Player, now=None) -> List[str]:
             player.active_missions.remove(entry)
             import courier_missions
             courier_missions.cleanup(player, mission)
+            import escort_missions
+            escort_missions.cleanup(entry.get("mission_id", ""))
             import roadside_item_missions
             roadside_item_missions.forget(entry.get("mission_id", ""))
             mission = _resolve_mission(entry)
@@ -517,6 +519,8 @@ def fail_mission(player: Player, rank_or_id="") -> str:
     player.active_missions.remove(entry)
     import courier_missions
     courier_missions.cleanup(player, mission)
+    import escort_missions
+    escort_missions.cleanup(entry.get("mission_id", ""))
     import roadside_item_missions
     roadside_item_missions.forget(entry.get("mission_id", ""))
     title = mission["title"] if mission else entry.get("mission_id", "Unknown mission")
@@ -535,7 +539,11 @@ def mission_info(player: Player, now=None) -> str:
             continue
         remaining = max(0, entry.get("expires_at", now + MISSION_DURATION_SECONDS) - now)
         lines.append(f"  &Y{mission['title']}&x ({mission['rank']})")
-        if mission.get("mission_type") == "courier":
+        if mission.get("mission_type") == "escort":
+            import escort_missions
+            lines.append(f"    Objective: {mission['description']}")
+            lines.append("    " + escort_missions.next_step(player, entry))
+        elif mission.get("mission_type") == "courier":
             lines.append(f"    Parcel: {mission['quest_item_name']}")
             lines.append(f"    Deliver to: {mission['delivery_mob_name']} in {mission['delivery_room_name']} (VNUM {mission['delivery_room_vnum']})")
             lines.append("    Use DELIVER beside this mob, or GIVE PARCEL <npc>.")
@@ -569,6 +577,9 @@ def journal_text(player: Player) -> str:
             f"  {mission['title']} ({mission['rank']}) - "
             f"{entry['progress']}/{mission['target_count']} complete"
         )
+        if mission.get("mission_type") == "escort":
+            import escort_missions
+            line += "\n    " + mission["description"] + " " + escort_missions.next_step(player, entry)
         if mission.get("mission_type") == "courier":
             line += f"\n    (deliver the sealed parcel to {mission['delivery_mob_name']} in {mission['delivery_room_name']})"
         if mission.get("mission_type") == "retrieve":
