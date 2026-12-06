@@ -5259,7 +5259,7 @@ def cmd_missions(session, args: List[str]) -> None:
                 else:
                     status = f"type 'accept {first_word}' to take it"
             lines.append(f"  &Y{m['title']}&x ({m['rank']}): {m['description']}\n    ({status})")
-        lines.append("\n&D(Request a hunt with 'mission request <rank>', roadside item with 'mission request item <rank>', or delivery with 'mission request delivery <rank> | mission request escort <rank>'.)&x")
+        lines.append("\n&D(Request a hunt with 'mission request <rank>', roadside item with 'mission request item <rank>', or delivery with 'mission request delivery <rank>'.)&x")
         session.send("\n".join(lines))
         return
 
@@ -5311,22 +5311,19 @@ def cmd_mission(session, args: List[str]) -> None:
     if before != after:
         storage.save_player(player)
     if not args:
-        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission request escort <rank> | mission info | mission fail [rank]")
+        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission info | mission fail [rank]")
         return
     action, rest = args[0].lower(), args[1:]
     if action == "request":
         if not rest:
-            session.send("Request which rank? Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission request escort <rank>")
+            session.send("Request which rank? Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank>")
             return
         if rest[0].lower() in ("item", "recover", "recovery"):
             result = missions.request_item_mission(player, " ".join(rest[1:]) or "d")
-        elif rest[0].lower() == "escort":
-            import escort_missions
-            result = escort_missions.request(session, " ".join(rest[1:]) or "d")
         elif rest[0].lower() in ("delivery", "courier", "parcel"):
             result = missions.request_courier_mission(player, " ".join(rest[1:]) or "d")
         else:
-            result = missions.request_mission(player, " ".join(rest))
+            result = missions.request_random_mission(session, " ".join(rest))
         session.send(result)
         if result.startswith("Mission requested:"):
             storage.save_player(player)
@@ -5338,7 +5335,7 @@ def cmd_mission(session, args: List[str]) -> None:
         if result.startswith("&RMission failed:"):
             storage.save_player(player)
     else:
-        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission request escort <rank> | mission info | mission fail [rank]")
+        session.send("Usage: mission request <rank> | mission request item <rank> | mission request delivery <rank> | mission info | mission fail [rank]")
 
 
 def cmd_request(session, args: List[str]) -> None:

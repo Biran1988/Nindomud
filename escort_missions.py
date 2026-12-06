@@ -104,7 +104,7 @@ def request(session, rank):
         return "Choose an escort rank: D, C, B, A or S."
     if active(player):
         return "You already have an active escort mission."
-    if (session.combat_target is not None or session.pvp_target is not None
+    if (getattr(session, "combat_target", None) is not None or getattr(session, "pvp_target", None) is not None
             or getattr(player, "in_chunin_exam", False)
             or getattr(player, "in_genin_exam", False)):
         return "Finish your fight or exam before accepting an escort."

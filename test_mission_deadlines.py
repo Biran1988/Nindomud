@@ -83,7 +83,8 @@ class MissionCommandTests(unittest.TestCase):
         messages = []
         session = SimpleNamespace(player=ninja, send=messages.append)
         with patch.object(missions.time, "time", return_value=1000), \
-                patch.object(commands.storage, "save_player") as save:
+                patch.object(commands.storage, "save_player") as save, \
+                patch.object(missions.random, "shuffle", side_effect=lambda options: None):
             commands.cmd_mission(session, ["request", "c"])
             commands.cmd_mission(session, ["info"])
             commands.cmd_mission(session, ["fail"])

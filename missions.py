@@ -367,6 +367,49 @@ def request_mission(player: Player, rank: str) -> str:
             " You have 30 minutes. Use 'mission info' for your target and deadline.")
 
 
+def request_random_mission(session, rank: str) -> str:
+    """Pick an available mission type at random for the normal rank request.
+
+    Keep rank-wide eligibility/cooldowns shared by all randomly issued
+    missions. A failed candidate never consumes the rank-wide cooldown.
+    """
+    import escort_missions
+    player = session.player
+    rank_name = rank.strip().lower().removesuffix("-rank").upper() + "-Rank"
+    definition = _HIGHER_RANK_BY_NAME.get(rank_name)
+    if not definition:
+        return "Choose a mission rank: D, C, B, A or S."
+    _, _, minimum, _, _, _, _, cooldown = definition
+    if player.level < minimum:
+        return f"You must be at least level {minimum} to request a {rank_name} mission."
+    key = f"dynamic_{rank_name}"
+    remaining = cooldown_remaining(player, key)
+    if remaining:
+        return f"You've requested a {rank_name} mission too recently. You can request another in {_format_duration(remaining)}."
+    if any((_resolve_mission(e) or {}).get("rank") == rank_name
+           for e in player.active_missions):
+        return f"You already have an active {rank_name} mission -- finish or abandon it first."
+    options = [
+        ("hunt", lambda: request_mission(player, rank_name)),
+        ("recovery", lambda: request_item_mission(player, rank_name)),
+        ("delivery", lambda: request_courier_mission(player, rank_name)),
+        ("escort", lambda: escort_missions.request(session, rank_name)),
+    ]
+    random.shuffle(options)
+    failures = []
+    for kind, issue in options:
+        # Avoid the hunt's legacy noncombat fallback here: each eligible
+        # type gets its own slot in this randomized pool.
+        if kind == "hunt" and not pick_mission_mob(player, rank_name)[1]:
+            continue
+        result = issue()
+        if result.startswith("Mission requested:"):
+            player.mission_cooldowns[key] = time.time() + cooldown
+            return result
+        failures.append(f"{kind}: {result}")
+    return f"No available {rank_name} mission. " + " ".join(failures)
+
+
 def request_item_mission(player: Player, rank: str) -> str:
     """Request a road/inn-only missing-object mission instead of a hunt."""
     import roadside_item_missions

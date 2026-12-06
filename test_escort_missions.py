@@ -35,6 +35,32 @@ class EscortTests(unittest.TestCase):
         escort_missions._LIVE["escort-test"] = (object(), [SimpleNamespace(health=1)])
         self.assertFalse(escort_missions.before_walk(self.session, 2))
 
+    def test_normal_rank_request_can_randomly_issue_escort(self):
+        import missions
+        player = SimpleNamespace(level=25, active_missions=[], mission_cooldowns={})
+        session = SimpleNamespace(player=player)
+        def escort_first(options):
+            options.sort(key=lambda option: option[0] != "escort")
+        with patch.object(missions.random, "shuffle", side_effect=escort_first), \
+                patch("escort_missions.request", return_value="Mission requested: Escort") as issue:
+            result = missions.request_random_mission(session, "b")
+            self.assertIn("Escort", result)
+            issue.assert_called_once_with(session, "B-Rank")
+            self.assertIn("dynamic_B-Rank", player.mission_cooldowns)
+            self.assertIn("too recently", missions.request_random_mission(session, "b"))
+
+    def test_unavailable_escort_falls_through_to_another_type(self):
+        import missions
+        player = SimpleNamespace(level=25, active_missions=[], mission_cooldowns={})
+        session = SimpleNamespace(player=player)
+        def escort_first(options):
+            order = {"escort": 0, "delivery": 1, "hunt": 2, "recovery": 3}
+            options.sort(key=lambda option: order[option[0]])
+        with patch.object(missions.random, "shuffle", side_effect=escort_first), \
+                patch("escort_missions.request", return_value="No route"), \
+                patch.object(missions, "request_courier_mission", return_value="Mission requested: Courier"):
+            self.assertIn("Courier", missions.request_random_mission(session, "b"))
+
     def test_missing_live_client_fails_after_restart(self):
         with patch("escort_missions.fail") as fail:
             escort_missions.tick(self.session)
