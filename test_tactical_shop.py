@@ -181,7 +181,8 @@ class TacticalShopTests(unittest.TestCase):
                 self.assertEqual(len(pending), 1)
                 self.assertEqual(pending[0]["type"], key)
                 victim.active_status_effects.clear()
-                room_trap_tags.on_enter(victim_session)
+                with patch.object(room_trap_tags.random, "randint", return_value=100):
+                    room_trap_tags.on_enter(victim_session)
                 self.assertIn("trigger", " ".join(output))
                 self.assertNotIn(str(self.room.vnum), room_trap_tags._records)
                 # The consumed trap is removed from the persisted ledger.
