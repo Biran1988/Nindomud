@@ -3687,9 +3687,11 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
         return
     import infiltration_missions
     infiltration_missions.fail(session, "combat exposed you")
-    infiltration_missions.fail(target_session, "combat exposed you")
+    if target_session is not None:
+        infiltration_missions.fail(target_session, "combat exposed you")
     general_skills.break_camouflage(session)
-    general_skills.break_camouflage(target_session)
+    if target_session is not None:
+        general_skills.break_camouflage(target_session)
     caster_chakra_cost = chakra_cost  # the amount actually paid for this cast
     player.chakra -= chakra_cost
     player.stamina -= stamina_cost
@@ -3914,6 +3916,9 @@ def _experience_reward(player: Player, mob: Mob) -> int:
 
 
 def handle_mob_defeat(session, mob: Mob) -> None:
+    import trap_missions
+    if trap_missions.defeated(session, mob):
+        return
     import escort_missions
     if escort_missions.defeated(session, mob):
         return
@@ -4208,6 +4213,8 @@ def handle_player_defeat(session) -> None:
 
     import escort_missions
     escort_missions.fail(session, "you were defeated")
+    import trap_missions
+    trap_missions.fail(session, "you were defeated")
     import infiltration_missions
     infiltration_missions.fail(session, "you were defeated")
 

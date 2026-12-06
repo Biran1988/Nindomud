@@ -264,6 +264,8 @@ async def pulse_loop() -> None:
         import missions
         import escort_missions
         escort_missions.reap(ACTIVE_SESSIONS)
+        import trap_missions
+        trap_missions.reap(ACTIVE_SESSIONS)
         for session in list(ACTIVE_SESSIONS):
             if session.state == State.PLAYING and session.player:
                 before = [(e.get("mission_id"), e.get("expires_at"))
@@ -273,6 +275,7 @@ async def pulse_loop() -> None:
                 escort_missions.tick(session)
                 import infiltration_missions
                 infiltration_missions.tick(session)
+                trap_missions.tick(session)
                 after = [(e.get("mission_id"), e.get("expires_at"))
                          for e in session.player.active_missions]
                 if before != after:

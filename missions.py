@@ -375,6 +375,7 @@ def request_random_mission(session, rank: str) -> str:
     """
     import escort_missions
     import infiltration_missions
+    import trap_missions
     player = session.player
     rank_name = rank.strip().lower().removesuffix("-rank").upper() + "-Rank"
     definition = _HIGHER_RANK_BY_NAME.get(rank_name)
@@ -396,6 +397,8 @@ def request_random_mission(session, rank: str) -> str:
         ("delivery", lambda: request_courier_mission(player, rank_name)),
         ("escort", lambda: escort_missions.request(session, rank_name)),
         ("infiltration", lambda: infiltration_missions.request(session, rank_name)),
+        ("trap_clearance", lambda: trap_missions.request(session, rank_name, "trap_clearance")),
+        ("trap_defense", lambda: trap_missions.request(session, rank_name, "trap_defense")),
     ]
     random.shuffle(options)
     failures = []
@@ -535,6 +538,8 @@ def expire_missions(player: Player, now=None) -> List[str]:
             courier_missions.cleanup(player, mission)
             import escort_missions
             escort_missions.cleanup(entry.get("mission_id", ""))
+            import trap_missions
+            trap_missions.cleanup(entry.get("mission_id", ""))
             import roadside_item_missions
             roadside_item_missions.forget(entry.get("mission_id", ""))
             mission = _resolve_mission(entry)
@@ -566,6 +571,8 @@ def fail_mission(player: Player, rank_or_id="") -> str:
     courier_missions.cleanup(player, mission)
     import escort_missions
     escort_missions.cleanup(entry.get("mission_id", ""))
+    import trap_missions
+    trap_missions.cleanup(entry.get("mission_id", ""))
     import roadside_item_missions
     roadside_item_missions.forget(entry.get("mission_id", ""))
     title = mission["title"] if mission else entry.get("mission_id", "Unknown mission")
@@ -584,7 +591,10 @@ def mission_info(player: Player, now=None) -> str:
             continue
         remaining = max(0, entry.get("expires_at", now + MISSION_DURATION_SECONDS) - now)
         lines.append(f"  &Y{mission['title']}&x ({mission['rank']})")
-        if mission.get("mission_type") == "infiltration":
+        if mission.get("mission_type") in ("trap_clearance", "trap_defense"):
+            import trap_missions
+            lines.append("    " + trap_missions.status(entry))
+        elif mission.get("mission_type") == "infiltration":
             import infiltration_missions
             lines.append("    " + infiltration_missions.next_checkpoint(entry))
             lines.append("    Remain on mainland roads with both stealth skills active.")

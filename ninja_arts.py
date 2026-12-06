@@ -214,9 +214,8 @@ def use_disable(session, target):
     if not names:
         session.send("That target has no attached traps to disable.")
         return
-    if not _pay(session, "trap disabling"):
-        return
-    if random.randint(1, 100) <= max(25, session.player.skill_proficiencies.get("Trap Disabling", 0)):
+    import room_trap_tags
+    if random.randint(1, 100) <= room_trap_tags.DISARM_CHANCE:
         for name in names:
             effects.pop(name, None)
         session.send("You safely disable the attached trap(s).")

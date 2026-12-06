@@ -17,6 +17,7 @@ SCROLL_LEVEL = 25
 MAX_PER_ROOM = 3
 MAX_PER_OWNER = 6
 EXPIRE_SECONDS = 1800
+DISARM_CHANCE = 50
 
 # The first nine unassigned equipment VNUMs after Jounin stock (39-79).
 TAGS = {
@@ -104,8 +105,7 @@ def register_items():
             obj = olc.default_object(vnum, name)
             obj.update(item_type="misc", level=level, cost=price,
                        description=(f"A single-use level {level} trap tag. "
-                                    "Use TRAP PLACE <type> after learning "
-                                    "Trap Tag Placement."))
+                                    "Use TRAP PLACE <type>; no skill required."))
             olc.OBJECT_TEMPLATES[vnum] = obj
             created.append(vnum)
         elif (current.get("item_type") != "misc"
@@ -148,15 +148,8 @@ def command(session, words):
         session.send("Usage: trap place <type>\nTypes: " +
                      ", ".join((*TAGS, *EXISTING)))
         return
-    jutsu = data_jutsu.JUTSU[SKILL_KEY]
-    minimum = BUKI_LEVEL if player.primary_class == "bukijutsu" else SCROLL_LEVEL
-    if (player.level < minimum
-            or not combat._can_use_jutsu(player, jutsu, SKILL_KEY)):
-        session.send(f"You must learn Trap Tag Placement (Bukijutsu level "
-                     f"{BUKI_LEVEL}; other classes scroll level {SCROLL_LEVEL}).")
-        return
-    if skill_training.needs_first_practice(player, SKILL_NAME):
-        session.send(f"Practice {SKILL_NAME} with a teacher first.")
+    import trap_missions
+    if trap_missions.place(session, tag):
         return
     room = world.WORLD.get(player.room_vnum)
     if room is None or room.safe or room.apartment or room.player_shop:
@@ -196,11 +189,6 @@ def command(session, words):
     now = time.time()
     if player.cooldowns.get(SKILL_KEY, 0) > now:
         return
-    chakra = jutsu_balance.cast_cost(player, jutsu, "chakra")
-    stamina = jutsu_balance.cast_cost(player, jutsu, "stamina")
-    if player.chakra < chakra or player.stamina < stamina:
-        session.send("You lack the Chakra or Stamina to set that trap.")
-        return
     entry = {"id": uuid.uuid4().hex, "type": tag, "owner": player.name,
              "org": org, "expires": now + EXPIRE_SECONDS}
     here.append(entry)
@@ -214,11 +202,8 @@ def command(session, words):
         session.send("Unable to save the trap; the item was not consumed.")
         return
     player.inventory.remove(item)
-    player.chakra -= chakra
-    player.stamina -= stamina
-    player.cooldowns[SKILL_KEY] = now + jutsu["cooldown"]
+    player.cooldowns[SKILL_KEY] = now + 10.0
     storage.save_player(player)
-    combat.grow_skill_from_usage(player, SKILL_NAME, session=session)
     session.send(f"&YYou conceal {name} in this room for up to 30 minutes.&x")
 
 
@@ -330,16 +315,10 @@ def on_enter(session):
         if not original:
             _records.pop(here, None)
         _persist()  # One-shot even if room programs teleport during messaging.
-        if "Trap Disabling" in player.learned_skills:
-            mastery = max(0, min(100, int(
-                player.skill_proficiencies.get("Trap Disabling", 0))))
-            chance = min(90, 25 + 65 * mastery // 100)
-            if random.randint(1, 100) <= chance:
-                session.send(f"&GYou automatically disarm a hidden {trap['type']} tag!&x")
-                combat.grow_skill_from_usage(
-                    player, "Trap Disabling", session=session)
-                storage.save_player(player)
-                continue
-            session.send("&RYou spot a hidden trap but fail to disarm it!&x")
+        if random.randint(1, 100) <= DISARM_CHANCE:
+            session.send(f"&GYou automatically disarm a hidden {trap['type']} tag!&x")
+            storage.save_player(player)
+            continue
+        session.send("&RYou spot a hidden trap but fail to disarm it!&x")
         _trigger(session, trap)
         storage.save_player(player)

@@ -838,6 +838,8 @@ def cmd_flee(session, args: List[str]) -> None:
         return
     import escort_missions
     escort_missions.fail(session, "you fled combat")
+    import trap_missions
+    trap_missions.fail(session, "you fled combat")
     import infiltration_missions
     infiltration_missions.fail(session, "you fled combat")
 
@@ -3615,6 +3617,10 @@ def _current_jutsu_opponent(session) -> List[str]:
 
 def cmd_use_jutsu(session, jutsu_key: str, target_words: List[str]) -> None:
     """Serialize active techniques through the unlimited FIFO jutsu queue."""
+    if jutsu_key == "trap tag placement":
+        return cmd_trap(session, ["place", *target_words])
+    if jutsu_key == "trap disabling":
+        return cmd_trap(session, ["disable", *target_words])
     if "personal_sealed" in session.player.active_status_effects:
         session.send("Your custom jutsu drawback prevents other jutsu.")
         return
@@ -10604,6 +10610,8 @@ def cmd_delete(session, args: List[str]) -> None:
 def cmd_quit(session, args: List[str]) -> None:
     import escort_missions
     escort_missions.fail(session, "you logged out")
+    import trap_missions
+    trap_missions.fail(session, "you logged out")
     storage.save_player(session.player)
     import shinobi_notices
     session.send(shinobi_notices.farewell(session.player.name))
@@ -11038,6 +11046,28 @@ def cmd_garrison(session, args: List[str]) -> None:
 
 
 def cmd_trap(session, args: List[str]) -> None:
+    if args and args[0].lower() in ("disable", "disarm"):
+        import trap_missions
+        import ninja_arts
+        if trap_missions.disarm(session):
+            return
+        query = " ".join(args[1:]).strip().lower()
+        player = session.player
+        target = player
+        if query and query not in ("self", player.name.lower()):
+            target = combat.find_mob(player.room_vnum, query)
+            if target is None:
+                other = next((s for s in session.active_sessions() if s.player
+                              and s.player.room_vnum == player.room_vnum
+                              and query in s.player.name.lower()), None)
+                if not other:
+                    session.send("There is nobody here by that name.")
+                    return
+                if not pvp_organizations.check(session, other):
+                    return
+                target = other.player
+        ninja_arts.use_disable(session, target)
+        return
     if args and args[0].lower() == "place":
         import room_trap_tags
         room_trap_tags.command(session, args[1:])

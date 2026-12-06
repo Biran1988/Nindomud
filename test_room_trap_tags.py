@@ -88,7 +88,8 @@ class RoomTrapTagTests(unittest.TestCase):
         self.assertTrue(combat._can_use_jutsu(p, data_jutsu.JUTSU[tags.SKILL_KEY], tags.SKILL_KEY))
 
     def test_place_consumes_tag_and_persists_across_loads(self):
-        p, session, logs = self.player(level=10)
+        p, session, logs = self.player(klass="taijutsu", level=10)
+        self.assertNotIn(tags.SKILL_NAME, p.learned_skills)
         p.inventory.append(tags.TAGS["explosive"][1])
         commands.cmd_trap(session, ["place", "explosive"])
         self.assertNotIn(tags.TAGS["explosive"][1], p.inventory)
@@ -112,8 +113,7 @@ class RoomTrapTagTests(unittest.TestCase):
         setter.inventory.append(tags.TAGS["snare"][1])
         tags.command(setter_session, ["snare"])
         enemy, enemy_session, out = self.player("Enemy", "taijutsu", 25, "root")
-        enemy.learned_skills.append("Trap Disabling")
-        enemy.skill_proficiencies["Trap Disabling"] = 100
+        self.assertNotIn("Trap Disabling", enemy.learned_skills)
         with patch.object(tags.random, "randint", return_value=1):
             tags.on_enter(enemy_session)
         self.assertIn("automatically disarm", "\n".join(out))
@@ -139,7 +139,8 @@ class RoomTrapTagTests(unittest.TestCase):
         tags.on_enter(setter_session)
         self.assertTrue(tags._records.get(str(self.room.vnum)))
         civilian, civilian_session, messages = self.player("Civilian", "taijutsu", 25, "")
-        tags.on_enter(civilian_session)
+        with patch.object(tags.random, "randint", return_value=100):
+            tags.on_enter(civilian_session)
         self.assertIn("trigger", " ".join(messages))
         self.assertFalse(tags._records.get(str(self.room.vnum)))
 
@@ -158,7 +159,8 @@ class RoomTrapTagTests(unittest.TestCase):
                     entrant, entrant_session, entrant_messages = self.player(
                         label, "taijutsu", 25, organization)
                     before = entrant.health
-                    tags.on_enter(entrant_session)
+                    with patch.object(tags.random, "randint", return_value=100):
+                        tags.on_enter(entrant_session)
                     self.assertIn(
                         f"detected {label} in room {self.room.vnum}",
                         " ".join(owner_messages))
@@ -183,7 +185,8 @@ class RoomTrapTagTests(unittest.TestCase):
         outsider, _unused, messages = self.player("Outsider", "taijutsu", 25, "")
         entry_session = NS(player=outsider, send=messages.append)
         with patch.object(commands, "WORLD", world.WORLD), \
-             patch.object(territory, "check_trap_trigger", return_value=None):
+             patch.object(territory, "check_trap_trigger", return_value=None), \
+             patch.object(tags.random, "randint", return_value=100):
             commands._fire_enter_triggers(entry_session)
         self.assertIn("trigger", " ".join(messages))
         self.assertIn("entangled", outsider.active_status_effects)
