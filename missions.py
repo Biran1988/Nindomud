@@ -374,6 +374,7 @@ def request_random_mission(session, rank: str) -> str:
     missions. A failed candidate never consumes the rank-wide cooldown.
     """
     import escort_missions
+    import infiltration_missions
     player = session.player
     rank_name = rank.strip().lower().removesuffix("-rank").upper() + "-Rank"
     definition = _HIGHER_RANK_BY_NAME.get(rank_name)
@@ -394,6 +395,7 @@ def request_random_mission(session, rank: str) -> str:
         ("recovery", lambda: request_item_mission(player, rank_name)),
         ("delivery", lambda: request_courier_mission(player, rank_name)),
         ("escort", lambda: escort_missions.request(session, rank_name)),
+        ("infiltration", lambda: infiltration_missions.request(session, rank_name)),
     ]
     random.shuffle(options)
     failures = []
@@ -582,7 +584,11 @@ def mission_info(player: Player, now=None) -> str:
             continue
         remaining = max(0, entry.get("expires_at", now + MISSION_DURATION_SECONDS) - now)
         lines.append(f"  &Y{mission['title']}&x ({mission['rank']})")
-        if mission.get("mission_type") == "escort":
+        if mission.get("mission_type") == "infiltration":
+            import infiltration_missions
+            lines.append("    " + infiltration_missions.next_checkpoint(entry))
+            lines.append("    Remain on mainland roads with both stealth skills active.")
+        elif mission.get("mission_type") == "escort":
             import escort_missions
             lines.append(f"    Objective: {mission['description']}")
             lines.append("    " + escort_missions.next_step(player, entry))
@@ -620,6 +626,9 @@ def journal_text(player: Player) -> str:
             f"  {mission['title']} ({mission['rank']}) - "
             f"{entry['progress']}/{mission['target_count']} complete"
         )
+        if mission.get("mission_type") == "infiltration":
+            import infiltration_missions
+            line += "\n    " + infiltration_missions.next_checkpoint(entry)
         if mission.get("mission_type") == "escort":
             import escort_missions
             line += "\n    " + mission["description"] + " " + escort_missions.next_step(player, entry)

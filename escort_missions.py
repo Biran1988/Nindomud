@@ -102,8 +102,9 @@ def request(session, rank):
     definition = missions._HIGHER_RANK_BY_NAME.get(rank)
     if not definition:
         return "Choose an escort rank: D, C, B, A or S."
-    if active(player):
-        return "You already have an active escort mission."
+    import infiltration_missions
+    if active(player) or infiltration_missions.active(player):
+        return "Finish your current escort or infiltration first."
     if (getattr(session, "combat_target", None) is not None or getattr(session, "pvp_target", None) is not None
             or getattr(player, "in_chunin_exam", False)
             or getattr(player, "in_genin_exam", False)):
@@ -123,6 +124,8 @@ def request(session, rank):
     suitable = [c for c in choices if len(c[2]) >= index + 1] or choices
     path, recipient, spots = random.choice(suitable)
     checkpoints = sorted(random.sample(spots, min(len(spots), index+1)))
+    variant = random.choices(("standard", "pursuit", "betrayal"), weights=(60, 25, 15), k=1)[0]
+    twist_at = random.choice(checkpoints)
     destination = world.WORLD.get(path[-1])
     client_name = "a village messenger" if recipient else CLIENTS[index]
     mission_id = f"dynamic_{rank}_escort_{uuid.uuid4().hex}"
@@ -133,6 +136,7 @@ def request(session, rank):
                    reward_xp=xp, reward_ryo=ryo, reward_mission_points=mp,
                    cooldown_seconds=cooldown, route=path,
                    checkpoints=checkpoints, client_name=client_name,
+                   variant=variant, twist_at=twist_at,
                    delivery_mob_template=recipient.template_vnum if recipient else None,
                    delivery_mob_name=recipient.name if recipient else None,
                    destination_name=destination.name)
@@ -186,6 +190,9 @@ def before_walk(session, destination):
         return True
     route = entry["dynamic"]["route"]
     step = entry["progress"]
+    if entry.get("betrayed"):
+        session.send("Defeat the traitor before leaving.")
+        return False
     if step >= len(route)-1 or destination != route[step+1]:
         session.send("Your client insists on the assigned route. " + next_step(session.player, entry))
         return False
@@ -224,6 +231,27 @@ def after_walk(session, old_room):
     if step in mission["checkpoints"]:
         index = RANKS.index(mission["rank"])
         level = min(250, player.level + (2, 6, 21, 41, 71)[index])
+        twist = mission.get("variant") if step == mission.get("twist_at") else "standard"
+        if twist == "betrayal":
+            entry["betrayed"] = True
+            client.escort_client = False
+            client.name = "a disguised rogue shinobi"
+            import mob_balance
+            client.level = level
+            client.health = client.max_health = mob_balance.hp_for_level(level)
+            client.damage_dice = mob_balance.damage_dice_for_level(level)
+            client.hit_roll = mob_balance.hit_roll_for_level(level)
+            client.strength, client.dexterity = combat.derive_mob_combat_attributes(client.hit_roll, client.damage_dice)
+            client.attacks = combat.mob_attacks_at_level(level)
+            session.send("&RYour client suddenly reveals their true identity and attacks you! Defeat the traitor!&x")
+            combat.start_attack(session, client, focus=True)
+            storage.save_player(player)
+            return
+        if twist == "pursuit":
+            foe = _mob(player, entry, "a relentless rogue shinobi pursuing your client", min(250, level+5))
+            wave.append(foe)
+            session.send("&RA powerful pursuer intercepts your client! Defeat the enemy to continue.&x")
+            combat.start_attack(session, foe, focus=False)
         for _ in range(1 + (index >= 3)):
             foe = _mob(player, entry, FOES[index], level)
             wave.append(foe)
@@ -276,6 +304,24 @@ def defeated(session, mob):
         return False
     owner = next((s for s in ACTIVE_SESSIONS
                   if s.player and s.player.name.casefold() == mob.escort_owner), None)
+    live = _LIVE.get(mid)
+    if live and live[0] is mob and not mob.escort_client:
+        import missions
+        import storage
+        entry = active(owner.player) if owner else None
+        if entry and entry["mission_id"] == mid and entry.get("betrayed"):
+            if time.time() >= entry["expires_at"]:
+                fail(owner, "time expired")
+            else:
+                entry["progress"] = entry["dynamic"]["target_count"]
+                cleanup(mid)
+                owner.send("&GThe traitor is defeated. The threat has been eliminated.&x")
+                for line in missions._complete_mission(owner.player, entry["dynamic"], entry):
+                    owner.send(line)
+                storage.save_player(owner.player)
+        else:
+            cleanup(mid)
+        return True
     if mob.escort_client:
         if owner:
             fail(owner, "client killed")

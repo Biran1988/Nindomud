@@ -521,6 +521,11 @@ def cmd_move(session, direction: str) -> None:
 
     cmd_look(session, [])
     _fire_enter_triggers(session)
+    import infiltration_missions
+    if player.room_vnum == destination_vnum:
+        infiltration_missions.after_walk(session, room.vnum)
+    else:
+        infiltration_missions.fail(session, "unauthorized movement")
 
     # Only an actual completed walk by the group leader is copied.
     # Room enter scripts may transfer or disband the leader; never
@@ -833,6 +838,8 @@ def cmd_flee(session, args: List[str]) -> None:
         return
     import escort_missions
     escort_missions.fail(session, "you fled combat")
+    import infiltration_missions
+    infiltration_missions.fail(session, "you fled combat")
 
     if session.pvp_target is not None:
         opponent = session.pvp_target

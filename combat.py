@@ -882,6 +882,8 @@ def start_attack(session, mob: Mob, *, focus=True) -> None:
         session.send(f"{mob.name[:1].upper() + mob.name[1:]} is protected and cannot be attacked.")
         return
     import general_skills
+    import infiltration_missions
+    infiltration_missions.fail(session, "combat exposed you")
     general_skills.break_camouflage(session)
     import healing_channel
     healing_channel.finish(session, interrupted=True)
@@ -3683,6 +3685,9 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
 
     if not engage_damage_attack(session, target, target_session):
         return
+    import infiltration_missions
+    infiltration_missions.fail(session, "combat exposed you")
+    infiltration_missions.fail(target_session, "combat exposed you")
     general_skills.break_camouflage(session)
     general_skills.break_camouflage(target_session)
     caster_chakra_cost = chakra_cost  # the amount actually paid for this cast
@@ -4203,6 +4208,8 @@ def handle_player_defeat(session) -> None:
 
     import escort_missions
     escort_missions.fail(session, "you were defeated")
+    import infiltration_missions
+    infiltration_missions.fail(session, "you were defeated")
 
     # Losing the final exam resets scrolls and the opponent before hospital.
     if player.in_chunin_exam:

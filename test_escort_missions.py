@@ -54,7 +54,7 @@ class EscortTests(unittest.TestCase):
         player = SimpleNamespace(level=25, active_missions=[], mission_cooldowns={})
         session = SimpleNamespace(player=player)
         def escort_first(options):
-            order = {"escort": 0, "delivery": 1, "hunt": 2, "recovery": 3}
+            order = {"escort": 0, "delivery": 1, "hunt": 2, "recovery": 3, "infiltration": 4}
             options.sort(key=lambda option: order[option[0]])
         with patch.object(missions.random, "shuffle", side_effect=escort_first), \
                 patch("escort_missions.request", return_value="No route"), \

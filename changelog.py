@@ -738,4 +738,6 @@ CHANGELOG = [
     ("15.579", "Added individual profession help with tool requirements, resource unlock levels, recipes and job experience, linked from HELP JOBS."),
     ("15.580", "Added rank-based escort missions: guide a living NPC to an inn or mailman, defeat route ambushes, and arrive together. Fleeing or defeat fails the mission."),
     ("15.581", "Normal mission requests randomly assign a hunt, item recovery, courier delivery or escort at the selected rank, trying another type when unavailable."),
+    ("15.582", "Added mainland-only stealth infiltration missions: reach sequential road VNUM checkpoints with Camouflage and Silent Movement active, avoiding detection and combat."),
+    ("15.583", "Escort missions now include unpredictable encounters and alternative objectives."),
 ]

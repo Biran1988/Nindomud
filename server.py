@@ -271,6 +271,8 @@ async def pulse_loop() -> None:
                 expired = missions.expire_missions(session.player)
                 import escort_missions
                 escort_missions.tick(session)
+                import infiltration_missions
+                infiltration_missions.tick(session)
                 after = [(e.get("mission_id"), e.get("expires_at"))
                          for e in session.player.active_missions]
                 if before != after:
