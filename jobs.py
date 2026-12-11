@@ -44,6 +44,7 @@ HIDDEN_JOBS = {"weaponsmith", "armorsmith"}
 # management, which is a step too far for what a job should provide).
 
 MAX_JOB_LEVEL = 100
+JOB_XP_MULTIPLIER = 2
 
 # xp cost of each incremental level, per level number (level 2 costs
 # XP_PER_LEVEL_FACTOR * 1, level 3 costs XP_PER_LEVEL_FACTOR * 2, and so
@@ -109,8 +110,10 @@ JOB_STAT_BONUS = {
 }
 
 
-def add_job_xp(player, job: str, amount: int) -> list:
+def add_job_xp(player, job: str, amount: int, *, earned: bool = True) -> list:
     """Adds xp to `job`, handling level-ups (possibly several at once).
+    Earned profession XP is doubled, including any active EXP perk.
+    Staff exact-level grants use earned=False to bypass the multiplier.
     Returns messages to show the player; empty if no level-up occurred."""
     if job not in JOB_NAMES:
         return []
@@ -120,6 +123,8 @@ def add_job_xp(player, job: str, amount: int) -> list:
     if current_level >= MAX_JOB_LEVEL:
         return []
 
+    if earned and amount > 0:
+        amount *= JOB_XP_MULTIPLIER
     new_xp = get_job_xp(player, job) + amount
     player.job_xp[job] = new_xp
 

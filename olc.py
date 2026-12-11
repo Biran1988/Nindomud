@@ -2182,7 +2182,7 @@ def cmd_levelup(session, args: List[str]) -> None:
             session.send(f"{target.name}'s {job} is already at the job level cap ({jobs.MAX_JOB_LEVEL}).")
             return
         needed = max(0, jobs.job_xp_for_level(current_level + 1) - jobs.get_job_xp(target, job))
-        messages = jobs.add_job_xp(target, job, needed)
+        messages = jobs.add_job_xp(target, job, needed, earned=False)
         after = jobs.get_job_level(target, job)
         storage.save_player(target)  # both online and offline rewards persist
         session.send(f"You level up {target.name}'s {job.capitalize()} job from {current_level} to {after}.")

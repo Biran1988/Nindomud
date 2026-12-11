@@ -742,4 +742,5 @@ CHANGELOG = [
     ("15.583", "Escort missions now include unpredictable encounters and alternative objectives."),
     ("15.584", "Trap placement and disabling are ordinary actions, no learned jutsu or practice required. Added randomized mainland road clearance and three-wave trap defense missions."),
     ("15.585", "Village postal services now ensure permanent mailmen in installed settlements; courier destinations use live local postal NPCs and respect village access restrictions."),
+    ("15.586", "All professions now earn twice their previous job EXP, including working shadow clones. Active EXP perks still apply; job level requirements are unchanged."),
 ]

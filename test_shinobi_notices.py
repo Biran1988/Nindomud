@@ -72,11 +72,30 @@ class ShinobiNoticesTests(unittest.TestCase):
         self.owner_session.send.assert_not_called()
 
     def test_multiple_job_levels_announce_each_earned_level(self):
-        jobs.add_job_xp(self.player, "fishing", jobs.job_xp_for_level(3))
+        jobs.add_job_xp(self.player, "fishing", jobs.job_xp_for_level(3) // 2)
         sent = [call.args[0] for call in self.viewer_session.send.call_args_list]
         self.assertEqual(len(sent), 2)
         self.assertIn("Fishing Level 2", sent[0])
         self.assertIn("Fishing Level 3", sent[1])
+
+    def test_all_professions_double_earned_xp(self):
+        for job in jobs.JOB_NAMES:
+            with self.subTest(job=job):
+                jobs.add_job_xp(self.player, job, 10)
+                self.assertEqual(jobs.get_job_xp(self.player, job), 20)
+
+    def test_exact_staff_grant_does_not_double_xp(self):
+        required = jobs.job_xp_for_level(2)
+        jobs.add_job_xp(self.player, "mining", required, earned=False)
+        self.assertEqual(jobs.get_job_xp(self.player, "mining"), required)
+        self.assertEqual(jobs.get_job_level(self.player, "mining"), 2)
+
+    def test_job_cap_does_not_award_xp(self):
+        self.player.job_levels["fishing"] = jobs.MAX_JOB_LEVEL
+        self.player.job_xp["fishing"] = jobs.job_xp_for_level(jobs.MAX_JOB_LEVEL)
+        before = jobs.get_job_xp(self.player, "fishing")
+        self.assertEqual(jobs.add_job_xp(self.player, "fishing", 100), [])
+        self.assertEqual(jobs.get_job_xp(self.player, "fishing"), before)
 
     def test_offline_progress_does_not_announce(self):
         session.ACTIVE_SESSIONS.remove(self.owner_session)
