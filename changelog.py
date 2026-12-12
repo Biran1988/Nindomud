@@ -747,5 +747,5 @@ CHANGELOG = [
     ("15.588", "Added regional temple challenges with dense roaming shinobi, reusable five-crystal entrance checks, immortal guards, named encounters and rare boss relics. Outdoor enemies cover levels 35–49; interiors cover levels 50–65."),
     ("15.589", "Country roads now have distinct regional stretch, landmark and actual destination junction names, with directional navigation cues. Existing exits and room VNUMs are unchanged."),
     ("15.590", "Mainland highways now have distinct regional road names, numbered waymarks, named crossroads and directions to public destinations. Reverted the unintended local-road naming changes. Existing routes, camps, gates and room VNUMs are preserved."),
-    ("15.591", "Added new mainland landmarks including Kannabi Bridge, Tenchi Bridge, the Valley of the End, the Curry of Life Shop and the Mountains' Graveyard. Rebuilt all five bandit camps with natural cardinal-direction layouts while preserving their inhabitants and existing room VNUMs."),
+    ("15.591", "Added new mainland landmarks including Kannabi Bridge, Tenchi Bridge, the Valley of the End, the Curry of Life Shop and the Mountains' Graveyard."),
 ]
