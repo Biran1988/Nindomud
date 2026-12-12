@@ -22,7 +22,7 @@ class PillCraftingTests(unittest.TestCase):
         self.player = models.Player("Pillmaker", "Pillmaker", primary_class="bukijutsu", level=50)
         self.player.practice_gate_enabled = True
         data_crafting.sync_forge_skills(self.player)
-        self.player.practiced_skills.extend(["Make Pill", "Make Antidote"])
+        self.player.practiced_skills.extend(["Make Pill", "Make Antidote", "Examine"])
         self.player.stamina = 500
         self.session.player = self.player
         self.session.start_timed_action = lambda label, delay, resolve: resolve()
