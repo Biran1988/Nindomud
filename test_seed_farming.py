@@ -45,3 +45,32 @@ class SeedFarmingTests(unittest.TestCase):
         values=sorted(farming.CROPS.values(),key=lambda x:x[1])
         self.assertEqual([v[2] for v in values],sorted(v[2] for v in values))
         self.assertEqual(len(farming.SEED_VNUMS),len(farming.CROPS))
+
+    def test_ready_notices_are_per_plot_global_and_persistent(self):
+        self.p.farm_plots = [
+            {"crop": "carrot", "room": 42, "ready_at": 1100},
+            {"crop": "carrot", "room": 43, "ready_at": 1100},
+            {"crop": "medicinal herbs", "room": 44, "ready_at": 1200},
+        ]
+        self.p.room_vnum = 9000
+        self.s.send_prompt = Mock()
+        with patch("storage.save_player") as save:
+            farming.notify_ready_plots(self.s, now=1099)
+            self.s.send.assert_not_called()
+            save.assert_not_called()
+            farming.notify_ready_plots(self.s, now=1100)
+            self.assertEqual(self.s.send.call_count, 2)
+            self.assertIn("Plot 1: Carrot", self.s.send.call_args_list[0].args[0])
+            self.assertIn("Plot 2: Carrot", self.s.send.call_args_list[1].args[0])
+            save.assert_called_once_with(self.p)
+            self.s.send_prompt.assert_called_once()
+            # Simulate reconnect/reboot with the persisted notification markers.
+            self.s.player = Player.from_dict(self.p.to_dict())
+            farming.notify_ready_plots(self.s, now=1199)
+            self.assertEqual(self.s.send.call_count, 2)
+            farming.notify_ready_plots(self.s, now=1200)
+            self.assertEqual(self.s.send.call_count, 3)
+            self.assertIn("Plot 3: Medicinal Herbs", self.s.send.call_args.args[0])
+            farming.notify_ready_plots(self.s, now=1300)
+            self.assertEqual(self.s.send.call_count, 3)
+            self.assertEqual(save.call_count, 2)
