@@ -174,13 +174,23 @@ FORGE_SKILLS = {
     "exotic": ("Make Exotic Weapon", 55),
 }
 
+# Medical crafting shares skill unlock/training mechanics, but stays Bukijutsu-only.
+MEDICAL_SKILLS = {
+    "pill": ("Make Pill", 25),
+    "antidote": ("Make Antidote", 25),
+}
+MAKE_SKILLS = {**FORGE_SKILLS, **MEDICAL_SKILLS}
+
+
 def forge_level(player, kind):
     return FORGE_SKILLS[kind][1] + (0 if player.primary_class == "bukijutsu" else 75)
 
 def sync_forge_skills(player, initial=0):
     learned = []
-    for kind,(skill,_) in FORGE_SKILLS.items():
-        if player.level >= forge_level(player,kind) and skill not in player.learned_skills:
+    for kind,(skill,_) in MAKE_SKILLS.items():
+        eligible = (player.primary_class == "bukijutsu" and player.level >= MEDICAL_SKILLS[kind][1]
+                    if kind in MEDICAL_SKILLS else forge_allowed(player,kind))
+        if eligible and skill not in player.learned_skills:
             player.learned_skills.append(skill)
             player.skill_proficiencies.setdefault(skill, initial)
             learned.append(skill)
@@ -191,6 +201,9 @@ def forge_allowed(player,kind):
 
 def command(session,kind,args):
     import commands
+    if kind in MEDICAL_SKILLS:
+        commands.cmd_craft(session, ["pill", "medicine" if kind == "pill" else "antidote", *args])
+        return
     if not args:
         session.send(f"Usage: make{kind} <custom name>" + (" | makearmor <slot> <custom name>" if kind=="armor" else ""))
         return
