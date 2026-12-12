@@ -7,9 +7,9 @@
     "anchor"
   ],
   "title": "Course and Vector Navigation",
-  "body": "Syntax: course <x> <z> | course turtle island | vector <x> <z> | anchor\n\nBOAT LOCATE reports Turtle Island coordinates; COURSE TURTLE ISLAND follows the moving harbor. LAUNCH before setting a course. Speed depends on the boat: basic 25 units/sec, public rental 5, named boats as listed in BOAT LIST. ANCHOR stops movement. Boundaries turn boats 500 units toward open water.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "body": "Syntax: course <x> <z> | course turtle island | course tengu island | vector <x> <z> | anchor\n\nBOAT LOCATE reports offshore island locations; COURSE TURTLE ISLAND follows the moving harbor and COURSE TENGU ISLAND sails to the fixed harbor. LAUNCH before setting a course. Speed depends on the boat: basic 25 units/sec, public rental 5, named boats as listed in BOAT LIST. ANCHOR stops movement. Boundaries turn boats 500 units toward open water.\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.568"
+  "reviewed_revision": "15.602"
 }
