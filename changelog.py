@@ -744,4 +744,5 @@ CHANGELOG = [
     ("15.585", "Village postal services now ensure permanent mailmen in installed settlements; courier destinations use live local postal NPCs and respect village access restrictions."),
     ("15.586", "All professions now earn twice their previous job EXP, including working shadow clones. Active EXP perks still apply; job level requirements are unchanged."),
     ("15.587", "Rebuilt all country forests around a westward trail with short dead-end branches. Standalone pond grids are now forest trails with small fishing clearings; country roads, harbors and existing room IDs remain intact."),
+    ("15.588", "Added regional temple challenges with dense roaming shinobi, reusable five-crystal entrance checks, immortal guards, named encounters and rare boss relics. Outdoor enemies cover levels 35–49; interiors cover levels 50–65."),
 ]

@@ -180,8 +180,11 @@ def plan(state,registry):
     """Stage the saved-world migration without writing player or config files."""
     state,registry=deepcopy(state),deepcopy(registry)
     meta=state.get("country_expansion_v1")
-    if not meta or state.get(MARKER):
+    if not meta or meta.get(MARKER):
         return state,registry,False
+    if state.get(MARKER):
+        meta[MARKER]=True
+        return state,registry,True
     rooms=state["rooms"]
     for first,(f,w,theme,biome) in REGIONS.items():
         key=str(first)
@@ -213,6 +216,7 @@ def plan(state,registry):
                 area["prototype"]=False
                 area["prototype_owner"]=""
     state[MARKER]=True
+    meta[MARKER]=True
     return state,registry,True
 
 

@@ -415,6 +415,17 @@ def fan_push(session, target, direction, target_session=None):
     if not room or direction not in room.exits or world.WORLD.get(room.exits[direction]) is None:
         session.send("The slicing wind strikes, but there is nowhere to push the target.")
         return False
+    import regional_temples
+    dest=room.exits[direction]
+    if regional_temples.crossing(room.vnum,dest) is not None:
+        session.send("The sealed temple doors withstand the gust.")
+        return False
+    if target_session is None:
+        import combat
+        template=combat.MOB_TEMPLATES.get(target.template_vnum,{})
+        if template.get("temple_spawn_room") and dest not in template.get("roadside_patrol_vnums",[]):
+            session.send("The temple shinobi holds position.")
+            return False
     flags = room.exit_flags.get(direction, [])
     if "hidden" in flags or ("door" in flags and not room.exit_door_open.get(direction, False)):
         session.send("The gust cannot carry the target through that exit.")

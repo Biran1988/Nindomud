@@ -64,6 +64,10 @@ def entry_denial(session,destination):
     if staff(session):
         return ""
     player = session.player
+    import regional_temples
+    temple_denial = regional_temples.denial(session,destination)
+    if temple_denial:
+        return temple_denial
     village = village_at(destination)
     if not village:
         return ""

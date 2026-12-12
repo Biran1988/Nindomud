@@ -501,6 +501,8 @@ def cmd_move(session, direction: str) -> None:
     import escort_missions
     if not escort_missions.before_walk(session, destination_vnum):
         return
+    import regional_temples
+    regional_temples.gate_message(session,room.vnum,destination_vnum)
     _wake_and_stand(session)
     import general_skills
     player.stamina -= movement_cost
@@ -541,6 +543,10 @@ def cmd_open(session, args: List[str]) -> None:
         session.send("Open what direction?")
         return
     direction = world.normalize_direction(args[0])
+    import regional_temples
+    if direction and regional_temples.crossing(room.vnum,room.exits.get(direction)) is not None:
+        session.send("The temple guardian controls these sealed doors. Walk through when permitted.")
+        return
     if not direction or direction not in room.exits or "door" not in room.exit_flags.get(direction, []):
         session.send("There's no door that way.")
         return
@@ -824,6 +830,7 @@ def cmd_flee(session, args: List[str]) -> None:
         if (is_staff or "door" not in room.exit_flags.get(direction, [])
             or room.exit_door_open.get(direction, False))
         and not __import__("village_diplomacy").entry_denial(session, dest_vnum)
+        and not __import__("regional_temples").entering(room.vnum,dest_vnum)
     ]
     if not valid_exits:
         session.send("There's nowhere to flee to!")

@@ -390,11 +390,16 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
     auto_balance = (not is_training_dummy_template(template_vnum) and not is_tailed_beast
                     and t.get("auto_balance", True)
                     and not t.get("_custom_boss_balance"))
+    balance = None
+    if auto_balance and t.get("temple_balance"):
+        balance = dict(mob_balance.settings(level))
+        for field,factor in zip(("hp_percent","damage_percent","hitroll_percent"),t["temple_balance"]):
+            balance[field] = max(1,round(balance[field]*factor/100))
     max_hp = (TRAINING_DUMMY_HEALTH if is_training_dummy_template(template_vnum)
-              else mob_balance.hp_for_level(level) if auto_balance
+              else mob_balance.hp_for_level(level,balance) if auto_balance
               else max(1, dice.roll(t["hit_dice"])))
     effective_damage_dice = ("0d1+0" if is_training_dummy_template(template_vnum)
-                             else mob_balance.damage_dice_for_level(level) if auto_balance
+                             else mob_balance.damage_dice_for_level(level,balance) if auto_balance
                              else t["damage_dice"])
     max_chakra = mob_chakra_for_level(level)
     max_stamina = mob_stamina_for_level(level)
@@ -403,7 +408,7 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
     # Effective hitroll must scale with auto-balance, too. The value must
     # feed both the live Mob field and the derived Dexterity used by the
     # real combat hit-chance formula (not merely appear in MSTAT).
-    effective_hit_roll = (max(t.get("hit_roll", 0), mob_balance.hit_roll_for_level(level))
+    effective_hit_roll = (max(t.get("hit_roll", 0), mob_balance.hit_roll_for_level(level,balance))
                           if auto_balance else t.get("hit_roll", 0))
     derived_strength, derived_dexterity = derive_mob_combat_attributes(effective_hit_roll, effective_damage_dice)
     mob = Mob(
@@ -425,7 +430,7 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
                        else t.get("primary_class") if t.get("primary_class") in data_classes.CLASSES
                        else random.choice(tuple(data_classes.CLASSES)) if level >= 10
                        else None),
-        chakra_nature=biomes.roll_chakra_nature(),
+        chakra_nature=t.get("temple_element") or biomes.roll_chakra_nature(),
         strength=derived_strength, dexterity=derived_dexterity,
         balanced_defense_dexterity=(mob_balance.defense_dexterity_for_level(level)
                                     if auto_balance else None),
@@ -779,9 +784,10 @@ def remove_mob(mob: Mob) -> None:
         # both mechanisms independently restoring the exact same mob,
         # completely uncoordinated with each other.
         import spawn_points
+        home = MOB_TEMPLATES.get(mob.template_vnum,{}).get("temple_spawn_room",mob.room_vnum)
         already_covered = any(
-            p["kind"] == "mob" and p["vnum"] == mob.template_vnum and p["room_vnum"] == mob.room_vnum
-            for p in spawn_points.list_spawn_points(mob.room_vnum)
+            p["kind"] == "mob" and p["vnum"] == mob.template_vnum and p["room_vnum"] == home
+            for p in spawn_points.list_spawn_points(home)
         )
         if not already_covered:
             # A fresh instance becomes available after config.MOB_RESPAWN_SECONDS,
