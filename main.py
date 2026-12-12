@@ -28,6 +28,8 @@ def main():
     country_forest_layout.install_once()
     import regional_temples
     regional_temples.install_once()
+    import country_road_names
+    country_road_names.install_once()
     content.populate()
     # Merge the commissioned VNUM 45-669 forest into existing /data once.
     import forest_of_death_grid
