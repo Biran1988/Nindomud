@@ -162,12 +162,16 @@ def plan(state,registry,custom,spawns):
             link(DREAM,"north",start)
         else:
             link(start-2,"north",start)
-        bossroom=DREAM+41+section
-        boss=BOSSES[section]
+    # Place the commanders in the appropriate progression bands:
+    # Tajima at the border, Butsuma at the camps, champion and Izuna
+    # on separate branches of the final battlefield.
+    for i,approach in enumerate((DREAM+20,DREAM+30,DREAM+38,DREAM+40)):
+        bossroom=DREAM+41+i
+        boss=BOSSES[i]
         add_room(bossroom,f"Warring States - {boss[2]}'s Battlefield",
                  f"{boss[2]} waits in a solitary clearing, a powerful memory from the ancient war.","field")
         rooms[str(bossroom)]["flags"].append("no_wander")
-        link(start+9,"east",bossroom)
+        link(approach,"east",bossroom)
     def verify(start,expected,external=None):
         seen={start};q=deque([start])
         while q:

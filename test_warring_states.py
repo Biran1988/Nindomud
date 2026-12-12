@@ -33,6 +33,8 @@ class WarringStatesTests(unittest.TestCase):
             if v>=w.DREAM+41:
                 self.assertEqual(counts[v],1)
                 self.assertEqual(len(rooms[str(v)]["exits"]),1)
+        for i,approach in enumerate((w.DREAM+20,w.DREAM+30,w.DREAM+38,w.DREAM+40)):
+            self.assertEqual(rooms[str(approach)]["exits"]["east"],w.DREAM+41+i)
         self.assertTrue(all(151<=m["level"]<=175 for m in mobs))
         self.assertFalse(ids&set(self.state["country_expansion_v1"]["groups"]["mainland"]["allowed"]))
         self.assertFalse(w.plan(self.state,self.areas,self.custom,self.spawns)[1])
