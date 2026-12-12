@@ -4053,6 +4053,8 @@ def handle_mob_defeat(session, mob: Mob) -> None:
     seasonal_events.turkey_defeated(mob)
     import halloween_event
     halloween_event.mob_defeated(mob)
+    import naruto_bridge
+    naruto_bridge.on_defeat(session, mob)
     remove_mob(mob)
 
     if session.group and len(session.group.members) > 1:
