@@ -173,7 +173,8 @@ def handle_promotion_request(player: Player) -> str:
                 "to advance to Genin rank.\"")
 
     current_index = RANK_ORDER.index(player.village_rank) if player.village_rank in RANK_ORDER else -1
-    completed = len(player.completed_missions)
+    from mission_count import completed_count
+    completed = completed_count(player)
 
     if player.village_rank == "genin":
         return (

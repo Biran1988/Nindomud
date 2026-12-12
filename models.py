@@ -206,6 +206,7 @@ class Player:
     medical_healing: List[dict] = field(default_factory=list)
     active_missions: List = field(default_factory=list)
     completed_missions: List = field(default_factory=list)
+    mission_completion_adjustment: int = 0  # signed correction; preserve real completion history
     mission_cooldowns: Dict[str, float] = field(default_factory=dict)  # mission_id -> ready-again timestamp
     village_reputation: Dict = field(default_factory=dict)
     criminal_reputation: Dict = field(default_factory=dict)

@@ -73,10 +73,11 @@ MIN_COMPLETED_MISSIONS = 25
 
 
 def qualifies_for_exam(player) -> bool:
+    from mission_count import completed_count
     return (
         player.village_rank == "genin"
         and player.level >= MIN_LEVEL
-        and len(player.completed_missions) >= MIN_COMPLETED_MISSIONS
+        and completed_count(player) >= MIN_COMPLETED_MISSIONS
     )
 
 

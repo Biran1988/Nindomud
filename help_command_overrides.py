@@ -107,7 +107,7 @@ STAFF_GUIDE = {
         "LEVELUP <player>, SETALLPRAC, player-target MSET, MOB SCALE controls.\n"
         "&CImplementor:&x REBOOT performs a world save and a preflight before restarting; "
         "AREA EXPORTWORLD exports the map. MAKEIMM and PROMOTEIMM require the "
-        "designated primary Implementor account, not merely the rank.\n\n"
+        "designated primary Implementor account, not merely the rank. SETMISSIONS <player> <count> is also restricted to that account.\n\n"
         "&YIMPORTANT:&x Help pages describe syntax but do not bypass assigned-area "
         "limits, account authorization, audit logging, or persistent player data. "
         "Staff-written helpfiles are preserved when system reference pages update. "

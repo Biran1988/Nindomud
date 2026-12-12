@@ -28,6 +28,8 @@ true history, since there's no way to reconstruct that retroactively.
 Their current mission_points_held balance is unaffected.
 """
 
+from mission_count import completed_count
+
 TOP_N = 10
 
 CATEGORIES = {
@@ -36,7 +38,7 @@ CATEGORIES = {
     "mission_points_earned": ("Most Mission Points Earned (lifetime)", lambda p: p.mission_points_earned_total),
     "mission_points_held": ("Most Mission Points Held (current)", lambda p: p.mission_points),
     "level": ("Highest Level", lambda p: p.level),
-    "missions_completed": ("Most Missions Completed", lambda p: len(p.completed_missions)),
+    "missions_completed": ("Most Missions Completed", completed_count),
     "ryo": ("Wealthiest (Ryo)", lambda p: p.ryo),
     "playtime": ("Longest Play Time", lambda p: int(p.total_play_seconds)),
 }

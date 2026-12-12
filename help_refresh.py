@@ -5,7 +5,7 @@ not touched here; help_system.seed_default_help owns that migration.
 """
 import re
 
-REVISION = "15.602"
+REVISION = "15.603"
 
 MEDICAL = ("Restorative medicine and cooked meat cannot be started during combat. "
            "A second restorative medicine cannot be stacked while treatment is active. "
@@ -115,6 +115,8 @@ def refresh(entries, commands):
 
     for key, body in PAGES.items():
         put(key, body, staff=key in {"building help"})
+    page = put("setmissions", "Syntax: setmissions <player> <0-1000000>\n\nPrimary Implementor Biran only. Set the effective completed mission total for a named online or offline character. The signed adjustment preserves actual mission history and changes the score, promotion and exam counts. No mission points, XP, ryo, reputation, rank or mission rewards are granted.")
+    page["staff_only"] = True
     put("genin exam", "Syntax: say Start Genin exam | answer A-D or 1-4 | cancel\n\nRequirements: Student rank, level 10, and 100% mastery of all five fundamentals: Shadow Shuriken Technique, Dynamic Entry, Demonic Illusion: Hell Viewing Technique, Throw Shuriken and Strong Fist Style. Strong Fist Style grows through combat. Find your own village academy instructor, finish any fight or cast, then SAY START GENIN EXAM. Answer all ten Naruto questions correctly. One wrong answer ends the attempt; each retry draws a new selection and shuffles answers. CANCEL forfeits an unfinished paper. Passing awards Genin rank, a Genin headband and 50 mission points. See HELP PROMOTION.", "Genin Graduation Exam")
     pages["genin exam"]["keywords"] = ["genin exam", "student graduation", "graduation exam", "iruka"]
     put("sensory", "Syntax: sensory [scan|on|off]\n\nLearn Sensory Detect at level 20 and practice it. SENSORY or SENSORY SCAN pulses chakra detection around your location: ranks 1-5 sense 5, 10, 15, 20 or 25 rooms, unlocked at proficiency 0, 25, 50, 75 and 100%. Concealed players can be detected, but protected staff invisibility remains. ON/OFF controls the existing detection toggle. See HELP SENSORY DETECT.")

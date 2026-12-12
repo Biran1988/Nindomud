@@ -10496,10 +10496,14 @@ def build_score_lines(p, fighting_name: str, target_staff_level: Optional[str] =
     else:
         lines.append(" &WActive missions:&x &Dnone&x")
     rank_counts = missions.completed_counts_by_rank(p)
-    total_completed = sum(rank_counts.values())
-    if total_completed:
+    from mission_count import completed_count
+    total_completed = completed_count(p)
+    adjustment = getattr(p, "mission_completion_adjustment", 0)
+    if total_completed or adjustment:
         rank_str = "  ".join(f"&W{rank}:&x &C{count}&x" for rank, count in rank_counts.items() if count > 0)
-        lines.append(f" &WMissions completed:&x &C{total_completed}&x total -- {rank_str}")
+        if adjustment:
+            rank_str += f"  &WAdjustment:&x &C{adjustment:+d}&x"
+        lines.append(f" &WMissions completed:&x &C{total_completed}&x total" + (f" -- {rank_str.strip()}" if rank_str.strip() else ""))
     else:
         lines.append(" &WMissions completed:&x &C0&x")
     rep = p.village_reputation.get(p.village, 0)
@@ -11389,6 +11393,7 @@ COMMANDS = {
     "anchor": __import__("water_travel").command_anchor,
     "setport": __import__("water_travel").command_setport,
     "setallprac": immortal_practice.command,
+    "setmissions": __import__("mission_count").command,
     "setprac": immortal_practice.named_command,
     "setallskills": immortal_practice.named_all_command,
     "ip": cmd_ip,

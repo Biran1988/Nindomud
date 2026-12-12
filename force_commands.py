@@ -29,7 +29,7 @@ _INVALID_TEXT = re.compile(r"[\x00-\x1f\x7f]")
 # Single-target staff force uses normal player permissions, but never account
 # credentials, character deletion, or administrative commands.
 STAFF_FORCE_BLOCKED = frozenset("""
-force password delete slay setallprac setprac setallskills setport ip ban
+force password delete slay setallprac setprac setallskills setmissions setport ip ban
 sixdesc descendant sixdescendant sixpathsset restore respawn spy goto transfer
 return unseal purge wizinvis hedit reboot makeimm promoteimm promote reload
 spawnpoint staffconfig colorscheme roomscheme rset redit rcreate rfind rlist
