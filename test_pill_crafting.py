@@ -4,6 +4,7 @@ from types import SimpleNamespace
 from unittest.mock import patch
 
 import commands
+import data_crafting
 import consumables
 import content
 import item_types
@@ -19,6 +20,9 @@ class PillCraftingTests(unittest.TestCase):
         self.session = Session(self.output.append, lambda: None)
         self.session.state = State.PLAYING
         self.player = models.Player("Pillmaker", "Pillmaker", primary_class="bukijutsu", level=50)
+        self.player.practice_gate_enabled = True
+        data_crafting.sync_forge_skills(self.player)
+        self.player.practiced_skills.extend(["Make Pill", "Make Antidote"])
         self.player.stamina = 500
         self.session.player = self.player
         self.session.start_timed_action = lambda label, delay, resolve: resolve()
@@ -51,6 +55,23 @@ class PillCraftingTests(unittest.TestCase):
         commands.cmd_examine(self.session, ["medicinal", "pill"])
         self.assertIn("Pill Level:", "".join(self.output))
         self.assertIn("25", "".join(self.output))
+
+
+    def test_independent_make_skills_and_legacy_gate(self):
+        self.player.inventory = ["Medicinal Herbs", "Medicinal Herbs"]
+        self.player.practiced_skills.remove("Make Antidote")
+        with patch("combat.grow_skill_from_usage") as growth:
+            commands.COMMANDS["makeantidote"](self.session, ["25"])
+            commands.cmd_craft(self.session, ["pill", "antidote", "25"])
+            self.assertEqual(self.player.inventory, ["Medicinal Herbs", "Medicinal Herbs"])
+            growth.assert_not_called()
+            commands.COMMANDS["makepill"](self.session, ["25"])
+            self.assertIn(pill_crafting.encode_pill("Medicinal", 25), self.player.inventory)
+            growth.assert_called_once_with(self.player, "Make Pill", session=self.session)
+            self.player.practiced_skills.append("Make Antidote")
+            commands.COMMANDS["makeantidote"](self.session, ["30"])
+            self.assertIn(pill_crafting.encode_pill("Antidote", 30), self.player.inventory)
+            self.assertEqual(growth.call_args.args[1], "Make Antidote")
 
     def test_healing_and_antidote(self):
         self.player.maximum_health = 500
