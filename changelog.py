@@ -750,4 +750,5 @@ CHANGELOG = [
     ("15.591", "Added new mainland landmarks including Kannabi Bridge, Tenchi Bridge, the Valley of the End, the Curry of Life Shop and the Mountains' Graveyard."),
     ("15.592", "Added Bamboo Village with specialist job buyers, premium fish and harvest prices and masterwork gathering tools; Shukuba Town with hospitality and postal services; and Tanzaku Town with casino halls, novelty merchants and entertainment."),
     ("15.593", "The Bamboo master tool merchant now sells Chakra Steel Heartwood fishing rods for 250,000 ryo. Other master tool prices and profession requirements are unchanged."),
+    ("15.594", "Added dedicated high-level encounters for levels 91–120 and 226–250, including the Fourth Shinobi War Battlefield and a challenging final encounter with Madara Uchiha."),
 ]

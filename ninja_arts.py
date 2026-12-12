@@ -423,8 +423,8 @@ def fan_push(session, target, direction, target_session=None):
     if target_session is None:
         import combat
         template=combat.MOB_TEMPLATES.get(target.template_vnum,{})
-        if template.get("temple_spawn_room") and dest not in template.get("roadside_patrol_vnums",[]):
-            session.send("The temple shinobi holds position.")
+        if (template.get("temple_spawn_room") or template.get("leveling_spawn_room")) and dest not in template.get("roadside_patrol_vnums",[]):
+            session.send("The opponent holds position.")
             return False
     flags = room.exit_flags.get(direction, [])
     if "hidden" in flags or ("door" in flags and not room.exit_door_open.get(direction, False)):

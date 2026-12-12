@@ -391,9 +391,10 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
                     and t.get("auto_balance", True)
                     and not t.get("_custom_boss_balance"))
     balance = None
-    if auto_balance and t.get("temple_balance"):
+    scaling = t.get("leveling_balance") or t.get("temple_balance")
+    if auto_balance and scaling:
         balance = dict(mob_balance.settings(level))
-        for field,factor in zip(("hp_percent","damage_percent","hitroll_percent"),t["temple_balance"]):
+        for field,factor in zip(("hp_percent","damage_percent","hitroll_percent"),scaling):
             balance[field] = max(1,round(balance[field]*factor/100))
     max_hp = (TRAINING_DUMMY_HEALTH if is_training_dummy_template(template_vnum)
               else mob_balance.hp_for_level(level,balance) if auto_balance
@@ -426,11 +427,11 @@ def spawn_mob(template_vnum: int, room_vnum: int) -> Optional[Mob]:
         # Below level 10, preserve the old no-class default; these mobs
         # cannot cast. Combat mobs at 10+ without a builder-assigned class
         # roll one of the four normal ninja classes on spawn.
-        primary_class=(None if is_training_dummy_template(template_vnum) or t.get("country_animal")
+        primary_class=(None if is_training_dummy_template(template_vnum) or t.get("country_animal") or t.get("leveling_animal")
                        else t.get("primary_class") if t.get("primary_class") in data_classes.CLASSES
                        else random.choice(tuple(data_classes.CLASSES)) if level >= 10
                        else None),
-        chakra_nature=t.get("temple_element") or biomes.roll_chakra_nature(),
+        chakra_nature=t.get("leveling_element") or t.get("temple_element") or biomes.roll_chakra_nature(),
         strength=derived_strength, dexterity=derived_dexterity,
         balanced_defense_dexterity=(mob_balance.defense_dexterity_for_level(level)
                                     if auto_balance else None),
@@ -787,7 +788,8 @@ def remove_mob(mob: Mob) -> None:
         # both mechanisms independently restoring the exact same mob,
         # completely uncoordinated with each other.
         import spawn_points
-        home = MOB_TEMPLATES.get(mob.template_vnum,{}).get("temple_spawn_room",mob.room_vnum)
+        template = MOB_TEMPLATES.get(mob.template_vnum,{})
+        home = template.get("leveling_spawn_room",template.get("temple_spawn_room",mob.room_vnum))
         already_covered = any(
             p["kind"] == "mob" and p["vnum"] == mob.template_vnum and p["room_vnum"] == home
             for p in spawn_points.list_spawn_points(home)

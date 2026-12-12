@@ -34,6 +34,8 @@ def main():
     mainland_landmarks.install_once()
     import civilian_towns
     civilian_towns.install_once()
+    import mainland_high_level
+    mainland_high_level.install_once()
     content.populate()
     # Merge the commissioned VNUM 45-669 forest into existing /data once.
     import forest_of_death_grid
