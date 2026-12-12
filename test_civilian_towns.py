@@ -61,3 +61,26 @@ class CivilianTownsTests(unittest.TestCase):
         self.assertTrue(all(m["gambler"] for m in mobs.values() if m.get("town_game")))
         for i in range(24):
             self.assertEqual(self.custom["items"][str(24801+i)]["item_type"],"misc")
+
+    def test_bulk_purchase_respects_master_price(self):
+        from unittest.mock import Mock
+        name=data_crafting.job_tool_name("rod","chakra")
+        o=olc.default_object(20005,name)
+        o.update(item_type="tool",cost=90000)
+        template=self.custom["mobs"][str(t.MASTER)]
+        dealer=SimpleNamespace(template_vnum=t.MASTER,player_shop_owner=None,name="master merchant")
+        player=SimpleNamespace(room_vnum=t.BAMBOO+17,ryo=999999,inventory=[])
+        session=SimpleNamespace(player=player,send=Mock())
+        with patch.object(combat,"MOB_TEMPLATES",{t.MASTER:template}),\
+             patch.object(olc,"OBJECT_TEMPLATES",{20005:o}),\
+             patch.object(commands,"_find_shopkeeper",return_value=dealer),\
+             patch.object(commands,"_own_kage_chamber",return_value=False),\
+             patch.object(commands.npc_schedules,"shop_is_open",return_value=True),\
+             patch.object(village_diplomacy,"village_at",return_value=None),\
+             patch.object(commands.playershops,"purchase_level_error",return_value=None),\
+             patch("village_economy.price",return_value=90000),\
+             patch("crafted_provenance.denied",return_value=False),\
+             patch.object(commands,"_fire_item_trigger"):
+            commands._buy_multiple(session,["2","fishing rod"])
+        self.assertEqual(player.ryo,499999)
+        self.assertEqual(player.inventory,[name])

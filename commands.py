@@ -6979,6 +6979,8 @@ def _buy_multiple(session, args: List[str]) -> None:
             obj = olc.OBJECT_TEMPLATES[obj_vnum]
             import item_balance
             name, cost, proto = obj["short_desc"], __import__("village_economy").price(player, item_balance.effective_cost(obj), obj_vnum), obj
+            import civilian_towns
+            cost = civilian_towns.buy_price(shopkeeper,obj_vnum,obj,cost)
         else:
             entry = next((
                 item for item in shop["items"]
@@ -7424,7 +7426,7 @@ def cmd_gamble(session, args: List[str]) -> None:
     the actual result only lands once the delay is up."""
     player = session.player
     dealer = _find_gambler(player.room_vnum)
-    if dealer and combat.MOB_TEMPLATES.get(dealer.template_vnum,{}).get("town_game") not in (None,"gamble"):
+    if dealer and combat.MOB_TEMPLATES.get(getattr(dealer,"template_vnum",None),{}).get("town_game") not in (None,"gamble"):
         session.send("This attendant runs a different game. Visit the matching gaming hall.")
         return
     if not dealer:
@@ -7492,7 +7494,7 @@ def cmd_slots(session, args: List[str]) -> None:
     the delay is up (session.start_timed_action)."""
     player = session.player
     dealer = _find_gambler(player.room_vnum)
-    if dealer and combat.MOB_TEMPLATES.get(dealer.template_vnum,{}).get("town_game") not in (None,"slots"):
+    if dealer and combat.MOB_TEMPLATES.get(getattr(dealer,"template_vnum",None),{}).get("town_game") not in (None,"slots"):
         session.send("This attendant runs a different game. Visit the matching gaming hall.")
         return
     if not dealer:
@@ -7556,7 +7558,7 @@ def cmd_roulette(session, args: List[str]) -> None:
     front, and the wheel's result only lands once the delay is up."""
     player = session.player
     dealer = _find_gambler(player.room_vnum)
-    if dealer and combat.MOB_TEMPLATES.get(dealer.template_vnum,{}).get("town_game") not in (None,"roulette"):
+    if dealer and combat.MOB_TEMPLATES.get(getattr(dealer,"template_vnum",None),{}).get("town_game") not in (None,"roulette"):
         session.send("This attendant runs a different game. Visit the matching gaming hall.")
         return
     if not dealer:
