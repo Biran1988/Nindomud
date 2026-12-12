@@ -758,4 +758,5 @@ CHANGELOG = [
     ("15.599", "Added the Warring States Memorial Crypt and its genjutsu battlefield for levels 151–175, with ancient clan warriors and a final encounter with Izuna Uchiha."),
     ("15.600", "Added Turtle Island for levels 201–225, an ocean-only moving harbor with giant wildlife and Killer Bee training encounters. BOAT LOCATE and COURSE TURTLE ISLAND support navigation."),
     ("15.601", "All combat NPCs on Turtle Island now initiate combat against players; the harbor and designated safe rooms remain protected."),
+    ("15.602", "Added the ocean-only Tengu Island for levels 176–200, with aggressive Tengu warriors, vertical mountain trails and the Great Daitengu. All standard leveling brackets now have dedicated areas. HELP LEVEL lists suggested areas by rank and level."),
 ]

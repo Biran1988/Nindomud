@@ -1,6 +1,6 @@
 # Mainland leveling development roadmap
 
-Developer design checkpoint after version 15.600. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
+Developer design checkpoint after version 15.602. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
 
 ## Existing progression
 
@@ -13,7 +13,7 @@ Developer design checkpoint after version 15.600. Implemented content is disting
 | 91–120 | Orochimaru's Hideout | Implemented |
 | 121–150 | Sound Five Forest | Implemented |
 | 151–175 | Warring States Memorial Crypt | Implemented |
-| 176–200 | Akatsuki Headquarters | Proposal |
+| 176–200 | Tengu Island | Implemented |
 | 201–225 | Turtle Island | Implemented |
 | 226–250 | Fourth Shinobi War Battlefield | Implemented |
 
@@ -27,9 +27,6 @@ Iron Ascension remains a separate special challenge, not a replacement for conve
 - Balance ordinary mobs with the existing level-based combat system. Reserve stronger multipliers and rare drops for named encounters.
 - Keep hidden content and discovery instructions out of public release notes and the in-game changelog.
 
-## Next design decisions (not implemented)
+## Completion
 
-### 176–200: Akatsuki Headquarters
-Working target: 35 rooms, six ordinary mobs per combat room. Puppet soldiers, rogue shinobi, Akatsuki agents and clay constructs. Proposed mini-bosses Hidan, Kakuzu, Sasori and Deidara; proposed boss Pain. Possible rewards: character-specific weapons and Akatsuki equipment. Consider expanding the existing Akatsuki landmark without disclosing discovery instructions.
-
-These are design candidates, not approved final layouts or encounter mechanics. Confirm each individually before implementation. No release ZIP is requested for this checkpoint.
+All standard level brackets have dedicated content. Tengu Island and Turtle Island are ocean-only, all combat NPCs aggressive, with safe harbors. Tengu Island uses unique three-dimensional coordinates and a fixed harbor. HELP LEVEL gives only broad geographic descriptions. Future revisions can refine population, balance, rewards and layouts without replacing player data.

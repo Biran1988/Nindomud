@@ -724,14 +724,18 @@ def sell_boat(session, args=()):
 
 def command_status(session, args):
     if args and args[0].casefold()=='locate':
+        query=" ".join(args[1:]).casefold()
         try:
-            port=_find_port('Turtle Island Harbor')
+            entries=ports()
         except (OSError,ValueError):
-            port=None
-        if not port:
-            session.send('Turtle Island is not currently charted.')
-        else:
-            session.send(f"Turtle Island's current position: X {port['x']:.1f}, Z {port['z']:.1f}. The island drifts slowly; COURSE TURTLE ISLAND follows it.")
+            entries=[]
+        names=("Turtle Island Harbor","Tengu Island Harbor")
+        matches=[p for p in entries if p["name"] in names and (not query or query in p["name"].casefold())]
+        if not matches:
+            session.send("No matching offshore island is currently charted.")
+        for port in matches:
+            label="Turtle Island" if port.get("moving_turtle") else "Tengu Island"
+            session.send(f"{label}: X {port['x']:.1f}, Z {port['z']:.1f}. COURSE {label.upper()} to navigate.")
         return
     if args and args[0].casefold() in ("name", "rename"):
         return rename_boat(session, args[1:])
@@ -818,23 +822,27 @@ def command_course(session, args):
     if state(player).get("docked"):
         session.send("Your boat is moored. Use LAUNCH to depart first.")
         return
-    if ' '.join(args).casefold() in ('turtle island','turtle island harbor'):
+    query=' '.join(args).casefold()
+    if query in ('turtle island','turtle island harbor','tengu island','tengu island harbor'):
+        name='Turtle Island Harbor' if query.startswith('turtle') else 'Tengu Island Harbor'
         try:
-            target=_find_port('Turtle Island Harbor')
+            target=_find_port(name)
         except (OSError,ValueError):
             target=None
         if not target:
-            session.send('Turtle Island is not charted.')
+            session.send(f'{name} is not charted.')
             return
         boat=state(player)
-        boat['tracked_port']=target['name']
+        boat.pop('tracked_port',None)
+        if target.get('moving_turtle'):
+            boat['tracked_port']=target['name']
         boat['course']=[target['x'],target['z']]
         session._boat_progress_seconds=0.0
         _save(player)
-        session.send('Course locked on the moving Turtle Island harbor.')
+        session.send(f'Course locked on {name}.')
         return
     if len(args) != 2:
-        session.send("Usage: COURSE <x> <z> or COURSE TURTLE ISLAND; ocean boundary 0-20,000.")
+        session.send("Usage: COURSE <x> <z>, COURSE TURTLE ISLAND or COURSE TENGU ISLAND; ocean boundary 0-20,000.")
         return
     try:
         x, z = float(args[0]), float(args[1])
