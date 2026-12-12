@@ -1,0 +1,13 @@
+{
+  "primary_keyword": "setmissions",
+  "keywords": [
+    "setmissions"
+  ],
+  "title": "Setmissions",
+  "body": "Syntax: setmissions <player> <0-1000000>\n\nPrimary Implementor Biran only. Set the effective completed mission total for a named online or offline character. The signed adjustment preserves actual mission history and changes the score, promotion and exam counts. No mission points, XP, ryo, reputation, rank or mission rewards are granted.\n\nRelated help: HELP BUILDING HELP | HELP FLAGS | HELP SAVE WORLD.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "staff_only": true,
+  "reviewed_revision": "15.603"
+}
