@@ -40,6 +40,8 @@ def main():
     naruto_bridge.install_once()
     import sound_five_forest
     sound_five_forest.install_once()
+    import warring_states
+    warring_states.install_once()
     import country_runtime
     country_runtime.remove_chunin_borders_once()
     content.populate()

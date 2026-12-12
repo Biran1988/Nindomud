@@ -1,6 +1,6 @@
 # Mainland leveling development roadmap
 
-Developer design checkpoint after version 15.598. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
+Developer design checkpoint after version 15.599. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
 
 ## Existing progression
 
@@ -12,7 +12,7 @@ Developer design checkpoint after version 15.598. Implemented content is disting
 | 66–90 | Great Naruto Bridge (unfinished) | Implemented |
 | 91–120 | Orochimaru's Hideout | Implemented |
 | 121–150 | Sound Five Forest | Implemented |
-| 151–175 | Hōzuki Castle | Proposal |
+| 151–175 | Warring States Memorial Crypt | Implemented |
 | 176–200 | Akatsuki Headquarters | Proposal |
 | 201–225 | White Zetsu Underground Network | Proposal |
 | 226–250 | Fourth Shinobi War Battlefield | Implemented |
@@ -28,9 +28,6 @@ Iron Ascension remains a separate special challenge, not a replacement for conve
 - Keep hidden content and discovery instructions out of public release notes and the in-game changelog.
 
 ## Next design decisions (not implemented)
-
-### 151–175: Hōzuki Castle
-Working target: 40 rooms, six ordinary mobs per combat room. Isolated prison fortress with dangerous inmates, guards, escapees and wardens. Proposed mini-bosses Maroi and Mui; proposed area boss Satori. Possible rare reward: a relic associated with the Box of Ultimate Bliss. Grass Country vicinity is a tentative connection. Inspired by the Blood Prison film.
 
 ### 176–200: Akatsuki Headquarters
 Working target: 35 rooms, six ordinary mobs per combat room. Puppet soldiers, rogue shinobi, Akatsuki agents and clay constructs. Proposed mini-bosses Hidan, Kakuzu, Sasori and Deidara; proposed boss Pain. Possible rewards: character-specific weapons and Akatsuki equipment. Consider expanding the existing Akatsuki landmark without disclosing discovery instructions.

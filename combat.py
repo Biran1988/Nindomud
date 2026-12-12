@@ -4265,7 +4265,9 @@ def handle_player_defeat(session) -> None:
         session.send(f"You lose {ryo_loss} ryo.")
 
     village = VILLAGES[player.village]
-    player.room_vnum = village["hospital_room_vnum"]
+    import warring_states
+    memory_return = warring_states.defeat_destination(player)
+    player.room_vnum = memory_return if memory_return is not None else village["hospital_room_vnum"]
     player.health = int(player.maximum_health * 0.25)
     player.chakra = int(player.maximum_chakra * 0.25)
     player.stamina = int(player.maximum_stamina * 0.25)
@@ -4273,8 +4275,12 @@ def handle_player_defeat(session) -> None:
 
     session.combat_target = None
     reset_summon_round_state(player)
-    session.send(f"Village medics recover you and transport you to the {village['village_short_name']} Village Hospital.")
-    if flames_extinguished:
+    if memory_return is not None:
+        player.position = "standing"
+        session.send("&MThe ancient memory shatters. You awaken beside the war mirror.&x")
+    else:
+        session.send(f"Village medics recover you and transport you to the {village['village_short_name']} Village Hospital.")
+    if flames_extinguished or memory_return is not None:
         import storage
         storage.save_player(player)  # persist post-respawn state and cleared flames together
 

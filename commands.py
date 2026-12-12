@@ -1195,6 +1195,18 @@ def cmd_sleep(session, args: List[str]) -> None:
     room_actions.emit(session, f"{getattr(player, 'name', 'Someone')} lies down and falls asleep.")
 
 
+def cmd_touch(session, args: List[str]) -> None:
+    import warring_states
+    if not warring_states.touch(session,args):
+        session.send("There is nothing here that responds to your touch.")
+
+
+def cmd_wake(session, args: List[str]) -> None:
+    import warring_states
+    if not warring_states.wake(session):
+        cmd_stand(session,args)
+
+
 def cmd_stand(session, args: List[str]) -> None:
     player = session.player
     if player.position == "standing":
@@ -9892,6 +9904,9 @@ def cmd_drink(session, args: List[str]) -> None:
 
 
 def cmd_use(session, args: List[str]) -> None:
+    import warring_states
+    if warring_states.touch(session,args):
+        return
     import lightsabers
     if lightsabers.use(session, " ".join(args)):
         return
@@ -11495,7 +11510,7 @@ COMMANDS = {
     "sensory": sensory.command,
     "rest": cmd_rest,
     "sleep": cmd_sleep,
-    "stand": cmd_stand, "wake": cmd_stand,
+    "stand": cmd_stand, "wake": cmd_wake, "touch": cmd_touch,
     "skills": cmd_skills,
     "jutsu": cmd_jutsu,
     "examine": cmd_examine,
