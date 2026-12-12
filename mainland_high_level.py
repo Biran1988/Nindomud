@@ -126,8 +126,10 @@ def plan(state,registry,custom,spawns):
     import mainland_road_names as road_names
     state,registry,custom,spawns=map(deepcopy,(state,registry,custom,spawns))
     meta=state.get("country_expansion_v1")
-    if not meta or meta.get(MARKER):
+    if not meta:
         return (state,registry,custom,spawns),False
+    if meta.get(MARKER):
+        return expand_war(state,registry,custom,spawns)
     area=next((a for a in registry.values() if (a.get("vnum_start"),a.get("vnum_end"))==(20501,30500)),None)
     if not area:
         raise ValueError("Mainland road reservation missing")
@@ -244,6 +246,120 @@ def plan(state,registry,custom,spawns):
     for i,(room,name,level,cls,element) in enumerate(ELITES):
         mob(25501+i,WAR+room,name,level,cls,element,balance=(165,115,105))
     meta[MARKER]=True
+    return expand_war(state,registry,custom,spawns)
+
+
+WAR_EXPANDED="war_allied_expansion_15_595"
+OBITO_ROOM=WAR+38
+OBITO_MOB=25522
+OBITO_RELIC=25552
+ALLIED=(
+ ("an Allied Shinobi Forces swordsman","bukijutsu","water"),
+ ("an Allied Shinobi Forces assault shinobi","ninjutsu","fire"),
+ ("an Allied Shinobi Forces close-combat shinobi","taijutsu","lightning"),
+ ("an Allied Shinobi Forces sealing shinobi","ninjutsu","earth"),
+ ("an Allied Shinobi Forces reconnaissance shinobi","genjutsu","wind"),
+)
+ADDITIONAL_NAMED=(
+ (10,"Reincarnated Mangetsu Hozuki",234,"bukijutsu","water"),
+ (11,"Reincarnated Fuguki Suikazan",235,"bukijutsu","water"),
+ (12,"Reincarnated Kushimaru Kuriarare",235,"bukijutsu","water"),
+ (13,"Reincarnated Jinpachi Munashi",236,"bukijutsu","fire"),
+ (14,"Reincarnated Jinin Akebino",237,"bukijutsu","earth"),
+ (15,"Reincarnated Ameyuri Ringo",237,"bukijutsu","lightning"),
+ (16,"Reincarnated Pakura",238,"ninjutsu","fire"),
+ (17,"Reincarnated Gari",238,"taijutsu","earth"),
+ (18,"Reincarnated Hanzo",239,"bukijutsu","water"),
+ (19,"Reincarnated Dan Kato",239,"ninjutsu","wind"),
+ (20,"Reincarnated Kinkaku",241,"taijutsu","lightning"),
+ (21,"Reincarnated Ginkaku",242,"taijutsu","lightning"),
+ (1,"Kiba Inuzuka",226,"taijutsu","earth"),
+ (2,"Shino Aburame",227,"ninjutsu","earth"),
+ (3,"Hinata Hyuga",228,"taijutsu","fire"),
+ (4,"Ino Yamanaka",229,"genjutsu","earth"),
+ (5,"Choji Akimichi",230,"taijutsu","earth"),
+ (6,"Shikamaru Nara",231,"genjutsu","earth"),
+ (7,"Sakura Haruno",232,"taijutsu","earth"),
+ (8,"Tenten",233,"bukijutsu","fire"),
+ (9,"Rock Lee",233,"taijutsu","wind"),
+ (10,"Neji Hyuga",234,"taijutsu","fire"),
+ (13,"Sai",235,"ninjutsu","earth"),
+ (14,"Kankuro",236,"bukijutsu","wind"),
+ (15,"Temari",237,"ninjutsu","wind"),
+ (16,"Darui",238,"ninjutsu","lightning"),
+ (17,"Mifune",239,"bukijutsu","wind"),
+ (18,"Kitsuchi",240,"ninjutsu","earth"),
+ (20,"Kakashi Hatake",241,"ninjutsu","lightning"),
+ (22,"Gaara",244,"ninjutsu","wind"),
+ (23,"A, the Fourth Raikage",245,"taijutsu","lightning"),
+ (24,"Mei Terumi",245,"ninjutsu","water"),
+ (25,"Onoki",246,"ninjutsu","earth"),
+ (26,"Tsunade",247,"taijutsu","earth"),
+ (30,"Killer Bee",248,"bukijutsu","lightning"),
+ (33,"Might Guy",249,"taijutsu","fire"),
+ (35,"Naruto Uzumaki",249,"ninjutsu","wind"),
+)
+def expand_war(state,registry,custom,spawns):
+    """Expand the earlier layout or a fresh install without replacing rooms."""
+    import combat,olc,world
+    meta=state["country_expansion_v1"]
+    if meta.get(WAR_EXPANDED):
+        return (state,registry,custom,spawns),False
+    rooms=state["rooms"]
+    approach=rooms[str(WAR+36)]
+    if str(OBITO_ROOM) in rooms:
+        raise ValueError("Obito room occupied")
+    d=next((d for d in CARDINAL if d not in approach["exits"]),None)
+    if not d:
+        raise ValueError("No free exit for Obito arena")
+    room=world.Room(OBITO_ROOM,"Fourth Shinobi War Battlefield - Obito's Battlefield",
+                    "Masked Obito Uchiha stands among the ruins, apart from the main battle.",
+                    sector="field",flags=["no_wander"])
+    room.exits[world.OPPOSITE_DIRECTION[d]]=WAR+36
+    rooms[str(OBITO_ROOM)]=asdict(room)
+    approach["exits"][d]=OBITO_ROOM
+    group=meta["groups"]["mainland"]
+    group["allowed"]=sorted(set(group["allowed"])|{OBITO_ROOM})
+    def add(v,place,name,level,cls,element,patrol=(),balance=None,loot=None):
+        t=combat.default_template(v,name)
+        t.update(level=level,auto_balance=True,respawns=True,ryo_reward=level*2,gold=level*2,
+                 primary_class=cls,leveling_element=element,leveling_spawn_room=place,
+                 roadside_patrol_vnums=list(patrol),act_flags=["Npc","Wander" if patrol else "Sentinel"])
+        if balance:
+            t["leveling_balance"]=balance
+        if loot:
+            t["mob_programs"]=[{"trigger":"death","action":"drop_chance","args":f"5 {loot}"}]
+        for table in (state.setdefault("mobs",{}),custom.setdefault("mobs",{})):
+            if str(v) in table:
+                raise ValueError(f"War mob occupied {v}")
+            table[str(v)]=deepcopy(t)
+        p=f"mob:{v}:{place}"
+        if p in spawns.setdefault("points",{}):
+            raise ValueError(f"War spawn occupied {p}")
+        spawns["points"][p]={"kind":"mob","vnum":v,"room_vnum":place,"total_cap":1,"per_period_cap":1}
+    # Five allied combatants on top of the existing five Edo Tensei
+    # opponents in each of the 36 ordinary battlefield rooms.
+    for i,(_,_,_,_,section) in enumerate(WAR_SCENES):
+        if section not in ("front","middle","kage"):
+            continue
+        place=WAR+i
+        original=state["mobs"][str(WAR+i*5)]
+        patrol=original["roadside_patrol_vnums"]
+        for k,(name,cls,element) in enumerate(ALLIED):
+            add(25601+i*5+k,place,name,original["level"],cls,element,patrol)
+    for i,(place,name,level,cls,element) in enumerate(ADDITIONAL_NAMED):
+        add(25801+i,WAR+place,name,level,cls,element,balance=(165,115,105))
+    obj=olc.default_object(OBITO_RELIC,"Obito's War Mask")
+    obj.update(item_type="armor",wear_loc="head",level=248,rarity="rare",
+               extra_flags=["AutoBalance"],cost=49600,stat_bonuses={"dexterity":5,"max_chakra":200},
+               description="A rare mask worn by Obito during the war.")
+    for table in (state.setdefault("items",{}),custom.setdefault("items",{})):
+        if str(OBITO_RELIC) in table:
+            raise ValueError("Obito relic occupied")
+        table[str(OBITO_RELIC)]=deepcopy(obj)
+    add(OBITO_MOB,OBITO_ROOM,"Obito Uchiha",248,"ninjutsu","fire",
+        balance=(250,145,115),loot=OBITO_RELIC)
+    meta[WAR_EXPANDED]=True
     return (state,registry,custom,spawns),True
 
 def install_once():

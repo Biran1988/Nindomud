@@ -142,7 +142,9 @@ class LiveCountryInstallTests(unittest.TestCase):
                 if c.hub:
                     self.assertIn(c.first+24,rooms[self.hubs[c.hub]].exits.values())
                     self.assertNotIn(c.village,rooms[self.hubs[c.hub]].exits.values())
-                    self.assertEqual(meta["borders"][str(c.first+24)][1],"chunin")
+                    self.assertNotIn(str(c.first+24),meta["borders"])
+                    self.assertEqual(meta["borders"][str(c.village)][1],"genin")
+                    self.assertEqual(self.mobs[c.first+40]["mob_programs"],[])
                 else:
                     self.assertNotIn(c.first,meta["groups"]["mainland"]["allowed"])
         self.assertEqual(len(meta["caravans"]),5)

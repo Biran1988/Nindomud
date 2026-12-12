@@ -18,12 +18,14 @@ class HighLevelTests(unittest.TestCase):
         self.assertTrue(self.changed)
         meta=self.state["country_expansion_v1"]
         rooms=self.state["rooms"]
-        self.assertEqual(len(rooms)-len(self.before["rooms"]),68)
+        self.assertEqual(len(rooms)-len(self.before["rooms"]),69)
         specs=mainland_road_names._catalog()[3]
         mobs=[m for m in self.custom["mobs"].values() if "leveling_spawn_room" in m]
         counts=Counter(m["leveling_spawn_room"] for m in mobs)
         for title,base,route,fraction,hidden,scenes in h.ZONES:
             ids=set(range(base,base+len(scenes)))
+            if base==h.WAR:
+                ids.add(h.OBITO_ROOM)
             for i,(_,_,_,_,section) in enumerate(scenes):
                 v=base+i
                 r=rooms[str(v)]
@@ -72,3 +74,16 @@ class HighLevelTests(unittest.TestCase):
         with patch.object(combat,"MOB_TEMPLATES",selected),patch.object(combat,"MOBS_BY_ROOM",{}):
             live=combat.spawn_mob(v,m["leveling_spawn_room"])
             self.assertIsNone(live.primary_class)
+
+    def test_war_allied_and_obito(self):
+        mobs=self.custom["mobs"]
+        for i,(*_,section) in enumerate(h.WAR_SCENES):
+            if section in ("front","middle","kage"):
+                local=[m for m in mobs.values() if m.get("leveling_spawn_room")==h.WAR+i]
+                self.assertGreaterEqual(len(local),10)
+                self.assertEqual(sum(m["short_desc"].startswith("an Allied Shinobi Forces") for m in local),5)
+        self.assertEqual(len(self.state["rooms"][str(h.OBITO_ROOM)]["exits"]),1)
+        obito=mobs[str(h.OBITO_MOB)]
+        self.assertEqual(obito["level"],248)
+        self.assertEqual(obito["mob_programs"][0]["args"],f"5 {h.OBITO_RELIC}")
+        self.assertIn("Sentinel",obito["act_flags"])

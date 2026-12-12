@@ -395,7 +395,8 @@ def build_plan(live,registry,state,existing_mobs,existing_objects,protected):
             layout.attach_country(rooms,country,gate.vnum,hub,direction,from_hub[0])
             border_direction=next(d for d,v in rooms[last].exits.items() if v==hub)
             _guard(country,border_direction,templates,points,last)
-            meta["borders"][str(last)]=[border_direction,"chunin"]
+            # Country guards remain as NPCs, but do not restrict travel.
+            templates[country.first+40]["mob_programs"]=[]
             main_allowed.update(range(first,last+1))
             main_allowed.add(gate.vnum)
             public_targets[first]=PUBLIC_NAMES.get(country.name,country.name+" Country")
@@ -570,6 +571,43 @@ def read_sign(room,query):
     return "\n".join(lines)
 
 
+def remove_chunin_borders_once():
+    """Remove only generated outbound Chuunin gates, including saved guards."""
+    import storage
+    state=storage.load_world_state()
+    meta=state.get(META_KEY)
+    if not meta:
+        return False
+    custom=storage.load_custom_templates()
+    changed=False
+    from programs import _canonical_gate_rank
+    for country in layout.COUNTRIES:
+        if not country.hub:
+            continue
+        key=str(country.first+24)
+        gate=meta.get("borders",{}).get(key)
+        if gate and _canonical_gate_rank(gate[1])=="chunin":
+            del meta["borders"][key]
+            changed=True
+        for table in (state.get("mobs",{}),custom.get("mobs",{})):
+            guard=table.get(str(country.first+40))
+            if not guard or guard.get("country_expansion")!=VERSION:
+                continue
+            programs=guard.get("mob_programs",[])
+            def obsolete(p):
+                args=p.get("args","").split(None,2)
+                return (p.get("trigger")=="move" and p.get("action")=="min_rank"
+                        and len(args)>=3 and _canonical_gate_rank(args[1])=="chunin"
+                        and args[2]=="Pass the Chuunin Exam before leaving your country.")
+            kept=[p for p in programs if not obsolete(p)]
+            if kept!=programs:
+                guard["mob_programs"]=kept
+                changed=True
+    if changed:
+        storage.save_custom_templates(custom)
+        storage.save_world_state(state)
+    return changed
+
 def blocks_border(session,room,direction):
     meta=active()
     if not meta:
@@ -583,6 +621,8 @@ def blocks_border(session,room,direction):
     from programs import _canonical_gate_rank
     rank=_canonical_gate_rank(getattr(session.player,"village_rank","student"))
     required=_canonical_gate_rank(gate[1])
+    if required=="chunin":
+        return False
     if rank not in kage.RANK_ORDER or kage.RANK_ORDER.index(rank)<kage.RANK_ORDER.index(required):
         session.send("A border guard blocks your way. Pass your "+("Chuunin" if required=="chunin" else "Genin")+" Exam first.")
         return True
