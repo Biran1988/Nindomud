@@ -96,6 +96,15 @@ def restore(meta):
         road.exits[d] = b
         entry.exits[reverse] = a
 
+    def border_direction(last):
+        direction=meta.get("country_border_directions",{}).get(str(last))
+        if direction in opposite:
+            return direction
+        legacy=meta.get("borders",{}).get(str(last))
+        if legacy and legacy[0] in opposite:
+            return legacy[0]
+        return None
+
     countries = {c.hub: c for c in layout.COUNTRIES if c.hub}
     village_routes = {route["start"]: route for route in meta.get("village_clones", {}).values()}
     for _title, _area, gate, hub, preferred, _start, _end in mainland_roads.DESTINATIONS:
@@ -105,18 +114,18 @@ def restore(meta):
         if route:
             first = route["country"]
             last = first + 24
-            border = meta.get("borders", {}).get(str(last))
-            if not border or border[0] not in opposite:
+            direction=border_direction(last)
+            if direction is None:
                 raise Error(f"Missing saved country border at {last}.")
-            join(anchor, opposite[border[0]], last, old=gate)
+            join(anchor, opposite[direction], last, old=gate)
             join(route["gate"], route["direction"], first, old=anchor)
         elif country:
             last = country.first + 24
-            border = meta.get("borders", {}).get(str(last))
-            if not border or border[0] not in opposite:
+            direction=border_direction(last)
+            if direction is None:
                 raise Error(f"Missing saved border direction for {country.name}.")
-            join(anchor, opposite[border[0]], last, old=gate)
-            join(gate, border[0], country.first, old=anchor)
+            join(anchor, opposite[direction], last, old=gate)
+            join(gate, direction, country.first, old=anchor)
         else:
             if gate not in live:
                 raise Error(f"Missing country entrance {gate}; no changes made.")

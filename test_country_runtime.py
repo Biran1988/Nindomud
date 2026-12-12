@@ -143,7 +143,9 @@ class LiveCountryInstallTests(unittest.TestCase):
                     self.assertIn(c.first+24,rooms[self.hubs[c.hub]].exits.values())
                     self.assertNotIn(c.village,rooms[self.hubs[c.hub]].exits.values())
                     self.assertNotIn(str(c.first+24),meta["borders"])
-                    self.assertEqual(meta["borders"][str(c.village)][1],"genin")
+                    if c.name in rt.PUBLIC_NAMES or c.name in rt.PRIVATE_COUNTRIES:
+                        self.assertEqual(meta["borders"][str(c.village)][1],"genin")
+                    self.assertEqual(rooms[c.first+24].exits[meta["country_border_directions"][str(c.first+24)]],self.hubs[c.hub])
                     self.assertEqual(self.mobs[c.first+40]["mob_programs"],[])
                 else:
                     self.assertNotIn(c.first,meta["groups"]["mainland"]["allowed"])

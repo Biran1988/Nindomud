@@ -752,4 +752,5 @@ CHANGELOG = [
     ("15.593", "The Bamboo master tool merchant now sells Chakra Steel Heartwood fishing rods for 250,000 ryo. Other master tool prices and profession requirements are unchanged."),
     ("15.594", "Added dedicated high-level encounters for levels 91–120 and 226–250, including the Fourth Shinobi War Battlefield, fightable Allied Forces, Obito and a final encounter with Madara Uchiha."),
     ("15.595", "Genin and higher may now travel from their country onto the mainland without passing the Chuunin Exam. Academy graduation and village diplomacy remain unchanged."),
+    ("15.596", "Separated mainland connection directions from rank restrictions to preserve road recovery on open-border worlds."),
 ]

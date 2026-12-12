@@ -20,7 +20,7 @@ class ShortenedRoadRecoveryTests(LiveCountryInstallTests):
         for country in self.layout.COUNTRIES:
             if country.hub:
                 last = country.first + 24
-                direction = meta['borders'][str(last)][0]
+                direction = meta['country_border_directions'][str(last)]
                 rooms[last].exits.pop(direction)
                 saved['rooms'][str(last)]['exits'].pop(direction)
         self.storage.save_world_state(saved)
@@ -31,7 +31,7 @@ class ShortenedRoadRecoveryTests(LiveCountryInstallTests):
             if country.hub:
                 last = country.first + 24
                 hub = self.hubs[country.hub]
-                direction = meta['borders'][str(last)][0]
+                direction = meta['country_border_directions'][str(last)]
                 self.assertEqual(rooms[last].exits[direction], hub)
                 self.assertEqual(rooms[hub].exits[OPPOSITE_DIRECTION[direction]], last)
         self.assertEqual(self.hubs['leaf_gate'], 20501)

@@ -359,7 +359,7 @@ def build_plan(live,registry,state,existing_mobs,existing_objects,protected):
     retained=set(canonical)-removed
     meta={"version":VERSION,"pending":True,"removed":sorted(removed),
           "retained":sorted(retained),"areas":registry_keys,"signs":{},
-          "groups":{},"borders":{},"events":{},"caravans":[],
+          "groups":{},"borders":{},"country_border_directions":{},"events":{},"caravans":[],
           "campfires":[],"country_rooms":{}}
     templates,objects,points={}, {}, {}
     public_targets={}
@@ -395,7 +395,8 @@ def build_plan(live,registry,state,existing_mobs,existing_objects,protected):
             layout.attach_country(rooms,country,gate.vnum,hub,direction,from_hub[0])
             border_direction=next(d for d,v in rooms[last].exits.items() if v==hub)
             _guard(country,border_direction,templates,points,last)
-            # Country guards remain as NPCs, but do not restrict travel.
+            # Geometry is independent of travel permissions.
+            meta["country_border_directions"][str(last)]=border_direction
             templates[country.first+40]["mob_programs"]=[]
             main_allowed.update(range(first,last+1))
             main_allowed.add(gate.vnum)
@@ -587,8 +588,18 @@ def remove_chunin_borders_once():
         key=str(country.first+24)
         gate=meta.get("borders",{}).get(key)
         if gate and _canonical_gate_rank(gate[1])=="chunin":
+            meta.setdefault("country_border_directions",{})[key]=gate[0]
             del meta["borders"][key]
             changed=True
+        # Recover the direction from the actual exit on early open-border saves.
+        if key not in meta.get("country_border_directions",{}):
+            import mainland_roads
+            _,hubs=mainland_roads.build_rooms()
+            actual=next((d for d,v in state.get("rooms",{}).get(key,{}).get("exits",{}).items()
+                         if v==hubs[country.hub]),None)
+            if actual:
+                meta.setdefault("country_border_directions",{})[key]=actual
+                changed=True
         for table in (state.get("mobs",{}),custom.get("mobs",{})):
             guard=table.get(str(country.first+40))
             if not guard or guard.get("country_expansion")!=VERSION:
