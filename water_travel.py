@@ -56,7 +56,17 @@ def state(player) -> dict:
     if not isinstance(value, dict):
         return {}
     rental = value.get("rental")
-    return rental if isinstance(rental, dict) else value
+    boat=rental if isinstance(rental,dict) else value
+    # A named berth is authoritative even for offline boats; update its
+    # apparent position on access without rewriting unrelated saves.
+    if str(boat.get('docked','')).casefold()=='turtle island harbor':
+        try:
+            port=_find_port(boat['docked'])
+            if port:
+                boat['x'],boat['z']=port['x'],port['z']
+        except (OSError,ValueError,KeyError):
+            pass
+    return boat
 
 
 def is_aboard(player) -> bool:
@@ -119,6 +129,9 @@ def ports() -> list[dict]:
                 or not 0 <= entry["x"] <= OCEAN_SIZE
                 or not 0 <= entry["z"] <= OCEAN_SIZE):
             raise ValueError("Invalid ocean port entry")
+        if entry.get('moving_turtle'):
+            import turtle_island
+            entry['x'],entry['z']=turtle_island.position(entry)
         result.append(entry)
     return result
 
@@ -129,7 +142,9 @@ def save_ports(entries: list[dict]) -> None:
     fd, temp = tempfile.mkstemp(prefix=".ocean-ports-", dir=storage.DATA_DIR)
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
-            json.dump(entries, handle, indent=2)
+            # Store the center rather than the transient moving berth.
+            stored=[dict(p,x=p['center_x'],z=p['center_z']) if p.get('moving_turtle') else p for p in entries]
+            json.dump(stored, handle, indent=2)
             handle.flush()
             os.fsync(handle.fileno())
         os.replace(temp, filename)
@@ -708,6 +723,16 @@ def sell_boat(session, args=()):
 
 
 def command_status(session, args):
+    if args and args[0].casefold()=='locate':
+        try:
+            port=_find_port('Turtle Island Harbor')
+        except (OSError,ValueError):
+            port=None
+        if not port:
+            session.send('Turtle Island is not currently charted.')
+        else:
+            session.send(f"Turtle Island's current position: X {port['x']:.1f}, Z {port['z']:.1f}. The island drifts slowly; COURSE TURTLE ISLAND follows it.")
+        return
     if args and args[0].casefold() in ("name", "rename"):
         return rename_boat(session, args[1:])
     if args and args[0].casefold() in ("recover", "return"):
@@ -770,6 +795,7 @@ def command_launch(session, args):
     if length < LAUNCH_DISTANCE:
         dx, dz, length = 1.0, 0.0, 1.0
     boat["x"], boat["z"] = x, z
+    boat.pop('tracked_port',None)
     boat["docked"] = None
     session._boat_departing_port = _port_key(port["name"])
     session._boat_departing_distance = 0.0
@@ -792,8 +818,23 @@ def command_course(session, args):
     if state(player).get("docked"):
         session.send("Your boat is moored. Use LAUNCH to depart first.")
         return
+    if ' '.join(args).casefold() in ('turtle island','turtle island harbor'):
+        try:
+            target=_find_port('Turtle Island Harbor')
+        except (OSError,ValueError):
+            target=None
+        if not target:
+            session.send('Turtle Island is not charted.')
+            return
+        boat=state(player)
+        boat['tracked_port']=target['name']
+        boat['course']=[target['x'],target['z']]
+        session._boat_progress_seconds=0.0
+        _save(player)
+        session.send('Course locked on the moving Turtle Island harbor.')
+        return
     if len(args) != 2:
-        session.send("Usage: COURSE <x> <z>  (or VECTOR <x> <z>); ocean boundary 0-20,000.")
+        session.send("Usage: COURSE <x> <z> or COURSE TURTLE ISLAND; ocean boundary 0-20,000.")
         return
     try:
         x, z = float(args[0]), float(args[1])
@@ -804,6 +845,7 @@ def command_course(session, args):
         session.send("Course coordinates must be between 0 and 20,000 on both axes.")
         return
     boat = state(player)
+    boat.pop('tracked_port',None)
     if math.hypot(x - boat["x"], z - boat["z"]) <= 0.01:
         boat["course"] = None
         session.send("You're already at those coordinates. Engines stopped.")
@@ -821,6 +863,7 @@ def command_anchor(session, args):
         return
     boat = state(session.player)
     boat["course"] = None
+    boat.pop('tracked_port',None)
     _save(session.player)
     session.send("You cut the engines and hold position.")
 
@@ -867,6 +910,7 @@ def command_dock(session, args):
     if boat.get("rental_trip"):
         return _finish_rental(session, port)
     boat["course"] = None
+    boat.pop('tracked_port',None)
     boat["x"], boat["z"] = port["x"], port["z"]
     boat["docked"] = port["name"]
     session._boat_port_ranges = {}
@@ -916,6 +960,17 @@ def tick_boats(sessions, dt=1.0):
         boat = state(player)
         if not boat.get("owned") or not is_aboard(player) or boat.get("course") is None:
             continue
+        if boat.get('tracked_port'):
+            if entries is None:
+                try:
+                    entries=ports()
+                except (OSError,ValueError):
+                    entries=[]
+            target=_find_port(boat['tracked_port'],entries)
+            if target:
+                boat['course']=[target['x'],target['z']]
+            else:
+                boat.pop('tracked_port',None)
         try:
             dx = float(boat["course"][0]) - float(boat["x"])
             dz = float(boat["course"][1]) - float(boat["z"])
@@ -955,6 +1010,13 @@ def tick_boats(sessions, dt=1.0):
             session._boat_progress_seconds = 0.0
             _save(player)
         elif step >= distance - 0.0001:
+            if boat.get('tracked_port') and not boat.get('rental_trip'):
+                # Keep pace with the island until manually docked/anchored.
+                if session._boat_progress_seconds>=PROGRESS_INTERVAL:
+                    session._boat_progress_seconds=0.0
+                    session.send('You are alongside Turtle Island. DOCK TURTLE ISLAND to berth.')
+                ensure_boat_room(player)
+                continue
             if boat.get("rental_trip"):
                 arrived = [p for p in entries if world.WORLD.get(p["room_vnum"]) is not None
                            and _distance(boat, p) <= DOCK_RADIUS + 1e-8]

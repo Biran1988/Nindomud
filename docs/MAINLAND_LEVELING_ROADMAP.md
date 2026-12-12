@@ -1,6 +1,6 @@
 # Mainland leveling development roadmap
 
-Developer design checkpoint after version 15.599. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
+Developer design checkpoint after version 15.600. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
 
 ## Existing progression
 
@@ -14,7 +14,7 @@ Developer design checkpoint after version 15.599. Implemented content is disting
 | 121–150 | Sound Five Forest | Implemented |
 | 151–175 | Warring States Memorial Crypt | Implemented |
 | 176–200 | Akatsuki Headquarters | Proposal |
-| 201–225 | White Zetsu Underground Network | Proposal |
+| 201–225 | Turtle Island | Implemented |
 | 226–250 | Fourth Shinobi War Battlefield | Implemented |
 
 Iron Ascension remains a separate special challenge, not a replacement for conventional leveling. Country-to-mainland travel is open to Genin and higher; rank progression and village diplomacy are unchanged.
@@ -23,7 +23,7 @@ Iron Ascension remains a separate special challenge, not a replacement for conve
 
 - Use the existing live Mainland Road Network reservation, 20501–30500, created by Biran. Check all room, mob and object VNUMs for collisions before allocation.
 - Preserve existing player saves, builder content, room IDs and road links. Do not replace /data.
-- Use natural cardinal-direction layouts, reciprocal connections, unique room descriptions, and persistent spawn points. Keep wandering mobs within their intended territories and bosses stationary.
+- Assign every room a unique physical coordinate; require compass exits to match the coordinate delta. Avoid impossible return paths and overlapping rooms. Adjacent coordinates need not have exits. Use reciprocal connections, unique room descriptions, and persistent spawn points. Keep wandering mobs within their intended territories and bosses stationary.
 - Balance ordinary mobs with the existing level-based combat system. Reserve stronger multipliers and rare drops for named encounters.
 - Keep hidden content and discovery instructions out of public release notes and the in-game changelog.
 
@@ -31,8 +31,5 @@ Iron Ascension remains a separate special challenge, not a replacement for conve
 
 ### 176–200: Akatsuki Headquarters
 Working target: 35 rooms, six ordinary mobs per combat room. Puppet soldiers, rogue shinobi, Akatsuki agents and clay constructs. Proposed mini-bosses Hidan, Kakuzu, Sasori and Deidara; proposed boss Pain. Possible rewards: character-specific weapons and Akatsuki equipment. Consider expanding the existing Akatsuki landmark without disclosing discovery instructions.
-
-### 201–225: White Zetsu Underground Network
-Working target: 45 rooms, ten ordinary mobs per combat room. Root-filled caverns, incubation chambers, underground corridors, White Zetsu, enhanced Zetsu and imitation shinobi. Proposed mini-bosses Black Zetsu and Guruguru; proposed boss Demonic Statue of the Outer Path. Consider expansion of the existing Mountains' Graveyard landmark.
 
 These are design candidates, not approved final layouts or encounter mechanics. Confirm each individually before implementation. No release ZIP is requested for this checkpoint.

@@ -756,4 +756,5 @@ CHANGELOG = [
     ("15.597", "Added the unfinished Great Naruto Bridge for levels 66–90, with roaming mercenary shinobi and encounters with Haku and Zabuza Momochi."),
     ("15.598", "Added the Sound Five Forest for levels 121–150, with four cardinal forest sectors, curse-marked Sound shinobi and five named encounters culminating in Kimimaro."),
     ("15.599", "Added the Warring States Memorial Crypt and its genjutsu battlefield for levels 151–175, with ancient clan warriors and a final encounter with Izuna Uchiha."),
+    ("15.600", "Added Turtle Island for levels 201–225, an ocean-only moving harbor with giant wildlife and Killer Bee training encounters. BOAT LOCATE and COURSE TURTLE ISLAND support navigation."),
 ]

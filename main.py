@@ -42,6 +42,8 @@ def main():
     sound_five_forest.install_once()
     import warring_states
     warring_states.install_once()
+    import turtle_island
+    turtle_island.install_once()
     import country_runtime
     country_runtime.remove_chunin_borders_once()
     content.populate()

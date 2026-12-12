@@ -84,7 +84,7 @@ def touch(session,args):
     return True
 
 def wake(session):
-    if not in_dream(session.player.room_vnum):
+    if not in_dream(getattr(session.player,'room_vnum',None)):
         return False
     if _busy(session):
         session.send("You cannot wake from the memory while fighting or casting.")
