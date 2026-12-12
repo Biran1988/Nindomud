@@ -162,3 +162,26 @@ def crop_catalog():
     return ["Crop / required Farming level / growth time / seed:"] + [
         f"  {key.title()}: level {info[1]}, {info[2]//60} min, {seed_name(key)}"
         for key,info in CROPS.items()]
+
+
+def notify_ready_plots(session, now=None):
+    """Notify the connected owner once per mature plot, regardless of location.
+
+    The marker lives on the persistent plot, so notices missed while offline
+    are delivered on the next playing pulse without repeating on reconnect.
+    """
+    import time
+    import storage
+
+    now = time.time() if now is None else now
+    player = session.player
+    ready = [(number, plot) for number, plot in enumerate(player.farm_plots, 1)
+             if plot["ready_at"] <= now and not plot.get("ready_notified", False)]
+    if not ready:
+        return
+
+    for number, plot in ready:
+        session.send(f"&G[Farming] Plot {number}: {plot['crop'].title()} is ready to be harvested!&x")
+        plot["ready_notified"] = True
+    storage.save_player(player)
+    session.send_prompt()
