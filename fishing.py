@@ -75,3 +75,11 @@ def attempt_catch(job_level: int, rod_name: str) -> dict:
     return gathering_job.attempt_gather(job_level, FAIL_CHANCE_BASE, FAIL_CHANCE_FLOOR,
                                         weighted_find_table(tool["tier"]),
                                         max_resource_level=tool["max_resource_level"], tier=tool["tier"])
+
+
+def attempt_ocean_catch(job_level, rod_name):
+    tool = RODS[rod_name.lower()]
+    table = [(n, level, weight * (3 if n in ("a sardine", "a swordfish", "a leviathan") else 1), xp)
+             for n, level, weight, xp in weighted_find_table(tool["tier"])]
+    return gathering_job.attempt_gather(job_level, FAIL_CHANCE_BASE, FAIL_CHANCE_FLOOR, table,
+                                        max_resource_level=tool["max_resource_level"], tier=tool["tier"])

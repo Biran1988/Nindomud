@@ -143,6 +143,9 @@ class Player:
     # player's saved apartment_room_vnum.
     # One owned private boat; X/Z ocean travel persists separately from room exits.
     boat_state: dict = field(default_factory=dict)
+    captain_log: list = field(default_factory=list)
+    discovered_areas: list = field(default_factory=list)
+    boss_kills: dict = field(default_factory=dict)
     apartment_room_vnum: Optional[int] = None
     apartment_name: Optional[str] = None
     apartment_description: Optional[str] = None

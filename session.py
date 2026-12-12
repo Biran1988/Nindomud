@@ -1261,6 +1261,8 @@ class Session:
 
         # Restore a saved single-room boat interior before missing-room recovery.
         import water_travel
+        import ocean_expansion
+        ocean_expansion.temporary_ports()
         water_travel.ensure_boat_room(player)
 
         # A saved room_vnum can point to a room that no longer exists --

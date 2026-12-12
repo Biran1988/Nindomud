@@ -1309,6 +1309,8 @@ def cmd_look(session, args: List[str]) -> None:
         room = WORLD.get(player.room_vnum)
 
     is_staff = session.account is not None and session.account.staff_level != "player"
+    if not args:
+        __import__("ocean_expansion").record_area(player)
 
     if args:
         query = " ".join(args).lower()
@@ -7719,7 +7721,9 @@ def cmd_fish(session, args: List[str]) -> None:
         return
 
     room = world.WORLD.get(player.room_vnum)
-    if not room or not fishing.can_fish_here(room.biome):
+    import water_travel
+    at_sea = water_travel.is_aboard(player) and not water_travel.state(player).get("docked") and not water_travel.state(player).get("course")
+    if not room or not (at_sea or fishing.can_fish_here(room.biome)):
         session.send("There's nowhere to fish here -- you need to be near water.")
         return
 
@@ -7739,7 +7743,10 @@ def cmd_fish(session, args: List[str]) -> None:
     def resolve() -> None:
         if not _use_held_job_tool(session, held_tool):
             return
-        catch = fishing.attempt_catch(job_level, rod_name.lower())
+        if at_sea and (not water_travel.is_aboard(player) or water_travel.state(player).get("course") or water_travel.state(player).get("docked")):
+            session.send("Fishing cancelled: the boat is no longer anchored at sea.")
+            return
+        catch = fishing.attempt_ocean_catch(job_level, rod_name.lower()) if at_sea else fishing.attempt_catch(job_level, rod_name.lower())
         if catch["failed"]:
             session.send("You feel a tug, but come up with nothing. The fish got away.")
             return
@@ -11378,6 +11385,14 @@ from network_bans import cmd_ip, cmd_ban
 import immortal_practice
 
 COMMANDS = {
+    "captainlog": __import__("ocean_expansion").log_command,
+    "boatupgrade": __import__("ocean_expansion").upgrade,
+    "exploration": __import__("ocean_expansion").exploration,
+    "bosskills": __import__("ocean_expansion").bosskills,
+    "playerstats": __import__("ocean_expansion").playerstats,
+    "geometryaudit": __import__("ocean_expansion").geometryaudit,
+    "oceanstatus": __import__("ocean_expansion").oceanstatus,
+
     "where": __import__("country_runtime").cmd_where,
     "map": __import__("country_runtime").cmd_map,
     "survey": __import__("country_runtime").cmd_survey,

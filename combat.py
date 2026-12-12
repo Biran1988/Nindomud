@@ -3997,6 +3997,8 @@ def handle_mob_defeat(session, mob: Mob) -> None:
     import village_perks
 
     player.npc_kills += 1
+    import ocean_expansion
+    ocean_expansion.record_boss(player, mob, MOB_TEMPLATES.get(mob.template_vnum))
     session.send(f"&GYou have defeated {mob.name}!&x")
     session.send(f"&r{mob.name[:1].upper() + mob.name[1:]} is DEAD!&x")
     import iron_ascension

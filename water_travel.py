@@ -114,10 +114,11 @@ def _port_file() -> str:
 def ports() -> list[dict]:
     """Port locations are durable staff-managed data, not area/room changes."""
     filename = _port_file()
-    if not os.path.isfile(filename):
-        return []
-    with open(filename, encoding="utf-8") as handle:
-        contents = json.load(handle)
+    import ocean_expansion
+    contents = []
+    if os.path.isfile(filename):
+        with open(filename, encoding="utf-8") as handle:
+            contents = json.load(handle)
     if not isinstance(contents, list):
         raise ValueError("Invalid ocean port registry")
     result = []
@@ -133,7 +134,7 @@ def ports() -> list[dict]:
             import turtle_island
             entry['x'],entry['z']=turtle_island.position(entry)
         result.append(entry)
-    return result
+    return result + ocean_expansion.temporary_ports()
 
 
 def save_ports(entries: list[dict]) -> None:
@@ -143,7 +144,7 @@ def save_ports(entries: list[dict]) -> None:
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as handle:
             # Store the center rather than the transient moving berth.
-            stored=[dict(p,x=p['center_x'],z=p['center_z']) if p.get('moving_turtle') else p for p in entries]
+            stored=[dict(p,x=p['center_x'],z=p['center_z']) if p.get('moving_turtle') else p for p in entries if not p.get("temporary")]
             json.dump(stored, handle, indent=2)
             handle.flush()
             os.fsync(handle.fileno())
@@ -171,7 +172,7 @@ def _name(owner, boat):
 
 
 def _current_port(player):
-    return next((p for p in ports() if p["room_vnum"] == player.room_vnum), None)
+    return next((p for p in ports() if p["room_vnum"] == player.room_vnum and not p.get("temporary")), None)
 
 
 def _boats(session):
@@ -484,6 +485,9 @@ def command_setport(session, args):
             session.send("That port is not registered.")
             return
         removed = _find_port(name, entries)
+        if removed.get("temporary"):
+            session.send("Temporary islands expire automatically.")
+            return
         entries.remove(removed)
         save_ports(entries)
         session.send(f"Port {removed['name']} removed. Boats already docked there retain their saved coordinates.")
@@ -499,7 +503,8 @@ def command_setport(session, args):
     if not (math.isfinite(x) and math.isfinite(z) and 0 <= x <= OCEAN_SIZE and 0 <= z <= OCEAN_SIZE):
         session.send("Port coordinates must lie within X/Z 0 to 20,000.")
         return
-    if is_aboard(session.player) or world.WORLD.get(session.player.room_vnum) is None:
+    import ocean_expansion
+    if is_aboard(session.player) or ocean_expansion.is_temporary(session.player.room_vnum) or world.WORLD.get(session.player.room_vnum) is None:
         session.send("Stand in a real shoreline room to create a port, not aboard a boat.")
         return
     name = " ".join(args[2:]).strip()
@@ -508,6 +513,9 @@ def command_setport(session, args):
         return
     existing = _find_port(name, entries)
     updated = {"name": name, "x": x, "z": z, "room_vnum": session.player.room_vnum}
+    if existing and existing.get("temporary"):
+        session.send("Temporary islands cannot be modified as permanent ports.")
+        return
     if existing:
         entries[entries.index(existing)] = updated
     else:
@@ -916,7 +924,12 @@ def command_dock(session, args):
         session.send(f"{port['name']} is {distance:.1f} units away. Steer within 50 units before docking.")
         return
     if boat.get("rental_trip"):
+        if port.get("temporary"):
+            session.send("Public rentals cannot dock at uncharted islands.")
+            return
         return _finish_rental(session, port)
+    import ocean_expansion
+    ocean_expansion.visit(session, port)
     boat["course"] = None
     boat.pop('tracked_port',None)
     boat["x"], boat["z"] = port["x"], port["z"]
@@ -1026,7 +1039,7 @@ def tick_boats(sessions, dt=1.0):
                 ensure_boat_room(player)
                 continue
             if boat.get("rental_trip"):
-                arrived = [p for p in entries if world.WORLD.get(p["room_vnum"]) is not None
+                arrived = [p for p in entries if not p.get("temporary") and world.WORLD.get(p["room_vnum"]) is not None
                            and _distance(boat, p) <= DOCK_RADIUS + 1e-8]
                 if arrived:
                     _finish_rental(session, min(arrived, key=lambda p: _distance(boat, p)))

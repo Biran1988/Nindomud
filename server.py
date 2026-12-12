@@ -192,6 +192,8 @@ async def pulse_loop() -> None:
         # Ships travel via X/Z vectors, never by creating ocean grid rooms.
         import water_travel
         water_travel.tick_boats(ACTIVE_SESSIONS, PULSE_SECONDS)
+        import ocean_expansion
+        ocean_expansion.tick(ACTIVE_SESSIONS, PULSE_SECONDS)
         combat.process_respawns()
         import halloween_event
         halloween_event.process_fast_respawns()

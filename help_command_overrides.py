@@ -120,3 +120,14 @@ STAFF_GUIDE = {
 
 # Current inlay rules supersede the former weapon/armor instructions.
 PAGES['inlay'] = "Syntax: inlay <tool> with <cut diamond>\n\nDescription: New weapon and armor gem inlays are suspended. A carried gathering/crafting tool can still receive one Cut Diamond, requiring Gemcutter 80 and a suitable held chisel. A Diamond changes only that individual tool, doubling remaining and maximum uses. Existing legacy inlays are retained; a second Diamond cannot stack. Use EXAMINE to inspect the result.\n\nDate: 2026-11-28"
+
+
+PAGES.update({
+    "captainlog": page("captainlog", "View the last 20 of your saved voyage events."),
+    "boatupgrade": page("boatupgrade | boatupgrade buy", "At your permanent boat's harbor, inspect or purchase one of three +10 speed upgrades (25k, 50k, 100k ryo)."),
+    "exploration": page("exploration", "View your own discovered registered areas since tracking started."),
+    "bosskills": page("bosskills", "View your recorded boss defeats since tracking started."),
+    "playerstats": page("playerstats <character>", "Primary Implementor only. View live or offline character mission, exploration and boss totals."),
+    "geometryaudit": page("geometryaudit", "Primary Implementor only. Read-only check for dangling exits, missing port rooms and prototype areas."),
+    "oceanstatus": page("oceanstatus", "Primary Implementor only. Inspect active temporary islands."),
+})
