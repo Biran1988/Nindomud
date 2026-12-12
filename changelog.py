@@ -754,4 +754,5 @@ CHANGELOG = [
     ("15.595", "Genin and higher may now travel from their country onto the mainland without passing the Chuunin Exam. Academy graduation and village diplomacy remain unchanged."),
     ("15.596", "Separated mainland connection directions from rank restrictions to preserve road recovery on open-border worlds."),
     ("15.597", "Added the unfinished Great Naruto Bridge for levels 66–90, with roaming mercenary shinobi and encounters with Haku and Zabuza Momochi."),
+    ("15.598", "Added the Sound Five Forest for levels 121–150, with four cardinal forest sectors, curse-marked Sound shinobi and five named encounters culminating in Kimimaro."),
 ]
