@@ -9,6 +9,7 @@ import tempfile
 from world import Room, OPPOSITE_DIRECTION
 import combat
 import data_summons
+import sanctuary_wilderness as wilderness
 
 MARKER = 'summon_hideouts_v1'
 HEADINGS = ('north','northeast','east','southeast','south','southwest','west','northwest')
@@ -25,7 +26,7 @@ SPECS = {
 
 def plan(state, registry, custom, spawns, rng=None):
     """Stage a non-destructive merge; random locations are chosen only once."""
-    if state.get('country_expansion_v1', {}).get(MARKER):
+    if state.get('country_expansion_v1', {}).get(wilderness.MARKER):
         return (state, registry, custom, spawns), False
     state, registry, custom, spawns = map(deepcopy, (state, registry, custom, spawns))
     meta = state.get('country_expansion_v1')
@@ -34,6 +35,11 @@ def plan(state, registry, custom, spawns, rng=None):
     rng = rng or random.SystemRandom()
     rooms = state['rooms']; mobs = state.setdefault('mobs', {})
     cm = custom.setdefault('mobs', {}); points = spawns.setdefault('points', {})
+    records = meta.get(MARKER)
+    if records:
+        wilderness.relocate(state, registry, records, SPECS, HEADINGS, rng)
+        meta[wilderness.MARKER] = True
+        return (state, registry, custom, spawns), True
     records = {}
     # Remove obsolete cloned village-leader permissions; retain all other flags.
     for templates in (mobs, cm):
@@ -43,12 +49,7 @@ def plan(state, registry, custom, spawns, rng=None):
                 t['act_flags'] = [f for f in t['act_flags'] if f != 'SummonElder']
                 t.pop('summon_family', None)
     for family, (first, biome, trail, chamber, altar, elder, residents) in SPECS.items():
-        candidates = [(v,d) for v in range(first+1,first+11) if str(v) in rooms
-                      for d in HEADINGS if d not in rooms[str(v)].get('exits',{})
-                      and d not in rooms[str(v)].get('exit_flags',{})]
-        if not candidates:
-            raise ValueError('No unoccupied country road exit for '+family)
-        anchor, direction = rng.choice(candidates)
+        anchor, direction = rng.choice(wilderness.candidates(state, registry, first, family, HEADINGS))
         base = 90001
         while (any(base <= a['vnum_end'] and base+49 >= a['vnum_start'] for a in registry.values())
                or any(str(v) in rooms or str(v) in mobs or str(v) in cm for v in range(base,base+50))
@@ -65,7 +66,7 @@ def plan(state, registry, custom, spawns, rng=None):
                 raise ValueError('Occupied sanctuary exit')
             rooms[str(a)]['exits'][d]=b; rooms[str(b)]['exits'][rev]=a
         for i,label in enumerate((trail,chamber,'Secluded Resting Place',altar)):
-            detail = ('A narrow passage winds away from the road.', 'Ancient tracks and weathered stone mark this quiet refuge.', 'The resident summons rest undisturbed.', 'A great contract scroll lies before the guardian.')[i]
+            detail = ('A narrow passage winds through the wilderness.', 'Ancient tracks and weathered stone mark this quiet refuge.', 'The resident summons rest undisturbed.', 'A great contract scroll lies before the guardian.')[i]
             rooms[str(base+i)] = asdict(Room(base+i, name+' - '+label, detail,
                                            sector='inside' if family=='snake' else 'field',flags=['safe','biome_'+biome],safe=True))
         link(anchor,direction,base)
@@ -85,6 +86,7 @@ def plan(state, registry, custom, spawns, rng=None):
             points[f'mob:{v}:{room}']=dict(kind='mob',vnum=v,room_vnum=room,total_cap=1,per_period_cap=1)
         records[family]=dict(anchor=anchor,direction=direction,first=base,elder=base)
     meta[MARKER]=records
+    meta[wilderness.MARKER] = True
     return (state,registry,custom,spawns),True
 
 
