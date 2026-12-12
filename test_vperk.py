@@ -102,18 +102,18 @@ class ImmortalVillagePerkTests(unittest.TestCase):
             player.village = "sand"
             session = NS(player=player, send=Mock())
             with self.subTest(job=job):
-                # No perk: original profession XP, including when off again.
+                # No perk: doubled base profession XP, including when off again.
                 commands._award_job_action_xp(session, job, 20)
-                self.assertEqual(jobs.get_job_xp(player, job), 20)
+                self.assertEqual(jobs.get_job_xp(player, job), 40)
 
                 commands.cmd_vperk(self.session, ["triple", "exp", "on"])
                 commands._award_job_action_xp(session, job, 20)
-                self.assertEqual(jobs.get_job_xp(player, job), 80)
-                self.assertTrue(any("+60 " + job.capitalize() + " XP" in m.args[0]
+                self.assertEqual(jobs.get_job_xp(player, job), 160)
+                self.assertTrue(any("+120 " + job.capitalize() + " XP" in m.args[0]
                                     for m in session.send.call_args_list))
                 commands.cmd_vperk(self.session, ["triple", "exp", "off"])
                 commands._award_job_action_xp(session, job, 20)
-                self.assertEqual(jobs.get_job_xp(player, job), 100)
+                self.assertEqual(jobs.get_job_xp(player, job), 200)
 
     def test_job_xp_perk_persists_across_reboot_and_stops_on_expiry(self):
         import jobs
@@ -124,15 +124,15 @@ class ImmortalVillagePerkTests(unittest.TestCase):
         with patch.object(village_perks.time, "time", return_value=base_time):
             commands.cmd_vperk(self.session, ["triple", "exp", "on"])
             commands._award_job_action_xp(session, "fishing", 15)
-            self.assertEqual(jobs.get_job_xp(player, "fishing"), 45)
+            self.assertEqual(jobs.get_job_xp(player, "fishing"), 90)
         village_perks._STAFF_PERKS.clear()
         village_perks._STAFF_LOADED_PATH = None
         with patch.object(village_perks.time, "time", return_value=base_time + 86399):
             commands._award_job_action_xp(session, "fishing", 15)
-            self.assertEqual(jobs.get_job_xp(player, "fishing"), 90)
+            self.assertEqual(jobs.get_job_xp(player, "fishing"), 180)
         with patch.object(village_perks.time, "time", return_value=base_time + 86400):
             commands._award_job_action_xp(session, "fishing", 15)
-            self.assertEqual(jobs.get_job_xp(player, "fishing"), 105)
+            self.assertEqual(jobs.get_job_xp(player, "fishing"), 210)
 
     def test_global_bonuses_affect_every_village_and_status(self):
         commands.cmd_vperk(self.session, ["double", "ryo", "on"])
