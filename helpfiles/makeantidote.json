@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "makeantidote",
+  "keywords": [
+    "makeantidote"
+  ],
+  "title": "Makeantidote",
+  "body": "Syntax: makeantidote <level>\n\nSkill: Make Antidote. Bukijutsu level 25 only. Learn and practice with a teacher first. Each successful craft consumes one Medicinal Herbs and trains this skill. Choose a pill level from 1 to your character level (maximum 250). Legacy CRAFT PILL syntax uses the same skill checks. Antidote Pills cure poison only and may be used during combat.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.603"
+}

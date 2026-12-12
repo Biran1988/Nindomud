@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "make pill",
+  "keywords": [
+    "make pill"
+  ],
+  "title": "Make Pill",
+  "body": "Syntax: makepill <level>\n\nSkill: Make Pill. Bukijutsu level 25 only. Learn and practice with a teacher first. Each successful craft consumes one Medicinal Herbs and trains this skill. Choose a pill level from 1 to your character level (maximum 250). Legacy CRAFT PILL syntax uses the same skill checks. Medicinal Pills restore 100 + six times pill level to Health, Chakra and Stamina over 30 seconds, outside combat only.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.603"
+}

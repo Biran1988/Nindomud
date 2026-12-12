@@ -5,9 +5,9 @@
     "herbs"
   ],
   "title": "Medicinal Herbs",
-  "body": "Harvest Medicinal Herbs from a mature medicinal herbs plot. Farming level 20; growth 4 minutes; 35 base Farming XP. Plant with Medicinal Herb Seeds. See HELP FARM.\n\nRestorative medicine and cooked meat cannot be started during combat. A second restorative medicine cannot be stacked while treatment is active. Cure-only antidotes may be used in combat. See HELP RECOVERY.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.\n\nLearn and practice the corresponding Make Pill or Make Antidote skill before crafting.",
+  "body": "Harvest Medicinal Herbs from a mature medicinal herbs plot. Farming level 20; growth 4 minutes; 35 base Farming XP. Plant with Medicinal Herb Seeds. See HELP FARM.\n\nPractice the corresponding Make Pill or Make Antidote skill before crafting.\n\nRestorative medicine and cooked meat cannot be started during combat. A second restorative medicine cannot be stacked while treatment is active. Cure-only antidotes may be used in combat. See HELP RECOVERY.\n\nRelated help: HELP FORGING | HELP MATERIALS | HELP JOBS.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
+  "updated_at": 0.0,
   "reviewed_revision": "15.603"
 }
