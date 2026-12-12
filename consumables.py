@@ -15,6 +15,10 @@ import farming
 from typing import Optional, Tuple
 
 CONSUMABLES = {
+    "a bowl of curry of life": {
+        "category": "food", "restore": "stamina", "amount": 75,
+        "message": "You eat the fiery Curry of Life and feel invigorated.",
+    },
     "a rice ball": {
         "category": "food", "restore": "stamina", "amount": 25,
         "message": "You eat {item} and feel refreshed.",

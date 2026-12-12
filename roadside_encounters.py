@@ -158,7 +158,7 @@ def _spawn_entry(points, template_vnum, room_vnum, total=1):
     }
 
 
-def build_plan(road_rooms=None):
+def build_plan(road_rooms=None, *, legacy_camps=False):
     """Deterministic construction plan; optional live road graph for safe spurs."""
     roads, hubs = mainland_roads.build_rooms()
     occupied_roads = road_rooms if road_rooms is not None else roads
@@ -168,8 +168,10 @@ def build_plan(road_rooms=None):
 
     for index, (key, name, title, position, preferred, biome) in enumerate(CAMPS):
         anchor = _anchor(roads, title, position)
-        heading = _spur_heading(occupied_roads.get(anchor) or roads[anchor],
-                                vnum, preferred)
+        import camp_layout
+        road = occupied_roads.get(anchor) or roads[anchor]
+        heading = (_spur_heading(road,vnum,preferred) if legacy_camps
+                   else camp_layout.heading(road,vnum,preferred))
         trail = list(range(vnum, vnum + 4))
         camp = list(range(vnum + 4, vnum + 17))  # 13 actual camp rooms
         vnum += 17
@@ -190,13 +192,17 @@ def build_plan(road_rooms=None):
                 "Swords, kunai and stolen travel goods are scattered about. "
                 "Armed bandits keep watch over their territory.",
                 biome)
-        chain = trail + camp[:5]
-        for a, b in zip(chain, chain[1:]):
-            _link(rooms, a, heading, b)
-        # Eight side rooms branching off the five-room central camp axis.
-        for j, spine_index in enumerate(range(1, 5)):
-            _link(rooms, camp[spine_index], _offset(heading, -2), camp[5 + 2*j])
-            _link(rooms, camp[spine_index], _offset(heading, 2), camp[6 + 2*j])
+        if legacy_camps:
+            chain = trail + camp[:5]
+            for a, b in zip(chain, chain[1:]):
+                _link(rooms, a, heading, b)
+            for j, spine_index in enumerate(range(1, 5)):
+                _link(rooms, camp[spine_index], _offset(heading, -2), camp[5 + 2*j])
+                _link(rooms, camp[spine_index], _offset(heading, 2), camp[6 + 2*j])
+        else:
+            ids=trail+camp
+            for a,d,b in camp_layout.layout(index,heading):
+                _link(rooms,ids[a],d,ids[b])
         rooms[trail[0]].exits[REVERSE[heading]] = anchor
         links.append((anchor, heading, trail[0]))
         patrol = set(trail + camp) | _road_patrol(roads, anchor)
