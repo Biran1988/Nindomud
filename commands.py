@@ -5778,6 +5778,9 @@ def _skill_unlock_level(skill_name: str, player=None) -> Optional[int]:
     for a consistent, honest display rather than left blank. Returns
     None only for something with no real "unlock level" concept at
     all (there currently isn't one, but this stays defensive)."""
+    for name, level in data_crafting.MEDICAL_SKILLS.values():
+        if skill_name == name:
+            return level
     for kind,(name,level) in data_crafting.FORGE_SKILLS.items():
         if skill_name == name:
             return data_crafting.forge_level(player,kind) if player is not None else level
@@ -5877,7 +5880,7 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
                 continue
             if not (immortal or category in (player.primary_class.lower(), "general") or name in known):
                 continue
-            if name in {n for n, _ in data_crafting.FORGE_SKILLS.values()}:
+            if name in {n for n, _ in data_crafting.MAKE_SKILLS.values()}:
                 continue  # assigned to the correct class section below
             extras[category][name] = level if level is not None else 1
     import tracking
@@ -5920,6 +5923,11 @@ def build_jutsu_catalog_lines(player, immortal: bool = False) -> List[str]:
         if category == forge_category:
             for kind, (name, base_level) in data_crafting.FORGE_SKILLS.items():
                 level = base_level if immortal else data_crafting.forge_level(player, kind)
+                entries = [info for info in entries if info["display_name"] != name]
+                entries.append({"display_name": name, "level_requirement": level,
+                                "crafting_skill": True, "class_requirement": category})
+        if category == "bukijutsu":
+            for name, level in data_crafting.MEDICAL_SKILLS.values():
                 entries = [info for info in entries if info["display_name"] != name]
                 entries.append({"display_name": name, "level_requirement": level,
                                 "crafting_skill": True, "class_requirement": category})
@@ -6200,6 +6208,8 @@ def _categorize_skill(skill_name: str) -> str:
     for jutsu in data_jutsu.JUTSU.values():
         if jutsu["display_name"].lower() == lname:
             return "KKGK" if jutsu.get("kkg_gate") else jutsu["class_requirement"].capitalize()
+    if skill_name in {name for name, _ in data_crafting.MEDICAL_SKILLS.values()}:
+        return "Bukijutsu"
     if skill_name in sword_styles.STYLES or skill_name in samurai_sabre_progression.PASSIVE_UNLOCKS:
         return "Bukijutsu"
     if skill_name in {name for name, _, required_class in data_jutsu.MULTI_ATTACK_SKILLS
@@ -6224,6 +6234,7 @@ def _skill_catalog_for_category(category: str) -> list:
             if jutsu["class_requirement"] == class_key and not jutsu.get("kkg_gate"):
                 entries.append((jutsu["display_name"], jutsu["level_requirement"]))
         if category == "Bukijutsu":
+            entries.extend(data_crafting.MEDICAL_SKILLS.values())
             entries.extend(samurai_sabre_progression.PASSIVE_UNLOCKS.items())
             entries.extend((name, info["level"]) for name, info in sword_styles.STYLES.items())
             entries.extend((name, level_req)
@@ -8528,7 +8539,12 @@ def cmd_craft(session, args: List[str]) -> None:
             session.send(f"Pill crafting is Bukijutsu-only and unlocks at level {pill_crafting.MIN_CRAFTER_LEVEL}.")
             return
         if len(args) != 3 or args[1].lower() not in ("antidote", "medicine") or not args[2].isdigit():
-            session.send("Usage: craft pill antidote <level>  |  craft pill medicine <level>")
+            session.send("Usage: makeantidote <level> | makepill <level>")
+            return
+        import skill_training
+        skill = data_crafting.MEDICAL_SKILLS["antidote" if args[1].lower() == "antidote" else "pill"][0]
+        if skill not in player.learned_skills or skill_training.needs_first_practice(player, skill):
+            session.send(f"Learn and practice {skill} with a teacher first.")
             return
         chosen_level = int(args[2])
         if not 1 <= chosen_level <= min(player.level, pill_crafting.MAX_PILL_LEVEL):
@@ -8548,7 +8564,8 @@ def cmd_craft(session, args: List[str]) -> None:
             return
 
         def finish_pill() -> None:
-            if player.primary_class != "bukijutsu" or player.level < max(pill_crafting.MIN_CRAFTER_LEVEL, chosen_level):
+            if (player.primary_class != "bukijutsu" or player.level < max(pill_crafting.MIN_CRAFTER_LEVEL, chosen_level)
+                    or skill not in player.learned_skills or skill_training.needs_first_practice(player, skill)):
                 session.send("You no longer qualify to finish this pill.")
                 return
             available = next((item for item in player.inventory if item.lower() == pill_crafting.HERB_NAME.lower()), None)
@@ -8562,6 +8579,7 @@ def cmd_craft(session, args: List[str]) -> None:
                 session.send(inventory.full_message(reason, result))
                 return
             session.send(f"&WYou craft {result} from Medicinal Herbs!&x")
+            combat.grow_skill_from_usage(player, skill, session=session)
 
         session.send(f"You begin crafting {result} from Medicinal Herbs...")
         session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, finish_pill)
@@ -8575,7 +8593,7 @@ def cmd_craft(session, args: List[str]) -> None:
         return
 
     if len(args) < 3 or args[0].lower() not in ("weapon", "armor"):
-        session.send("Usage: craft backpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> | craft armor <slot|aura|ca> <name> | craft pill <antidote|medicine> <level>")
+        session.send("Usage: craft backpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> | craft armor <slot|aura|ca> <name> | makepill <level> | makeantidote <level>")
         return
 
     kind = args[0].lower()
@@ -11558,7 +11576,7 @@ COMMANDS = {
     "inlay": cmd_inlay,
     "craft": cmd_craft,
     **{"make"+kind: (lambda session,args,kind=kind: data_crafting.command(session,kind,args))
-       for kind in data_crafting.FORGE_SKILLS},
+       for kind in data_crafting.MAKE_SKILLS},
     "give": cmd_give,
     "bribe": cmd_bribe,
     "drop": cmd_drop,
