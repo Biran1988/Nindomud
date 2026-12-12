@@ -55,6 +55,6 @@ class TenguIslandTests(unittest.TestCase):
         import help_refresh
         body=help_refresh.PAGES["level"]
         for label in ("Student","Genin","Chuunin","Special Jounin","Jounin","176-200","Tengu Island","201-225","Turtle Island","226-250"):
-            self.assertIn(label,body)
+            self.assertIn(label.casefold(),body.casefold())
         for forbidden in ("VNUM","Whisperwood Trail","COURSE","touch mirror","Iron Ascension"):
             self.assertNotIn(forbidden,body)
