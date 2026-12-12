@@ -8,7 +8,7 @@ import mining
 class CraftingSkillTests(unittest.TestCase):
     def test_unlocks_five_levels_apart(self):
         player=NS(primary_class="bukijutsu",level=35,learned_skills=[],skill_proficiencies={})
-        self.assertEqual(crafting.sync_forge_skills(player),["Make Armor","Make Sword","Make Kunai"])
+        self.assertEqual(crafting.sync_forge_skills(player),["Make Armor","Make Sword","Make Kunai","Make Pill","Make Antidote"])
         self.assertEqual(crafting.sync_forge_skills(player),[])
         self.assertFalse(crafting.forge_allowed(player,"shuriken"))
         player.primary_class="ninjutsu"
