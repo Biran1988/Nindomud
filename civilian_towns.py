@@ -9,6 +9,7 @@ BAMBOO,SHUKUBA,TANZAKU=24501,24541,24561
 RECEPTION,BATH=SHUKUBA+3,SHUKUBA+8
 MASTER=24701
 MASTER_PRICE=500000
+MASTER_ROD_PRICE=MASTER_PRICE//2
 CARDINAL=("north","east","south","west")
 # Label, description, x, y. A compact street network, not a maze.
 BAMBOO_ROOMS=(
@@ -29,7 +30,7 @@ BAMBOO_ROOMS=(
  ("Riverbank","A quiet river winds beside the village.",0,4),
  ("Fishing Jetty","A platform extends over clear water.",-1,4),
  ("Farmer's Cottage","A tidy cottage stands beside the fields.",2,4),
- ("Master Tool Merchant","Masterwork Chakra Steel Heartwood tools cost 500,000 ryo each. Normal profession level requirements apply.",-2,3),
+ ("Master Tool Merchant","Masterwork Chakra Steel Heartwood fishing rods cost 250,000 ryo. Other masterwork tools cost 500,000 ryo each. Normal profession level requirements apply.",-2,3),
  ("Village Storehouse","Villagers stack sacks for market day.",0,5),
  ("Travelers' Rest","A shaded veranda overlooks the river.",-1,5),
 )
@@ -117,6 +118,8 @@ def buy_price(shopkeeper,vnum,obj,normal):
     t=combat.MOB_TEMPLATES.get(getattr(shopkeeper,"template_vnum",None),{})
     if t.get("bamboo_master_tools") and obj.get("short_desc") in {
         data_crafting.job_tool_name(k,"chakra") for k in TOOL_KINDS}:
+        if obj.get("short_desc")==data_crafting.job_tool_name("rod","chakra"):
+            return MASTER_ROD_PRICE
         return max(MASTER_PRICE,normal)
     return normal
 
@@ -138,7 +141,14 @@ def plan(state,registry,custom,spawns):
     import world,combat,olc,data_crafting
     state,registry,custom,spawns=map(deepcopy,(state,registry,custom,spawns))
     meta=state.get("country_expansion_v1")
-    if not meta or meta.get(MARKER):
+    if not meta:
+        return (state,registry,custom,spawns),False
+    if meta.get(MARKER):
+        # Update only the original price notice on already installed worlds.
+        room=state.get("rooms",{}).get(str(BAMBOO+17),{})
+        if room.get("name")=="Bamboo Village - Master Tool Merchant" and "Masterwork Chakra Steel Heartwood tools cost 500,000 ryo each. Normal profession level requirements apply." in room.get("description",""):
+            room["description"]=room["description"].replace("Masterwork Chakra Steel Heartwood tools cost 500,000 ryo each. Normal profession level requirements apply.","Masterwork Chakra Steel Heartwood fishing rods cost 250,000 ryo. Other masterwork tools cost 500,000 ryo each. Normal profession level requirements apply.")
+            return (state,registry,custom,spawns),True
         return (state,registry,custom,spawns),False
     rooms=state["rooms"]
     area=next(a for a in registry.values() if a.get("vnum_start")==20501 and a.get("vnum_end")==30500)

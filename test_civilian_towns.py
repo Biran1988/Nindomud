@@ -51,7 +51,9 @@ class CivilianTownsTests(unittest.TestCase):
             with patch.object(olc,"OBJECT_TEMPLATES",tools):
                 master=SimpleNamespace(template_vnum=t.MASTER)
                 self.assertEqual(combat.mob_shop_items(master),list(range(6)))
-                self.assertEqual(t.buy_price(master,0,tools[0],90000),500000)
+                self.assertEqual(t.buy_price(master,0,tools[0],90000),250000)
+                for i in range(1,6):
+                    self.assertEqual(t.buy_price(master,i,tools[i],90000),500000)
                 self.assertEqual(t.buy_price(fish,0,tools[0],90000),90000)
 
     def test_games_and_toys(self):
@@ -83,4 +85,15 @@ class CivilianTownsTests(unittest.TestCase):
              patch.object(commands,"_fire_item_trigger"):
             commands._buy_multiple(session,["2","fishing rod"])
         self.assertEqual(player.ryo,499999)
-        self.assertEqual(player.inventory,[name])
+        self.assertEqual(player.inventory,[name,name])
+
+    def test_existing_price_notice_updates_without_rebuilding_town(self):
+        from copy import deepcopy
+        state=deepcopy(self.state)
+        room=state["rooms"][str(t.BAMBOO+17)]
+        room["description"]="Masterwork Chakra Steel Heartwood tools cost 500,000 ryo each. Normal profession level requirements apply."
+        (updated,_,_,_),changed=t.plan(state,self.areas,self.custom,self.spawns)
+        self.assertTrue(changed)
+        self.assertEqual(updated["rooms"][str(t.BAMBOO+17)]["description"],"Masterwork Chakra Steel Heartwood fishing rods cost 250,000 ryo. Other masterwork tools cost 500,000 ryo each. Normal profession level requirements apply.")
+        room["description"]="Masterwork Chakra Steel Heartwood fishing rods cost 250,000 ryo. Other masterwork tools cost 500,000 ryo each. Normal profession level requirements apply."
+        self.assertEqual(updated,state)
