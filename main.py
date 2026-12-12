@@ -28,8 +28,8 @@ def main():
     country_forest_layout.install_once()
     import regional_temples
     regional_temples.install_once()
-    import country_road_names
-    country_road_names.install_once()
+    import mainland_road_names
+    mainland_road_names.undo_local_names_once()
     content.populate()
     # Merge the commissioned VNUM 45-669 forest into existing /data once.
     import forest_of_death_grid
@@ -104,6 +104,7 @@ def main():
             print("[Countries] Expansion installed; country areas are live.")
     except country_runtime.ExpansionError as error:
         print(f"[Countries] Installation safely skipped: {error}")
+    mainland_road_names.install()
     import areas
     activated = areas.activate_all_existing_once()
     if activated:

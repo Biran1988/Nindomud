@@ -57,8 +57,8 @@ def repair_missing_roads():
         for room_name in (
                 getattr(live.get(vnum), "name", None),
                 (saved_rooms.get(str(vnum)) or {}).get("name")):
-            if room_name is not None and room_name not in (
-                    canonical.name, "An Unfinished Room"):
+            import mainland_road_names
+            if room_name is not None and room_name != "An Unfinished Room" and not mainland_road_names.known_name(vnum,room_name):
                 raise RoadRecoveryError(
                     f"VNUM {vnum} contains {room_name!r}, not the original "
                     f"highway room; no changes made.")

@@ -175,7 +175,8 @@ def install_entrance():
 
     road = world.WORLD.get(ROAD_ENTRANCE_VNUM)
     first = world.WORLD.get(START)
-    if road is None or first is None or not road.name.startswith(ROAD_ENTRANCE_NAME):
+    import mainland_road_names
+    if road is None or first is None or not (road.name.startswith(ROAD_ENTRANCE_NAME) or mainland_road_names.known_name(ROAD_ENTRANCE_VNUM,road.name)):
         raise IronAscensionError(
             f"Entrance unavailable: expected Grassland Border Trail at {ROAD_ENTRANCE_VNUM}.")
     if (road.exits.get(ROAD_EXIT_DIRECTION) not in (None, START)

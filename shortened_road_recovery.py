@@ -71,7 +71,8 @@ def restore(meta):
                 ref.description += " A caravan rest stop stands beside the highway."
             staged[v] = ref
         else:
-            if current.name != canonical[v].name:
+            import mainland_road_names
+            if not mainland_road_names.known_name(v,current.name):
                 raise Error(f"Custom room occupies highway VNUM {v}; no changes made.")
             staged[v] = deepcopy(current)
             for direction, target in ref.exits.items():

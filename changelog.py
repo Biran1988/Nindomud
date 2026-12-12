@@ -746,4 +746,5 @@ CHANGELOG = [
     ("15.587", "Rebuilt all country forests around a westward trail with short dead-end branches. Standalone pond grids are now forest trails with small fishing clearings; country roads, harbors and existing room IDs remain intact."),
     ("15.588", "Added regional temple challenges with dense roaming shinobi, reusable five-crystal entrance checks, immortal guards, named encounters and rare boss relics. Outdoor enemies cover levels 35–49; interiors cover levels 50–65."),
     ("15.589", "Country roads now have distinct regional stretch, landmark and actual destination junction names, with directional navigation cues. Existing exits and room VNUMs are unchanged."),
+    ("15.590", "Mainland highways now have distinct regional road names, numbered waymarks, named crossroads and directions to public destinations. Reverted the unintended local-road naming changes. Existing routes, camps, gates and room VNUMs are preserved."),
 ]
