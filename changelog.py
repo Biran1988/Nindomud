@@ -763,4 +763,6 @@ CHANGELOG = [
     ("15.604", "Complete leveling expansion: regional temples (36–65); Great Naruto Bridge (66–90); additional training content (91–120); Sound Five Forest (121–150); Warring States Memorial Crypt and battlefield (151–175); Tengu Island (176–200); Turtle Island (201–225); Fourth Shinobi War Battlefield (226–250). All are included in the standard release; use HELP LEVEL for the full rank and level guide."),
     ("15.605", "Ocean expansion: random uncharted islands, temporary landfalls, voyage encounters, persistent captain logs, permanent boat speed upgrades and anchored ocean fishing. Temporary islands disappear after the last visitor leaves."),
     ("15.606", "Added personal exploration and boss-defeat tracking from this release onward, plus the primary Implementor commands PLAYERSTATS, GEOMETRYAUDIT and OCEANSTATUS."),
+    ("15.607", "Personal farming plots now notify their owner once when mature, anywhere in the world; missed notices are delivered after reconnect."),
+    ("15.608", "MAKEPILL <level> and MAKEANTIDOTE <level> are separate Bukijutsu level-25 skills. Practice each skill first and improve it through successful crafting. Existing herbs, pill potency and legacy CRAFT PILL aliases are preserved."),
 ]
