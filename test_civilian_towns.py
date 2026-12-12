@@ -1,0 +1,63 @@
+import unittest
+from types import SimpleNamespace
+from unittest.mock import patch
+import civilian_towns as t
+import mainland_landmarks,village_world_payload,combat,commands,olc,data_crafting
+import village_diplomacy
+from world import OPPOSITE_DIRECTION
+
+class CivilianTownsTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        p=village_world_payload.load()["world"]
+        (s,a,c,sp),_=mainland_landmarks.plan(p["world_state"],p["areas"],p["templates"],p["spawn_points"])
+        cls.before=s
+        (cls.state,cls.areas,cls.custom,cls.spawns),cls.changed=t.plan(s,a,c,sp)
+
+    def test_layouts_safe_and_connected(self):
+        self.assertTrue(self.changed)
+        self.assertEqual([len(r) for *_,r in t.TOWNS],[20,10,35])
+        rooms=self.state["rooms"]
+        self.assertEqual(len(rooms)-len(self.before["rooms"]),65)
+        for title,route,fraction,base,scenes in t.TOWNS:
+            for v in range(base,base+len(scenes)):
+                r=rooms[str(v)]
+                self.assertTrue(r["safe"] and r["enabled"])
+                self.assertIn("safe",r["flags"])
+                for d,dest in r["exits"].items():
+                    if v==t.BATH:
+                        self.assertEqual((d,dest),("outside",t.RECEPTION))
+                    else:
+                        self.assertEqual(rooms[str(dest)]["exits"][OPPOSITE_DIRECTION[d]],v)
+        self.assertNotIn(t.BATH,rooms[str(t.RECEPTION)]["exits"].values())
+        self.assertFalse(t.plan(self.state,self.areas,self.custom,self.spawns)[1])
+
+    def test_bamboo_prices_and_exact_products(self):
+        templates={int(k):v for k,v in self.custom["mobs"].items()}
+        fish=SimpleNamespace(template_vnum=24702)
+        farm=SimpleNamespace(template_vnum=24703)
+        with patch.object(combat,"MOB_TEMPLATES",templates):
+            self.assertTrue(commands._npc_shop_accepts(fish,"A Trout","food"))
+            self.assertFalse(commands._npc_shop_accepts(fish,"A Cooked Trout","food"))
+            self.assertFalse(commands._npc_shop_accepts(farm,"A Trout","food"))
+            self.assertTrue(commands._npc_shop_accepts(farm,"A Bundle of Cotton","misc"))
+            self.assertEqual(commands._npc_shop_sale_multiplier(fish),1.5)
+            self.assertEqual(commands._npc_shop_sale_multiplier(farm),2.25)
+            tools={}
+            for i,kind in enumerate(t.TOOL_KINDS):
+                o=olc.default_object(i,data_crafting.job_tool_name(kind,"chakra"))
+                o.update(item_type="tool",cost=90000)
+                tools[i]=o
+            with patch.object(olc,"OBJECT_TEMPLATES",tools):
+                master=SimpleNamespace(template_vnum=t.MASTER)
+                self.assertEqual(combat.mob_shop_items(master),list(range(6)))
+                self.assertEqual(t.buy_price(master,0,tools[0],90000),500000)
+                self.assertEqual(t.buy_price(fish,0,tools[0],90000),90000)
+
+    def test_games_and_toys(self):
+        mobs=self.custom["mobs"]
+        games=[m["town_game"] for m in mobs.values() if m.get("town_game")]
+        self.assertEqual([games.count(g) for g in ("slots","gamble","roulette")],[6,4,2])
+        self.assertTrue(all(m["gambler"] for m in mobs.values() if m.get("town_game")))
+        for i in range(24):
+            self.assertEqual(self.custom["items"][str(24801+i)]["item_type"],"misc")

@@ -470,6 +470,9 @@ def is_shopkeeper(mob: Mob) -> bool:
 
 def mob_shop_items(mob: Mob) -> List[int]:
     t = MOB_TEMPLATES.get(mob.template_vnum)
+    if t and t.get("bamboo_master_tools"):
+        import civilian_towns,olc
+        return civilian_towns.master_stock(t,olc.OBJECT_TEMPLATES)
     return list(t.get("shop_items", [])) if t else []
 
 

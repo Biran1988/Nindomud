@@ -6505,6 +6505,8 @@ def cmd_list(session, args: List[str]) -> None:
             level_text = _shop_list_level_label(obj)
             import item_balance
             price = village_economy.price(player, item_balance.effective_cost(obj), vnum)
+            import civilian_towns
+            price = civilian_towns.buy_price(shopkeeper,vnum,obj,price)
             lines.append(f"  [{number}] {rarity_colored_name(obj['short_desc'])} - {price} ryo{level_text}{village_economy.label(player, vnum)}")
         if not listed_items:
             lines.append("  (nothing in stock right now)")
@@ -6823,6 +6825,8 @@ def cmd_buy(session, args: List[str]) -> None:
             return
         import item_balance
         item_price = __import__("village_economy").price(player, item_balance.effective_cost(obj), obj_vnum)
+        import civilian_towns
+        item_price = civilian_towns.buy_price(shopkeeper,obj_vnum,obj,item_price)
         if player.ryo < item_price:
             session.send("You can't afford that.")
             return
@@ -7031,6 +7035,10 @@ def _npc_shop_accepts(shopkeeper, item_name: str, category: str) -> bool:
     """Specialty flags control accepted items; plain Shopkeeper may use custom categories."""
     import data_shops
     template = combat.MOB_TEMPLATES.get(getattr(shopkeeper, "template_vnum", None), {})
+    import civilian_towns
+    premium = civilian_towns.premium_accepts(template,item_name)
+    if premium is not None:
+        return premium
     explicitly_allowed = template.get("shop_buys_categories", [])
     categories = combat.mob_shop_buys_categories(shopkeeper)
     if categories and category not in categories:
@@ -7046,6 +7054,8 @@ def _npc_shop_sale_multiplier(shopkeeper) -> float:
     template = combat.MOB_TEMPLATES.get(getattr(shopkeeper, "template_vnum", None), {})
     import shop_flags
     kind = shop_flags.specialty_from_flags(template)
+    if template.get("bamboo_buyer") in ("fish","farm"):
+        return data_shops.sell_multiplier(kind)*1.5
     if (template.get("shop_buys_categories")
             and shop_flags.explicit_specialty(template) is None):
         return 1.0
@@ -7414,6 +7424,9 @@ def cmd_gamble(session, args: List[str]) -> None:
     the actual result only lands once the delay is up."""
     player = session.player
     dealer = _find_gambler(player.room_vnum)
+    if dealer and combat.MOB_TEMPLATES.get(dealer.template_vnum,{}).get("town_game") not in (None,"gamble"):
+        session.send("This attendant runs a different game. Visit the matching gaming hall.")
+        return
     if not dealer:
         session.send("There is no dealer here to gamble with.")
         return
@@ -7479,6 +7492,9 @@ def cmd_slots(session, args: List[str]) -> None:
     the delay is up (session.start_timed_action)."""
     player = session.player
     dealer = _find_gambler(player.room_vnum)
+    if dealer and combat.MOB_TEMPLATES.get(dealer.template_vnum,{}).get("town_game") not in (None,"slots"):
+        session.send("This attendant runs a different game. Visit the matching gaming hall.")
+        return
     if not dealer:
         session.send("There is no gambling machine attendant here.")
         return
@@ -7540,6 +7556,9 @@ def cmd_roulette(session, args: List[str]) -> None:
     front, and the wheel's result only lands once the delay is up."""
     player = session.player
     dealer = _find_gambler(player.room_vnum)
+    if dealer and combat.MOB_TEMPLATES.get(dealer.template_vnum,{}).get("town_game") not in (None,"roulette"):
+        session.send("This attendant runs a different game. Visit the matching gaming hall.")
+        return
     if not dealer:
         session.send("There is no roulette dealer here.")
         return

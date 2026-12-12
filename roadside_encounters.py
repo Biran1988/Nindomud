@@ -522,6 +522,9 @@ def cmd_inn(session, args):
         return
     _, _, _, _, details = build_plan()
     lobby_map = {i["lobby"]: i["bath"] for i in details["inns"].values()}
+    import civilian_towns
+    if world.WORLD.get(civilian_towns.RECEPTION) and world.WORLD.get(civilian_towns.BATH):
+        lobby_map[civilian_towns.RECEPTION]=civilian_towns.BATH
     bath_map = {value: key for key, value in lobby_map.items()}
     location = player.room_vnum
     if args and args[0].lower() in ("leave", "exit"):

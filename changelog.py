@@ -748,4 +748,5 @@ CHANGELOG = [
     ("15.589", "Country roads now have distinct regional stretch, landmark and actual destination junction names, with directional navigation cues. Existing exits and room VNUMs are unchanged."),
     ("15.590", "Mainland highways now have distinct regional road names, numbered waymarks, named crossroads and directions to public destinations. Reverted the unintended local-road naming changes. Existing routes, camps, gates and room VNUMs are preserved."),
     ("15.591", "Added new mainland landmarks including Kannabi Bridge, Tenchi Bridge, the Valley of the End, the Curry of Life Shop and the Mountains' Graveyard."),
+    ("15.592", "Added Bamboo Village with specialist job buyers, premium fish and harvest prices and masterwork gathering tools; Shukuba Town with hospitality and postal services; and Tanzaku Town with casino halls, novelty merchants and entertainment."),
 ]
