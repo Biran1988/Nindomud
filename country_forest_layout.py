@@ -186,6 +186,21 @@ def plan(state,registry):
         meta[MARKER]=True
         return state,registry,True
     rooms=state["rooms"]
+    # Older autosaves retained the redesigned rooms and country metadata
+    # but omitted the former top-level migration flag. Recognize the
+    # already-installed westward entrances before touching any room.
+    def already_redesigned(first,theme):
+        anchor=first+(7 if first==37501 else 3)
+        root=rooms.get(str(rooms.get(str(anchor),{}).get("exits",{}).get("west")),{})
+        next_room=rooms.get(str(root.get("exits",{}).get("west")),{})
+        return (root.get("name")==theme+" - Entrance"
+                and next_room.get("name")==theme+" - Westward Trail")
+    installed_regions=[(first,spec[2]) for first,spec in REGIONS.items()
+                       if str(first) in meta["country_rooms"]]
+    if installed_regions and all(already_redesigned(first,theme) for first,theme in installed_regions):
+        state[MARKER]=True
+        meta[MARKER]=True
+        return state,registry,True
     for first,(f,w,theme,biome) in REGIONS.items():
         key=str(first)
         if key not in meta["country_rooms"]:

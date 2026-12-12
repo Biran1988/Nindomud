@@ -69,6 +69,16 @@ class TempleTests(unittest.TestCase):
             self.assertEqual(t.denial(s,base+t.GUARD),"")
             self.assertEqual(t.denial(s,base+10),"")
 
+    def test_champions_use_regional_styles(self):
+        self.assertEqual(set(t.CHAMPIONS),{spec[0] for spec in t.REGIONS.values()})
+        for first,spec in t.REGIONS.items():
+            base=t.start(first)
+            element_a,element_b,class_a,class_b=t.CHAMPIONS[spec[0]]
+            bosses={m["temple_spawn_room"]:m for m in self.state["mobs"].values()
+                    if m.get("temple_spawn_room") in (base+t.BOSS_A,base+t.BOSS_B)}
+            self.assertEqual((bosses[base+t.BOSS_A]["temple_element"],bosses[base+t.BOSS_A]["primary_class"]),(element_a,class_a))
+            self.assertEqual((bosses[base+t.BOSS_B]["temple_element"],bosses[base+t.BOSS_B]["primary_class"]),(element_b,class_b))
+
     def test_special_scaling_and_chakra_nature(self):
         base=t.start(33001)
         selected={int(v):m for v,m in self.state["mobs"].items() if base<=int(v)<base+125 and m.get("temple_spawn_room") in (base+t.MINI,base+t.BOSS_A,base+t.BOSS_B)}

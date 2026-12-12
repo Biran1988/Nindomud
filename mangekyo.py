@@ -93,6 +93,8 @@ def open_mob_pocket_dimension(caster_session, mob, world_module) -> int:
     """Transfer a mob to the caster's temporary dimension."""
     import combat
     player = caster_session.player
+    if combat.MOB_TEMPLATES.get(mob.template_vnum,{}).get("temple_spawn_room"):
+        raise ValueError("The temple's sacred wards anchor that shinobi to this area.")
     if player.room_vnum != mob.room_vnum or mob not in combat.mobs_in_room(player.room_vnum):
         raise ValueError("That target is no longer here.")
     if player.kamui_pocket_dimension_vnum in world_module.WORLD.rooms:

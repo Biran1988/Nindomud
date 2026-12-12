@@ -23,6 +23,24 @@ REGIONS = {
 }
 ELEMENTS = ("fire","wind","earth","water","lightning")
 CLASSES = ("ninjutsu","taijutsu","bukijutsu","genjutsu","ninjutsu")
+# Each regional champion favors a nature and fighting style suited to the land.
+CHAMPIONS = {
+    "Grass": ("earth","wind","taijutsu","ninjutsu"),
+    "Fire": ("wind","earth","bukijutsu","taijutsu"),
+    "Wind": ("wind","earth","ninjutsu","bukijutsu"),
+    "Lightning": ("lightning","lightning","ninjutsu","taijutsu"),
+    "Earth": ("earth","earth","taijutsu","ninjutsu"),
+    "Rain": ("water","lightning","genjutsu","ninjutsu"),
+    "Waterfall": ("water","earth","ninjutsu","taijutsu"),
+    "Whirlpool": ("water","wind","ninjutsu","genjutsu"),
+    "Sound": ("wind","lightning","genjutsu","bukijutsu"),
+    "Frost": ("water","wind","ninjutsu","genjutsu"),
+    "Hot Water": ("fire","water","taijutsu","ninjutsu"),
+    "Mist": ("water","water","bukijutsu","genjutsu"),
+    "Moon": ("wind","lightning","genjutsu","taijutsu"),
+    "River": ("water","earth","ninjutsu","bukijutsu"),
+    "Bird": ("wind","lightning","taijutsu","ninjutsu"),
+}
 MARKER = "regional_temples_15_588"
 OUTSIDE = (0,1,2,3,4,5,6,7,21,22)
 INSIDE = (9,10,11,12,13,14,16,19,20)
@@ -226,9 +244,10 @@ def plan(state,registry,custom,spawns):
                     act_flags=["Npc","Wander"],roadside_patrol_vnums=in_patrol)
         mob(GUARD,f"the {title} Temple Guard",cap,act_flags=["Npc","Sentinel","Immortal"],
             auto_balance=False,hit_dice="1d1+999999",damage_dice="0d1+0",ryo_reward=0,gold=0)
-        mob(MINI,mini,min(cap-5,mid+5),primary_class="ninjutsu",temple_element="wind",
+        element_a,element_b,class_a,class_b=CHAMPIONS[title]
+        mob(MINI,mini,min(cap-5,mid+5),primary_class="ninjutsu",temple_element=element_a,
             temple_balance=(120,110,105),act_flags=["Npc","Sentinel"])
-        for place,name,cls,element,relic in ((BOSS_A,boss_a,"bukijutsu","wind",ra),(BOSS_B,boss_b,"taijutsu","earth",rb)):
+        for place,name,cls,element,relic in ((BOSS_A,boss_a,class_a,element_a,ra),(BOSS_B,boss_b,class_b,element_b,rb)):
             mob(place,name,cap,primary_class=cls,temple_element=element,
                 temple_balance=(250,145,115),act_flags=["Npc","Sentinel"],
                 mob_programs=[{"trigger":"death","action":"drop_chance","args":f"5 {relic}"}])

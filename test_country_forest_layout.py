@@ -51,6 +51,13 @@ class CountryForestRedesignTests(unittest.TestCase):
                         if t not in ids:
                             self.assertEqual(rooms[str(v)]["exits"][d],t)
         self.assertFalse(plan(state,areas)[2])
+        # A 15.587 autosave could have omitted the old migration flag.
+        state.pop(MARKER)
+        state["country_expansion_v1"].pop(MARKER,None)
+        recovered,_,changed=plan(state,areas)
+        self.assertTrue(changed)
+        self.assertEqual(recovered["rooms"],state["rooms"])
+        self.assertTrue(recovered["country_expansion_v1"][MARKER])
 
 if __name__=="__main__":
     unittest.main()
