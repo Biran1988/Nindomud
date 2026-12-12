@@ -35,6 +35,9 @@ class TurtleIslandTests(unittest.TestCase):
                 self.assertEqual(self.state["rooms"][str(dest)]["exits"][world.OPPOSITE_DIRECTION[d]],v)
             self.assertEqual(counts[v],0 if v-t.BASE in (0,56) else 1 if v-t.BASE in t.SPECIAL else 6)
         self.assertTrue(all(201<=m["level"]<=225 for m in mobs))
+        import mob_aggression
+        from types import SimpleNamespace
+        self.assertTrue(all(mob_aggression.targets_player(m,SimpleNamespace(level=250,village="cloud",clan=""),m["level"]) for m in mobs))
         self.assertFalse(t.plan(self.state,self.areas,self.custom,self.spawns)[1])
         self.assertFalse(ids&set(self.state["country_expansion_v1"]["groups"]["mainland"]["allowed"]))
 
@@ -46,3 +49,21 @@ class TurtleIslandTests(unittest.TestCase):
         self.assertNotEqual(t.position(p,0),t.position(p,t.PERIOD/4))
         self.assertAlmostEqual(t.position(p,0)[0],t.position(p,t.PERIOD)[0])
         self.assertFalse(t.add_port(entries)[1])
+
+    def test_aggression_migrates_existing_island_only(self):
+        from copy import deepcopy
+        state,custom=deepcopy(self.state),deepcopy(self.custom)
+        state["country_expansion_v1"].pop(t.AGGRESSION_MARKER)
+        for table in (state["mobs"],custom["mobs"]):
+            for mob in table.values():
+                if t.BASE<=mob.get("leveling_spawn_room",0)<t.BASE+t.COUNT:
+                    mob["act_flags"].remove("aggressive_everyone")
+        (s,_,c,_),changed=t.plan(state,self.areas,custom,self.spawns)
+        self.assertTrue(changed)
+        for old,new in ((state["mobs"],s["mobs"]),(custom["mobs"],c["mobs"])):
+            for k,m in new.items():
+                if t.BASE<=m.get("leveling_spawn_room",0)<t.BASE+t.COUNT:
+                    self.assertIn("aggressive_everyone",m["act_flags"])
+                else:
+                    self.assertEqual(m,old[k])
+        self.assertEqual(s["rooms"],state["rooms"])

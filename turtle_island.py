@@ -10,6 +10,7 @@ HARBOR=BASE
 COUNT=65
 PORT_NAME="Turtle Island Harbor"
 MARKER="turtle_island_15_600"
+AGGRESSION_MARKER="turtle_island_aggression_15_601"
 # Each region occupies its own band of the map. A single north-south
 # spine connects them, and each branch terminates at a distinct coordinate.
 # No automatic links between adjacent branches: forest walls/cliffs can
@@ -128,8 +129,20 @@ def plan(state,registry,custom,spawns):
     import world,combat,olc
     state,registry,custom,spawns=map(deepcopy,(state,registry,custom,spawns))
     meta=state.get("country_expansion_v1")
-    if not meta or meta.get(MARKER):
+    if not meta:
         return (state,registry,custom,spawns),False
+    if meta.get(MARKER):
+        if meta.get(AGGRESSION_MARKER):
+            return (state,registry,custom,spawns),False
+        for table in (state.get("mobs",{}),custom.get("mobs",{})):
+            for key,template in table.items():
+                v=int(key)
+                if (27801<=v<27801+COUNT*6 or 28301<=v<28301+len(SPECIAL)) and BASE<=template.get("leveling_spawn_room",0)<BASE+COUNT:
+                    flags=template.setdefault("act_flags",[])
+                    if "aggressive_everyone" not in flags:
+                        flags.append("aggressive_everyone")
+        meta[AGGRESSION_MARKER]=True
+        return (state,registry,custom,spawns),True
     area=next((a for a in registry.values() if (a.get("vnum_start"),a.get("vnum_end"))==(20501,30500)),None)
     if area is None:
         raise ValueError("Mainland reservation missing")
@@ -182,7 +195,7 @@ def plan(state,registry,custom,spawns):
         t.update(level=level,auto_balance=True,respawns=True,ryo_reward=level*2,gold=level*2,
                  primary_class=cls,leveling_element=element,leveling_animal=animal,
                  leveling_spawn_room=BASE+idx,roadside_patrol_vnums=[BASE+i for i in patrol],
-                 act_flags=["Npc","Wander" if patrol else "Sentinel"])
+                 act_flags=["Npc","Wander" if patrol else "Sentinel","aggressive_everyone"])
         if balance:
             t["leveling_balance"]=balance
         if loot:
@@ -210,6 +223,7 @@ def plan(state,registry,custom,spawns):
         insert("items",28351+j,item)
         mob(28301+j,idx,name,level,cls,element,animal,balance=balance,loot=28351+j)
     meta[MARKER]=True
+    meta[AGGRESSION_MARKER]=True
     meta["turtle_island_coordinates"]={str(BASE+i):list(xy) for i,xy in coords.items()}
     return (state,registry,custom,spawns),True
 
