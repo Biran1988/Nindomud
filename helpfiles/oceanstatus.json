@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "oceanstatus",
+  "keywords": [
+    "oceanstatus"
+  ],
+  "title": "Oceanstatus",
+  "body": "Syntax: oceanstatus\n\nDescription: Primary Implementor only. Inspect active temporary islands.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.603"
+}

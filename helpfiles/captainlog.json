@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "captainlog",
+  "keywords": [
+    "captainlog"
+  ],
+  "title": "Captainlog",
+  "body": "Syntax: captainlog\n\nDescription: View the last 20 of your saved voyage events.\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.603"
+}

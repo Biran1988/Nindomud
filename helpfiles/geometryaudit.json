@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "geometryaudit",
+  "keywords": [
+    "geometryaudit"
+  ],
+  "title": "Geometryaudit",
+  "body": "Syntax: geometryaudit\n\nDescription: Primary Implementor only. Read-only check for dangling exits, missing port rooms and prototype areas.\n\nDate: 2026-11-10\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.603"
+}

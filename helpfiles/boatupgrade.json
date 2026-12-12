@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "boatupgrade",
+  "keywords": [
+    "boatupgrade"
+  ],
+  "title": "Boatupgrade",
+  "body": "Syntax: boatupgrade | boatupgrade buy\n\nDescription: At your permanent boat's harbor, inspect or purchase one of three +10 speed upgrades (25k, 50k, 100k ryo).\n\nDate: 2026-11-10\n\nRelated help: HELP HELP TOPICS | HELP COMMANDS.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.603"
+}
