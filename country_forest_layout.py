@@ -191,6 +191,16 @@ def plan(state,registry):
         water=range(w[0],w[1]+1) if w else ()
         ids,fish=rebuild(rooms,first,forest,water,theme,biome,add_missing=True)
         meta["country_rooms"][key]=sorted(set(meta["country_rooms"][key])|set(ids))
+        # Mist and Moon were shipped with country roads but no local sign group.
+        # Create their local-only navigation group; never add island links to
+        # the mainland or reveal their routes in the mainland sign group.
+        if key not in meta["groups"]:
+            road=set(meta["country_rooms"][key])
+            first_room=rooms[str(first)]
+            gates=[v for v in first_room["exits"].values() if v not in road]
+            targets={str(v):rooms[str(v)]["name"] for v in gates if str(v) in rooms}
+            targets[str(first+24)]=rooms[str(first+24)]["name"]
+            meta["groups"][key]={"allowed":sorted(road|set(gates)),"targets":targets}
         group=meta["groups"][key]
         group["allowed"]=sorted(set(group["allowed"])|set(ids))
         for v in ids:
