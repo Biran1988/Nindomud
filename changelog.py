@@ -760,4 +760,5 @@ CHANGELOG = [
     ("15.601", "All combat NPCs on Turtle Island now initiate combat against players; the harbor and designated safe rooms remain protected."),
     ("15.602", "Added the ocean-only Tengu Island for levels 176–200, with aggressive Tengu warriors, vertical mountain trails and the Great Daitengu. All standard leveling brackets now have dedicated areas. HELP LEVEL lists suggested areas by rank and level."),
     ("15.603", "Added the primary Implementor command SETMISSIONS to adjust a character’s completed mission count without granting rewards or changing actual mission history."),
+    ("15.604", "Complete leveling expansion: regional temples (36–65); Great Naruto Bridge (66–90); additional training content (91–120); Sound Five Forest (121–150); Warring States Memorial Crypt and battlefield (151–175); Tengu Island (176–200); Turtle Island (201–225); Fourth Shinobi War Battlefield (226–250). All are included in the standard release; use HELP LEVEL for the full rank and level guide."),
 ]

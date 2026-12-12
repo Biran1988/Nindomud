@@ -1,6 +1,6 @@
 # Mainland leveling development roadmap
 
-Developer design checkpoint after version 15.602. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
+Developer design checkpoint after version 15.604. Implemented content is distinguished from proposals; this document does not allocate future VNUMs or install new rooms.
 
 ## Existing progression
 
@@ -30,3 +30,7 @@ Iron Ascension remains a separate special challenge, not a replacement for conve
 ## Completion
 
 All standard level brackets have dedicated content. Tengu Island and Turtle Island are ocean-only, all combat NPCs aggressive, with safe harbors. Tengu Island uses unique three-dimensional coordinates and a fixed harbor. HELP LEVEL gives only broad geographic descriptions. Future revisions can refine population, balance, rewards and layouts without replacing player data.
+
+## Release verification
+
+Version 15.603: verified the standard GitHub Actions ZIP contains the executable server, each leveling installer, HELP LEVEL and SETMISSIONS, and no /data entries. The unit regression suite passed 1,715 tests; the separate legacy smoke suite still fails at its helpfile-authoring assertion. The 15.604 changelog consolidates the entire leveling expansion without publishing hidden access details.
