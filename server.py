@@ -139,6 +139,7 @@ async def pulse_loop() -> None:
     import territory
     import tips
     import upkeep_reports
+    import farming
     import inactive_player_purge
     import village_perks
     from session import ACTIVE_SESSIONS, State
@@ -287,6 +288,7 @@ async def pulse_loop() -> None:
                     session.send_prompt()
         for session in list(ACTIVE_SESSIONS):
             if session.state == State.PLAYING:
+                farming.notify_ready_plots(session)
                 import element_choice
                 element_choice.begin(session)
                 combat.tick_effects_pulse(session)
