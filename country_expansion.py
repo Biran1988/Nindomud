@@ -185,6 +185,15 @@ def build_country(country):
         rooms[anchor].description+=f" A sign points {direction} toward the {theme.lower()}."
     if cursor!=base+375:
         raise ValueError("country allocation must contain exactly 375 rooms")
+    # Keep the same commissioned VNUMs on fresh installs as on migrated saves.
+    from dataclasses import asdict
+    from country_forest_layout import rebuild
+    records={str(v):asdict(r) for v,r in rooms.items()}
+    ids,fish_id=rebuild(records,base,habitats['forest'],habitats['fishing'],
+                        country.themes[0],fish)
+    rooms={int(v):Room(**r) for v,r in records.items()}
+    habitats['forest']=[v for v in ids if v!=fish_id]
+    habitats['fishing']=[fish_id]
     return rooms,habitats
 
 def _detail(kind,n):

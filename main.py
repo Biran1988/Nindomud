@@ -24,6 +24,8 @@ def main():
     village_npc_audit.install_once()
     import village_shop_roads
     village_shop_roads.install_once()
+    import country_forest_layout
+    country_forest_layout.install_once()
     content.populate()
     # Merge the commissioned VNUM 45-669 forest into existing /data once.
     import forest_of_death_grid

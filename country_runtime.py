@@ -411,7 +411,7 @@ def build_plan(live,registry,state,existing_mobs,existing_objects,protected):
         local_targets={gate.vnum:PUBLIC_NAMES.get(country.name,country.name+" settlement")}
         local_targets[last]="Mainland road" if hub is not None else "Coastal lookout"
         for kind,ids in habitats.items():
-            local_targets[ids[0]]=country.themes[("forest","farm","fishing","mine","other").index(kind)]
+            local_targets[ids[0]]=(country.themes[0]+" Fishing Clearing" if kind=="fishing" else country.themes[("forest","farm","fishing","mine","other").index(kind)])
         local_allowed=set(generated)|{gate.vnum}
         if hub is not None:
             local_allowed.add(hub)
