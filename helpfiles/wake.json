@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "wake",
+  "keywords": [
+    "wake"
+  ],
+  "title": "Wake",
+  "body": "Syntax: wake\n\nWake from sleep and stand. Inside a genjutsu memory, WAKE returns you to its entrance outside combat.\n\nRelated help: HELP MELEE COMBAT | HELP COMBATSTATS | HELP RECOVERY.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
+}

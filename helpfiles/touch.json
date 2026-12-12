@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "touch",
+  "keywords": [
+    "touch"
+  ],
+  "title": "Touch",
+  "body": "Syntax: touch <object>\n\nInteract with responsive objects in the current room. Some ancient relics respond to TOUCH or USE.\n\nRelated help: HELP LOOK | HELP MAP | HELP WHERE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.568"
+}
