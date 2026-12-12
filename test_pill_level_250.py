@@ -3,6 +3,7 @@ import unittest
 from unittest.mock import patch
 
 import commands
+import data_crafting
 import consumables
 import item_types
 import leveling
@@ -17,6 +18,9 @@ class HighLevelPillTests(unittest.TestCase):
         self.session = Session(self.lines.append, lambda: None)
         self.session.state = State.PLAYING
         self.player = models.Player("Pillmaker", "Pillmaker", primary_class="bukijutsu", level=250)
+        self.player.practice_gate_enabled = True
+        data_crafting.sync_forge_skills(self.player)
+        self.player.practiced_skills.extend(["Make Pill", "Make Antidote"])
         self.player.stamina = 1000
         self.session.player = self.player
         self.session.start_timed_action = lambda label, delay, action: action()
