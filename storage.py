@@ -622,6 +622,8 @@ def load_player(name: str) -> Optional[Player]:
             player.skill_proficiencies[skill] = _LEGACY_PROFICIENCY_TO_PERCENT.get(value, 0)
     import technique_names
     renamed_technique = technique_names.migrate_player(player)
+    import data_crafting
+    renamed_technique = data_crafting.migrate_make_skills(player) or renamed_technique
     legacy_first_practice = "practice_gate_enabled" not in raw
     if legacy_first_practice:
         # Older saves have no lesson history; grandfather already-grown
