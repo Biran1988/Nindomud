@@ -140,7 +140,7 @@ class JutsuCatalogTests(unittest.TestCase):
             self.assertEqual(len(rows), 1, name)
             self.assertIn(f"Lv {level:>3}", rows[0])
             self.assertIn("[Crafting]", rows[0])
-            self.assertIn("&GLearned&x" if name == "Make Armor" else "&DLocked&x", rows[0])
+            self.assertIn("&GLearned&x" if name == "Make Armor" else ("&YNot learned&x" if level <= 25 else "&DLocked&x"), rows[0])
 
     def test_special_powers_require_actual_acquisition(self):
         self.player.primary_class = "ninjutsu"
