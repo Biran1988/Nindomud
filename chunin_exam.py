@@ -84,6 +84,9 @@ def qualifies_for_exam(player) -> bool:
 def scroll_containers(player):
     """The carried inventory and every backpack's separate saved contents."""
     yield player.inventory
+    worn = getattr(player,"worn_backpack_contents",None)
+    if isinstance(worn,list):
+        yield worn
     for contents in getattr(player, "backpack_contents", {}).values():
         if isinstance(contents, list):
             yield contents
