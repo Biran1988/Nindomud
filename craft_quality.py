@@ -60,5 +60,8 @@ def recipe_lines(player):
         if skill not in player.learned_skills:
             continue
         percent = proficiency(player, skill)
+        if kind == "backpack":
+            lines.append(f"{skill} {percent}%: fixed fabric-based capacity; no workmanship roll.")
+            continue
         lines.append(f"{skill} {percent}%: {'/'.join(str(x) for x in odds(percent))}%")
     return lines
