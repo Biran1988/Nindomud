@@ -8,9 +8,9 @@
     "breaking equipment"
   ],
   "title": "Crafted Weapon and Armor Durability",
-  "body": "Syntax: examine <item> | repair <carried item>\n\nCrafted weapons, armor and gathering tools wear with use. At zero durability, they break permanently and disappear. Repair before reaching zero to preserve the item, its quality and enchantments. Repair restores full original durability. Ordinary non-crafted combat gear is unaffected. See HELP REPAIR.\n\nDropped equipment may carry one persistent bonus (HELP LOOT BONUSES). New weapon/armor gem inlays are suspended; existing gear is preserved.\n\nRelated help: HELP REPAIR | HELP EXAMINE | HELP EQUIPMENT.",
+  "body": "Syntax: examine <item> | repair <carried item>\n\nCrafted weapons and armor and gathering tools wear with use. At zero durability, they break permanently and disappear. Repair before reaching zero to preserve the item, its quality and enchantments. Repair restores full original durability. Ordinary non-crafted combat gear is unaffected. See HELP REPAIR.\n\nAt zero durability, durable gear is permanently destroyed; repair before zero. See HELP REPAIR.\n\nDropped equipment may carry one persistent bonus (HELP LOOT BONUSES). New weapon/armor gem inlays are suspended; existing gear is preserved.\n\nRelated help: HELP REPAIR | HELP EXAMINE | HELP EQUIPMENT.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
+  "updated_at": 0.0,
   "reviewed_revision": "15.603"
 }

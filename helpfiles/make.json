@@ -1,0 +1,12 @@
+{
+  "primary_keyword": "make",
+  "keywords": [
+    "make"
+  ],
+  "title": "Make",
+  "body": "Syntax: make <armor|backpack|sword|kunai|shuriken|blunt|polearm|exotic|pill|antidote> [arguments]\n\nPractice the specific crafting skill before use. MAKE BACKPACK accepts an optional fabric; MAKE ARMOR accepts a slot and name; weapons take a custom name; pills take a level. See HELP FORGING, HELP BACKPACK and individual skill help.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.603"
+}
