@@ -28,3 +28,24 @@ class CraftingSkillTests(unittest.TestCase):
     def test_gems_disabled_at_all_pickaxe_tiers(self):
         self.assertTrue(all(value==0 for value in mining.GEM_CHANCE_BY_TIER.values()))
         self.assertIsNone(gems.roll_bonus_gem(100))
+
+    def test_spaced_make_dispatch_and_legacy_mastery(self):
+        session=NS(send=Mock())
+        with patch("commands.cmd_craft") as craft:
+            crafting.make_command(session,["backpack","canvas"])
+            craft.assert_called_with(session,["backpack","canvas"])
+            crafting.make_command(session,["blunt","My","Hammer"])
+            craft.assert_called_with(session,["weapon","blunt","My","Hammer"])
+            crafting.make_command(session,["pill","25"])
+            craft.assert_called_with(session,["pill","medicine","25"])
+        player=NS(primary_class="bukijutsu",level=55,
+                  learned_skills=["Make Blunt Weapon","Make Exotic Weapon"],
+                  practiced_skills=["Make Blunt Weapon"],practice_exempt_skills=["Make Exotic Weapon"],
+                  skill_proficiencies={"Make Blunt Weapon":150,"Make Exotic Weapon":87,"Make Blunt":20},
+                  signature_move="Make Blunt Weapon")
+        self.assertTrue(crafting.migrate_make_skills(player))
+        self.assertEqual(player.skill_proficiencies,{"Make Blunt":150,"Make Exotic":87})
+        self.assertEqual(player.practiced_skills,["Make Blunt"])
+        self.assertEqual(player.practice_exempt_skills,["Make Exotic"])
+        self.assertEqual(player.signature_move,"Make Blunt")
+        self.assertFalse(crafting.migrate_make_skills(player))
