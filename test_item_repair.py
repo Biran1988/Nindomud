@@ -41,3 +41,26 @@ class RepairTests(unittest.TestCase):
             item_repair.command(s,["hoe"])
             self.assertEqual(p.inventory,["A Copper Hoe [diamond] [500/500 uses]"])
         self.assertEqual(tool_durability.spend_use("A Copper Hoe [1/250 uses]"),"A Copper Hoe [0/250 uses]")
+
+    def test_final_tool_use_destroys_only_held_instance(self):
+        p=Player("Tester","Tester",stamina=100)
+        tool="A Copper Hoe [diamond] [1/500 uses]"
+        p.equipment={"tool":tool}
+        p.inventory=[tool,"A Copper Ingot"]
+        s=NS(player=p,send=Mock())
+        with patch("commands._apply_equipment_stat_bonuses") as bonuses, \
+             patch("storage.save_player") as save:
+            self.assertTrue(commands._use_held_job_tool(s,tool))
+            self.assertNotIn("tool",p.equipment)
+            self.assertEqual(p.inventory,[tool,"A Copper Ingot"])
+            bonuses.assert_called_once_with(p,tool,sign=-1)
+            save.assert_called_once_with(p)
+            self.assertIn("destroyed",s.send.call_args.args[0])
+
+    def test_penultimate_tool_use_keeps_tool(self):
+        p=Player("Tester","Tester",stamina=100)
+        tool="A Copper Hoe [2/250 uses]"
+        p.equipment={"tool":tool}
+        s=NS(player=p,send=Mock())
+        self.assertTrue(commands._use_held_job_tool(s,tool))
+        self.assertEqual(p.equipment["tool"],"A Copper Hoe [1/250 uses]")
