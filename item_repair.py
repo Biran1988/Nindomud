@@ -1,4 +1,4 @@
-"""Non-destructive wear and repair of individual durable items."""
+"""Repair of individual durable items before destructive wear."""
 import equipment_durability
 import tool_durability
 
@@ -68,6 +68,9 @@ def command(session, args):
     if not proto:
         session.send("This item has no known repair recipe.")
         return
+    if proto.get("destroyed_by_wear"):
+        session.send("That item was destroyed and cannot be repaired.")
+        return
     is_tool = proto.get("item_type") == "tool"
     def current():
         return tool_durability.uses_left(item) if is_tool else equipment_durability.state(proto)
@@ -105,7 +108,7 @@ def command(session, args):
             return
         material_items = available()
         condition = current()
-        if not material_items or condition is None or condition[0] >= condition[1]:
+        if not material_items or condition is None or proto.get("destroyed_by_wear") or condition[0] >= condition[1]:
             session.send("Repair cancelled; the item or materials have changed.")
             return
         for material in material_items:
