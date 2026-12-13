@@ -86,6 +86,30 @@ class CraftBackpackTests(unittest.TestCase):
             commands.cmd_craft(session, ['backpack', 'satin'])
         self.assertIn(iron['name'], player.inventory)
 
+    def test_back_slot_preserves_contents_and_access(self):
+        session, player, output = self.make_session()
+        bag = data_crafting.BACKPACK_RECIPES["kevlar"]["name"]
+        data_crafting.register_textiles()
+        player.inventory = [bag, "A Basic Kunai", "A Throwing Shuriken"]
+        commands.cmd_put(session, ["kunai","in","backpack"])
+        with patch("room_actions.emit"):
+            commands.cmd_wear(session, ["backpack"])
+            self.assertEqual(player.equipment["back"],bag)
+            self.assertEqual(player.worn_backpack_contents,["A Basic Kunai"])
+            self.assertNotIn(bag,player.inventory)
+            commands.cmd_put(session, ["shuriken","in","backpack"])
+            self.assertEqual(len(player.worn_backpack_contents),2)
+            commands.cmd_backpack(session, [])
+            self.assertIn("2/50",output[-1])
+            commands._get_from_backpack(session,"kunai","backpack")
+            self.assertEqual(player.worn_backpack_contents,["A Throwing Shuriken"])
+            loaded=models.Player.from_dict(player.to_dict())
+            self.assertEqual(loaded.worn_backpack_contents,player.worn_backpack_contents)
+            commands.cmd_remove(session, ["backpack"])
+        self.assertNotIn("back",player.equipment)
+        self.assertEqual(player.backpack_contents[str(player.inventory.index(bag))],["A Throwing Shuriken"])
+        self.assertEqual(player.worn_backpack_contents,[])
+
     def test_capacity_50_is_enforced_as_actual_stored_item_count(self):
         session, player, messages = self.make_session()
         name = data_crafting.BACKPACK_RECIPES['kevlar']['name']
