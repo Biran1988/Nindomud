@@ -471,6 +471,9 @@ def is_shopkeeper(mob: Mob) -> bool:
 
 def mob_shop_items(mob: Mob) -> List[int]:
     t = MOB_TEMPLATES.get(mob.template_vnum)
+    if t and t.get("raichek_fabrics"):
+        import raichek_fabrics, olc
+        return raichek_fabrics.stock(olc.OBJECT_TEMPLATES)
     if t and t.get("kinto_tools"):
         import kinto_tools, olc
         return kinto_tools.stock(olc.OBJECT_TEMPLATES)
