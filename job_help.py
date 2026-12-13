@@ -19,4 +19,4 @@ def guide(job):
     elif job=='gemcutter':
         body='GEMCUT <raw gem> with an eligible held chisel. New gem drops and weapon/armor inlays are disabled; existing gems remain usable, including Diamond tool inlays.\n\nTool requirements:\n'+_tool_lines(gemcutter.CHISELS)+'\n\nRaw gem -> cut gem | minimum level | base XP\n'+'\n'.join(f'  {raw.title()} -> {v[0]} | {v[1]} | {v[2]}' for raw,v in gemcutter.RECIPES.items())
     else: return ''
-    return body+'\n\nTool durability: starter 250, Iron 400, Steel 650, Chakra Steel 1000 uses. At zero, tools return to inventory and can be repaired with original materials. Bukijutsu level 25+ can CRAFT TOOL <rod|axe|pickaxe|hoe|pot|chisel> [iron|steel|chakra].'
+    return body+'\n\nTool durability: starter 250, Iron 400, Steel 650, Chakra Steel 1000 uses. Repair tools with original materials before zero. At zero, tools break and are permanently destroyed. Bukijutsu level 25+ can CRAFT TOOL <rod|axe|pickaxe|hoe|pot|chisel> [iron|steel|chakra].'
