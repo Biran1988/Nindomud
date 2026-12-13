@@ -766,4 +766,7 @@ CHANGELOG = [
     ("15.607", "Personal farming plots now notify their owner once when mature, anywhere in the world; missed notices are delivered after reconnect."),
     ("15.608", "MAKEPILL <level> and MAKEANTIDOTE <level> are separate Bukijutsu level-25 skills. Practice each skill first and improve it through successful crafting. Existing herbs, pill potency and legacy CRAFT PILL aliases are preserved."),
     ("15.609", "Living combat shadow clones now automatically follow their summoner between rooms, including when fleeing. Manually controlled elemental scouts and Advanced Shadow Clone workers remain independent."),
+    ("15.610", "Tracking now supports numbered targets and restores the prompt between steps. Gathering tools and crafted weapons and armor are destroyed at zero durability; repair before they break."),
+    ("15.611", "Kinto sells all profession tool tiers and Raichek sells fabrics in Bamboo Village. MAKE BACKPACK is a dedicated level-25 Bukijutsu skill; all MAKE commands accept spaced syntax. Backpacks can be worn in the Back slot and retain their contents."),
+    ("15.612", "Bamboo Village and Tanzaku Town now offer purchasable player shops. Bamboo, Shukuba and Tanzaku also offer apartments accessible to all villages."),
 ]
