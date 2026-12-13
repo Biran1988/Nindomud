@@ -60,6 +60,11 @@ def main():
     country_runtime.remove_chunin_borders_once()
     import summon_hideouts
     summon_hideouts.install_once()
+    import mainland_properties
+    try:
+        mainland_properties.install_once()
+    except ValueError as error:
+        print(f"[Mainland properties] Installation safely skipped: {error}")
     content.populate()
     # Merge the commissioned VNUM 45-669 forest into existing /data once.
     import forest_of_death_grid
