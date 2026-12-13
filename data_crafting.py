@@ -347,6 +347,12 @@ def register_textiles():
             obj.update(item_type="container", cost=bag["price"], container_capacity=bag["capacity"],
                        description=f"A sewn backpack holding up to {bag['capacity']} items.")
             olc.OBJECT_TEMPLATES[bag["vnum"]] = obj
+    # Migrate only known backpack prototypes, including older metal bags.
+    for recipe in (*BACKPACK_RECIPES.values(), *LEGACY_BACKPACK_RECIPES.values()):
+        for obj in olc.OBJECT_TEMPLATES.values():
+            if (obj.get("short_desc") == recipe["name"] and obj.get("item_type") == "container"
+                    and obj.get("container_capacity", 0) > 0):
+                obj["wear_loc"] = "back"
     return available
 
 
