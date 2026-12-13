@@ -29,7 +29,7 @@ def plan(state, registry):
         raise ValueError("Mainland area must be live")
     rooms = state["rooms"]
     group = meta["groups"]["mainland"]
-    free = iter(v for v in range(24900,30501) if str(v) not in rooms
+    free = iter(v for v in range(24900,24950) if str(v) not in rooms
                 and not any(d.get("start",v+1)<=v<=d.get("end",v-1)
                             for d in state.get("deleted_areas",[])))
     records = []
