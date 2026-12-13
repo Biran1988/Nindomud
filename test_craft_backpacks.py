@@ -22,6 +22,10 @@ class CraftBackpackTests(unittest.TestCase):
         session.state = State.PLAYING
         player = models.Player('BackpackTester', 'BackpackTester', primary_class=cls, level=level)
         player.stamina = 1000
+        data_crafting.sync_forge_skills(player)
+        if "Make Backpack" in player.learned_skills:
+            player.practiced_skills.append("Make Backpack")
+            player.skill_proficiencies["Make Backpack"] = 50
         session.player = player
         session.is_busy = lambda: False
         session.start_timed_action = lambda _type, _seconds, callback: callback()
@@ -34,15 +38,30 @@ class CraftBackpackTests(unittest.TestCase):
                 session, player, output = self.make_session()
                 recipe = data_crafting.BACKPACK_RECIPES[tier]
                 player.inventory = [recipe['material']]*2
-                with patch.object(commands.storage, 'save_player') as save:
+                with patch.object(commands.storage, 'save_player') as save, patch("combat.grow_skill_from_usage") as grow:
                     commands.cmd_craft(session, ['backpack', tier])
                 self.assertEqual(player.inventory, [recipe['name']])
                 self.assertEqual(len(player.backpack_contents), 0)
                 self.assertEqual(recipe['capacity'], capacity)
                 self.assertEqual(commands._find_object_prototype_by_name(recipe['name'])['container_capacity'], capacity)
                 save.assert_called_once_with(player)
+                grow.assert_called_once_with(player, "Make Backpack", session=session)
                 self.assertIn(str(capacity), ''.join(output))
                 self.assertEqual(models.Player.from_dict(player.to_dict()).inventory, player.inventory)
+
+    def test_direct_makebackpack_and_practice_gate(self):
+        session, player, output = self.make_session(level=25)
+        player.practice_gate_enabled = True
+        player.practiced_skills.remove("Make Backpack")
+        recipe = data_crafting.BACKPACK_RECIPES["canvas"]
+        player.inventory = [recipe["material"]]*2
+        data_crafting.command(session,"backpack",["canvas"])
+        self.assertEqual(player.inventory,[recipe["material"]]*2)
+        self.assertIn("practice", output[-1].lower())
+        player.practiced_skills.append("Make Backpack")
+        with patch.object(commands.storage,"save_player"), patch("combat.grow_skill_from_usage"):
+            data_crafting.command(session,"backpack",["canvas"])
+        self.assertEqual(player.inventory,[recipe["name"]])
 
     def test_automatic_backpack_alias_works(self):
         session, player, _output = self.make_session()
