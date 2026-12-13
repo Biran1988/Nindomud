@@ -765,4 +765,5 @@ CHANGELOG = [
     ("15.606", "Added personal exploration and boss-defeat tracking from this release onward, plus the primary Implementor commands PLAYERSTATS, GEOMETRYAUDIT and OCEANSTATUS."),
     ("15.607", "Personal farming plots now notify their owner once when mature, anywhere in the world; missed notices are delivered after reconnect."),
     ("15.608", "MAKEPILL <level> and MAKEANTIDOTE <level> are separate Bukijutsu level-25 skills. Practice each skill first and improve it through successful crafting. Existing herbs, pill potency and legacy CRAFT PILL aliases are preserved."),
+    ("15.609", "Living combat shadow clones now automatically follow their summoner between rooms, including when fleeing. Manually controlled elemental scouts and Advanced Shadow Clone workers remain independent."),
 ]
