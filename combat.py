@@ -2899,7 +2899,7 @@ def _resolve_summon_round(session, player, mob) -> None:
 def resolve_pulse(session, *, retaliate: bool = True, mob_turns_taken=None) -> None:
     """One player attack round, then one retaliation per surviving enemy."""
     import special_jounin_exam
-    if special_jounin_exam.check_location(session):
+    if special_jounin_exam.prevent_visitor(session) or special_jounin_exam.check_location(session):
         return
     if mob_turns_taken is None:
         mob_turns_taken = set()

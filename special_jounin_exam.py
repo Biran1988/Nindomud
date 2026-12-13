@@ -258,7 +258,8 @@ def kage_room(player):
            VILLAGES[player.village]["starting_room_vnum"])
 
 def state_for(session):
-    return getattr(session, "special_jounin_exam", None)
+    state = getattr(session, "special_jounin_exam", None)
+    return state if isinstance(state, dict) else None
 
 def start(session):
     p = session.player
@@ -330,6 +331,10 @@ def check_location(session):
         return fail(session, "you left the examination or no longer qualify")
     if state["stage"] == "written" and (getattr(session,"combat_target",None) or getattr(session,"pvp_target",None)):
         return fail(session, "combat interrupted the written test")
+    if state["stage"] == "combat":
+        import combat
+        if combat.active_shadow_clones(p):
+            combat.dismiss_shadow_clones(p)
     return False
 
 def begin_combat(session):
@@ -343,6 +348,7 @@ def begin_combat(session):
     room = world.Room(arena, "Special Jounin Examination Arena",
         "A sealed private arena. Only the candidate and their appointed Jounin examiner may fight here.", safe=True)
     room.special_exam = True
+    room.special_exam_owner = p.name
     world.WORLD.add_room(room)
     combat.register_template(arena, f"{name}, the Jounin examiner", 100, 5000, 45, 75, 0, 0)
     combat.MOB_TEMPLATES[arena].update(auto_balance=False, primary_class=ninja_class,
@@ -442,4 +448,19 @@ def absorb_decoy(session, mob):
         return False
     mob.special_exam_decoy = False
     session.send(f"&YYour attack strikes {mob.name}'s shadow clone, which disperses!&x")
+    return True
+
+
+def prevent_visitor(session, previous_room=None):
+    """Reject ordinary players transferred into somebody else's private arena."""
+    import world
+    p = getattr(session, "player", None)
+    if p is None:
+        return False
+    room = world.WORLD.get(p.room_vnum)
+    owner = getattr(room, "special_exam_owner", None)
+    if not owner or owner == p.name:
+        return False
+    p.room_vnum = previous_room if previous_room is not None and world.WORLD.get(previous_room) and previous_room != room.vnum else kage_room(p)
+    session.send("That examination arena is private.")
     return True

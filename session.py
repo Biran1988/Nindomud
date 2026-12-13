@@ -1383,6 +1383,7 @@ class Session:
         previous_room = self.player.room_vnum
         commands.dispatch_line(self, line)
         import special_jounin_exam
+        special_jounin_exam.prevent_visitor(self, previous_room)
         special_jounin_exam.check_location(self)
         # Catch every teleport or special movement path, including future
         # commands, in addition to the destination checks at their entry.
