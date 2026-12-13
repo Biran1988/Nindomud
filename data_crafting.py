@@ -169,9 +169,9 @@ FORGE_SKILLS = {
     "sword": ("Make Sword", 30),
     "kunai": ("Make Kunai", 35),
     "shuriken": ("Make Shuriken", 40),
-    "blunt": ("Make Blunt Weapon", 45),
+    "blunt": ("Make Blunt", 45),
     "polearm": ("Make Polearm", 50),
-    "exotic": ("Make Exotic Weapon", 55),
+    "exotic": ("Make Exotic", 55),
     "backpack": ("Make Backpack", 25),
 }
 
@@ -183,10 +183,39 @@ MEDICAL_SKILLS = {
 MAKE_SKILLS = {**FORGE_SKILLS, **MEDICAL_SKILLS}
 
 
+RENAMED_MAKE_SKILLS = {"Make Blunt Weapon": "Make Blunt", "Make Exotic Weapon": "Make Exotic"}
+
+def migrate_make_skills(player):
+    """Carry over old skill names, practice flags and mastery without resetting."""
+    changed = False
+    for field in ("learned_skills", "practiced_skills", "practice_exempt_skills"):
+        values = getattr(player, field, [])
+        updated = list(dict.fromkeys(RENAMED_MAKE_SKILLS.get(x,x) for x in values))
+        if updated != values:
+            setattr(player,field,updated)
+            changed = True
+    for old,new in RENAMED_MAKE_SKILLS.items():
+        if old in player.skill_proficiencies:
+            player.skill_proficiencies[new] = max(player.skill_proficiencies.get(new,0),
+                                                  player.skill_proficiencies.pop(old))
+            changed = True
+        if getattr(player,"signature_move",None) == old:
+            player.signature_move = new
+            changed = True
+    return changed
+
+def make_command(session,args):
+    kind = args[0].casefold() if args else ""
+    if kind not in MAKE_SKILLS:
+        session.send("Usage: make <" + "|".join(MAKE_SKILLS) + "> [arguments]")
+        return
+    command(session,kind,args[1:])
+
 def forge_level(player, kind):
     return FORGE_SKILLS[kind][1] + (0 if player.primary_class == "bukijutsu" else 75)
 
 def sync_forge_skills(player, initial=0):
+    migrate_make_skills(player)
     learned = []
     for kind,(skill,_) in MAKE_SKILLS.items():
         eligible = (player.primary_class == "bukijutsu" and player.level >= MEDICAL_SKILLS[kind][1]
@@ -209,7 +238,7 @@ def command(session,kind,args):
         commands.cmd_craft(session, ["pill", "medicine" if kind == "pill" else "antidote", *args])
         return
     if not args:
-        session.send(f"Usage: make{kind} <custom name>" + (" | makearmor <slot> <custom name>" if kind=="armor" else ""))
+        session.send(f"Usage: make {kind} <custom name>" + (" | make armor <slot> <custom name>" if kind=="armor" else ""))
         return
     if kind=="armor":
         import olc
