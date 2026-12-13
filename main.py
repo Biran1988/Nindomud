@@ -34,6 +34,11 @@ def main():
     mainland_landmarks.install_once()
     import civilian_towns
     civilian_towns.install_once()
+    import kinto_tools
+    try:
+        kinto_tools.install_once()
+    except ValueError as error:
+        print(f"[Kinto] Installation safely skipped: {error}")
     import mainland_high_level
     mainland_high_level.install_once()
     import naruto_bridge
