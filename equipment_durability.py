@@ -38,7 +38,7 @@ def state(proto):
     if not cap:
         return None
     top = int(proto.get("max_durability") or cap)
-    remaining = int(proto.get("durability", top))
+    remaining = 0 if proto.get("destroyed_by_wear") else int(proto.get("durability", top))
     # Preserve the percentage of wear on old Diamond-inlaid gear. An old
     # 500/2500 weapon becomes 1000/5000, not a fully repaired weapon.
     # Subsequent wear events persist the converted values exactly once.
@@ -100,13 +100,12 @@ def _wear(session, slot, expected_type):
         if remaining <= max(10, max_uses // 20) and remaining % 10 == 0:
             session.send(f"&Y{item} is badly worn ({remaining:,} durability remaining).&x")
     else:
-        # Preserve the unique prototype, identity, enchantment and stats.
+        # Retain only the reserved prototype identity, not the physical item.
         import commands
-        import item_repair
         commands._apply_equipment_stat_bonuses(session.player, item, sign=-1)
         session.player.equipment.pop(slot, None)
-        item_repair.return_to_inventory(session, item)
-        session.send(f"&RYour {commands.rarity_colored_name(item)} reaches zero durability and is removed to your inventory. Repair it before wearing it again.&x")
+        proto["destroyed_by_wear"] = True
+        session.send(f"&RYour {commands.rarity_colored_name(item)} breaks beyond repair and is destroyed!&x")
     world_autosave.mark_dirty()
     if remaining == 0:
         storage.save_player(session.player)
