@@ -245,6 +245,7 @@ class Player:
     # accepted risk if the player drops/picks up something else and
     # shifts later positions in between uses of the same backpack.
     backpack_contents: Dict[str, List[str]] = field(default_factory=dict)
+    worn_backpack_contents: List[str] = field(default_factory=list)
     inventory: List[str] = field(default_factory=list)
     last_christmas_present_year: int = 0
     last_july_fourth_gift_year: int = 0
@@ -734,6 +735,8 @@ class Player:
                 key: [normalize(item) for item in values] if isinstance(values, list) else values
                 for key, values in data["backpack_contents"].items()
             }
+        if isinstance(data.get("worn_backpack_contents"), list):
+            data["worn_backpack_contents"] = [normalize(item) for item in data["worn_backpack_contents"]]
         if isinstance(data.get("shop_stock"), list):
             for entry in data["shop_stock"]:
                 if isinstance(entry, dict) and "item_name" in entry:
