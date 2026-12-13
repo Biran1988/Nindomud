@@ -771,6 +771,9 @@ def populate() -> None:
     # post-restore, builder-safe installer; mob 779 is never synthesized.
     import iron_tool_shop
     iron_tool_shop.install()
+    import kinto_tools
+    if combat.MOB_TEMPLATES.get(kinto_tools.MOB, {}).get("kinto_tools"):
+        kinto_tools.ensure_catalog()
     # Rank-tier weapon/armor shops (784/786), including elemental auras.
     import jounin_shops
     jounin_shops.install()
