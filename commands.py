@@ -144,6 +144,9 @@ def dispatch_line(session, line: str) -> None:
     if not words:
         return
     lower_words = [w.lower() for w in words]
+    import grand_jounin_exam
+    if grand_jounin_exam.handle_input(session, line):
+        return
     import special_jounin_exam
     if special_jounin_exam.handle_input(session, line):
         return
@@ -816,6 +819,9 @@ def cmd_flee(session, args: List[str]) -> None:
     bypass a closed door -- and clears combat state on both sides for
     PvP, notifying the other player."""
     player = session.player
+    import grand_jounin_exam
+    if grand_jounin_exam.fail(session, "you fled"):
+        return
     import special_jounin_exam
     if special_jounin_exam.fail(session, "you fled"):
         return
@@ -1699,6 +1705,10 @@ def cmd_say(session, args: List[str]) -> None:
         import genin_exam
         genin_exam.start_exam(session)
         return
+    if " ".join(message.lower().split()) in ("start jounin exam", "start jonin exam", "start grand jounin exam"):
+        import grand_jounin_exam
+        grand_jounin_exam.start(session)
+        return
     if " ".join(message.lower().split()) in ("start special jounin exam", "start special jonin exam"):
         import special_jounin_exam
         special_jounin_exam.start(session)
@@ -1962,6 +1972,10 @@ def cmd_ask(session, args: List[str]) -> None:
         if player.village_rank == "chunin":
             import special_jounin_exam
             special_jounin_exam.start(session)
+            return
+        if player.village_rank == "special jonin":
+            import grand_jounin_exam
+            grand_jounin_exam.start(session)
             return
         session.send(kage.handle_promotion_request(player))
         return
@@ -5209,6 +5223,13 @@ def cmd_chunin_exam(session, args: List[str]) -> None:
     of the theft mechanic -- the exam is meant to be survived, not
     retried for free."""
     player = session.player
+    if player.village_rank == "special jonin":
+        import grand_jounin_exam
+        if args and args[0].lower() == "status":
+            grand_jounin_exam.status(session)
+        else:
+            grand_jounin_exam.start(session)
+        return
     if player.village_rank == "chunin":
         import special_jounin_exam
         special_jounin_exam.start(session)

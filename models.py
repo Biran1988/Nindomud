@@ -638,6 +638,10 @@ class Player:
     # False means the Third Hokage must offer the final trial first.
     chunin_final_ready: bool = False
     special_exam_return_vnum: Optional[int] = None
+    jounin_stage: int = 0
+    jounin_retry_at: float = 0.0
+    jounin_active_origin: Optional[int] = None
+    jounin_exam_signature: str = ""
     age: int = 16
 
     # Cosmetic identity choices made at creation (Section 62) -- like

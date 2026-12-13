@@ -81,6 +81,7 @@ def try_cast(session, mob):
     tactical_chance = (50 if getattr(session, "pending_cast", None)
                        and mob.primary_class in ("taijutsu", "bukijutsu") else CAST_CHANCE_PERCENT)
     examiner = bool(getattr(mob, "special_exam_owner", None))
+    grand = bool(getattr(mob, "jounin_exam_owner", None))
     if examiner and now >= mob.next_jutsu_at:
         if mob.health <= mob.max_health * .75 and not getattr(mob, "special_exam_barrier_used", False) and mob.chakra >= 50:
             mob.special_exam_barrier_used = True
@@ -96,7 +97,11 @@ def try_cast(session, mob):
             mob.next_jutsu_at = now + GLOBAL_CAST_DELAY_SECONDS
             session.send(f"&Y{mob.name} creates a shadow clone decoy!&x")
             return True
-        tactical_chance = 55
+        tactical_chance = 85 if grand else 55
+        if grand and mob.health <= mob.max_health * .25 and not getattr(mob, "grand_final_rage", False):
+            mob.grand_final_rage = True
+            mob.attacks += 1
+            session.send(f"&R{mob.name} enters a furious final assault!&x")
     if now < mob.next_jutsu_at or random.randint(1, 100) > tactical_chance:
         return False
     choices = available_jutsu(mob, now)
@@ -115,7 +120,7 @@ def try_cast(session, mob):
     mob.chakra -= jutsu_balance.cast_cost(mob, art, "chakra", apply_control=False)
     mob.stamina -= jutsu_balance.cast_cost(mob, art, "stamina")
     mob.jutsu_cooldowns[key] = now + max(0, float(art.get("cooldown", 0)))
-    mob.next_jutsu_at = now + GLOBAL_CAST_DELAY_SECONDS
+    mob.next_jutsu_at = now + (5 if grand else GLOBAL_CAST_DELAY_SECONDS)
 
     name = art["display_name"]
     hit_roll = derived_stats.hit_roll(mob) + commands.equipped_weapon_hitroll_bonus(mob)

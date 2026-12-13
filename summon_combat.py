@@ -20,6 +20,10 @@ def owner_session(mob):
                  and s.player.name.casefold()==name),None)
 
 def can_attack(session,mob,*,notify=False):
+    if getattr(mob, "jounin_captive", False):
+        if notify:
+            session.send("The rescued shinobi is under your protection.")
+        return False
     owner = getattr(mob, "special_exam_owner", None)
     if owner and owner != session.player.name:
         if notify:

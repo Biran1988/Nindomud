@@ -289,6 +289,8 @@ class Session:
             return
         import special_jounin_exam
         special_jounin_exam.fail(self, "you disconnected", notify=False)
+        import grand_jounin_exam
+        grand_jounin_exam.fail(self, "you disconnected", notify=False)
         self.linkdead_until = (time.time() if now is None else now) + 15 * 60
         import immortal_spy
         immortal_spy.disconnect(self)
@@ -331,6 +333,8 @@ class Session:
     def request_close(self) -> None:
         import special_jounin_exam
         special_jounin_exam.fail(self, "you disconnected", notify=False)
+        import grand_jounin_exam
+        grand_jounin_exam.fail(self, "you disconnected", notify=False)
         import immortal_spy
         immortal_spy.disconnect(self)
         if self.player:
@@ -1201,6 +1205,8 @@ class Session:
 
         import special_jounin_exam
         special_jounin_exam.restore_player(player)
+        import grand_jounin_exam
+        grand_jounin_exam.restore_player(player)
         self.player = player
         self.state = State.PLAYING
         # A disconnected or logged-out tower challenger must always restart
@@ -1385,6 +1391,8 @@ class Session:
         import special_jounin_exam
         special_jounin_exam.prevent_visitor(self, previous_room)
         special_jounin_exam.check_location(self)
+        import grand_jounin_exam
+        grand_jounin_exam.tick(self)
         # Catch every teleport or special movement path, including future
         # commands, in addition to the destination checks at their entry.
         if self.account and self.account.staff_level == "builder":

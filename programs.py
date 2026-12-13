@@ -258,6 +258,9 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
         if new_rank == "genin" and player.village_rank == "student":
             session.send("The Genin rank must be earned through your academy instructor's exam.")
             return False
+        if new_rank == "jonin" and player.village_rank != "jonin":
+            session.send("Jounin rank must be earned through the Grand Jounin Examination.")
+            return False
         if player.village_rank == "chunin" and new_rank in ("special jonin", "jonin"):
             session.send("Special Jounin rank must be earned through the Kage examination.")
             return False

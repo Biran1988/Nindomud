@@ -20,7 +20,7 @@ class RankCapTests(unittest.TestCase):
             "special jonin": 200, "jonin": 250,
         })
         self.assertEqual([level for level, _, _ in kage.PROMOTION_LADDER],
-                         [200])
+                         [])
 
     def test_chunin_exam_gate_is_genin_level_35(self):
         player = Player("ForestCandidate", "ForestCandidate", village_rank="genin",
@@ -36,11 +36,10 @@ class RankCapTests(unittest.TestCase):
         self.assertIn("level 200", kage.handle_promotion_request(player))
         self.assertEqual(player.village_rank, "special jonin")
         player.level = 200
-        with patch.object(kage.data_headbands, "apply_rank_headband"), \
-             patch.object(kage, "announce_rank_up"):
-            message = kage.handle_promotion_request(player)
-        self.assertEqual(player.village_rank, "jonin")
-        self.assertIn("promoted to Jounin", message)
+        player.completed_missions = list(range(750))
+        message = kage.handle_promotion_request(player)
+        self.assertEqual(player.village_rank, "special jonin")
+        self.assertIn("Grand Jounin Examination", message)
 
     def test_student_is_first_rank_at_creation(self):
         self.assertEqual(kage.RANK_ORDER[0], "student")

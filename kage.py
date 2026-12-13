@@ -37,7 +37,6 @@ RANK_LEVEL_CAPS = {
 }
 
 PROMOTION_LADDER: List[Tuple[int, int, str]] = [
-    (RANK_LEVEL_CAPS["special jonin"], 100, "jonin"),
 ]
 
 RANK_ORDER = ["student", "genin", "chunin", "special jonin", "jonin"]
@@ -87,6 +86,15 @@ def rank_announcement(player_name: str, new_rank: str) -> str:
         "Special Jounin": "A master of their craft has risen above the ranks.",
         "Jounin": "The shinobi world welcomes a warrior of the highest rank!",
     }.get(label, "A new milestone has been reached on the shinobi path!")
+    if label == "Jounin":
+        return "\n".join(("", "&Y" + "=" * 70 + "&x",
+            "&Y                    A LEGEND HAS RISEN&x", "",
+            f"&W{player_name}&x &Yhas attained the highest ninja rank!&x",
+            "&WThrough countless battles, unwavering determination and extraordinary mastery,&x",
+            "&Ythe shinobi world welcomes a warrior of the highest attainable rank.&x",
+            "&G                         J O U N I N&x",
+            "&YLet every nation recognize this achievement!&x",
+            "&Y" + "=" * 70 + "&x", ""))
     border = "=" * 62
     return "\n".join((
         "",
@@ -194,6 +202,10 @@ def handle_promotion_request(player: Player) -> str:
     if player.village_rank == "chunin":
         return ("Special Jounin requires level 65, 75 completed missions and a 150% combat Signature Jutsu. "
                 "Ask your village Kage about the Special Jounin Exam to begin.")
+
+    if player.village_rank == "special jonin":
+        return ("The Grand Jounin Examination requires level 200, 750 completed missions, "
+                "all learned combat arts at 100% and a 150% signature. Visit your Kage and type EXAM.")
 
     for min_level, min_missions, next_rank in PROMOTION_LADDER:
         target_index = RANK_ORDER.index(next_rank)

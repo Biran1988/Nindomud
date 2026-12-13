@@ -1491,6 +1491,9 @@ def tick_effects_pulse(session) -> None:
     including its final one -- confirmed as a genuine standalone
     per-round timer, deliberately different from the existing Bleeding
     effect (which only ticks when the target is hit again in combat)."""
+    import grand_jounin_exam
+    if grand_jounin_exam.tick(session):
+        return
     player = session.player
     if player.reaper_seal_id:
         return
@@ -2899,7 +2902,8 @@ def _resolve_summon_round(session, player, mob) -> None:
 def resolve_pulse(session, *, retaliate: bool = True, mob_turns_taken=None) -> None:
     """One player attack round, then one retaliation per surviving enemy."""
     import special_jounin_exam
-    if special_jounin_exam.prevent_visitor(session) or special_jounin_exam.check_location(session):
+    import grand_jounin_exam
+    if special_jounin_exam.prevent_visitor(session) or special_jounin_exam.check_location(session) or grand_jounin_exam.tick(session):
         return
     if mob_turns_taken is None:
         mob_turns_taken = set()
@@ -3512,6 +3516,8 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
         return
     if jutsu.get("jutsu_type") == "trap":
         special_jounin_exam.record_hit(session, mob, colored_name)
+        import grand_jounin_exam
+        grand_jounin_exam.record_hit(session, mob, colored_name)
         ninja_arts.attach_trap(mob, jutsu_key, player.name, owner_level=player.level)
         grow_skill_from_usage(player, jutsu["display_name"], session=session)
         jutsu_colors.send(session, f"You attach {jutsu['display_name']} to {mob.name}. It will detonate in two rounds unless disabled.")
@@ -3575,6 +3581,8 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
     personal_damage = min(mob.health,dmg)
     if personal_damage > 0:
         special_jounin_exam.record_hit(session, mob, colored_name)
+        import grand_jounin_exam
+        grand_jounin_exam.record_hit(session, mob, colored_name)
     mob.health -= dmg
     custom_jutsu.after_hit(session,mob,jutsu,personal_damage)
     hyuga.on_strike(session, mob, jutsu)
@@ -3991,6 +3999,17 @@ def handle_mob_defeat(session, mob: Mob) -> None:
     # Target-bound Amaterasu dies with its mob. This also prevents
     # lingering damage from restarting a Tailed Beast's sealing window.
     mob.mangekyo_amaterasu_caster = None
+    if getattr(mob, "jounin_captive", False):
+        mob.health = 0
+        import grand_jounin_exam
+        grand_jounin_exam.fail(session, "the captive was lost")
+        return
+    if getattr(mob, "jounin_exam_owner", ""):
+        import grand_jounin_exam
+        if not grand_jounin_exam.finish(session, mob):
+            mob.health = mob.max_health
+            disengage_mob(session, mob)
+        return
     if getattr(mob, "special_exam_owner", ""):
         import special_jounin_exam
         if not special_jounin_exam.finish(session, mob):
@@ -4282,6 +4301,8 @@ def handle_player_defeat(session) -> None:
 
     import special_jounin_exam
     special_jounin_exam.fail(session, "you were defeated")
+    import grand_jounin_exam
+    grand_jounin_exam.fail(session, "you were defeated")
     # Losing the final exam resets scrolls and the opponent before hospital.
     if player.in_chunin_exam:
         import chunin_exam
