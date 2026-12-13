@@ -6,9 +6,9 @@
     "ninja exams"
   ],
   "title": "Ninja Exams",
-  "body": "Three rank exams: Genin at Student level 10; Chuunin at Genin level 35 and 25 missions; Special Jounin at Chuunin level 65, 75 missions and a 150% combat Signature Jutsu. At your own Kage use EXAM, SAY START SPECIAL JOUNIN EXAM, or ASK KAGE ABOUT PROMOTION. Pass 9 of 10 written questions, then defeat the private level 100 Jounin examiner after demonstrating your signature technique. Death, fleeing, leaving or disconnecting forfeits both stages. See HELP PROMOTION.",
+  "body": "Syntax: help genin exam | help chuunin exam | exam\n\nTwo rank exams are currently available. Genin: Student level 10, five mastered fundamentals and a ten-question written test with your village instructor. Chuunin: Genin level 35, 25 completed missions, collect both scrolls from hostile mobs and win a solo final battle in your village trial zone. EXAM itself enters the Chuunin trial; it does not start the Genin written exam. Higher ranks use promotion requirements rather than separate exams. See HELP PROMOTION.\n\nRelated help: HELP GENIN EXAM | HELP CHUUNIN EXAM | HELP PROMOTION.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0,
+  "updated_at": 0.0,
   "reviewed_revision": "15.603"
 }
