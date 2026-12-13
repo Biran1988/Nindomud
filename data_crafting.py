@@ -172,6 +172,7 @@ FORGE_SKILLS = {
     "blunt": ("Make Blunt Weapon", 45),
     "polearm": ("Make Polearm", 50),
     "exotic": ("Make Exotic Weapon", 55),
+    "backpack": ("Make Backpack", 25),
 }
 
 # Medical crafting shares skill unlock/training mechanics, but stays Bukijutsu-only.
@@ -201,6 +202,9 @@ def forge_allowed(player,kind):
 
 def command(session,kind,args):
     import commands
+    if kind == "backpack":
+        commands.cmd_craft(session, ["backpack", *args])
+        return
     if kind in MEDICAL_SKILLS:
         commands.cmd_craft(session, ["pill", "medicine" if kind == "pill" else "antidote", *args])
         return
