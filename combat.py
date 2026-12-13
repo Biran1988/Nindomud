@@ -1841,10 +1841,8 @@ def spawn_shadow_clones(player, count: int, element: str = "none") -> List["Mob"
 
 def dismiss_shadow_clones(player) -> int:
     """Removes every currently-summoned clone belonging to this
-    player from whatever room each one is actually in (a clone may
-    have been left behind if the player moved rooms after summoning
-    them -- confirmed design: clones persist independently, not
-    bound to follow the caster around). Returns how many were
+    player from whatever room each one is actually in, including
+    elemental scouts away from their owner. Returns how many were
     removed. Safe to call even if the player has no clones at all
     (returns 0)."""
     removed = 0
@@ -1870,8 +1868,7 @@ def dismiss_shadow_clones(player) -> int:
 
 def active_shadow_clones(player) -> List["Mob"]:
     """Every currently-live clone belonging to this player, across
-    every room (a clone doesn't follow the caster if they move away
-    from it -- see dismiss_shadow_clones' own note). Used for the
+    every room, including elemental scouts. Used for the
     per-round upkeep tick and the caster's own combat-round attack
     loop, both of which need the real, live set rather than a cached
     count that could go stale the moment a clone is popped by someone
@@ -1981,9 +1978,41 @@ def dismiss_summon(player) -> int:
     return removed
 
 
+def follow_owner_shadow_clones(player, from_room: int, to_room: int) -> None:
+    """Move living combat clones with their owner after successful movement.
+
+    Advanced workforce clones are separate from these combat mobs. An
+    elemental clone under manual reconnaissance control remains independent.
+    """
+    if from_room == to_room:
+        return
+    room_mobs = MOBS_BY_ROOM.get(from_room, [])
+    clones = [
+        mob for mob in room_mobs
+        if mob.shadow_clone_owner == player.name and mob.health > 0
+        and mob.room_vnum == from_room
+    ]
+    if not clones:
+        return
+    from session import ACTIVE_SESSIONS
+    controlled_ids = {
+        id(s.controlled_clone) for s in ACTIVE_SESSIONS
+        if getattr(s, "controlled_clone", None) is not None
+    }
+    for clone in clones:
+        if id(clone) in controlled_ids:
+            continue
+        room_mobs.remove(clone)
+        clone.room_vnum = to_room
+        MOBS_BY_ROOM.setdefault(to_room, []).append(clone)
+
+
 def follow_owner_summon(player, from_room: int, to_room: int) -> None:
-    """Summons ordered to follow move with their owner, not by teleporting
-    to unrelated locations or ignoring a stay/guard/sleep command."""
+    """Move combat clones and summons ordered to follow with their owner.
+
+    Summons still respect stay/guard/sleep orders.
+    """
+    follow_owner_shadow_clones(player, from_room, to_room)
     summon = active_summon(player)
     if (summon is None or getattr(summon, "is_toad_stomach_barrier", False)
             or summon.room_vnum != from_room
