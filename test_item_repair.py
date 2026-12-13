@@ -5,7 +5,7 @@ import commands, item_repair, olc, equipment_durability, tool_durability
 from models import Player
 
 class RepairTests(unittest.TestCase):
-    def test_worn_item_survives_full_inventory_and_repair(self):
+    def test_worn_item_is_destroyed_even_with_full_inventory(self):
         p=Player("Tester","Tester",stamina=100)
         item="Blade [forged-vnum:845001]"
         proto=olc.default_object(845001,"Blade")
@@ -20,14 +20,16 @@ class RepairTests(unittest.TestCase):
              patch("jobs.try_deduct_action_stamina",return_value=True):
             self.assertTrue(equipment_durability.wear_weapon(s))
             self.assertEqual(proto["durability"],0)
-            self.assertIn(item,p.inventory)
+            self.assertNotIn(item,p.inventory)
+            self.assertTrue(proto["destroyed_by_wear"])
             self.assertNotIn("wielded",p.equipment)
-            commands.cmd_wield(s,["blade"])
-            self.assertNotIn("wielded",p.equipment)
+            self.assertEqual(len(p.inventory),20)
+            # A stale reference cannot resurrect a destroyed prototype.
+            p.inventory[1]=item
             item_repair.command(s,["blade"])
-            self.assertEqual(proto["durability"],2500)
-            self.assertNotIn("An Iron Ingot",p.inventory)
-            self.assertIn(item,p.inventory)
+            self.assertEqual(proto["durability"],0)
+            self.assertIn("An Iron Ingot",p.inventory)
+            self.assertIn("cannot be repaired",s.send.call_args.args[0])
     def test_tool_repair_preserves_diamond_and_zero(self):
         p=Player("Tester","Tester",stamina=100)
         p.inventory=["A Copper Hoe [diamond] [0/500 uses]","A Copper Ingot"]
@@ -64,3 +66,23 @@ class RepairTests(unittest.TestCase):
         s=NS(player=p,send=Mock())
         self.assertTrue(commands._use_held_job_tool(s,tool))
         self.assertEqual(p.equipment["tool"],"A Copper Hoe [1/250 uses]")
+
+    def test_last_armor_wear_destroys_only_selected_piece(self):
+        p=Player("Tester","Tester",stamina=100)
+        item="Test Vest [forged-vnum:845002]"
+        proto=olc.default_object(845002,"Test Vest")
+        proto.update(item_type="armor",wear_loc="body",craft_materials=["satin"]*2,
+                     crafted_vnum_identity=True,durability=1,max_durability=1500)
+        p.equipment={"body":item,"head":"Other Hat"}
+        p.inventory=["A Piece of Satin"]
+        s=NS(player=p,send=Mock())
+        with patch.dict(olc.OBJECT_TEMPLATES,{845002:proto},clear=True), \
+             patch("storage.save_player"),patch("world_autosave.mark_dirty"), \
+             patch("equipment_durability.random.randint",return_value=1), \
+             patch("commands._apply_equipment_stat_bonuses") as bonuses:
+            self.assertTrue(equipment_durability.wear_armor(s))
+            self.assertEqual(p.equipment,{"head":"Other Hat"})
+            self.assertEqual(p.inventory,["A Piece of Satin"])
+            self.assertEqual(proto["durability"],0)
+            self.assertTrue(proto["destroyed_by_wear"])
+            bonuses.assert_called_once_with(p,item,sign=-1)
