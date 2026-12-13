@@ -34,6 +34,11 @@ def main():
     mainland_landmarks.install_once()
     import civilian_towns
     civilian_towns.install_once()
+    import raichek_fabrics
+    try:
+        raichek_fabrics.install_once()
+    except ValueError as error:
+        print(f"[Raichek] Installation safely skipped: {error}")
     import kinto_tools
     try:
         kinto_tools.install_once()
