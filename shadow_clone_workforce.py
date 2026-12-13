@@ -304,10 +304,9 @@ def _work_step(session, state):
     if tool:
         updated = tool_durability.spend_use(tool)
         if tool_durability.uses_left(updated)[0] == 0:
-            state["exhausted_tool"] = updated
             state["tool"] = ""
             state["tool_base"] = BASIC_TOOLS[task]
-            session.send("&YYour working clone's upgraded tool reaches zero durability and will be returned. It continues with basic gathering.&x")
+            session.send("&YYour working clone's upgraded tool breaks beyond repair and is destroyed! It continues with basic gathering.&x")
         else:
             state["tool"] = updated
     # The basic virtual tool is deliberate: workers need no purchased copper kit.
