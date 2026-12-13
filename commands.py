@@ -6693,6 +6693,7 @@ def cmd_buy(session, args: List[str]) -> None:
         player.ryo -= config.APARTMENT_COST_RYO
         current_room.owner = player.name
         player.apartment_room_vnum = current_room.vnum
+        storage.save_player(player)
         session.send(
             f"You pay {config.APARTMENT_COST_RYO:,} ryo and receive the deed to {current_room.name}. "
             f"It's yours -- type 'recall' anytime to return home."
@@ -6781,7 +6782,7 @@ def cmd_buy(session, args: List[str]) -> None:
     if args and args[0].lower() == "shop":
         current_room = WORLD.get(player.room_vnum)
         if not current_room or not current_room.player_shop:
-            session.send("You can only buy a shop while standing inside a vacant one along Main Street.")
+            session.send("You can only buy a shop while standing inside a vacant player storefront.")
             return
         if current_room.owner is not None:
             session.send("This shop is already claimed. Look for a vacant one.")
@@ -6799,6 +6800,7 @@ def cmd_buy(session, args: List[str]) -> None:
         shopkeeper = combat.spawn_mob(playershops.SHOPKEEPER_TEMPLATE_VNUM, current_room.vnum)
         shopkeeper.player_shop_owner = player.name
         shopkeeper.name = f"{player.name}'s shopkeeper"
+        storage.save_player(player)
         session.send(
             f"You pay {config.PLAYER_SHOP_COST_RYO:,} ryo and claim {current_room.name}. "
             f"Give items to your shopkeeper (see 'help give') and use 'price' to set what they sell for."
@@ -9321,6 +9323,9 @@ def cmd_backpack(session, args: List[str]) -> None:
         bags = [(position, name) for position, name in enumerate(player.inventory)
                 if (proto := _find_object_prototype_by_name(name))
                 and proto.get("container_capacity", 0) > 0]
+        worn = player.equipment.get("back")
+        if _back_container(worn):
+            bags.insert(0,(-1,worn))
         if not bags:
             session.send("You aren't carrying a backpack or container.")
             return
@@ -9398,7 +9403,7 @@ def cmd_put(session, args: List[str]) -> None:
     inventory.remove_carried_at(player, item_position)
     if position >= 0 and item_position < position:
         position -= 1
-    contents = player.backpack_contents.setdefault(str(position), [])
+    contents = _backpack_items(player,position,create=True)
     contents.append(match)
     session.send(f"You put {rarity_colored_name(match)} in {rarity_colored_name(backpack_name)}.")
 
@@ -9412,7 +9417,7 @@ def _get_from_backpack(session, item_query: str, backpack_query: str) -> None:
         session.send("You aren't carrying a container by that name.")
         return
 
-    contents = player.backpack_contents.get(str(position), [])
+    contents = _backpack_items(player,position)
     item_index, item_keyword = inventory.parse_indexed_query(item_query)
     item_matches = [i for i, name in enumerate(contents) if _item_matches(item_keyword, name)]
     if item_index > len(item_matches) or item_index < 1:
