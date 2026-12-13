@@ -3334,6 +3334,46 @@ def _free_wear_slot(wear_loc: str, equipment: dict, *, wear_all=False):
     return wear_loc
 
 
+def _back_container(item):
+    proto = _find_object_prototype_by_name(item) if item else None
+    return bool(proto and proto.get("container_capacity",0) > 0)
+
+
+def _equip_back_item(session, position):
+    """Move a bag and its contents together; never lose replaced back gear."""
+    player = session.player
+    item = player.inventory[position]
+    previous = player.equipment.get("back")
+    working = list(player.inventory)
+    working.pop(position)
+    if previous:
+        ok, reason = inventory.add_item(working, previous)
+        if not ok:
+            session.send(inventory.full_message(reason, previous))
+            return False
+    packed = player.backpack_contents.pop(str(position), [])
+    previous_contents = getattr(player,"worn_backpack_contents", [])
+    inventory.remove_carried_at(player, position)
+    if previous:
+        inventory.add_item(player.inventory, previous)
+        if previous_contents:
+            player.backpack_contents[str(len(player.inventory)-1)] = previous_contents
+        _apply_equipment_stat_bonuses(player, previous, sign=-1)
+        session.send(f"You stop using {rarity_colored_name(previous)}.")
+    player.equipment["back"] = item
+    player.worn_backpack_contents = packed
+    _apply_equipment_stat_bonuses(player,item,sign=1)
+    return True
+
+
+def _restore_back_contents(player, slot):
+    if slot == "back":
+        contents = getattr(player,"worn_backpack_contents", [])
+        if contents:
+            player.backpack_contents[str(len(player.inventory)-1)] = contents
+        player.worn_backpack_contents = []
+
+
 def _equip_item(session, args: List[str], accepted_locs, verb: str) -> None:
     """Equips an item into ITS OWN wear_loc (an item's own prototype
     field, not a slot forced by which command the player typed) --
@@ -3348,7 +3388,10 @@ def _equip_item(session, args: List[str], accepted_locs, verb: str) -> None:
     # Inventory items take precedence. Two separate VNUMs can have the
     # same visible name, so don't reject a new piece just because its label
     # matches something already equipped. Numbered keywords select copies.
-    match = find_indexed_item(query, player.inventory)
+    index, keyword = inventory.parse_indexed_query(query)
+    positions = [i for i,name in enumerate(player.inventory) if _item_matches(keyword,name)]
+    position = positions[index-1] if 1 <= index <= len(positions) else None
+    match = player.inventory[position] if position is not None else None
     if not match:
         already_equipped = find_indexed_item(query, list(player.equipment.values()))
         if already_equipped:
@@ -3374,10 +3417,16 @@ def _equip_item(session, args: List[str], accepted_locs, verb: str) -> None:
         session.send(f"Both {wear_loc} jewelry slots are occupied. Remove one first.")
         return
     previous = player.equipment.get(slot)
-    if previous == match:
+    if previous == match and not (slot == "back" and _back_container(match)):
         session.send(f"You already have {match} in the {slot} slot.")
         return
 
+    if slot == "back" and (_back_container(match) or _back_container(previous)):
+        if not _equip_back_item(session,position):
+            return
+        session.send(f"You wear {rarity_colored_name(match)}.")
+        _fire_item_trigger(session,match,"wear")
+        return
     inventory.remove_carried(player, match)
     if previous and previous != match:
         ok, reason = inventory.add_item(player.inventory, previous)
@@ -3438,9 +3487,13 @@ def _wear_all(session) -> None:
         slot = _free_wear_slot(wear_loc, player.equipment, wear_all=True)
         if slot is None:
             continue
-        inventory.remove_carried(player, item)
-        player.equipment[slot] = item
-        _apply_equipment_stat_bonuses(player, item, sign=1)
+        if slot == "back" and _back_container(item):
+            if not _equip_back_item(session,player.inventory.index(item)):
+                continue
+        else:
+            inventory.remove_carried(player, item)
+            player.equipment[slot] = item
+            _apply_equipment_stat_bonuses(player, item, sign=1)
         if wear_loc == "wielded":
             weapon_type = data_weapons.weapon_type_for_item(item)
             if weapon_type:
@@ -3488,6 +3541,7 @@ def cmd_remove(session, args: List[str]) -> None:
     if not ok:
         session.send(inventory.full_message(reason, item))
         return
+    _restore_back_contents(player, match_slot)
     del player.equipment[match_slot]
     _apply_equipment_stat_bonuses(player, item, sign=-1)
     session.send(f"You remove {item}.")
@@ -3513,6 +3567,7 @@ def _remove_all(session) -> None:
             session.send(inventory.full_message(reason, item))
             session.send(f"With nowhere to put it, {rarity_colored_name(item)} stays equipped.")
             continue
+        _restore_back_contents(player, slot)
         del player.equipment[slot]
         _apply_equipment_stat_bonuses(player, item, sign=-1)
         removed_count += 1
@@ -9235,6 +9290,9 @@ def _find_backpack_position(player, backpack_query: str):
     way, not just a fixed, hardcoded "backpack" item."""
     index, keyword = inventory.parse_indexed_query(backpack_query)
     candidates_with_positions = []
+    worn = player.equipment.get("back")
+    if worn and _back_container(worn) and _item_matches(keyword,worn):
+        candidates_with_positions.append((-1,worn))
     for position, item_name in enumerate(player.inventory):
         if not _item_matches(keyword, item_name):
             continue
@@ -9244,6 +9302,16 @@ def _find_backpack_position(player, backpack_query: str):
     if index > len(candidates_with_positions) or index < 1:
         return None, None
     return candidates_with_positions[index - 1]
+
+
+def _backpack_items(player,position,create=False):
+    if position == -1:
+        if not hasattr(player,"worn_backpack_contents"):
+            player.worn_backpack_contents = []
+        return player.worn_backpack_contents
+    if create:
+        return player.backpack_contents.setdefault(str(position), [])
+    return player.backpack_contents.get(str(position), [])
 
 
 def cmd_backpack(session, args: List[str]) -> None:
@@ -9257,7 +9325,7 @@ def cmd_backpack(session, args: List[str]) -> None:
             session.send("You aren't carrying a backpack or container.")
             return
         session.send("Your containers:\n" + "\n".join(
-            f"  {name}: {len(player.backpack_contents.get(str(pos), []))}/"
+            f"  {name}: {len(_backpack_items(player,pos))}/"
             f"{_find_object_prototype_by_name(name)['container_capacity']} items"
             for pos, name in bags))
         return
@@ -9265,7 +9333,7 @@ def cmd_backpack(session, args: List[str]) -> None:
     if position is None:
         session.send("You aren't carrying a container by that name.")
         return
-    contents = player.backpack_contents.get(str(position), [])
+    contents = _backpack_items(player,position)
     capacity = _find_object_prototype_by_name(name)["container_capacity"]
     lines = [f"{rarity_colored_name(name)} ({len(contents)}/{capacity} items):"]
     lines += [f"  {rarity_colored_name(item)}" for item in contents] if contents else ["  (empty)"]
@@ -9322,13 +9390,13 @@ def cmd_put(session, args: List[str]) -> None:
 
     proto = _find_object_prototype_by_name(backpack_name)
     capacity = proto.get("container_capacity", 0) if proto else 0
-    contents = player.backpack_contents.setdefault(str(position), [])
+    contents = _backpack_items(player,position,create=True)
     if len(contents) >= capacity:
         session.send(f"{rarity_colored_name(backpack_name)} is full.")
         return
 
     inventory.remove_carried_at(player, item_position)
-    if item_position < position:
+    if position >= 0 and item_position < position:
         position -= 1
     contents = player.backpack_contents.setdefault(str(position), [])
     contents.append(match)
