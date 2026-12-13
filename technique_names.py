@@ -29,7 +29,7 @@ def migrate_player(player):
         if any(OLD_NAME in x for x in values):
             setattr(player, field, [scroll_name(x) for x in values])
             changed = True
-    for items in player.backpack_contents.values():
+    for items in [*player.backpack_contents.values(), getattr(player,"worn_backpack_contents",[])]:
         for i, item in enumerate(items):
             if OLD_NAME in item:
                 items[i] = scroll_name(item)
