@@ -35,7 +35,7 @@ class DurabilityTests(unittest.TestCase):
             self.assertEqual(obj["durability"], expected)
         self.assertIsNone(durability.state({"item_type": "weapon"}))
 
-    def test_weapon_zero_preserves_vnum_and_item_name(self):
+    def test_weapon_zero_destroys_item_and_reserves_vnum(self):
         vnum = 500000
         name = "The Silver Moon"
         obj = {"short_desc": name, "item_type": "weapon",
@@ -51,7 +51,8 @@ class DurabilityTests(unittest.TestCase):
             self.assertTrue(durability.wear_weapon(s))
             self.assertNotIn("wielded", actor.equipment)
             self.assertIn(vnum, olc.OBJECT_TEMPLATES)
-            self.assertEqual(actor.inventory, [name])
+            self.assertEqual(actor.inventory, [])
+            self.assertTrue(obj["destroyed_by_wear"])
             self.assertEqual(obj["durability"], 0)
             self.assertNotEqual(commands._allocate_crafted_item_vnum(), vnum)
         self.assertIn(name, " ".join(messages))
