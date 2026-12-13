@@ -7732,11 +7732,9 @@ def _use_held_job_tool(session, held_tool: str) -> bool:
         return False
     updated = tool_durability.spend_use(held_tool)
     if remaining == 1:
-        import item_repair
         _apply_equipment_stat_bonuses(player, held_tool, sign=-1)
         del player.equipment["tool"]
-        item_repair.return_to_inventory(session, updated)
-        session.send(f"&R{tool_durability.base_name(held_tool)} reaches zero durability and returns to your inventory. Repair it before holding it again.&x")
+        session.send(f"&R{tool_durability.base_name(held_tool)} breaks beyond repair and is destroyed!&x")
         storage.save_player(player)
     else:
         player.equipment["tool"] = updated
