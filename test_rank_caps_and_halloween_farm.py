@@ -20,7 +20,7 @@ class RankCapTests(unittest.TestCase):
             "special jonin": 200, "jonin": 250,
         })
         self.assertEqual([level for level, _, _ in kage.PROMOTION_LADDER],
-                         [65, 200])
+                         [200])
 
     def test_chunin_exam_gate_is_genin_level_35(self):
         player = Player("ForestCandidate", "ForestCandidate", village_rank="genin",

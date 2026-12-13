@@ -84,6 +84,7 @@ def snapshot_world() -> dict:
             for vnum, room in world.WORLD.rooms.items()
             if not halloween_event.owns_room(vnum, room) and not room.reaper_prison
             and not ocean_expansion.is_temporary(vnum)
+            and not getattr(room, "special_exam", False)
             and not ("boat" in room.flags and room.name.startswith("Public Rental ("))
         },
         "mobs": {
@@ -92,6 +93,7 @@ def snapshot_world() -> dict:
             if vnum not in (seasonal_events.SANTA_VNUM, seasonal_events.TURKEY_VNUM,
                             seasonal_events.UNCLE_SAM_VNUM, seasonal_events.JEDI_VNUM)
             and not template.get(halloween_event.TAG)
+            and not template.get("special_exam")
         },
         "items": {
             str(vnum): dict(template)

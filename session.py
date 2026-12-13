@@ -287,6 +287,8 @@ class Session:
         """
         if self.state != State.PLAYING or not self.player:
             return
+        import special_jounin_exam
+        special_jounin_exam.fail(self, "you disconnected", notify=False)
         self.linkdead_until = (time.time() if now is None else now) + 15 * 60
         import immortal_spy
         immortal_spy.disconnect(self)
@@ -327,6 +329,8 @@ class Session:
         # Link-dead transitions are private; no server-wide announcement.
 
     def request_close(self) -> None:
+        import special_jounin_exam
+        special_jounin_exam.fail(self, "you disconnected", notify=False)
         import immortal_spy
         immortal_spy.disconnect(self)
         if self.player:
@@ -1195,6 +1199,8 @@ class Session:
             player.room_vnum = player.halloween_return_vnum
             player.halloween_return_vnum = 0
 
+        import special_jounin_exam
+        special_jounin_exam.restore_player(player)
         self.player = player
         self.state = State.PLAYING
         # A disconnected or logged-out tower challenger must always restart
@@ -1376,6 +1382,8 @@ class Session:
             return
         previous_room = self.player.room_vnum
         commands.dispatch_line(self, line)
+        import special_jounin_exam
+        special_jounin_exam.check_location(self)
         # Catch every teleport or special movement path, including future
         # commands, in addition to the destination checks at their entry.
         if self.account and self.account.staff_level == "builder":

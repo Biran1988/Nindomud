@@ -20,6 +20,11 @@ def owner_session(mob):
                  and s.player.name.casefold()==name),None)
 
 def can_attack(session,mob,*,notify=False):
+    owner = getattr(mob, "special_exam_owner", None)
+    if owner and owner != session.player.name:
+        if notify:
+            session.send("That examiner belongs to another candidate.")
+        return False
     escort_owner = getattr(mob, "escort_owner", None)
     if escort_owner and session.player.name.casefold() != escort_owner:
         if notify:

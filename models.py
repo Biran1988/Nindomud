@@ -637,6 +637,7 @@ class Player:
     # Persist the player's YES answer across quitting, reconnects and reboots.
     # False means the Third Hokage must offer the final trial first.
     chunin_final_ready: bool = False
+    special_exam_return_vnum: Optional[int] = None
     age: int = 16
 
     # Cosmetic identity choices made at creation (Section 62) -- like

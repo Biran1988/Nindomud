@@ -34,7 +34,8 @@ def available_jutsu(mob, now=None):
     now = time.time() if now is None else now
     found = []
     for key, art in data_jutsu.JUTSU.items():
-        if art.get("class_requirement") not in (mob.primary_class, "general"):
+        classes = (mob.primary_class, "general", "genjutsu") if getattr(mob, "special_exam_owner", None) else (mob.primary_class, "general")
+        if art.get("class_requirement") not in classes:
             continue
         if art.get("level_requirement", 251) > mob.level:
             continue
@@ -79,6 +80,23 @@ def try_cast(session, mob):
     now = time.time()
     tactical_chance = (50 if getattr(session, "pending_cast", None)
                        and mob.primary_class in ("taijutsu", "bukijutsu") else CAST_CHANCE_PERCENT)
+    examiner = bool(getattr(mob, "special_exam_owner", None))
+    if examiner and now >= mob.next_jutsu_at:
+        if mob.health <= mob.max_health * .75 and not getattr(mob, "special_exam_barrier_used", False) and mob.chakra >= 50:
+            mob.special_exam_barrier_used = True
+            mob.chakra -= 50
+            status_effects.apply_effect(mob.active_status_effects, "barrier", source=mob.name)
+            mob.next_jutsu_at = now + GLOBAL_CAST_DELAY_SECONDS
+            session.send(f"&Y{mob.name} raises a protective chakra barrier!&x")
+            return True
+        if mob.health <= mob.max_health * .5 and not getattr(mob, "special_exam_clone_used", False) and mob.chakra >= 50:
+            mob.special_exam_clone_used = True
+            mob.special_exam_decoy = True
+            mob.chakra -= 50
+            mob.next_jutsu_at = now + GLOBAL_CAST_DELAY_SECONDS
+            session.send(f"&Y{mob.name} creates a shadow clone decoy!&x")
+            return True
+        tactical_chance = 55
     if now < mob.next_jutsu_at or random.randint(1, 100) > tactical_chance:
         return False
     choices = available_jutsu(mob, now)
@@ -92,6 +110,8 @@ def try_cast(session, mob):
 
     import combat_tactics
     key, art = combat_tactics.choose_npc_jutsu(session, mob, choices)
+    if examiner and not mob.special_exam_signature and art.get("class_requirement") == mob.primary_class:
+        mob.special_exam_signature = key
     mob.chakra -= jutsu_balance.cast_cost(mob, art, "chakra", apply_control=False)
     mob.stamina -= jutsu_balance.cast_cost(mob, art, "stamina")
     mob.jutsu_cooldowns[key] = now + max(0, float(art.get("cooldown", 0)))
@@ -133,6 +153,8 @@ def try_cast(session, mob):
         damage = max(1, round(damage * art.get("ambush_multiplier", 1.0)))
     damage = min(jutsu_balance.boosted_damage(mob, art, damage),
                  pve_balance.npc_jutsu_cap(mob))
+    if examiner and mob.special_exam_signature == key:
+        damage = round(damage * 1.25)
     if player.sharingan_active and player.bloodline_tomoe >= 3:
         damage = combat._sharingan_predict_and_reduce_damage(player, damage)
     damage = status_effects.reduce_outgoing_damage(mob.active_status_effects, damage)

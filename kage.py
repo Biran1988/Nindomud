@@ -37,7 +37,6 @@ RANK_LEVEL_CAPS = {
 }
 
 PROMOTION_LADDER: List[Tuple[int, int, str]] = [
-    (RANK_LEVEL_CAPS["chunin"], 50, "special jonin"),
     (RANK_LEVEL_CAPS["special jonin"], 100, "jonin"),
 ]
 
@@ -181,6 +180,10 @@ def handle_promotion_request(player: Player) -> str:
             f"{kage_title(player.village)} says, \"I don't hand out that promotion myself -- "
             f"the Chuunin Exam decides who's ready. Take the exam ('exam') once you're qualified.\""
         )
+
+    if player.village_rank == "chunin":
+        return ("Special Jounin requires level 65, 75 completed missions and a 150% combat Signature Jutsu. "
+                "Ask your village Kage about the Special Jounin Exam to begin.")
 
     for min_level, min_missions, next_rank in PROMOTION_LADDER:
         target_index = RANK_ORDER.index(next_rank)

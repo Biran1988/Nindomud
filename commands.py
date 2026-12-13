@@ -144,6 +144,9 @@ def dispatch_line(session, line: str) -> None:
     if not words:
         return
     lower_words = [w.lower() for w in words]
+    import special_jounin_exam
+    if special_jounin_exam.handle_input(session, line):
+        return
     # Contract consent is a direct yes/no prompt only while a live request
     # belongs to this specific player; ordinary yes/no semantics are unchanged.
     if len(lower_words) == 1 and lower_words[0] in {"yes", "no"}:
@@ -813,6 +816,9 @@ def cmd_flee(session, args: List[str]) -> None:
     bypass a closed door -- and clears combat state on both sides for
     PvP, notifying the other player."""
     player = session.player
+    import special_jounin_exam
+    if special_jounin_exam.fail(session, "you fled"):
+        return
     if session.combat_target is None and session.pvp_target is None:
         session.send("You aren't fighting anyone.")
         return
@@ -1693,6 +1699,10 @@ def cmd_say(session, args: List[str]) -> None:
         import genin_exam
         genin_exam.start_exam(session)
         return
+    if " ".join(message.lower().split()) in ("start special jounin exam", "start special jonin exam"):
+        import special_jounin_exam
+        special_jounin_exam.start(session)
+        return
     if player.room_vnum == chunin_exam.tower_for(player) and message.strip().lower() in ("ready", "submit scrolls", "final trial"):
         if chunin_exam.start_final_trial(session):
             cmd_look(session, [])
@@ -1948,7 +1958,11 @@ def cmd_ask(session, args: List[str]) -> None:
             cmd_look(session, [])
         return
     village_rooms = content._VILLAGE_ROOMS.get(player.village)
-    if village_rooms and player.room_vnum == village_rooms["kage"] and "promotion" in topic:
+    if village_rooms and player.room_vnum == village_rooms["kage"] and ("promotion" in topic or "exam" in topic):
+        if player.village_rank == "chunin":
+            import special_jounin_exam
+            special_jounin_exam.start(session)
+            return
         session.send(kage.handle_promotion_request(player))
         return
     session.send("There is no one here to ask about that.")
@@ -5195,6 +5209,10 @@ def cmd_chunin_exam(session, args: List[str]) -> None:
     of the theft mechanic -- the exam is meant to be survived, not
     retried for free."""
     player = session.player
+    if player.village_rank == "chunin":
+        import special_jounin_exam
+        special_jounin_exam.start(session)
+        return
     if player.village_rank != "genin":
         session.send("The Chuunin Exam is only open to Genin.")
         return

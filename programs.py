@@ -258,6 +258,9 @@ def run_action(session, action: str, args: str, speaker_name: str = "Something",
         if new_rank == "genin" and player.village_rank == "student":
             session.send("The Genin rank must be earned through your academy instructor's exam.")
             return False
+        if player.village_rank == "chunin" and new_rank in ("special jonin", "jonin"):
+            session.send("Special Jounin rank must be earned through the Kage examination.")
+            return False
         player.village_rank = new_rank
         data_headbands.apply_rank_headband(player, "kage" if player.is_kage else new_rank)
         session.send(f"&Y{speaker_name} promotes you to {kage.rank_label(new_rank)}!&x")
