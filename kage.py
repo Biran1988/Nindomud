@@ -78,26 +78,36 @@ def handle_mission_redirect(player: Player) -> str:
     return f"{kage_title(player.village)} says, \"I don't hand out missions myself -- check the mission board.\""
 
 
-def announce_rank_up(player_name: str, new_rank: str) -> None:
-    """A genuinely GLOBAL announcement -- every connected, playing
-    session, regardless of room or village -- the moment a player's
-    rank changes, per direct request/confirmation ("i want an
-    announcmenet for when i player gains a rank that is global" ->
-    confirmed: every rank-change path in the game (Kage promotions,
-    the Chuunin Exam, and the new mob-driven set_rank program action)
-    triggers this same announcement, confirmed exact wording).
+def rank_announcement(player_name: str, new_rank: str) -> str:
+    """A rank-specific celebration, using the normal MUD color codes."""
+    label = rank_label(new_rank)
+    flavor = {
+        "Genin": "A new shinobi rises! Their ninja journey has begun.",
+        "Chuunin": "Through courage and skill, a shinobi earns greater honor.",
+        "Special Jounin": "A master of their craft has risen above the ranks.",
+        "Jounin": "The shinobi world welcomes a warrior of the highest rank!",
+    }.get(label, "A new milestone has been reached on the shinobi path!")
+    border = "=" * 62
+    return "\n".join((
+        "",
+        f"&Y{border}&x",
+        "&Y                 [ SHINOBI WORLD ANNOUNCEMENT ]&x",
+        "",
+        f"  &W{player_name}&x &Yhas been promoted to &G{label.upper()}&Y!&x",
+        f"  &W{flavor}&x",
+        "  &YJoin us in congratulating this shinobi!&x",
+        "",
+        f"&Y{border}&x",
+        "",
+    ))
 
-    A standalone function, not a Session method, since some
-    rank-change call sites (Kage promotions, via handle_promotion_
-    request below) only ever receive a bare Player object, with no
-    live Session to broadcast from. Reaches every connected session
-    directly via session.ACTIVE_SESSIONS, the same real, global list
-    Session.broadcast_all itself already reads from, rather than
-    requiring every caller to have (or fake) a session reference."""
+
+def announce_rank_up(player_name: str, new_rank: str) -> None:
+    """Celebrate earned rank changes across every connected playing session."""
     import session as session_module
 
-    message = f"&Y{player_name} has been promoted to {rank_label(new_rank)}!&x"
-    for s in session_module.ACTIVE_SESSIONS:
+    message = rank_announcement(player_name, new_rank)
+    for s in list(session_module.ACTIVE_SESSIONS):
         if s.state.name == "PLAYING":
             s.send(message)
             s.send_prompt()

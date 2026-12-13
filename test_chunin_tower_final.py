@@ -108,9 +108,25 @@ class ChuninTowerFinalTests(unittest.TestCase):
         with patch("session.ACTIVE_SESSIONS", [playing, disconnected]):
             kage.announce_rank_up(self.player.name, "chunin")
         playing.send.assert_called_once_with(
-            f"&Y{self.player.name} has been promoted to Chuunin!&x")
+            kage.rank_announcement(self.player.name, "chunin"))
+        announcement = playing.send.call_args.args[0]
+        self.assertIn("SHINOBI WORLD ANNOUNCEMENT", announcement)
+        self.assertIn(self.player.name, announcement)
+        self.assertIn("CHUUNIN", announcement)
+        self.assertIn("Join us in congratulating", announcement)
+        self.assertGreater(len(announcement.splitlines()), 5)
         playing.send_prompt.assert_called_once()
         disconnected.send.assert_not_called()
+
+    def test_rank_celebrations_are_distinct(self):
+        import kage
+        messages = [kage.rank_announcement("Aspirant", rank)
+                    for rank in ("genin", "chunin", "special jonin", "jonin")]
+        self.assertEqual(len(set(messages)), 4)
+        for rank, message in zip(("GENIN", "CHUUNIN", "SPECIAL JOUNIN", "JOUNIN"), messages):
+            self.assertIn(rank, message)
+            self.assertIn("Aspirant", message)
+            self.assertIn("Join us in congratulating", message)
 
     def test_old_hell_scroll_still_counts_as_earth(self):
         self.assertEqual(exam.SCROLLS, (exam.HEAVEN_SCROLL, exam.EARTH_SCROLL))
