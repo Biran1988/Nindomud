@@ -37,22 +37,20 @@ from typing import Optional
 
 
 def find_mob_anywhere_in_world(combat_module, query: str):
-    """A genuinely world-wide version of combat.find_mob's own exact
-    matching logic (case-insensitive substring), per direct
-    confirmation ("The player can name ANY mob/player by name from
-    anywhere, and the game searches the whole world to find them
-    first"). Returns the first live combat.Mob instance anywhere in
-    the world whose name matches, or None. If several different
-    live mobs share a matching name, this deliberately returns
-    whichever one is found first (iteration order over
-    MOBS_BY_ROOM) -- Track doesn't need a specific instance chosen
-    over another identically-named one, just a genuine, real match to
-    start tracking."""
-    query = query.lower()
+    """Return the Nth live world-wide mob matching a case-insensitive
+    substring, using the same N.keyword syntax as room targeting.
+    A bare keyword selects the first match in the existing world order.
+    """
+    from inventory import parse_indexed_query
+
+    index, keyword = parse_indexed_query(query)
+    keyword = keyword.lower()
     for room_mobs in combat_module.MOBS_BY_ROOM.values():
         for mob in room_mobs:
-            if query in mob.name.lower():
-                return mob
+            if mob.health > 0 and keyword in mob.name.lower():
+                index -= 1
+                if index == 0:
+                    return mob
     return None
 
 
@@ -249,6 +247,7 @@ def tick_tracking(session) -> None:
     if player.chakra < TRACK_UPKEEP_PER_PULSE:
         session.send("&YYou're out of chakra -- you lose the trail.&x")
         stop_tracking(player)
+        session.send_prompt()
         return
 
     if session.combat_target is not None or session.pvp_target is not None:
@@ -262,11 +261,13 @@ def tick_tracking(session) -> None:
     if target_vnum is None:
         session.send("&YYou lose the trail -- your target is nowhere to be found.&x")
         stop_tracking(player)
+        session.send_prompt()
         return
 
     if target_vnum == player.room_vnum:
         session.send("&GYou've caught up with your target!&x")
         stop_tracking(player)
+        session.send_prompt()
         return
 
     advanced = has_advanced_tracking(player)
@@ -274,6 +275,7 @@ def tick_tracking(session) -> None:
     if not advanced and (area is None or area.name != player.tracking_area_name):
         session.send("&YYour target has slipped out of range -- you lose the trail.&x")
         stop_tracking(player)
+        session.send_prompt()
         return
 
     # Level-20 Advanced Tracking removes area borders; level-50 Hidden
@@ -284,6 +286,7 @@ def tick_tracking(session) -> None:
     if not path:
         session.send("&YYou lose the trail -- there's no way to reach your target from here.&x")
         stop_tracking(player)
+        session.send_prompt()
         return
 
     player.chakra -= TRACK_UPKEEP_PER_PULSE
@@ -294,3 +297,5 @@ def tick_tracking(session) -> None:
         player, ADVANCED_TRACK_SKILL if advanced else "Track", session=session)
     direction = path[0]
     commands_module.cmd_move(session, direction)
+    # Automatic moves bypass the normal command dispatcher prompt.
+    session.send_prompt()
