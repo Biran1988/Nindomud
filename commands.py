@@ -8486,8 +8486,13 @@ def _craft_backpack(session, args: List[str]) -> None:
     """Sew a backpack from the first complete eligible fabric stack."""
     import data_crafting
     player = session.player
-    if not data_crafting.can_craft(player):
-        session.send("Backpack crafting requires Bukijutsu level 25+ or any class level 100+.")
+    skill = data_crafting.FORGE_SKILLS["backpack"][0]
+    import skill_training
+    if not data_crafting.forge_allowed(player, "backpack"):
+        session.send("Make Backpack requires Bukijutsu level 25+ or any class level 100+.")
+        return
+    if skill not in player.learned_skills or skill_training.needs_first_practice(player, skill):
+        session.send("Learn and practice Make Backpack with a teacher first.")
         return
     if session.is_busy():
         session.send("You're already busy with something.")
@@ -8496,7 +8501,7 @@ def _craft_backpack(session, args: List[str]) -> None:
     # but old metal tiers are no longer valid recipes.
     material = " ".join(args).casefold().strip() if args else data_crafting.first_fabric(player)
     if material not in data_crafting.allowed_fabrics(player):
-        session.send("Carry two matching eligible pieces of fabric. Only Bukijutsu may use Canvas, Leather or Kevlar. Usage: craft backpack")
+        session.send("Carry two matching eligible pieces of fabric. Only Bukijutsu may use Canvas, Leather or Kevlar. Usage: makebackpack [satin|canvas|leather|kevlar]")
         return
     recipe = data_crafting.BACKPACK_RECIPES[material]
     def available():
@@ -8515,7 +8520,9 @@ def _craft_backpack(session, args: List[str]) -> None:
         session.send("You don't have enough stamina.")
         return
     def resolve():
-        if not data_crafting.can_craft(player) or material not in data_crafting.allowed_fabrics(player):
+        if (not data_crafting.forge_allowed(player, "backpack")
+                or skill not in player.learned_skills or skill_training.needs_first_practice(player, skill)
+                or material not in data_crafting.allowed_fabrics(player)):
             session.send("You no longer meet the backpack crafting requirements.")
             return
         items = available()[:2]
@@ -8532,6 +8539,7 @@ def _craft_backpack(session, args: List[str]) -> None:
         for item in items:
             inventory.remove_carried(player, item)
         inventory.add_item(player.inventory, recipe["name"])
+        combat.grow_skill_from_usage(player, skill, session=session)
         storage.save_player(player)
         capacity = olc.OBJECT_TEMPLATES[recipe["vnum"]]["container_capacity"]
         session.send(f"&GYou craft {recipe['name']}! It holds up to {capacity} items. "
@@ -8630,7 +8638,7 @@ def cmd_craft(session, args: List[str]) -> None:
         return
 
     if len(args) < 3 or args[0].lower() not in ("weapon", "armor"):
-        session.send("Usage: craft backpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> | craft armor <slot|aura|ca> <name> | makepill <level> | makeantidote <level>")
+        session.send("Usage: makebackpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> | craft armor <slot|aura|ca> <name> | makepill <level> | makeantidote <level>")
         return
 
     kind = args[0].lower()
