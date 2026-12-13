@@ -116,7 +116,7 @@ def premium_accepts(template,item):
 def buy_price(shopkeeper,vnum,obj,normal):
     import combat,data_crafting
     t=combat.MOB_TEMPLATES.get(getattr(shopkeeper,"template_vnum",None),{})
-    if t.get("bamboo_master_tools") and obj.get("short_desc") in {
+    if (t.get("bamboo_master_tools") or t.get("kinto_tools")) and obj.get("short_desc") in {
         data_crafting.job_tool_name(k,"chakra") for k in TOOL_KINDS}:
         if obj.get("short_desc")==data_crafting.job_tool_name("rod","chakra"):
             return MASTER_ROD_PRICE
