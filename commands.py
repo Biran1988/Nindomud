@@ -8501,7 +8501,7 @@ def _craft_backpack(session, args: List[str]) -> None:
     # but old metal tiers are no longer valid recipes.
     material = " ".join(args).casefold().strip() if args else data_crafting.first_fabric(player)
     if material not in data_crafting.allowed_fabrics(player):
-        session.send("Carry two matching eligible pieces of fabric. Only Bukijutsu may use Canvas, Leather or Kevlar. Usage: makebackpack [satin|canvas|leather|kevlar]")
+        session.send("Carry two matching eligible pieces of fabric. Only Bukijutsu may use Canvas, Leather or Kevlar. Usage: make backpack [satin|canvas|leather|kevlar]")
         return
     recipe = data_crafting.BACKPACK_RECIPES[material]
     def available():
@@ -8584,7 +8584,7 @@ def cmd_craft(session, args: List[str]) -> None:
             session.send(f"Pill crafting is Bukijutsu-only and unlocks at level {pill_crafting.MIN_CRAFTER_LEVEL}.")
             return
         if len(args) != 3 or args[1].lower() not in ("antidote", "medicine") or not args[2].isdigit():
-            session.send("Usage: makeantidote <level> | makepill <level>")
+            session.send("Usage: make antidote <level> | make pill <level>")
             return
         import skill_training
         skill = data_crafting.MEDICAL_SKILLS["antidote" if args[1].lower() == "antidote" else "pill"][0]
@@ -8638,7 +8638,7 @@ def cmd_craft(session, args: List[str]) -> None:
         return
 
     if len(args) < 3 or args[0].lower() not in ("weapon", "armor"):
-        session.send("Usage: makebackpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> | craft armor <slot|aura|ca> <name> | makepill <level> | makeantidote <level>")
+        session.send("Usage: makebackpack | craft tool <rod|axe|pickaxe|hoe|pot|chisel> | craft weapon <type> <name> | craft armor <slot|aura|ca> <name> | make pill <level> | make antidote <level>")
         return
 
     kind = args[0].lower()
@@ -11620,6 +11620,7 @@ COMMANDS = {
     "gemcut": cmd_gemcut,
     "inlay": cmd_inlay,
     "craft": cmd_craft,
+    "make": data_crafting.make_command,
     **{"make"+kind: (lambda session,args,kind=kind: data_crafting.command(session,kind,args))
        for kind in data_crafting.MAKE_SKILLS},
     "give": cmd_give,
