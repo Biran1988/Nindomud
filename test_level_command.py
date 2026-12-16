@@ -30,7 +30,9 @@ class LevelCommandTests(unittest.TestCase):
         self.assertIn("X 4500, Z 13500", shown)
         self.assertNotIn("X 4000", shown)
         self.assertIn("PERFORM TRACK BAMBOO SEED MERCHANT", shown)
-        self.assertIn("COURSE TURTLE ISLAND", shown)
+        self.assertNotIn("COURSE TURTLE ISLAND", shown)
+        crypt = shown.split("TOUCH MIRROR")[1].split("176-200")[0]
+        self.assertNotIn("TRACK", crypt)
 
     def test_level_matches_score_values_and_reports_remaining_xp(self):
         commands.dispatch(self.session, "level", [])

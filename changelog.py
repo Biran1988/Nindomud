@@ -788,4 +788,5 @@ CHANGELOG = [
     ("15.629", "BATTLE gives a short confirmation. Sanctuary, Elemental Shield and all three personal barrier tiers default on. Only the strongest usable barrier is cast. Use BATTLE STATUS to see active preparations."),
     ("15.630", "PERFORM SANC toggles Sanctuary. Use PERFORM SANC ON or PERFORM SANC OFF to choose its state."),
     ("15.631", "HELP LEVEL lists tracking targets, directions to the crypt and temple gates, Tengu harbor coordinates and sailing commands for both islands."),
+    ("15.632", "HELP LEVEL ends the crypt route at the mirror and shows sailing directions only for Tengu Island."),
 ]

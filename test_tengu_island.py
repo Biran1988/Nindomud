@@ -56,10 +56,10 @@ class TenguIslandTests(unittest.TestCase):
         body=help_refresh.PAGES["level"]
         for label in ("Student","Genin","Chuunin","Special Jounin","Jounin","176-200","Tengu Island","201-225","Turtle Island","226-250"):
             self.assertIn(label.casefold(),body.casefold())
-        for route in ("COURSE TENGU ISLAND", "COURSE TURTLE ISLAND",
+        for route in ("COURSE TENGU ISLAND", "DOCK TENGU ISLAND",
                       "TOUCH MIRROR", "PERFORM TRACK BAMBOO SEED MERCHANT"):
             self.assertIn(route, body)
         turtle = body.split("201-225")[1].split("226-250")[0]
-        self.assertNotRegex(turtle, r"[XZ] [0-9]+")
+        self.assertNotRegex(turtle, r"[XZ] [0-9]+|COURSE|DOCK|LAUNCH|PERFORM TRACK")
         for forbidden in ("VNUM","Whisperwood Trail","Iron Ascension"):
             self.assertNotIn(forbidden,body)
