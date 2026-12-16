@@ -29,10 +29,6 @@ def blocked(player, art):
             or whirlpool_fuinjutsu.blocked_jutsu(player,art)
             or whirlpool_fuinjutsu.blocks_chakra_regen(player))
 
-def fighting(session):
-    return (getattr(session,"combat_target",None) is not None
-            or getattr(session,"pvp_target",None) is not None)
-
 def start(session,key,args):
     import combat,data_jutsu,skill_training
     player = session.player
@@ -44,9 +40,6 @@ def start(session,key,args):
         return
     if "personal_sealed" in player.active_status_effects:
         session.send("Your custom jutsu drawback prevents healing jutsu.")
-        return
-    if fighting(session):
-        session.send("You cannot channel healing during combat.")
         return
     if key != KEYS.get(player.primary_class) and not combat._staff_testing_mangekyo(player):
         session.send("Only your own Ninjutsu or Genjutsu healing art can be used.")
@@ -78,7 +71,7 @@ def start(session,key,args):
         return
     session.chakra_charge = {"kind":"healing","key":key,"skill":art["display_name"],
         "total":total,"steps":0,"scheduled":0,"spent":0,"gained":0,
-        "room":player.room_vnum,"last_health":player.health,"next_at":time.time()+STEP_SECONDS}
+        "room":player.room_vnum,"next_at":time.time()+STEP_SECONDS}
     session.send(f"&CYou begin {art['display_name']}: up to {total} HP for {total*RATE} Chakra over 20 seconds.&x")
 
 def tick(session,now=None):
@@ -87,7 +80,7 @@ def tick(session,now=None):
     import data_jutsu
     player=session.player
     state=session.chakra_charge
-    if (fighting(session) or player.room_vnum!=state["room"] or player.health<state["last_health"]
+    if (player.room_vnum!=state["room"]
             or blocked(player,data_jutsu.JUTSU[state["key"]])):
         finish(session,True)
         return
@@ -106,7 +99,6 @@ def tick(session,now=None):
         player.health+=gain
         state["spent"]+=gain*RATE
         state["gained"]+=gain
-        state["last_health"]=player.health
         if gain:
             session.send(f"&GHealing pulse: +{gain} HP, -{gain*RATE} Chakra.&x")
         if state["steps"]==STEPS or player.chakra<RATE or player.health>=player.maximum_health:

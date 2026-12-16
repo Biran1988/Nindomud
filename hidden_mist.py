@@ -73,7 +73,7 @@ def advantage(attacker, target) -> int:
     return DEFENSE_PENALTY if active(attacker) and attacker.room_vnum == target.room_vnum else 0
 
 
-def cast(session) -> bool:
+def cast(session, *, quiet=False) -> bool:
     import combat
     player = session.player
     jutsu = data_jutsu.JUTSU[JUTSU_KEY]
@@ -107,7 +107,8 @@ def cast(session) -> bool:
     room.hidden_mist_expires_at = 0.0
     room.hidden_mist_toggled = True
     room.hidden_mist_next_upkeep_at = now + UPKEEP_SECONDS
-    session.send("&CHidden Mist Jutsu is ON. A thick mist spreads through this room; maintain it for 1 Chakra every 5 seconds. Toggle it off to release it.&x")
+    if not quiet:
+        session.send("&CHidden Mist Jutsu is ON. A thick mist spreads through this room; maintain it for 1 Chakra every 5 seconds. Toggle it off to release it.&x")
     session.broadcast_room(f"&CThick mist rolls across the room around {player.name}.&x", exclude_self=True)
     combat.grow_skill_from_usage(player, jutsu["display_name"], session=session)
     import upkeep_reports

@@ -50,19 +50,19 @@ def slot_counts(player_inventory: list) -> dict:
     return counts
 
 
-def add_item(player_inventory: list, item_name: str):
+def add_item(player_inventory: list, item_name: str, *, max_slots=MAX_INVENTORY_SLOTS):
     """Attempts to add one unit of item_name. Returns (True, None) on
     success (the item IS appended to player_inventory as a side
     effect), or (False, reason) if it doesn't fit, leaving
     player_inventory unchanged. reason is "stack_full" (already
     carrying the max of this exact item) or "no_slots" (already
-    carrying MAX_INVENTORY_SLOTS distinct items and this would be a
+    carrying max_slots distinct items and this would be a
     new one) -- distinguished so callers can give a precise message."""
     counts = slot_counts(player_inventory)
     if item_name in counts:
         if counts[item_name] >= MAX_STACK_SIZE:
             return False, "stack_full"
-    elif len(counts) >= MAX_INVENTORY_SLOTS:
+    elif len(counts) >= max_slots:
         return False, "no_slots"
     player_inventory.append(item_name)
     return True, None

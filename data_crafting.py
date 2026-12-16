@@ -345,7 +345,7 @@ def register_textiles():
         if bag["vnum"] not in olc.OBJECT_TEMPLATES:
             obj = olc.default_object(bag["vnum"], bag["name"])
             obj.update(item_type="container", cost=bag["price"], container_capacity=bag["capacity"],
-                       description=f"A sewn backpack holding up to {bag['capacity']} items.")
+                       description=f"A sewn backpack holding up to {bag['capacity']} stacks.")
             olc.OBJECT_TEMPLATES[bag["vnum"]] = obj
     # Migrate only known backpack prototypes, including older metal bags.
     for recipe in (*BACKPACK_RECIPES.values(), *LEGACY_BACKPACK_RECIPES.values()):

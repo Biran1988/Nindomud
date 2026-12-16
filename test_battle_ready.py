@@ -111,10 +111,14 @@ class BattleReadyTests(unittest.TestCase):
         live = Session(lines.append, lambda: None)
         live.state = State.PLAYING
         live.player = p
+        lines.clear()  # Ignore the login banner.
         try:
             with (patch.object(combat, "grow_skill_from_usage"),
                   patch("storage.save_player")):
                 battle_ready.command(live, ["ready"])
+            self.assertEqual(len(lines), 1)
+            self.assertIn("Battle Ready.", lines[0])
+            self.assertNotIn("summary", lines[0])
             self.assertTrue(status_effects.has_effect(p.active_status_effects, "barrier"))
             self.assertTrue(status_effects.has_effect(p.active_status_effects, "focused_mind"))
             self.assertTrue(status_effects.has_effect(p.active_status_effects, "sensory_detect"))
@@ -135,7 +139,7 @@ class BattleReadyTests(unittest.TestCase):
             "celestial byakugan", "tenseigan chakra mode", "kamui intangibility",
             "sanchin dachi", "neko ashi dachi", "kihon dachi",
         )
-        original_defaults = {"barrier", "focused mind", "sensory detect", "samurai sabre"}
+        original_defaults = {"barrier", "reinforced barrier", "fortress barrier", "sanctuary", "elemental shield", "focused mind", "sensory detect", "samurai sabre"}
         settings = battle_ready.settings(self.player)
         self.assertEqual({k for k, v in settings.items() if v}, original_defaults)
         for key in additional:
@@ -219,7 +223,7 @@ class BattleReadyTests(unittest.TestCase):
             battle_ready.command(self.session, ["ready"])
         self.assertEqual(attempted, ["chisei"])
         self.assertTrue(any("forming hand signs" in line for line in self.out))
-        self.assertTrue(any("BATTLE READY again" in line for line in self.out))
+        self.assertEqual(len(self.out), 1)
 
     def test_modes_do_not_overwrite_stronger_bijuu_form(self):
         self.player.bijuu_form = 4
@@ -230,6 +234,44 @@ class BattleReadyTests(unittest.TestCase):
         self.assertTrue(battle_ready._active(self.player, "six paths mode"))
         self.player.kamui_intangibility_rounds_left = 3
         self.assertTrue(battle_ready._active(self.player, "kamui intangibility"))
+
+    def test_personal_defenses_use_one_barrier_and_quiet_feedback(self):
+        from test_defensive_jutsu import DefensiveJutsuTests
+        for level, barrier in ((50, "barrier"), (90, "reinforced_barrier"), (160, "fortress_barrier")):
+            with self.subTest(level=level), patch("combat.grow_skill_from_usage"):
+                p, s, out = DefensiveJutsuTests().make(level)
+                commands.COMMANDS["battle"](s, [])
+                self.assertEqual(out, ["&GBattle Ready.&x"])
+                self.assertEqual([k for k in p.active_status_effects if "barrier" in k], [barrier])
+                self.assertEqual("sanctuary" in p.active_status_effects, level >= 90)
+                self.assertEqual("elemental_shield" in p.active_status_effects, level >= 100)
+                paid = p.chakra
+                commands.COMMANDS["battle"](s, [])
+                self.assertEqual(p.chakra, paid)
+                self.assertEqual(out[-1], "&GAlready active.&x")
+                commands.COMMANDS["battle"](s, ["status"])
+                self.assertIn(barrier.replace("_", " ").title(), out[-1])
+
+    def test_barrier_fallback_after_sanctuary_cost(self):
+        from test_defensive_jutsu import DefensiveJutsuTests
+        import data_jutsu, jutsu_balance
+        p, s, out = DefensiveJutsuTests().make()
+        p.battle_ready_settings = {"elemental shield": False}
+        p.chakra = sum(jutsu_balance.cast_cost(p, data_jutsu.JUTSU[k], "chakra")
+                       for k in ("sanctuary", "reinforced barrier"))
+        with patch("combat.grow_skill_from_usage"):
+            battle_ready.command(s, [])
+        self.assertEqual(p.chakra, 0)
+        self.assertIn("sanctuary", p.active_status_effects)
+        self.assertIn("reinforced_barrier", p.active_status_effects)
+        self.assertNotIn("fortress_barrier", p.active_status_effects)
+
+    def test_failed_preparations_keep_one_error_and_restore_output(self):
+        with patch.object(battle_ready, "_available", return_value=True), \
+             patch.object(battle_ready, "_cast", side_effect=lambda s,k: s.send("Need chakra.")):
+            battle_ready.command(self.session, [])
+        self.session.send("Normal output")
+        self.assertEqual(self.out, ["Need chakra.", "Normal output"])
 
     def test_help_description_registered(self):
         import help_system

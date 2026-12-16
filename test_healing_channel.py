@@ -32,16 +32,19 @@ class HealingChannelTests(unittest.TestCase):
         with patch("healing_channel.blocked",return_value=False),patch("combat.grow_skill_from_usage"):
             h.tick(self.s,120)
         self.assertEqual((self.p.health,self.p.chakra),(1000,996))
-    def test_combat_blocks_start_and_cancels(self):
-        self.s.combat_target=object()
-        self.begin(["500"])
-        self.assertIsNone(self.s.chakra_charge)
-        self.s.combat_target=None
-        self.begin(["500"])
-        self.s.pvp_target=object()
-        h.tick(self.s,104)
-        self.assertIsNone(self.s.chakra_charge)
-        self.assertEqual(self.p.chakra,1000)
+    def test_channel_survives_hits_in_pve_and_pvp(self):
+        import combat_tactics
+        for target, school in zip(("combat_target", "pvp_target"), h.KEYS):
+            self.setUp()
+            setattr(self.s, target, object())
+            self.p.primary_class = school
+            with patch("combat._can_use_jutsu",return_value=True), patch("healing_channel.blocked",return_value=False), patch("healing_channel.time.time",return_value=100):
+                h.start(self.s, h.KEYS[school], ["500"])
+                self.p.health -= 10
+                combat_tactics.interrupt_on_hit(self.s, 10)
+                h.tick(self.s, 104)
+                self.assertEqual((self.p.health,self.p.chakra),(140,900))
+                self.assertTrue(h.active(self.s))
     def test_unlock(self):
         for school,key in h.KEYS.items():
             self.assertIn(key,data_jutsu.all_unlocked_for_class(school,35))

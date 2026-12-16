@@ -64,9 +64,9 @@ class GenjutsuSpecializationTests(unittest.TestCase):
         for seconds in (2, 4, 6, 8):
             status_effects.apply_effect(effects, "weakened", duration_override=seconds, genjutsu=True)
         self.assertEqual(sorted(effects["weakened"]["genjutsu_stacks"]), [4, 6, 8])
-        self.assertEqual(status_effects.reduce_outgoing_damage(effects, 1000), 613)
+        self.assertEqual(status_effects.reduce_outgoing_damage(effects, 1000), 550)
         status_effects.apply_effect(effects, "frightened", duration_override=3, genjutsu=True)
-        self.assertEqual(status_effects.reduce_outgoing_damage(effects, 1000), 490)
+        self.assertEqual(status_effects.reduce_outgoing_damage(effects, 1000), 100)
         for _ in range(3):
             status_effects.tick_effects(effects)
         self.assertNotIn("frightened", effects)

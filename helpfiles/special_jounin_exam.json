@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "special jounin exam",
+  "keywords": [
+    "special jounin exam",
+    "special jonin exam",
+    "special jounin",
+    "special jonin"
+  ],
+  "title": "Special Jounin Exam",
+  "body": "Syntax: exam | exam status | say start special jounin exam | answer <text> | attack examiner\n\nAs a level 65 Chuunin, complete 75 missions and master your chosen signature to 150%. Type EXAM STATUS to check each requirement. Any skill listed under your class in PRAC qualifies, including passive, support and crafting skills. Damaging techniques and combat traps also qualify. For Samurai Sabre, equip a sword before entering and land a sword hit with the technique active. Finish any fight or technique, then type EXAM in the room with your own village Kage.\n\n1. Written test. Type each answer in your own words or use ANSWER <text>. There are 10 questions without choices. You need at least 9 correct.\n2. Arena. Type ATTACK EXAMINER. Defeat the level 100 examiner. For attacks, combat traps and Samurai Sabre, land your signature before winning. For other class skills, the examiner verifies mastery automatically.\n\nCANCEL forfeits the written test. FLEE or LEAVE CONFIRM forfeits the arena. After a failure, repeat both stages. Passing earns Special Jounin and raises your level cap to 200.\n\nSee HELP JOUNIN EXAM for the next rank.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.631"
+}

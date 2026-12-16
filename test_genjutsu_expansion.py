@@ -127,9 +127,8 @@ class GenjutsuExpansionTests(unittest.TestCase):
             genjutsu.begin_cast(self.session, "nehan shouja", [])
         self.assertIn("asleep", foe.active_status_effects)
         self.assertIn("asleep", victim.active_status_effects)
-        self.assertEqual(foe.active_status_effects["asleep"]["duration"], 12)
-        self.assertEqual(victim.active_status_effects["asleep"]["duration"],
-                         jutsu_balance.boosted_duration(self.player, data_jutsu.JUTSU["nehan shouja"], 12, is_pvp=True, effect="asleep"))
+        self.assertEqual(foe.active_status_effects["asleep"]["duration"], 60)
+        self.assertEqual(victim.active_status_effects["asleep"]["duration"], 60)
 
     def test_frightened_reduces_player_and_mob_damage_once(self):
         self.assertEqual(status_effects.reduce_outgoing_damage({"frightened": {}}, 100), 80)

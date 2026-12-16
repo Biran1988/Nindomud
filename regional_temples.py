@@ -55,7 +55,7 @@ ROOMS = (
     ("Western Sparring Ground","Sparring partners practice their forms."),
     ("Eastern Practice Yard","Targets and practice weapons line the yard."),
     ("Outer Shrine Steps","The stairway rises north toward sealed temple doors."),
-    ("Sealed Entrance","An immortal guardian watches the doors. Passage north requires all five elemental crystals."),
+    ("Sealed Entrance","An immortal guardian watches the doors. The guard takes one of each local elemental crystal for every passage north."),
     ("Entrance Hall","The sealed doors lie south. Visitors may leave freely."),
     ("Hall of Offerings","Offerings surround the central altar."),
     ("Inner Courtyard","Veteran shinobi train around the courtyard."),
@@ -124,14 +124,28 @@ def denial(session,destination):
         return f"The {REGIONS[first][0]} Temple Guard bars your way. Missing: "+", ".join(missing)+"."
     return ""
 
-def gate_message(session,origin,dest):
-    first=crossing(origin,dest)
+def pass_gate(session, origin, dest):
+    """Collect payment only after all other walking checks have passed."""
+    first = crossing(origin, dest)
     if first is None:
-        return
-    if dest==start(first)+ENTRY:
-        session.send(f"&YThe {REGIONS[first][0]} Temple Guard examines your crystals, opens the sacred doors and ushers you inside. The doors close behind you.&x")
+        return True
+    if dest == start(first) + ENTRY:
+        import inventory, village_diplomacy
+        if village_diplomacy.staff(session):
+            return True
+        player = session.player
+        positions = {str(item).casefold(): i for i, item in enumerate(player.inventory)}
+        needed = [name.casefold() for name in crystal_names(first)]
+        if any(key not in positions for key in needed):
+            session.send(denial(session, dest))
+            return False
+        for index in sorted((positions[key] for key in needed), reverse=True):
+            inventory.remove_carried_at(player, index)
+        session.send(f"&YThe {REGIONS[first][0]} Temple Guard takes your five crystals and ushers you inside. The doors close behind you.&x")
     else:
         session.send("&YThe sacred doors open just long enough for you to leave, then close behind you.&x")
+
+    return True
 
 def plan(state,registry,custom,spawns):
     """Stage a fully checked merge; never overwrite occupied VNUMs."""

@@ -142,7 +142,7 @@ def pick_random_available_beast(all_players_iter) -> Optional[dict]:
     return random.choice(available)
 
 
-def release_beast(beast: dict, world_module, combat_module) -> "combat_module.Mob":
+def release_beast(beast: dict, world_module, combat_module, *, room_vnum=None) -> "combat_module.Mob":
     """Spawns a real, live instance of this beast at a genuinely
     random room anywhere in the whole world (confirmed directly),
     with a fresh real 2-hour despawn timer and its own real roaming
@@ -154,10 +154,11 @@ def release_beast(beast: dict, world_module, combat_module) -> "combat_module.Mo
     spawn in one. Falls back to every room if, somehow, every single
     room in the world were safe (a genuine defensive fallback that
     should never actually trigger in real play)."""
-    candidates = [vnum for vnum, room in world_module.WORLD.rooms.items() if not room.safe]
-    if not candidates:
-        candidates = list(world_module.WORLD.rooms.keys())
-    room_vnum = random.choice(candidates)
+    if room_vnum is None:
+        candidates = [vnum for vnum, room in world_module.WORLD.rooms.items() if not room.safe]
+        if not candidates:
+            candidates = list(world_module.WORLD.rooms.keys())
+        room_vnum = random.choice(candidates)
     vnum = _template_vnum_for(beast)
     mob = combat_module.spawn_mob(vnum, room_vnum)
     mob.tailed_beast_key = beast["key"]
@@ -212,11 +213,16 @@ def process_tailed_beasts(combat_module, world_module, session_module) -> None:
             room = world_module.WORLD.get(mob.room_vnum)
             if not room or not room.exits:
                 continue
+            import bridge_events
+            region = getattr(mob, "wild_region", None)
+            if region is not None:
+                from wild_beasts import eligible
             candidates = [
                 (direction, dest) for direction, dest in room.exits.items()
-                if world_module.WORLD.get(dest) and world_module.WORLD.get(dest).enabled
+                if not bridge_events.blocked(dest) and world_module.WORLD.get(dest) and world_module.WORLD.get(dest).enabled
                 and not world_module.WORLD.get(dest).apartment
                 and "no_wander" not in world_module.WORLD.get(dest).flags
+                and (region is None or (dest in region and eligible(world_module.WORLD.get(dest))))
             ]
             if not candidates:
                 continue

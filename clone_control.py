@@ -207,6 +207,10 @@ def _move(session, direction):
     if "hidden" in room.exit_flags.get(direction, ()):
         session.send("Your clone cannot find an exit that way.")
         return
+    import bridge_events
+    if bridge_events.blocked(room.exits[direction]):
+        session.send(bridge_events.status())
+        return
     dest = world.WORLD.get(room.exits[direction])
     if (not dest or not dest.enabled or dest.apartment or dest.player_shop):
         session.send("Your clone cannot enter there.")

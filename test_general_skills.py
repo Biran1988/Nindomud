@@ -387,7 +387,7 @@ class GeneralSkillTests(unittest.TestCase):
                              skills.focused_duration(self.actor.player, status_effects.genjutsu_duration("narakumi")),
                              is_pvp=True, effect="narakumi"))
 
-    def test_focused_mind_shortens_room_sleep_without_granting_immunity(self):
+    def test_focused_mind_preserves_room_sleep_minimum(self):
         self.actor.player.skill_proficiencies["Focused Mind"] = 100
         self.cast(self.actor, "focused mind")
         info = data_jutsu.JUTSU["nehan shouja"]
@@ -397,9 +397,7 @@ class GeneralSkillTests(unittest.TestCase):
             genjutsu.resolve_cast(self.viewer, "nehan shouja", {
                 "kind": "room_sleep", "room_vnum": self.room.vnum})
         self.assertEqual(self.actor.player.active_status_effects["asleep"]["duration"],
-                         jutsu_balance.boosted_duration(self.viewer.player, info,
-                             skills.focused_duration(self.actor.player, status_effects.genjutsu_duration("asleep")),
-                             is_pvp=True, effect="asleep"))
+                         3 * info["cooldown"])
 
     def test_camouflage_prevents_normal_mob_aggression_but_sensors_can_engage(self):
         mob = combat.Mob(992719, 992719, "Alert Guard", 25, 200, 200, 1, 0, 0)

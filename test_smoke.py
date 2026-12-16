@@ -4448,7 +4448,7 @@ def test_score_sheet_restructure():
 
 
 def test_inventory_stacking():
-    """Items stack up to 64 per stack, capped at 20 distinct stacks
+    """Items stack up to MAX_STACK_SIZE per stack, capped at 20 distinct stacks
     (slots) total (inventory.py) -- wired into every place items can
     be added: buying (both shop code paths), fishing, crafting,
     corpse looting, giving, and equipment swap/remove. Covers the
@@ -4518,22 +4518,23 @@ def test_inventory_stacking():
     corpses.remove_corpse(corpse)  # clean up shared room state -- this is the Kage Chamber, reused by other tests
 
     # Fishing: catch happens, but a full inventory releases it (no xp).
-    s.account.staff_level = "implementor"
-    feed_local("rset create 9970")
-    feed_local("rset biome ocean")
-    s.account.staff_level = "player"
-    s.player.room_vnum = 9970
-    s.player.job_levels["fishing"] = 1
-    s.player.equipment["tool"] = "A Kindling Fishing Rod"
-    text4 = ""
-    for _ in range(30):
-        s.handle_line("fish")
-        out.clear()
-        resolve_pending_action(s)
-        text4 = "".join(out)
-        out.clear()
-        if "nowhere to put it" in text4.lower():
-            break
+    from unittest.mock import patch
+    import world
+    # Provide a water room independently of builder permissions and area ranges.
+    water = world.Room(9970, "Test Lake", "A lake.", biome="lake")
+    with patch.dict(world.WORLD.rooms, {9970: water}):
+        s.player.room_vnum = 9970
+        s.player.job_levels["fishing"] = 1
+        s.player.equipment["tool"] = "A Kindling Fishing Rod"
+        text4 = ""
+        for _ in range(30):
+            s.handle_line("fish")
+            out.clear()
+            resolve_pending_action(s)
+            text4 = "".join(out)
+            out.clear()
+            if "nowhere to put it" in text4.lower():
+                break
     assert "nowhere to put it" in text4.lower()
     assert "release it" in text4.lower()
 
@@ -6344,10 +6345,12 @@ def test_goto_command():
     assert "vanish" in text2.lower()
 
     # Teleporting to another online player lands in their exact room.
-    s2.player.room_vnum = 60000
+    # Use an existing room so LOOK does not recover the visitor to their village.
+    target_room = next(v for v in world.WORLD.rooms if v != 1 and world.WORLD.get(v).enabled)
+    s2.player.room_vnum = target_room
     s1.handle_line("goto Gotocommandtarget")
     out1.clear()
-    assert s1.player.room_vnum == s2.player.room_vnum == 60000
+    assert s1.player.room_vnum == s2.player.room_vnum == target_room
 
     # A nonexistent vnum now auto-creates the room and teleports there,
     # per direct request ("if i try to goto a room that doesnt exsist
@@ -7337,6 +7340,12 @@ def test_player_kage_rank():
 
 
 def test_war_territory_system():
+    from unittest.mock import patch
+    with patch.object(config, "TERRITORY_WAR_ENABLED", True):
+        _check_enabled_war_system()
+
+
+def _check_enabled_war_system():
     """Per an extended multi-turn design discussion: the war/territory
     capture system, built as a thin layer over two existing generic
     systems (areas.py's income stat, room flags) rather than a new
@@ -7369,7 +7378,7 @@ def test_war_territory_system():
         return s
 
     leaf_kage = new_session("Territorykage", "TerritoryKageTestPass1", "leaf")
-    leaf_kage.player.village_rank = "kage"
+    leaf_kage.player.is_kage = True
 
     # A fresh area with income, and one of its rooms flagged as a capture point.
     test_area = areas.create_area("territory-test-zone", "Territorykage", size=5)
@@ -7395,8 +7404,8 @@ def test_war_territory_system():
 
     leaf_kage.player.room_vnum = point_vnum
 
-    # Not yet Kage-ranked (fresh Village Elder) -- refused, per this turn's fix.
-    leaf_kage.player.village_rank = "village elder"
+    # Without a Kage appointment -- refused, per this turn's fix.
+    leaf_kage.player.is_kage = False
     leaf_kage.handle_line("garrison buy recruit")
     text_elder = "".join(out)
     out.clear()
@@ -7404,7 +7413,7 @@ def test_war_territory_system():
     assert territory.point_state(point_vnum)["garrison"] == []
 
     # The actual Kage succeeds -- treasury deducted, a real mob spawned.
-    leaf_kage.player.village_rank = "kage"
+    leaf_kage.player.is_kage = True
     before_balance = territory.treasury_balance("leaf")
     leaf_kage.handle_line("garrison buy recruit")
     out.clear()
@@ -17486,7 +17495,7 @@ def test_backpack_container_system():
     assert s.player.backpack_contents.get("0") == []
 
     # --- capacity limit ---
-    s.player.inventory = ["A Perm Test Backpack", "A Basic Kunai", "A Basic Kunai", "A Basic Kunai"]
+    s.player.inventory = ["A Perm Test Backpack", "A Basic Kunai", "A Sharp Kunai", "A Third Kunai"]
     s.player.backpack_contents = {}
     s.handle_line("put 1.kunai in backpack")
     out.clear()

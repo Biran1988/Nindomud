@@ -4,9 +4,9 @@
     "make backpack"
   ],
   "title": "Make Backpack",
-  "body": "Syntax: make backpack [satin|canvas|leather|kevlar] | craft backpack [material]\n\nCraft using two matching pieces of fabric. The no-argument command selects the first eligible complete inventory stack. Learn and practice Make Backpack first. Bukijutsu level 25+; other classes level 100+ and Satin only. Successful crafts train the skill. Raichek in Bamboo Village sells all four fabrics. Capacities: Satin 15, Canvas 25, Leather 35, Kevlar 50. Existing legacy backpacks retain their original capacities; no new metal backpacks. WEAR BACKPACK equips it in the existing Back slot instead of a cloak. PUT <item> IN BACKPACK; GET <item> FROM BACKPACK; BACKPACK <name> to view contents while worn or carried. REMOVE BACKPACK returns it and its contents to inventory if there is room. Empty before trading or dropping. No nested containers. See HELP TAILORING.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
+  "body": "Syntax: make backpack [name] | craft backpack [name]\n\nCraft using two matching pieces of fabric. The first eligible fabric with two pieces in inventory order is always used. MAKE BACKPACK Night Sky names the bag Night Sky. Omit the name for the default. Learn and practice Make Backpack first. Bukijutsu level 25+; other classes level 100+ and Satin only. Successful crafts train the skill. Raichek in Bamboo Village sells all four fabrics. Slots: Satin 15, Canvas 25, Leather 35, Kevlar 50. Each slot holds up to 2,000 identical items, just like inventory. Existing legacy backpacks retain their original capacities; no new metal backpacks. WEAR BACKPACK equips it in the existing Back slot instead of a cloak. PUT <item> IN BACKPACK; GET <item> FROM BACKPACK; LOOK IN BACKPACK shows contents and capacity. The worn backpack counts first, then those in inventory order. Use LOOK IN 2.BACKPACK for the second match. REMOVE BACKPACK returns it and its contents to inventory if there is room. Empty before trading or dropping. No nested containers. See HELP TAILORING.\n\nRelated help: HELP FORGING | HELP EQUIPMENT | HELP PRAC.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.603"
+  "reviewed_revision": "15.631"
 }

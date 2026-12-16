@@ -37,6 +37,14 @@ class JutsuShortcutTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             jutsu_shortcuts.validate_shortcuts(data_jutsu.JUTSU, data_jutsu.JUTSU_ALIASES, {"ras"})
 
+    def test_sanc_selects_sanctuary_and_preserves_stance(self):
+        for word in ("sanc", "SANCT", "sanctuary"):
+            for args in ([], ["on"], ["off"]):
+                with patch.object(commands, "cmd_use_jutsu") as cast:
+                    commands.dispatch_line(self.session, " ".join(["perform", word] + args))
+                    cast.assert_called_once_with(self.session, "sanctuary", args)
+        self.assertEqual(data_jutsu.match_prefix(["san"]), ("sanchin dachi", 1))
+
     def test_all_shortcuts_and_full_names_preserve_target_boundaries(self):
         for key, short in data_jutsu.JUTSU_SHORTCUTS.items():
             with self.subTest(key=key):

@@ -14,6 +14,25 @@ class CivilianTownsTests(unittest.TestCase):
         cls.before=s
         (cls.state,cls.areas,cls.custom,cls.spawns),cls.changed=t.plan(s,a,c,sp)
 
+    def test_kinto_replaces_both_tool_shops_on_new_and_existing_worlds(self):
+        import kinto_tools as k
+        result, changed = k.plan(self.state, self.areas, self.custom, self.spawns)
+        self.assertTrue(changed)
+        state, areas, custom, spawns = result
+        for v, room in ((24701,24518), (24705,24507)):
+            self.assertNotIn(str(v), state["mobs"])
+            self.assertNotIn(str(v), custom["mobs"])
+            self.assertNotIn(f"mob:{v}:{room}", spawns["points"])
+            self.assertNotIn("Tool", state["rooms"][str(room)]["name"])
+            self.assertTrue(state["rooms"][str(room)]["exits"])
+        self.assertIn(str(k.MOB), state["mobs"])
+        self.assertIn(str(24704), custom["mobs"])
+        self.assertFalse(k.plan(*result)[1])
+        state["mobs"]["24705"] = self.state["mobs"]["24705"]
+        updated, changed = k.plan(*result)
+        self.assertTrue(changed)
+        self.assertNotIn("24705", updated[0]["mobs"])
+
     def test_layouts_safe_and_connected(self):
         self.assertTrue(self.changed)
         self.assertEqual([len(r) for *_,r in t.TOWNS],[20,10,35])

@@ -1,4 +1,4 @@
-"""Restorative items cannot be used in combat or stacked with a running dose."""
+"""Combat medicine and treatment stacking restrictions."""
 import unittest
 from types import SimpleNamespace as NS
 from unittest.mock import Mock, patch
@@ -42,7 +42,7 @@ class MedicalItemRestrictionsTests(unittest.TestCase):
         for target_attr in ("combat_target", "pvp_target"):
             for verb in ("use", "eat"):
                 for name in ("A Healing Salve", "A Soldier Pill",
-                             encode_pill("Medicinal", 50), "Battlefield Field Kit"):
+                             "Battlefield Field Kit"):
                     with self.subTest(target=target_attr, verb=verb, item=name):
                         self.player.inventory = [name]
                         self.player.medical_healing = []
@@ -54,6 +54,19 @@ class MedicalItemRestrictionsTests(unittest.TestCase):
                         self.assertIn("cannot use healing items while in combat",
                                       self._message())
                         setattr(self.session, target_attr, None)
+
+    def test_medicinal_pills_in_combat(self):
+        for target in ("combat_target", "pvp_target"):
+            for verb in ("use", "eat"):
+                setattr(self.session, target, object())
+                self.player.inventory = [encode_pill("Medicinal", 50)] * 2
+                self.player.medical_healing = []
+                for _ in range(2):
+                    consumables.consume(self.session, verb, "medicinal pill")
+                self.assertEqual(len(self.player.medical_healing), 1)
+                self.assertEqual(len(self.player.inventory), 1)
+                self.assertIn("already receiving", self._message())
+                setattr(self.session, target, None)
 
     def test_one_active_treatment_blocks_more_of_same_and_other_kind(self):
         self.player.inventory = [

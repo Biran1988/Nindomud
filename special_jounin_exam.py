@@ -4,6 +4,8 @@ import random
 import unicodedata
 import re
 
+EXAMINER_MULTIPLIER = 4
+EXAMINER_HP = 5000 * EXAMINER_MULTIPLIER
 MIN_LEVEL = 65
 MIN_MISSIONS = 75
 QUESTIONS = 10
@@ -237,19 +239,51 @@ def normalize(value):
     return " ".join(w for w in value.split() if w not in {"and", "the", "release"})
 
 def combat_art(art):
-    return bool(art and art.get("class_requirement") in
-                {"ninjutsu", "taijutsu", "genjutsu", "bukijutsu"}
-                and (art.get("damage") is not None or art.get("jutsu_type") == "trap")
+    # Grand Jounin mastery still covers only the four class disciplines.
+    return direct_attack(art) and art.get("class_requirement") in {
+        "ninjutsu", "taijutsu", "genjutsu", "bukijutsu"}
+
+def arena_attack(art):
+    return direct_attack(art) or bool(art and art.get("display_name") == "Samurai Sabre")
+
+def direct_attack(art):
+    return bool(art and (art.get("damage") is not None or art.get("jutsu_type") == "trap")
                 and art.get("jutsu_type") not in {"instant_kill", "summon", "clone", "teleport"})
 
-def eligible(player):
-    import data_jutsu, signature_moves
+def requires_hit(name):
+    import data_jutsu
+    return any(a.get("display_name") == name and arena_attack(a)
+               for a in data_jutsu.JUTSU.values())
+
+def requirements(player):
+    import commands, kage, signature_moves
     from mission_count import completed_count
     name = signature_moves.selected_name(player)
-    art = next((a for a in data_jutsu.JUTSU.values() if a.get("display_name") == name), None)
-    return (player.village_rank == "chunin" and player.level >= MIN_LEVEL
-            and completed_count(player) >= MIN_MISSIONS
-            and signature_moves.mastered(player, name) and combat_art(art))
+    rank = kage.rank_label(player.village_rank)
+    count = completed_count(player)
+    pct = player.skill_proficiencies.get(name, 0)
+    category = (player.primary_class or "").capitalize()
+    class_skill = category.lower() in commands.JUTSU_CATALOG_CLASSES and any(
+        skill == name for skill, _ in commands._skill_catalog_for_category(category))
+    return [
+        (rank == "Chuunin", f"Rank {rank} (requires Chuunin)"),
+        (player.level >= MIN_LEVEL, f"Level {player.level}/{MIN_LEVEL}"),
+        (count >= MIN_MISSIONS, f"Completed missions {count}/{MIN_MISSIONS}"),
+        (signature_moves.mastered(player, name),
+         f"Learned signature {name or '(none)'} {pct}%/{signature_moves.SIGNATURE_CAP}%"),
+        (class_skill or requires_hit(name), f"Signature from {category or 'your class'} or a qualifying combat technique"),
+    ]
+
+def eligible(player):
+    return all(ok for ok, _ in requirements(player))
+
+def status(session):
+    p = session.player
+    checks = requirements(p)
+    if not state_for(session):
+        checks.append((p.room_vnum == kage_room(p), "At your village Kage"))
+    session.send("Special Jounin Exam\n" + "\n".join(
+        ("[OK] " if ok else "[Missing] ") + label for ok, label in checks))
 
 def kage_room(player):
     import content
@@ -267,7 +301,7 @@ def start(session):
         session.send("Return to your own village Kage to start the Special Jounin Exam.")
         return False
     if not eligible(p):
-        session.send("Special Jounin requires Chuunin rank, level 65, 75 completed missions and a combat Signature Jutsu mastered to 150%.")
+        status(session)
         return False
     if any(getattr(session, x, None) for x in ("combat_target", "pvp_target", "pending_cast", "controlled_clone", "iruka_exam", "special_jounin_exam")):
         session.send("Finish your current fight, technique or exam first.")
@@ -350,7 +384,7 @@ def begin_combat(session):
     room.special_exam = True
     room.special_exam_owner = p.name
     world.WORLD.add_room(room)
-    combat.register_template(arena, f"{name}, the Jounin examiner", 100, 5000, 45, 75, 0, 0)
+    combat.register_template(arena, f"{name}, the Jounin examiner", 100, EXAMINER_HP, 45, 75, 0, 0)
     combat.MOB_TEMPLATES[arena].update(auto_balance=False, primary_class=ninja_class,
         respawns=False, no_wander=True, act_flags=["Npc", "Sentinel"], special_exam=True, hit_roll=55)
     mob = combat.spawn_mob(arena, arena)
@@ -360,7 +394,8 @@ def begin_combat(session):
         return fail(session, "the examiner could not be created")
     mob.special_exam_owner = p.name
     mob.chakra_nature = nature
-    mob.health = mob.max_health = 5000
+    mob.health = mob.max_health = EXAMINER_HP
+    mob.exam_damage_multiplier = EXAMINER_MULTIPLIER
     mob.chakra = mob.maximum_chakra = 5000
     mob.stamina = mob.maximum_stamina = 5000
     mob.attacks = 3
@@ -372,6 +407,13 @@ def begin_combat(session):
     p.room_vnum = arena
     storage.save_player(p)
     session.send(f"&GWritten exam passed ({state['correct']}/10). {mob.name} awaits you in the sealed arena.&x")
+    if not requires_hit(state["signature"]):
+        session.send(f"Your 150% mastery of {state['signature']} is verified. No signature hit is required. "
+                     "Defeat the level 100 examiner. ATTACK EXAMINER begins the fight. "
+                     "FLEE or LEAVE CONFIRM forfeits the entire exam.")
+        return
+    if state["signature"] == "Samurai Sabre":
+        session.send("Land a sword hit with Samurai Sabre active. Use SAMURAI SABRE to toggle it.")
     session.send(f"Defeat the level 100 examiner and land your signature technique ({state['signature']}). ATTACK EXAMINER begins the fight. FLEE or LEAVE CONFIRM forfeits the entire exam.")
 
 def handle_input(session, line):
@@ -382,6 +424,9 @@ def handle_input(session, line):
         return True
     words = line.casefold().split()
     if not words:
+        return True
+    if words == ["exam", "status"]:
+        status(session)
         return True
     if words[0] in {"cancel", "forfeit", "flee", "quit"} or words == ["leave", "confirm"]:
         fail(session, "you forfeited")
@@ -411,7 +456,7 @@ def handle_input(session, line):
     if args:
         key, _ = data_jutsu.match_prefix(args)
         art = data_jutsu.JUTSU.get(key or data_jutsu.SHORTCUT_JUTSU.get(args[0]))
-        if combat_art(art) or (art and art.get("display_name") in
+        if arena_attack(art) or (art and art.get("display_name") in
                               {"Barrier", "Reinforced Barrier", "Fortress Barrier", "Kai", "Chakra Charge"}):
             return False
     session.send("Only solo combat techniques and basic status commands are permitted in the sealed arena.")
@@ -431,7 +476,8 @@ def finish(session, mob):
     if not (state and state["stage"] == "combat" and mob.room_vnum == state["arena"]
             and p.room_vnum == state["arena"] and getattr(mob, "special_exam_owner", None) == p.name):
         return False
-    if not state["demonstrated"] or not eligible(p) or p.signature_move != state["signature"]:
+    if (not eligible(p) or p.signature_move != state["signature"]
+            or (requires_hit(state["signature"]) and not state["demonstrated"])):
         fail(session, "you did not demonstrate your mastered Signature Jutsu or no longer qualify")
         return True
     import kage, data_headbands, storage

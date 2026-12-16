@@ -3,11 +3,16 @@
   "keywords": [
     "jounin exam",
     "jonin exam",
-    "grand jounin exam"
+    "grand jounin exam",
+    "grand jonin exam",
+    "jounin",
+    "jonin",
+    "exam status"
   ],
-  "title": "Grand Jounin Examination",
-  "body": "EXAM at your own Kage begins the next stage. EXAM STATUS displays eligibility/progress. Requires Special Jounin, level 200, 750 completed missions, every learned combat art at 100% and a combat signature at 150%. Stage I: 30 written questions, 40 seconds each, perfect score. Stage II: 8 randomized puzzles (SOLVE), two errors fail. Stage III: six consecutive elite opponents; no automatic recovery. Stage IV: protect a captive, defeat guard, RESCUE, defeat hunter, RECOVER INTEL, defeat commander, EXTRACT. Stage V: level 250 examiner, 45,000 HP, land your signature three times. Each completed stage returns you to your Kage and saves progress; you may leave, recover or log off between stages. Death, fleeing, disconnecting, leaving, timeout or failing an active stage resets ALL progress and imposes 24 hours before retry. No outside assistance. Jounin unlocks level 250.",
+  "title": "Grand Jounin Exam",
+  "body": "Syntax: exam | exam status | say start jounin exam\n\nAs a level 200 Special Jounin, complete 750 missions. Reach at least 100% proficiency in every learned combat art and 150% in your selected combat signature. Type EXAM STATUS to check your progress. At your own village Kage, type EXAM to start or resume.\n\n1. Shinobi Knowledge (20 minutes). Answer all 30 questions correctly. You have 40 seconds per question. Type the answer directly or use ANSWER <text>.\n2. Trial of Intelligence (30 minutes). Solve eight chambers with SOLVE <answer>. LOOK repeats the puzzle. A second wrong answer across the stage ends the exam.\n3. Trial of Endurance (120 minutes). Defeat six masters in succession without breaks or automatic recovery.\n4. Trial of Leadership (90 minutes). Defeat the guard and type RESCUE. Protect the captive, defeat the hunter and type RECOVER INTEL. Defeat the commander, then type EXTRACT.\n5. Trial of Mastery (60 minutes). Land your signature technique at least three times and defeat the Grand Jounin Examiner.\n\nFight solo. Your progress saves after each stage. Take breaks only between stages and keep the same signature throughout. Changing it between stages resets the exam when you return.\n\nLeaving or disconnecting during a stage, forfeiting, dying, running out of time or failing a trial resets all five stages. Wait 24 hours before retrying. Passing earns Jounin and raises your level cap to 250.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
   "created_by": "System",
   "updated_by": "System",
-  "updated_at": 0
+  "updated_at": 0.0,
+  "reviewed_revision": "15.631"
 }

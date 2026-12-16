@@ -18,6 +18,20 @@ class LevelCommandTests(unittest.TestCase):
         self.session = NS(player=self.player, account=NS(staff_level="player"),
                           combat_target=None, send=Mock())
 
+    def test_help_level_uses_installed_harbor(self):
+        from unittest.mock import patch
+        import help_system, help_refresh
+        entry = dict(primary_keyword="level", title="Level", keywords=["level"],
+                     body=help_refresh.PAGES["level"])
+        with patch.object(help_system, "find_by_keyword", return_value=entry), patch(
+                "water_travel._find_port", return_value={"x": 4500, "z": 13500}):
+            help_system.cmd_help(self.session, ["level"])
+        shown = self.session.send.call_args.args[0]
+        self.assertIn("X 4500, Z 13500", shown)
+        self.assertNotIn("X 4000", shown)
+        self.assertIn("PERFORM TRACK BAMBOO SEED MERCHANT", shown)
+        self.assertIn("COURSE TURTLE ISLAND", shown)
+
     def test_level_matches_score_values_and_reports_remaining_xp(self):
         commands.dispatch(self.session, "level", [])
         shown = self.session.send.call_args.args[0]

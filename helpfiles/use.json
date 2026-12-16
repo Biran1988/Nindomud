@@ -4,9 +4,9 @@
     "use"
   ],
   "title": "Use",
-  "body": "Syntax: use <item> | eat <medicine>\n\nUses one medical item. Recovery is delivered over the configured treatment duration; valid cures take effect immediately. Restorative medicine and cooked meat cannot be started during combat. A second restorative medicine cannot be stacked while treatment is active. Cure-only antidotes may be used in combat. See HELP RECOVERY.\n\nRelated help: HELP RECOVERY | HELP MEDICINAL PILL | HELP ANTIDOTE PILL.",
+  "body": "Syntax: use <item> | eat <medicine>\n\nUses one medical item. Recovery is delivered over the configured treatment duration; valid cures take effect immediately. Use or eat a Medicinal Pill in PvE or PvP combat. Other restorative medicines and cooked meat require leaving combat. A second restorative medicine cannot be stacked while treatment is active. Cure-only antidotes may be used in combat. See HELP RECOVERY.\n\nRelated help: HELP RECOVERY | HELP MEDICINAL PILL | HELP ANTIDOTE PILL.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.603"
+  "reviewed_revision": "15.631"
 }

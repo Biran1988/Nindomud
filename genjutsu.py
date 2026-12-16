@@ -20,6 +20,59 @@ CHISEI_UPKEEP_CHAKRA = 1
 CHISEI_UPKEEP_SECONDS = 5.0
 
 
+JUBAKU_UPKEEP = 2
+
+
+def effect_duration(art, seconds, shared_delay=0):
+    """Use the actual recast interval after applying ordinary combat duration caps."""
+    if art.get("class_requirement") != "genjutsu":
+        return seconds
+    import jutsu_global_cooldown
+    delay = max(art.get("cooldown", 0), shared_delay or jutsu_global_cooldown.DURATION_SECONDS)
+    if art.get("effect") == "jubaku_bind":
+        return math.ceil(10 * delay)
+    return max(seconds, math.ceil(3 * delay))
+
+
+def apply_attack(caster, victim, art, source, duration, shared_delay=0):
+    effect = art["effect"]
+    status_effects.apply_effect(victim.active_status_effects, effect, source=source,
+        duration_override=effect_duration(art, duration, shared_delay),
+        genjutsu=art.get("class_requirement") == "genjutsu")
+    if effect == "jubaku_bind":
+        # A runtime token prevents a reconnect or a same-name respawn inheriting upkeep.
+        import uuid
+        if not getattr(caster, "_jubaku_token", None):
+            caster._jubaku_token = uuid.uuid4().hex
+        victim.active_status_effects[effect].update(
+            caster_token=caster._jubaku_token, room=victim.room_vnum,
+            npc=hasattr(caster, "instance_id"))
+
+
+def tick_bind(victim, sessions=None, recipient=None):
+    state = victim.active_status_effects.get("jubaku_bind")
+    if not state:
+        return
+    room = state.get("room")
+    if state.get("npc"):
+        candidates = combat.mobs_in_room(room)
+    else:
+        if sessions is None:
+            from session import ACTIVE_SESSIONS
+            sessions = ACTIVE_SESSIONS
+        candidates = (s.player for s in sessions if s.player and
+                      getattr(getattr(s, "state", None), "name", "PLAYING") == "PLAYING")
+    caster = next((c for c in candidates if state.get("caster_token")
+                   and getattr(c, "_jubaku_token", None) == state["caster_token"]), None)
+    if (caster and caster.health > 0 and victim.health > 0
+            and caster.room_vnum == victim.room_vnum == room and caster.chakra >= JUBAKU_UPKEEP):
+        caster.chakra -= JUBAKU_UPKEEP
+        return
+    victim.active_status_effects.pop("jubaku_bind", None)
+    if recipient:
+        recipient.send("Jubaku Satsu fades and releases you.")
+
+
 def clear_chisei(player):
     """Withdraw the tracked bonus exactly once, preserving other capacity bonuses."""
     import upkeep_reports
@@ -187,7 +240,7 @@ def begin_cast(session, key, words):
         combat.begin_pending_cast(session, key, payload, is_pvp=False, start_combat_on_resolve=False)
 
 
-def resolve_cast(session, key, payload):
+def resolve_cast(session, key, payload, *, quiet=False):
     player = session.player
     jutsu = data_jutsu.JUTSU[key]
     kind = payload["kind"]
@@ -241,7 +294,8 @@ def resolve_cast(session, key, payload):
         import upkeep_reports
         upkeep_reports.stop_maintaining(player, "Chisei")
         upkeep_reports.maintain_skill(player, "Chisei", session=session)
-        jutsu_colors.send(session, f"Chisei is ON: sharpened Genjutsu and {bonus} temporary maximum Chakra. Upkeep: 1 Chakra every 5 seconds; toggle off to release it.")
+        if not quiet:
+            jutsu_colors.send(session, f"Chisei is ON: sharpened Genjutsu and {bonus} temporary maximum Chakra. Upkeep: 1 Chakra every 5 seconds; toggle off to release it.")
     elif kind == "room_sleep":
         import world
         from session import ACTIVE_SESSIONS
@@ -254,7 +308,7 @@ def resolve_cast(session, key, payload):
             chance = max(25, min(85, 70 + (player.level - mob.level) * 2))
             if random.randint(1, 100) <= jutsu_balance.effect_chance(player, jutsu, chance):
                 status_effects.apply_effect(mob.active_status_effects, "asleep", source=key,
-                                            duration_override=signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(player, jutsu, status_effects.genjutsu_duration("asleep"), effect="asleep")), genjutsu=True)
+                                            duration_override=effect_duration(jutsu, signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(player, jutsu, status_effects.genjutsu_duration("asleep"), effect="asleep"))), genjutsu=True)
                 affected += 1
         if not (room and room.safe):
             import data_kekkei_genkai
@@ -279,7 +333,7 @@ def resolve_cast(session, key, payload):
                     duration = general_skills.focused_duration(other.player, duration)
                     duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(player, jutsu, duration, is_pvp=True, effect="asleep"))
                     status_effects.apply_effect(other.player.active_status_effects, "asleep",
-                                                source=key, duration_override=duration, genjutsu=True)
+                                                source=key, duration_override=effect_duration(jutsu, duration), genjutsu=True)
                     other.send("Illusory feathers drift down; you fall asleep and cannot act!")
                     affected += 1
         jutsu_colors.send(session, f"Nehan Shōja sends {affected} target(s) to sleep; others resist the illusion.")

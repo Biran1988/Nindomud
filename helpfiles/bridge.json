@@ -1,0 +1,15 @@
+{
+  "primary_keyword": "bridge",
+  "keywords": [
+    "bridge",
+    "bridge repair",
+    "construction crew",
+    "bridge events"
+  ],
+  "title": "Bridge Repairs",
+  "body": "Syntax: bridge status | bridge give <wood type> [quantity] | bridge give all | give wood crew | repair bridge\n\nA storm, flood, heavy snow or sabotage can close a crossing. Check BRIDGE STATUS for the location and progress. Find the construction crew on either bank. Use CHOP in a wooded area and carry your lumber loose in inventory.\n\nA repair takes 40 points from all contributors combined. Kindling gives 1, birch 2, sturdy oak 3, ironwood 5, elder oak 7, ancient heartwood 10 and yew 12. Try BRIDGE GIVE BIRCH 5 or GIVE IRONWOOD CREW. BRIDGE GIVE ALL uses inventory order and stops when the work is done.\n\nEvery repair point earns 100 ryo. Each 5 points you personally contribute to this repair earns 1 mission point. At 10 you also receive a collectible Bridgewright's Commendation, or 1,000 extra ryo if it won't fit. The last piece only earns the points still needed. The bridge reopens immediately at 40.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
+  "created_by": "System",
+  "updated_by": "System",
+  "updated_at": 0.0,
+  "reviewed_revision": "15.631"
+}

@@ -39,6 +39,6 @@ def pill_data(item_name: str):
         }
     return {
         "category": "medical", "level": level, "resources": ["health", "chakra", "stamina"],
-        "amount": 100 + 6 * level, "heal_duration": 30,
+        "combat_usable": True, "amount": 100 + 6 * level, "heal_duration": 30,
         "message": "You swallow {item}. Its potent herbs begin restoring you.",
     }

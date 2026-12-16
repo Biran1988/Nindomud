@@ -166,7 +166,7 @@ class MobBalanceTests(unittest.TestCase):
                 self.assertEqual(mob.damage_dice, mob_balance.damage_dice_for_level(level))
         # Invalid settings must not change this bracket or any other band.
         before = mob_balance._load_settings()
-        mob_balance.cmd_mobscale(session, ["genin", "hp", "401"])
+        mob_balance.cmd_mobscale(session, ["genin", "hp", "5001"])
         mob_balance.cmd_mobscale(session, ["10-35", "hp", "200"])
         self.assertEqual(before, mob_balance._load_settings())
         mob_balance.cmd_mobscale(session, ["all", "damage", "125"])
@@ -174,6 +174,27 @@ class MobBalanceTests(unittest.TestCase):
             self.assertEqual(mob_balance.settings(rank=rank)["damage_percent"], 125)
         self.assertEqual(mob_balance.settings(11)["hp_percent"], 75)
         self.assertEqual(mob_balance.settings(66)["hitroll_percent"], 160)
+
+    def test_maximum_scale_persists_and_applies_to_new_spawns(self):
+        session = SimpleNamespace(account=SimpleNamespace(staff_level="administrator"), send=Mock())
+        self.template["level"] = 250
+        existing = combat.spawn_mob(self.vnum, self.room)
+        for field in ("hp", "damage", "hitroll"):
+            mob_balance.cmd_mobscale(session, ["jounin", field, "5000"])
+            mob_balance.cmd_mobscale(session, ["jounin", field, "5001"])
+            self.assertIn("not changed", session.send.call_args.args[0])
+        with patch.object(mob_balance, "_cached_settings", None):
+            self.assertEqual(mob_balance.settings(200), mob_balance.DEFAULT_SETTINGS)
+            self.assertEqual(mob_balance.settings(250), dict.fromkeys(mob_balance.DEFAULT_SETTINGS, 5000))
+            mob = combat.spawn_mob(self.vnum, self.room)
+            self.assertEqual(mob.max_health, existing.max_health * 50)
+            self.assertEqual(mob.hit_roll, existing.hit_roll * 50)
+            self.assertEqual(mob.damage_dice, mob_balance.damage_dice_for_level(250))
+            self.assertEqual(mob_balance.target_damage_for_level(250),
+                             50 * mob_balance.target_damage_for_level(250, mob_balance.DEFAULT_SETTINGS))
+        mob_balance.cmd_mobscale(session, ["all", "hp", "5000"])
+        for rank, _, _ in mob_balance.rank_brackets():
+            self.assertEqual(mob_balance.settings(rank=rank)["hp_percent"], 5000)
 
     def test_accuracy_does_not_inflate_standard_mob_armor(self):
         import derived_stats

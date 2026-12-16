@@ -16,6 +16,14 @@ class WarringStatesTests(unittest.TestCase):
         cls.before=values[0]
         (cls.state,cls.areas,cls.custom,cls.spawns),cls.changed=w.plan(*values)
 
+    def test_level_guide_route_from_bamboo(self):
+        room = 24506
+        for heading, count in (("west", 1), ("south", 2), ("west", 5),
+                               ("northwest", 6), ("north", 4)):
+            for _ in range(count):
+                room = self.state["rooms"][str(room)]["exits"][heading]
+        self.assertEqual(room, w.RELIC_ROOM)
+
     def test_layout_and_population(self):
         self.assertTrue(self.changed)
         self.assertEqual(len(self.state["rooms"])-len(self.before["rooms"]),53)

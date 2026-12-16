@@ -97,6 +97,9 @@ def _room_exits_are_passable(room, direction: str, allow_hidden: bool = False) -
     commands.cmd_move's own identical check), so an autonomous
     tracker can never bypass a restriction a manually-walking player
     couldn't."""
+    import bridge_events
+    if bridge_events.blocked(room.exits.get(direction)):
+        return False
     flags = room.exit_flags.get(direction, [])
     if "hidden" in flags and not allow_hidden:
         return False
@@ -239,6 +242,8 @@ def tick_tracking(session) -> None:
         return
 
     import combat as combat_module
+    if combat_module._is_action_blocked(player):
+        return
     import session as session_module
     import world
     import areas

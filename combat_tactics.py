@@ -21,10 +21,6 @@ def hard_control(session):
 def interrupt_on_hit(session, damage, school=None):
     if damage <= 0:
         return False
-    import healing_channel
-    if healing_channel.active(session):
-        healing_channel.finish(session, interrupted=True)
-        return True
     if getattr(session, "pending_cast", None) is None:
         return False
     if hard_control(session):
@@ -45,7 +41,12 @@ def npc_score(session, mob, art):
     school = art.get("class_requirement")
     lo, hi = art.get("damage") or (0, 0)
     damage = (lo + hi) / 2
+    # Specialists should build control instead of repeatedly choosing the
+    # highest player damage rating (NPC damage is independently capped).
+    specialist = getattr(mob, "primary_class", None) == "genjutsu"
     score = damage / max(1, mob.level) * 10
+    if specialist:
+        score = min(score, 12)
     effect = art.get("effect")
     definition = status_effects.EFFECT_DEFS.get(effect, {})
     active = player.active_status_effects.get(effect, {})
@@ -56,6 +57,14 @@ def npc_score(session, mob, art):
         if definition.get("blocks_action") or definition.get("blocks_jutsu"):
             score += 45 * chance
     if school == "genjutsu" and effect:
+        if specialist:
+            effects = player.active_status_effects
+            if definition.get("blocks_action"):
+                score += -100 if status_effects.disabling_illusion(effects) else 35
+            elif effect in ("frightened", "weakened") and not active:
+                score += 32
+            elif definition.get("accuracy_penalty") and not status_effects.accuracy_illusion(effects):
+                score += 30
         if status_effects.is_stackable_genjutsu(effect):
             score += (35 if not active else 24 if status_effects.effect_stack_count(active) < 3 else -20) * chance
         elif not active:

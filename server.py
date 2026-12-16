@@ -185,7 +185,6 @@ async def pulse_loop() -> None:
         elapsed_since_autosave += PULSE_SECONDS
         elapsed_since_weather += PULSE_SECONDS
         elapsed_since_time_of_day += PULSE_SECONDS
-        elapsed_since_territory_income += PULSE_SECONDS
         elapsed_since_combat += PULSE_SECONDS
         elapsed_since_tips += PULSE_SECONDS
         elapsed_since_area_reset += PULSE_SECONDS
@@ -204,6 +203,10 @@ async def pulse_loop() -> None:
             elapsed_since_seasonal = 0.0
             import seasonal_events
             seasonal_events.sync_visitors()
+            import bridge_events
+            bridge_events.tick(_broadcast_all)
+            import wild_beasts
+            wild_beasts.tick(ACTIVE_SESSIONS, _broadcast_all)
         import lottery
         lottery.draw_due(ACTIVE_SESSIONS)
         corpses.process_decay()
@@ -232,12 +235,14 @@ async def pulse_loop() -> None:
         import whirlpool_fuinjutsu
         whirlpool_fuinjutsu.process_barriers(sessions=ACTIVE_SESSIONS)
         programs.process_random_triggers()
-        territory.ensure_war_window_scheduled(_broadcast_all)
-        territory.tick_captures(_broadcast_all)
+        if config.TERRITORY_WAR_ENABLED:
+            elapsed_since_territory_income += PULSE_SECONDS
+            territory.ensure_war_window_scheduled(_broadcast_all)
+            territory.tick_captures(_broadcast_all)
 
-        if elapsed_since_territory_income >= territory.INCOME_TICK_SECONDS:
-            elapsed_since_territory_income = 0.0
-            territory.tick_income()
+            if elapsed_since_territory_income >= territory.INCOME_TICK_SECONDS:
+                elapsed_since_territory_income = 0.0
+                territory.tick_income()
 
         if elapsed_since_weather >= weather.WEATHER_CHANGE_INTERVAL_SECONDS:
             elapsed_since_weather = 0.0
@@ -327,8 +332,7 @@ async def pulse_loop() -> None:
                     combat.resolve_pvp_pulse(session)
                     session.send_prompt()
                 if session.state == State.PLAYING:
-                    combat.tick_summon_upkeep(session)
-                    combat.tick_ordered_summon(session)
+                    combat.tick_summon_round(session)
 
         for session in list(ACTIVE_SESSIONS):
             if session.state == State.PLAYING and session.chakra_charge is not None:
@@ -399,6 +403,8 @@ async def jutsu_pulse_loop() -> None:
 
 async def run_server(host: str = config.HOST, port: int = config.PORT) -> None:
     storage.ensure_dirs()
+    import bridge_events
+    bridge_events.tick(lambda _: None)
     network_bans.initialize()
     import inactive_player_purge
     inactive_player_purge.purge_inactive()

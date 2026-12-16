@@ -718,7 +718,8 @@ def tick_caravans(now=None):
             here=world.WORLD.get(mob.room_vnum)
             there=world.WORLD.get(target)
             direction=next((d for d,v in here.exits.items() if v==target and "hidden" not in here.exit_flags.get(d,[])),None) if here else None
-            if not direction or not there or not there.enabled:
+            import bridge_events
+            if not direction or not there or not there.enabled or bridge_events.blocked(target):
                 mob._country_caravan_due=now+60
                 continue
             combat._broadcast_to_room(here.vnum,f"{mob.name.capitalize()} continues {direction} along the road.")

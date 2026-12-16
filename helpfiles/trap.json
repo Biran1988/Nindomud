@@ -8,9 +8,9 @@
     "entangled"
   ],
   "title": "Trap",
-  "body": "Syntax: trap buy <type>  (types: snare, bomb)\n\nDescription: Places a trap in the room you're standing in, funded by your village's shared treasury -- guarding the APPROACH to a capture point rather than the point itself. Requires being that village's Kage, and standing within 1-2 rooms of a capture point your own village already controls.\n\nA snare trap deals moderate damage and entangles its target so they can't move for a while -- it stays in place and can trigger again on the next enemy who walks in. A bomb deals bigger damage but doesn't entangle, and is destroyed after going off once.\n\nA trap only ever triggers on a player from a DIFFERENT village than the one who placed it, and only while a war window is active -- it's inert the rest of the time. A trap is a real, visible mob standing in the room (not hidden), so an enemy who spots it can fight and destroy it before it goes off.\n\nDate: 2026-08-17\n\nRelated help: HELP VILLAGE RELATIONS | HELP PROMOTION | HELP WHERE.",
+  "body": "Syntax: trap place <type> | trap disable [target] | trap disarm [target]\n\nUse TRAP PLACE to see available types. Player traps and mission disarming remain active. TRAP BUY is paused while village warfare is dormant.\n\nRelated help: HELP MISSION | HELP REPUTATION | HELP EXPERIENCE.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.603"
+  "reviewed_revision": "15.631"
 }

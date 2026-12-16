@@ -39,7 +39,7 @@ class CraftBackpackTests(unittest.TestCase):
                 recipe = data_crafting.BACKPACK_RECIPES[tier]
                 player.inventory = [recipe['material']]*2
                 with patch.object(commands.storage, 'save_player') as save, patch("combat.grow_skill_from_usage") as grow:
-                    commands.cmd_craft(session, ['backpack', tier])
+                    commands.cmd_craft(session, ['backpack'])
                 self.assertEqual(player.inventory, [recipe['name']])
                 self.assertEqual(len(player.backpack_contents), 0)
                 self.assertEqual(recipe['capacity'], capacity)
@@ -55,13 +55,58 @@ class CraftBackpackTests(unittest.TestCase):
         player.practiced_skills.remove("Make Backpack")
         recipe = data_crafting.BACKPACK_RECIPES["canvas"]
         player.inventory = [recipe["material"]]*2
-        data_crafting.command(session,"backpack",["canvas"])
+        data_crafting.command(session,"backpack",[])
         self.assertEqual(player.inventory,[recipe["material"]]*2)
         self.assertIn("practice", output[-1].lower())
         player.practiced_skills.append("Make Backpack")
         with patch.object(commands.storage,"save_player"), patch("combat.grow_skill_from_usage"):
-            data_crafting.command(session,"backpack",["canvas"])
+            data_crafting.command(session,"backpack",[])
         self.assertEqual(player.inventory,[recipe["name"]])
+
+    def test_custom_backpacks_select_first_pair_and_keep_identity(self):
+        import crafted_identity
+        session, player, output = self.make_session()
+        player.inventory = ["Canvas", "Satin", "Kevlar", "Kevlar", "Satin", "Apple"]
+        with patch.dict(olc.OBJECT_TEMPLATES), patch.object(commands.storage, "save_player"), patch("combat.grow_skill_from_usage"), patch("room_actions.emit"):
+            data_crafting.make_command(session, ["backpack", "Night", "Sky"])
+            self.assertEqual(player.inventory[:-1], ["Canvas", "Kevlar", "Kevlar", "Apple"])
+            satin = player.inventory[-1]
+            self.assertEqual(crafted_identity.display(satin), "Night Sky")
+            data_crafting.make_command(session, ["backpack", "Night", "Sky"])
+            kevlar = player.inventory[-1]
+            self.assertNotEqual(satin, kevlar)
+            commands.cmd_put(session, ["apple", "in", "2.backpack"])
+            commands.cmd_wear(session, ["backpack"])
+            self.assertEqual(player.equipment["back"], satin)
+            session.player = models.Player.from_dict(player.to_dict())
+            commands.cmd_look(session, ["in", "night"])
+            self.assertIn("0/15", output[-1])
+            commands.cmd_look(session, ["in", "2.backpack"])
+            self.assertIn("1/50", output[-1])
+            self.assertIn("Apple", output[-1])
+            commands.cmd_remove(session, ["backpack"])
+            self.assertIn(satin, session.player.inventory)
+
+    def test_look_in_numbered_backpacks(self):
+        session, player, output = self.make_session()
+        bag = data_crafting.BACKPACK_RECIPES["canvas"]["name"]
+        player.inventory = ["Trout", bag, bag]
+        player.backpack_contents = {"1": ["Apple"]}
+        commands.cmd_look(session, ["in", "backpack"])
+        self.assertIn("Apple", output[-1])
+        player.equipment["back"] = bag
+        player.worn_backpack_contents = ["Pear", "Pear"]
+        commands.cmd_look(session, ["in", "backpack"])
+        self.assertIn("Pear", output[-1])
+        self.assertIn("(x2)", output[-1])
+        self.assertIn("1/25", output[-1])
+        commands.cmd_look(session, ["in", "2.backpack"])
+        self.assertIn("Apple", output[-1])
+        self.assertNotIn("Pear", output[-1])
+        commands.cmd_look(session, ["in", "3.backpack"])
+        self.assertIn("(empty)", output[-1])
+        commands.cmd_look(session, ["in", "4.backpack"])
+        self.assertIn("aren't carrying", output[-1])
 
     def test_automatic_backpack_alias_works(self):
         session, player, _output = self.make_session()
@@ -83,7 +128,7 @@ class CraftBackpackTests(unittest.TestCase):
         iron = data_crafting.BACKPACK_RECIPES['satin']
         player.inventory = [iron['material']]*2
         with patch.object(commands.storage, 'save_player'):
-            commands.cmd_craft(session, ['backpack', 'satin'])
+            commands.cmd_craft(session, ['backpack'])
         self.assertIn(iron['name'], player.inventory)
 
     def test_back_slot_preserves_contents_and_access(self):
@@ -110,24 +155,39 @@ class CraftBackpackTests(unittest.TestCase):
         self.assertEqual(player.backpack_contents[str(player.inventory.index(bag))],["A Throwing Shuriken"])
         self.assertEqual(player.worn_backpack_contents,[])
 
-    def test_capacity_50_is_enforced_as_actual_stored_item_count(self):
+    def test_full_bag_accepts_matching_stack_and_rejects_new_stack(self):
         session, player, messages = self.make_session()
         name = data_crafting.BACKPACK_RECIPES['kevlar']['name']
-        player.inventory = [name] + ['A Basic Kunai'] * 51
+        player.inventory = [name] + ['A Basic Kunai'] * 50 + ['Apple']
+        player.backpack_contents = {'0': [f'Other {i}' for i in range(49)]}
         for i in range(50):
             commands.cmd_put(session, ['kunai', 'in', 'backpack'])
-        self.assertEqual(len(player.backpack_contents['0']), 50)
-        self.assertEqual(player.inventory, [name, 'A Basic Kunai'])
-        commands.cmd_put(session, ['kunai', 'in', 'backpack'])
+        self.assertEqual(player.backpack_contents['0'].count('A Basic Kunai'), 50)
+        self.assertEqual(player.inventory, [name, 'Apple'])
+        commands.cmd_put(session, ['apple', 'in', 'backpack'])
         self.assertIn('full', messages[-1].lower())
-        self.assertEqual(player.backpack_contents['0'][0], 'A Basic Kunai')
+        self.assertEqual(player.inventory, [name, 'Apple'])
         commands.cmd_backpack(session, ['backpack'])
         self.assertIn('50/50', messages[-1])
+        self.assertIn('(x50)', messages[-1])
         commands.cmd_get(session, ['kunai', 'from', 'backpack'])
-        self.assertEqual(len(player.backpack_contents['0']), 49)
-        self.assertEqual(player.inventory, [name, 'A Basic Kunai', 'A Basic Kunai'])
+        self.assertEqual(player.backpack_contents['0'].count('A Basic Kunai'), 49)
+        self.assertEqual(player.inventory, [name, 'Apple', 'A Basic Kunai'])
         snapshot = models.Player.from_dict(player.to_dict())
-        self.assertEqual(len(snapshot.backpack_contents['0']), 49)
+        self.assertEqual(snapshot.backpack_contents['0'].count('A Basic Kunai'), 49)
+
+    def test_worn_stack_limit(self):
+        session, player, output = self.make_session()
+        player.equipment["back"] = data_crafting.BACKPACK_RECIPES["canvas"]["name"]
+        player.worn_backpack_contents = ["Apple"] * (inventory.MAX_STACK_SIZE - 1)
+        player.inventory = ["Apple", "Apple"]
+        for _ in range(2):
+            commands.cmd_put(session, ["apple", "in", "backpack"])
+        self.assertIn("stack is full", output[-1])
+        self.assertEqual(player.inventory, ["Apple"])
+        commands.cmd_look(session, ["in", "backpack"])
+        self.assertIn("(x2000)", output[-1])
+        self.assertIn("1/25", output[-1])
 
     def test_multiple_bags_reindex_together_and_nested_bags_are_rejected(self):
         session, player, output = self.make_session()

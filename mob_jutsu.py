@@ -70,7 +70,10 @@ def try_cast(session, mob):
     when several player sessions fight it simultaneously. Successful
     cast attempts spend resources whether the spell hits or misses.
     """
+    import combat
     player = session.player
+    if combat._is_action_blocked(mob):
+        return False
     if (mob.level < MIN_LEVEL or mob.health <= 0 or player.health <= 0
             or mob.room_vnum != player.room_vnum
             or getattr(mob, "shadow_clone_owner", None)
@@ -108,7 +111,6 @@ def try_cast(session, mob):
     if not choices:
         return False
 
-    import combat
     import sage_mode
     import weather
     import commands
@@ -160,6 +162,8 @@ def try_cast(session, mob):
                  pve_balance.npc_jutsu_cap(mob))
     if examiner and mob.special_exam_signature == key:
         damage = round(damage * 1.25)
+    # Scale after the standard NPC cap and signature bonus, before player defenses.
+    damage *= getattr(mob, "exam_damage_multiplier", 1)
     if player.sharingan_active and player.bloodline_tomoe >= 3:
         damage = combat._sharingan_predict_and_reduce_damage(player, damage)
     damage = status_effects.reduce_outgoing_damage(mob.active_status_effects, damage)
@@ -175,6 +179,7 @@ def try_cast(session, mob):
     import iron_ascension
     damage = iron_ascension.reduce_incoming(session, mob, damage)
     player.health -= damage
+    combat._genjutsu_impact(art, player)
     combat_tactics.interrupt_on_hit(session, damage, art.get("class_requirement"))
     session.send(f"&R{mob.name} unleashes {name} for {damage_messages.describe_damage(damage, session.player)} damage!&x")
 
@@ -188,9 +193,8 @@ def try_cast(session, mob):
                         if genjutsu else status_effects.EFFECT_DEFS[effect]["duration"])
             duration = jutsu_balance.boosted_duration(mob, art, duration, is_pvp=True, effect=effect)
             duration = pve_balance.npc_effect_duration(mob,effect,duration)
-            status_effects.apply_effect(
-                player.active_status_effects, effect, source=mob.name,
-                duration_override=duration, genjutsu=genjutsu)
+            from genjutsu import apply_attack
+            apply_attack(mob, player, art, mob.name, duration, 5 if grand else GLOBAL_CAST_DELAY_SECONDS)
             msg = status_effects.effect_message(effect)
             if msg:
                 session.send(f"&R{msg}&x")

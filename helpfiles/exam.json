@@ -3,12 +3,13 @@
   "keywords": [
     "exam",
     "exams",
-    "ninja exams"
+    "ninja exams",
+    "rank exams"
   ],
   "title": "Ninja Exams",
-  "body": "Syntax: help genin exam | help chuunin exam | exam\n\nTwo rank exams are currently available. Genin: Student level 10, five mastered fundamentals and a ten-question written test with your village instructor. Chuunin: Genin level 35, 25 completed missions, collect both scrolls from hostile mobs and win a solo final battle in your village trial zone. EXAM itself enters the Chuunin trial; it does not start the Genin written exam. Higher ranks use promotion requirements rather than separate exams. See HELP PROMOTION.\n\nRelated help: HELP GENIN EXAM | HELP CHUUNIN EXAM | HELP PROMOTION.",
+  "body": "Syntax: help genin exam | help chuunin exam | help special jounin exam | help jounin exam\n\nYour current rank determines which exam you can take.\n\nStudent, level 10 - Master all five fundamentals. At your academy instructor, type SAY START GENIN EXAM.\nGenin, level 35 - Complete 25 missions. Type EXAM to enter the scroll trial and face your shadow.\nChuunin, level 65 - Complete 75 missions and master a signature from your class or a qualifying combat technique at 150%. Type EXAM at your own Kage for the Special Jounin Exam.\nSpecial Jounin, level 200 - Complete 750 missions, master every learned combat art at 100% or higher and your combat signature at 150%. Visit your Kage and type EXAM to begin or resume the Grand Jounin Exam.\n\nSpecial Jounin can use EXAM STATUS between stages to check qualifications, progress and retry time.\n\nRelated help: HELP GENIN EXAM | HELP CHUUNIN EXAM | HELP PROMOTION.",
   "created_by": "System",
   "updated_by": "System",
   "updated_at": 0.0,
-  "reviewed_revision": "15.603"
+  "reviewed_revision": "15.631"
 }

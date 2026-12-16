@@ -52,3 +52,6 @@ CORPSE_DECAY_SECONDS = 300  # how long an unlooted corpse stays in the room
 MOB_RESPAWN_SECONDS = 900  # 15 minutes -- how long after a mob dies before it respawns
 
 DEFAULT_PROMPT = "&RHP:%h/%H &BCH:%c/%C &GST:%s/%S &CXP:%x/%X &YRyo:%r&x"
+
+# Village territorial warfare only. Restart after changing this setting.
+TERRITORY_WAR_ENABLED = False

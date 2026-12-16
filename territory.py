@@ -44,6 +44,9 @@ import time
 from typing import List, Optional
 
 import damage_messages
+import config
+
+DORMANT_MESSAGE = "Village warfare is dormant. Territory captures, income and defenses are paused."
 
 HOLD_DURATION_SECONDS = 300  # 5 minutes uncontested to flip a point
 INCOME_TICK_SECONDS = 300  # how often treasuries accrue (base + per-point)
@@ -78,6 +81,8 @@ def _add_treasury(state: dict, village: str, amount: int) -> None:
 def deduct_treasury(village: str, amount: int) -> bool:
     """Spends `amount` from village's treasury if it can afford it.
     Returns False (no change made) if it can't."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return False
     state = _state()
     balance = state.get("treasury", {}).get(village, 0)
     if balance < amount:
@@ -164,6 +169,8 @@ def buy_garrison(village: str, room_vnum: int, tier: str) -> str:
     reason it failed (not owned, garrison full, can't afford it, not a
     capture point, unknown tier) -- the caller (commands.py) sends that
     straight to the player, so failure messages live in one place."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return DORMANT_MESSAGE
     if tier not in GARRISON_TIERS:
         return f"'{tier}' isn't a garrison tier. Choose one of: {', '.join(GARRISON_TIER_ORDER)}."
     if room_vnum not in all_capture_point_vnums():
@@ -284,6 +291,8 @@ def nearest_owned_point_within_range(village: str, room_vnum: int):
 def trap_at(room_vnum: int):
     """The trap entry ({"village", "trap_type"}) placed at room_vnum,
     or None if there isn't one."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return None
     return _state().get("traps", {}).get(str(room_vnum))
 
 
@@ -292,6 +301,8 @@ def buy_trap(village: str, room_vnum: int, trap_type: str) -> str:
     `village`. Returns "" on success, or a human-readable reason it
     failed -- the caller (commands.py) sends that straight to the
     player."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return DORMANT_MESSAGE
     if trap_type not in TRAP_TYPES:
         return f"'{trap_type}' isn't a trap type. Choose one of: {', '.join(TRAP_TYPES.keys())}."
     if trap_at(room_vnum) is not None:
@@ -318,6 +329,8 @@ def remove_trap(room_vnum: int) -> bool:
     instance, if any, plus its tracked state), if one exists. Used
     both by staff cleanup and automatically when a one-time bomb
     consumes itself on trigger."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return False
     import combat
 
     state = _state()
@@ -342,6 +355,8 @@ def check_trap_trigger(player) -> Optional[str]:
     again. Returns a message to send the player, or None if nothing
     happened (no trap here, player's own village's trap, or no war
     window active right now)."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return None
     entry = trap_at(player.room_vnum)
     if entry is None or entry["village"] == player.village or not war_window_active():
         return None
@@ -366,6 +381,8 @@ def check_trap_trigger(player) -> Optional[str]:
 # --- War windows ----------------------------------------------------------
 
 def war_window_active() -> bool:
+    if not config.TERRITORY_WAR_ENABLED:
+        return False
     state = _state()
     window = state.get("war_window", {})
     active_until = window.get("active_until")
@@ -375,6 +392,8 @@ def war_window_active() -> bool:
 def war_window_status() -> dict:
     """{'active': bool, 'ends_at'/'starts_at': timestamp or None} for
     display -- 'territory' command and similar."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return {"active": False, "starts_at": None}
     state = _state()
     window = state.get("war_window", {})
     if war_window_active():
@@ -392,6 +411,8 @@ def ensure_war_window_scheduled(broadcast_fn=None) -> None:
     "active" once its time arrives, and clears an active window back to
     "nothing scheduled" once it ends -- so the very next tick picks a
     fresh random time for the one after that."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return None
     state = _state()
     window = state.setdefault("war_window", {})
     now = time.time()
@@ -425,6 +446,8 @@ def tick_income(broadcast_fn=None) -> None:
     """Called periodically (see server.py's pulse loop) -- every
     village earns BASE_INCOME_PER_TICK regardless of holdings, plus
     each currently-owned point's own area income on top."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return None
     import data_villages
 
     state = _state()
@@ -447,6 +470,8 @@ def tick_captures(broadcast_fn=None) -> None:
     does anything while a war window is active; outside one, every
     point is simply inert (no progress is lost, it just doesn't
     advance -- see the module docstring)."""
+    if not config.TERRITORY_WAR_ENABLED:
+        return None
     if not war_window_active():
         return
 

@@ -16,7 +16,7 @@ DEFAULT_SETTINGS = {"hp_percent": 100, "damage_percent": 100, "hitroll_percent":
 # Ordinary PvE is calibrated for trained, normally equipped melee-only
 # players. Active jutsu are an advantage, not an entry requirement.
 _MIN_PERCENT = {"hp_percent": 1, "damage_percent": 25, "hitroll_percent": 25}
-_MAX_PERCENT = 400
+_MAX_PERCENT = 5000
 _cached_path = None
 _cached_settings = None
 
@@ -105,7 +105,7 @@ def set_percent(field, percent, *, rank=None):
     if field not in DEFAULT_SETTINGS:
         raise ValueError("Unknown balance setting.")
     if not _valid_percent(field, percent):
-        raise ValueError(f"Percent must be between {_MIN_PERCENT[field]} and 400 for that setting.")
+        raise ValueError(f"Percent must be between {_MIN_PERCENT[field]} and {_MAX_PERCENT} for that setting.")
     import storage
     current = _load_settings()
     if rank is None:
@@ -188,7 +188,7 @@ def cmd_mobscale(session, args):
     usage = ("Usage: mobscale | mobscale preview <level> | "
              "mobscale <rank or level-range> <hp|damage|hitroll> <percent>\n"
              "       mobscale all <hp|damage|hitroll> <percent>\n"
-             "HP: 1-400%; damage/hitroll: 25-400%. 100% is the new baseline.")
+             f"HP: 1-{_MAX_PERCENT}%. Damage and hitroll: 25-{_MAX_PERCENT}%. 100% is the baseline.")
     if not args:
         lines = ["Melee-first mob scaling (100% = revised baseline; applies on next spawn):",
                  f"{'Rank':17} {'Levels':9} {'HP':>5} {'Damage':>7} {'Hitroll':>7}"]

@@ -768,7 +768,7 @@ JUTSU.update({
     "kasumi juusha": _genjutsu("Kasumi Jūsha", 43, 34, (12, 22), "haze", effect_chance_pct=75),
     "suzu senbon": _genjutsu("Suzu Senbon", 36, 32, (29, 46), "ringing", effect_chance_pct=65),
     "nehan shouja": _genjutsu("Nehan Shōja", 65, 60, jutsu_type="room_sleep", cooldown=20),
-    "jubaku satsu": _genjutsu("Jubaku Satsu", 58, 48, (42, 64), "stunned", effect_chance_pct=60, cooldown=9),
+    "jubaku satsu": _genjutsu("Jubaku Satsu", 58, 48, (42, 64), "jubaku_bind", effect_chance_pct=60, cooldown=9),
     "jigaku gouka": _genjutsu("Jigaku Gōka", 52, 44, (48, 72), "narakumi", effect_chance_pct=65),
     "kokuangyou": _genjutsu("Kokuangyō", 48, 40, (8, 16), "blinded", effect_chance_pct=75),
 })
@@ -1036,6 +1036,7 @@ MIN_MATCH_PREFIX_LENGTH = {
 }
 
 JUTSU_ALIASES = {
+    "sanc": "sanctuary",
     "camouflag": "camouflage",
     "camoflage": "camouflage",
     "camoflauge": "camouflage",

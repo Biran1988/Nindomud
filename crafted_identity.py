@@ -53,7 +53,7 @@ def resolve(item: str):
         return None
     proto = olc.OBJECT_TEMPLATES.get(ident)
     if (not proto or not proto.get('craft_materials')
-            or proto.get('item_type') not in ('weapon', 'armor')
+            or proto.get('item_type') not in ('weapon', 'armor', 'container')
             or str(proto.get('short_desc', '')).casefold() != plain_base(item)):
         return None
     return ident, proto

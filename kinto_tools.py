@@ -39,12 +39,44 @@ def ensure_catalog():
         olc.OBJECT_TEMPLATES[v] = p
         existing.add(name)
 
+def retire_old_shops(state, custom, spawns):
+    """Keep the street connections, including later shop and apartment exits."""
+    changed = False
+    for mob, room, merchant, old, new, description in (
+        (24705, 24507, "the Bamboo tool merchant", "Basic Tool Shop",
+         "Covered Walk", "A woven canopy shades the path between market stalls."),
+        (24701, 24518, "the Bamboo master tool merchant", "Master Tool Merchant",
+         "Market Courtyard", "Stone benches surround a small bamboo fountain."),
+    ):
+        record = state["rooms"].get(str(room), {})
+        if record.get("name") == "Bamboo Village - " + old:
+            record["name"] = "Bamboo Village - " + new
+            record["description"] = description + "".join(
+                " A sign points " + sign for sign in record.get("description", "").split(" A sign points ")[1:])
+            changed = True
+        tables = [data.get("mobs", {}) for data in (state, custom)]
+        if any(str(mob) in table and table[str(mob)].get("short_desc") != merchant for table in tables):
+            continue
+        for table in tables:
+            if table.pop(str(mob), None) is not None:
+                changed = True
+        points = spawns.get("points", {})
+        for key, point in list(points.items()):
+            if point.get("kind") == "mob" and point.get("vnum") == mob and point.get("room_vnum") == room:
+                del points[key]
+                changed = True
+    return changed
+
+
 def plan(state, registry, custom, spawns):
     from world import Room, OPPOSITE_DIRECTION
     import combat
     state, registry, custom, spawns = map(deepcopy, (state,registry,custom,spawns))
     meta = state.get("country_expansion_v1", {})
-    if not meta or meta.get(MARKER):
+    if meta.get(MARKER):
+        changed = retire_old_shops(state, custom, spawns)
+        return (state,registry,custom,spawns), changed
+    if not meta:
         return (state,registry,custom,spawns), False
     rooms = state["rooms"]
     area = next((a for a in registry.values() if a.get("vnum_start")==20501
@@ -83,6 +115,7 @@ def plan(state, registry, custom, spawns):
     group["allowed"] = sorted(set(group["allowed"]) | {ROOM})
     group["targets"][str(ROOM)] = "Kinto's Tool Shop"
     meta["signs"][str(anchor)] = "mainland"
+    retire_old_shops(state, custom, spawns)
     meta[MARKER] = True
     return (state,registry,custom,spawns), True
 

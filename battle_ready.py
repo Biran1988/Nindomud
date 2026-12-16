@@ -11,8 +11,11 @@ import time
 # Advanced bloodline/tailed-beast modes retain their real activation gates.
 # Mutually exclusive stances are ordered strongest first; never replace an
 # already active stance. Hand-sign casts go last so they cannot interrupt buffs.
+BARRIERS = ("fortress barrier", "reinforced barrier", "barrier")
 OPTIONS = (
-    ("barrier", True),
+    ("sanctuary", True),
+    *((key, True) for key in BARRIERS),
+    ("elemental shield", True),
     ("focused mind", True),
     ("sensory detect", True),
     ("samurai sabre", True),
@@ -38,6 +41,7 @@ OPTIONS = (
 
 OPTION_DEFAULTS = dict(OPTIONS)
 ALIASES = {
+    "sanc": "sanctuary",
     "focus": "focused mind",
     "sensory": "sensory detect",
     "sabre": "samurai sabre",
@@ -67,9 +71,8 @@ def _active(player, key):
     import general_skills
     if key in ("focused mind", "sensory detect", "silent movement", "camouflage"):
         return general_skills.active(player, general_skills.EFFECT_KEYS[key])
-    if key == "barrier":
-        import status_effects
-        return status_effects.has_effect(player.active_status_effects, "barrier")
+    if key in BARRIERS or key in general_skills.DEFENSIVE_TOGGLES:
+        return key.replace(" ", "_") in player.active_status_effects
     if key == "samurai sabre":
         return bool(player.samurai_sabre_active)
     if key == "eight gates":
@@ -203,8 +206,10 @@ def _cast(session, key):
     """Call the original implementation, never fake a buff or skip resource checks."""
     import commands
     player = session.player
-    if key in ("barrier", "focused mind", "sensory detect", "silent movement", "camouflage"):
-        commands.cmd_use_jutsu(session, key, ["on"] if key != "barrier" else [])
+    if key in BARRIERS:
+        commands.cmd_use_jutsu(session, key, [])
+    elif key in ("sanctuary", "elemental shield", "focused mind", "sensory detect", "silent movement", "camouflage"):
+        commands.cmd_use_jutsu(session, key, ["on"])
     elif key == "samurai sabre":
         commands.cmd_use_jutsu(session, key, [])
     elif key == "eight gates":
@@ -258,63 +263,109 @@ def _prepare(session):
         session.send("Finish your current action before using Battle Ready.")
         return
     enabled = settings(player)
-    done, unchanged, unavailable, failed = [], [], [], []
-    session.send("&CBattle Ready: preparing your selected techniques...&x")
+    activated = already = waiting = False
+    errors = []
+    queued = {entry[0] for entry in getattr(session, "queued_jutsu", None) or ()}
     for key, _default in OPTIONS:
+        if key == BARRIERS[0]:
+            barrier = _best_barrier(player, enabled)
         if not enabled[key]:
             continue
         if _active(player, key):
-            unchanged.append(key)
+            already = True
+            continue
+        if key in queued or (key in BARRIERS and queued.intersection(BARRIERS)):
+            waiting = True
+            continue
+        if key in BARRIERS and key != barrier:
             continue
         if not _available(player, key):
-            unavailable.append(key)
             continue
         if key == "camouflage" and (
                 getattr(session, "combat_target", None) is not None
                 or getattr(session, "pvp_target", None) is not None):
-            unavailable.append(key)
             continue
         if key in ("sanchin dachi", "neko ashi dachi", "kihon dachi"):
             # Never override an existing manually chosen or earlier stance.
             if player.taijutsu_stance:
-                unavailable.append(key)
                 continue
         if key == "six paths mode" and getattr(player, "sage_active_contract", ""):
-            unavailable.append(key)
             continue
         if key == "tailed beast mode" and getattr(player, "rampage_until", 0):
-            unavailable.append(key)
             continue
         if key == "celestial byakugan" and not player.byakugan_active:
-            unavailable.append(key)
             continue
         if key == "tenseigan chakra mode" and not player.celestial_byakugan_active:
-            unavailable.append(key)
             continue
-        # Respect each ability's real cooldown/resources. The regular command
-        # remains the authority for restrictions beyond these checks.
-        _cast(session, key)
-        if _active(player, key):
-            done.append(key)
-        elif getattr(session, "pending_cast", None) is not None:
-            done.append(f"{key} (forming hand signs)")
-        else:
-            failed.append(key)
-        if (getattr(session, "pending_cast", None) is not None
-                or getattr(session, "pending_action", None) is not None
-                or getattr(session, "is_busy", lambda: False)()):
-            if getattr(session, "pending_cast", None) is not None:
-                session.send("You are forming hand signs; finish casting before another preparation.")
-            session.send("Finish your hand signs or current action, then use BATTLE READY again for remaining preparations.")
+        result, messages = _attempt(session, key, lambda: _cast(session, key))
+        if result == "casting":
+            session.send("&CBattle Ready: forming hand signs.&x")
+            return
+        activated |= result == "active"
+        waiting |= result == "queued"
+        errors.extend(messages)
+        if getattr(session, "pending_action", None) or getattr(session, "is_busy", lambda: False)():
             break
-    def label(items):
-        return ", ".join(name.title() for name in items) if items else "none"
-    session.send(
-        f"&WBattle Ready summary:&x Activated: {label(done)}. "
-        f"Already active: {label(unchanged)}. "
-        f"Unavailable: {label(unavailable)}. "
-        f"Not activated: {label(failed)}."
-    )
+    if errors:
+        session.send(" ".join(dict.fromkeys(errors)))
+    elif waiting:
+        session.send("&CBattle Ready queued.&x")
+    elif activated:
+        session.send("&GBattle Ready.&x")
+    elif already:
+        session.send("&GAlready active.&x")
+    else:
+        session.send("No preparations available.")
+
+
+def _best_barrier(player, enabled):
+    """Choose one affordable upgrade without spending chakra on lower tiers."""
+    import data_jutsu, jutsu_balance
+    now = time.time()
+    for key in BARRIERS:
+        if _active(player, key):
+            break
+        if (enabled[key] and _available(player, key)
+                and player.cooldowns.get(key, 0) <= now
+                and player.chakra >= jutsu_balance.cast_cost(player, data_jutsu.JUTSU[key], "chakra")):
+            return key
+    return None
+
+
+def _attempt(session, key, invoke):
+    """Collect only the caster's synchronous output. Keep failure messages."""
+    output = []
+    had_send = "send" in vars(session)
+    send = session.send
+    session.send = lambda text, **kwargs: output.append(text)
+    session._battle_preparation = True
+    try:
+        invoke()
+    finally:
+        del session._battle_preparation
+        if had_send:
+            session.send = send
+        else:
+            del session.send
+    pending = getattr(session, "pending_cast", None)
+    if pending is not None:
+        if hasattr(pending, "jutsu_key"):
+            pending.battle_preparation = True
+        return "casting", []
+    if _active(session.player, key):
+        return "active", []
+    if any(entry[0] == key for entry in getattr(session, "queued_jutsu", None) or ()):
+        return "queued", []
+    return "failed", output
+
+
+def queued_preparation(session, key, words):
+    import commands
+    if _active(session.player, key):
+        return
+    _, errors = _attempt(session, key, lambda: commands.cmd_use_jutsu(session, key, words))
+    for error in errors:
+        session.send(error)
 
 
 def command(session, args):

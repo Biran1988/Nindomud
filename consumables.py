@@ -272,10 +272,9 @@ def consume(session, verb: str, query: str) -> None:
         cure_only = (bool(data.get("cures")) and not data.get("resources")
                      and not data.get("restore") and not scaled_recovery)
         if not cure_only:
-            # Restorative medicine (including medical items made by builders)
-            # cannot be started in PvE or PvP combat, through either USE or EAT.
-            # Cure-only antidotes remain usable; they do not grant healing.
-            if (getattr(session, "combat_target", None) is not None
+            # Medicinal Pills work during combat through both USE and EAT.
+            if not data.get("combat_usable") and (
+                    getattr(session, "combat_target", None) is not None
                     or getattr(session, "pvp_target", None) is not None):
                 session.send("You cannot use healing items while in combat.")
                 return
@@ -337,7 +336,7 @@ def consume(session, verb: str, query: str) -> None:
             setattr(player, resource, current + gained)
             actual_gains[resource] = gained
 
-    player.inventory.remove(match)
+    inventory.remove_carried(player, match)
     if data.get("country_meal"):
         player.cooldowns["country_meal"] = time.time() + 30
     session.send(data["message"].format(item=match))

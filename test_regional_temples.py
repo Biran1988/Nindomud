@@ -49,14 +49,17 @@ class TempleTests(unittest.TestCase):
                             self.assertIn("Immortal",m["act_flags"])
         self.assertFalse(t.plan(self.state,self.areas,self.custom,self.spawns)[1])
 
-    def test_reusable_local_crystals_and_free_exit(self):
+    def test_consumed_local_crystals_and_free_exit(self):
         base=t.start(33001)
         records=self.state["rooms"]
         rooms={v:world.Room(**records[str(v)]) for v in range(base,base+len(t.ROOMS))}
         p=SimpleNamespace(room_vnum=base+t.GUARD,inventory=list(t.crystal_names(33001))[:-1])
-        s=SimpleNamespace(player=p,account=None)
+        s=SimpleNamespace(player=p,account=None,send=lambda line: None)
         with patch.object(world.WORLD,"rooms",rooms):
             self.assertIn("Missing",t.denial(s,base+t.ENTRY))
+            before = p.inventory.copy()
+            self.assertFalse(t.pass_gate(s,base+t.GUARD,base+t.ENTRY))
+            self.assertEqual(p.inventory, before)
             p.inventory=list(t.crystal_names(38001))
             self.assertIn("Missing",t.denial(s,base+t.ENTRY))
             p.inventory=list(t.crystal_names(33001))
@@ -64,10 +67,44 @@ class TempleTests(unittest.TestCase):
             self.assertEqual(t.denial(s,base+t.ENTRY),"")
             self.assertEqual(p.inventory,before)
             self.assertTrue(t.denial(s,base+t.BOSS_A))
+            p.inventory += [before[0], "A Satin Backpack"]
+            p.backpack_contents = {"6": ["Apple"]}
+            self.assertTrue(t.pass_gate(s,base+t.GUARD,base+t.ENTRY))
+            self.assertEqual(p.inventory, [before[0], "A Satin Backpack"])
+            self.assertEqual(p.backpack_contents, {"1": ["Apple"]})
             p.room_vnum=base+t.ENTRY
-            p.inventory=[]
+            self.assertTrue(t.pass_gate(s,base+t.ENTRY,base+t.GUARD))
+            self.assertEqual(p.inventory, [before[0], "A Satin Backpack"])
             self.assertEqual(t.denial(s,base+t.GUARD),"")
             self.assertEqual(t.denial(s,base+10),"")
+
+    def test_walk_charges_each_region_only_on_entry(self):
+        import commands, models
+        from unittest.mock import Mock
+        for first in t.REGIONS:
+            base = t.start(first)
+            gate, entry = base + t.GUARD, base + t.ENTRY
+            rooms = {v: world.Room(**self.state["rooms"][str(v)]) for v in (gate, entry)}
+            player = models.Player("Walker", "Walker", level=45, village="leaf")
+            player.room_vnum = gate
+            player.inventory = list(t.crystal_names(first))
+            player.stamina = 1
+            session = SimpleNamespace(player=player, account=None, combat_target=None,
+                                      trade=None, send=Mock(), broadcast_room=Mock())
+            with self.subTest(region=first), patch.object(world.WORLD, "rooms", rooms), \
+                 patch.object(combat, "mobs_in_room", return_value=[]), \
+                 patch.object(commands, "cmd_look"), patch.object(commands, "_fire_enter_triggers"), \
+                 patch.object(commands.random, "randint", return_value=2):
+                commands.cmd_move(session, "north")
+                self.assertEqual(player.inventory, list(t.crystal_names(first)))
+                player.stamina = 10
+                commands.cmd_move(session, "north")
+                self.assertEqual(player.room_vnum, entry, session.send.call_args_list)
+                self.assertEqual(player.inventory, [])
+                commands.cmd_move(session, "south")
+                self.assertEqual(player.room_vnum, gate)
+                commands.cmd_move(session, "north")
+                self.assertEqual(player.room_vnum, gate)
 
     def test_champions_use_regional_styles(self):
         self.assertEqual(set(t.CHAMPIONS),{spec[0] for spec in t.REGIONS.values()})

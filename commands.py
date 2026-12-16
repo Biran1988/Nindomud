@@ -20,6 +20,7 @@ import ui_palette
 import combat
 import chunin_exam
 import config
+import bridge_events
 import data_headbands
 import consumables
 import content
@@ -179,7 +180,7 @@ def dispatch_line(session, line: str) -> None:
                                        "immortals", "changes", "say", "ooc", "quit", "save"}):
         session.send("You are frozen inside Tsukuyomi and cannot act.")
         return
-    if session.player and "asleep" in session.player.active_status_effects and lower_words[0] not in ("wizinvis", "setallprac", "ip", "look", "l", "help", "who", "uptime", "jinchuriki", "mastery", "jutsu", "quit", "save"):
+    if session.player and "asleep" in session.player.active_status_effects and lower_words[0] not in ("aff", "affects", "effects", "wizinvis", "setallprac", "ip", "look", "l", "help", "who", "uptime", "jinchuriki", "mastery", "jutsu", "quit", "save"):
         # A consciously controlled Kai release can break Genjutsu-induced
         # sleep, but not natural, drugged, or physically inflicted sleep.
         asleep = session.player.active_status_effects["asleep"]
@@ -187,6 +188,20 @@ def dispatch_line(session, line: str) -> None:
                         lower_words[:2] == ["perform", "kai"])
         if not (invoking_kai and asleep.get("genjutsu")):
             session.send("You are asleep and cannot act yet.")
+            return
+
+    if session.player and status_effects.disabling_illusion(session.player.active_status_effects):
+        if lower_words[0] == "kai" or lower_words[:2] == ["perform", "kai"]:
+            # Kai has its own cost, practice gate, physical checks and cooldown.
+            # It must never wait behind a queue paused by the bind itself.
+            import kai
+            kai.cast(session, words[1:] if lower_words[0] == "kai" else words[2:])
+            return
+        if lower_words[0] not in {"look", "l", "help", "who", "score", "level", "aff", "affects",
+                                  "effects", "skills", "jutsu", "inventory", "inv", "equipment", "eq",
+                                  "save", "quit", "ooc", "say", "prompt", "uptime", "changes",
+                                  "ip", "wizinvis", "setallprac", "jinchuriki", "mastery"}:
+            session.send("Genjutsu prevents you from acting. Use KAI to break free.")
             return
 
     # The full phrase is recognized without being published as a jutsu,
@@ -480,6 +495,9 @@ def cmd_move(session, direction: str) -> None:
             session._mudprog_direction = previous_direction
 
     destination_vnum = room.exits[direction]
+    if bridge_events.blocked(destination_vnum):
+        session.send(bridge_events.status())
+        return
     if (player.in_chunin_exam
             and destination_vnum not in chunin_exam.rooms_for(player)):
         session.send("&RThe exam proctor bars this exit. Leaving means failing and repeating the entire Chuunin Exam. Use 'leave confirm' to forfeit.&x")
@@ -508,7 +526,8 @@ def cmd_move(session, direction: str) -> None:
     if not escort_missions.before_walk(session, destination_vnum):
         return
     import regional_temples
-    regional_temples.gate_message(session,room.vnum,destination_vnum)
+    if not regional_temples.pass_gate(session, room.vnum, destination_vnum):
+        return
     _wake_and_stand(session)
     import general_skills
     player.stamina -= movement_cost
@@ -841,6 +860,7 @@ def cmd_flee(session, args: List[str]) -> None:
         (direction, dest_vnum) for direction, dest_vnum in room.exits.items()
         if (is_staff or "door" not in room.exit_flags.get(direction, [])
             or room.exit_door_open.get(direction, False))
+        and not bridge_events.blocked(dest_vnum)
         and not __import__("village_diplomacy").entry_denial(session, dest_vnum)
         and not __import__("regional_temples").entering(room.vnum,dest_vnum)
     ]
@@ -1243,6 +1263,8 @@ def _format_exits(room, is_staff: bool = False) -> List[str]:
         if "hidden" in flags_here and not is_staff:
             continue
         label = direction.title()
+        if bridge_events.blocked(room.exits[direction]):
+            label += " (bridge out)"
         if "door" in flags_here and not room.exit_door_open.get(direction, False):
             label += " (closed)"
         import whirlpool_fuinjutsu
@@ -1292,6 +1314,12 @@ def _visible_equipment_lines(target) -> List[str]:
 def cmd_look(session, args: List[str]) -> None:
     import genjutsu
     player = session.player
+    if args and args[0].lower() == "in":
+        if len(args) == 1:
+            session.send("Look in what? Try LOOK IN BACKPACK or LOOK IN 2.BACKPACK.")
+        else:
+            cmd_backpack(session, args[1:])
+        return
     if player.illusion_walk_caster is not None and not args:
         import areas
         area = areas.find_area_for_vnum(player.illusion_walk_real_room_vnum)
@@ -1327,6 +1355,9 @@ def cmd_look(session, args: List[str]) -> None:
     if args:
         query = " ".join(args).lower()
         import country_runtime
+        if query in ("crew", "construction crew", "bridge crew") and bridge_events.crew(room.vnum):
+            session.send("The construction crew is waiting for lumber. " + bridge_events.status())
+            return
         sign = country_runtime.read_sign(room, query)
         if sign is not None:
             session.send(sign)
@@ -1422,6 +1453,10 @@ def cmd_look(session, args: List[str]) -> None:
         room_header += f" &D[{room.vnum}{flag_suffix}]&x"
 
     lines = [room_header, ""]
+    if bridge_events.crew(room.vnum):
+        lines.extend(["&YA bridge construction crew unloads lumber beside the broken crossing.&x", bridge_events.status(), "Use GIVE WOOD CREW or BRIDGE GIVE ALL."])
+    elif bridge_events.blocked(room.vnum):
+        lines.append("The bridge has collapsed. Leave the span to reach the construction crew.")
     if room.description:
         lines.append(ui_palette.color_room_description(room.description))
         lines.append("")
@@ -1969,7 +2004,7 @@ def cmd_ask(session, args: List[str]) -> None:
         return
     village_rooms = content._VILLAGE_ROOMS.get(player.village)
     if village_rooms and player.room_vnum == village_rooms["kage"] and ("promotion" in topic or "exam" in topic):
-        if player.village_rank == "chunin":
+        if kage.rank_label(player.village_rank) == "Chuunin":
             import special_jounin_exam
             special_jounin_exam.start(session)
             return
@@ -2567,6 +2602,9 @@ def cmd_aff(session, args: List[str]) -> None:
     concern the way raw mastery/tomoe numbers would be."""
     player = session.player
     lines = ["&WActive effects:&x " + _format_active_effects(player.active_status_effects)]
+    penalty = status_effects.illusion_penalty(player.active_status_effects)
+    if penalty:
+        lines.append(f"&RGenjutsu reduces your outgoing damage by {penalty}%.&x")
     if player.taijutsu_stance:
         lines.append(f"&YTaijutsu stance: {data_jutsu.JUTSU[player.taijutsu_stance]['display_name']}&x")
     import eight_gates
@@ -2590,7 +2628,7 @@ def cmd_afk(session, args: List[str]) -> None:
 
 def cmd_goto(session, args: List[str]) -> None:
     """Teleports the user directly to a room (by vnum) or to wherever
-    another online player currently is (by name) -- an immortal/staff
+    another online player or living mob currently is (by name) -- an immortal/staff
     convenience for getting places instantly. Distinct from 'rset
     goto', which only changes which room subsequent OLC commands
     (rset/oset/mset) are editing, without moving the character at all.
@@ -2601,7 +2639,7 @@ def cmd_goto(session, args: List[str]) -> None:
         session.send("You do not have builder access.")
         return
     if not args:
-        session.send("Usage: goto <vnum>  OR  goto <player name>")
+        session.send("Usage: goto <vnum> | goto <player or mob name> | goto mob <N.name>")
         return
 
     query = " ".join(args)
@@ -2615,17 +2653,22 @@ def cmd_goto(session, args: List[str]) -> None:
             session.send(f"Room {vnum} didn't exist yet -- created it.")
         destination = vnum
     else:
-        target_session = next(
-            (
-                s for s in session.active_sessions()
-                if s is not session and s.player and query.lower() in s.player.name.lower()
-            ),
-            None,
-        )
-        if not target_session:
-            session.send(f"No player named '{query}' is online.")
-            return
-        destination = target_session.player.room_vnum
+        import tracking
+        mob_only = query.casefold().startswith("mob ")
+        if mob_only:
+            query = query[4:].strip()
+        target_session = None if mob_only else next(
+            (s for s in session.active_sessions() if s is not session and s.player
+             and query.casefold() in s.player.name.casefold()), None)
+        if target_session:
+            destination = target_session.player.room_vnum
+        else:
+            mob = tracking.find_mob_anywhere_in_world(combat, query) if query else None
+            if not mob or not WORLD.get(mob.room_vnum):
+                session.send(f"No living mob matches '{query}'." if mob_only else
+                             f"No player named '{query}' is online and no living mob matches.")
+                return
+            destination = mob.room_vnum
 
     if not olc._require_assigned_vnum(session, destination):
         return
@@ -3186,6 +3229,15 @@ def cmd_inventory(session, args: List[str]) -> None:
         session.send("You aren't carrying anything.")
         return
     counts = inventory.slot_counts(player.inventory)
+    lines = _stack_lines(session, counts)
+    session.send(
+        "You are carrying:\n  " + "\n  ".join(lines)
+        + f"\n&D({len(counts)}/{inventory.MAX_INVENTORY_SLOTS} slots used)&x"
+    )
+
+
+def _stack_lines(session, counts):
+    player = session.player
     # Distinct VNUMs can share a visible label. Number just those entries
     # to make it obvious they are separate items and can be targeted by
     # 1.keyword / 2.keyword without exposing internal item metadata.
@@ -3205,10 +3257,7 @@ def cmd_inventory(session, args: List[str]) -> None:
         if illusion:
             shown += f" &M(appears as {illusion['alias']})&x"
         lines.append(f"{shown}{_staff_vnum_suffix(session, item_name=name)}")
-    session.send(
-        "You are carrying:\n  " + "\n  ".join(lines)
-        + f"\n&D({len(counts)}/{inventory.MAX_INVENTORY_SLOTS} slots used)&x"
-    )
+    return lines
 
 
 def cmd_equipment(session, args: List[str]) -> None:
@@ -3736,7 +3785,11 @@ def cmd_use_jutsu(session, jutsu_key: str, target_words: List[str]) -> None:
     if not shared.applies(jutsu_key, target_words):
         _cmd_use_jutsu_unlocked(session, jutsu_key, target_words)
         return
-    if shared.queue_or_wait(session, jutsu_key, target_words, cmd_use_jutsu):
+    callback = cmd_use_jutsu
+    if getattr(session, "_battle_preparation", False):
+        import battle_ready
+        callback = battle_ready.queued_preparation
+    if shared.queue_or_wait(session, jutsu_key, target_words, callback):
         return
     before = shared.snapshot(session)
     _cmd_use_jutsu_unlocked(session, jutsu_key, target_words)
@@ -5285,9 +5338,12 @@ def cmd_chunin_exam(session, args: List[str]) -> None:
         else:
             grand_jounin_exam.start(session)
         return
-    if player.village_rank == "chunin":
+    if kage.rank_label(player.village_rank) == "Chuunin":
         import special_jounin_exam
-        special_jounin_exam.start(session)
+        if args and args[0].lower() == "status":
+            special_jounin_exam.status(session)
+        else:
+            special_jounin_exam.start(session)
         return
     if player.village_rank != "genin":
         session.send("The Chuunin Exam is only open to Genin.")
@@ -8539,6 +8595,19 @@ def _craft_gathering_tool(session, args: List[str]) -> None:
     session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, resolve)
 
 
+def _legacy_name_owner(item_name):
+    # Mark the original name-only prototype when a second forged item
+    # shares its display name, so old saved inventories keep resolving
+    # to their original item instead of the new crafted copy.
+    exact_existing = [p for p in olc.OBJECT_TEMPLATES.values()
+                      if p.get("short_desc", "").casefold() == item_name.casefold()]
+    if len(exact_existing) == 1 and not exact_existing[0].get("crafted_vnum_identity"):
+        original = exact_existing[0]
+    else:
+        original = None
+    return original
+
+
 def _craft_backpack(session, args: List[str]) -> None:
     """Sew a backpack from the first complete eligible fabric stack."""
     import data_crafting
@@ -8554,11 +8623,13 @@ def _craft_backpack(session, args: List[str]) -> None:
     if session.is_busy():
         session.send("You're already busy with something.")
         return
-    # Retain explicit fabric selection for builders/legacy command-style users,
-    # but old metal tiers are no longer valid recipes.
-    material = " ".join(args).casefold().strip() if args else data_crafting.first_fabric(player)
+    custom_name = " ".join(args).strip()
+    if len(custom_name) > 80 or any(c in custom_name for c in "[]&") or (custom_name and not custom_name.isprintable()):
+        session.send("Use a plain item name of at most 80 characters, without color codes or brackets.")
+        return
+    material = data_crafting.first_fabric(player)
     if material not in data_crafting.allowed_fabrics(player):
-        session.send("Carry two matching eligible pieces of fabric. Only Bukijutsu may use Canvas, Leather or Kevlar. Usage: make backpack [satin|canvas|leather|kevlar]")
+        session.send("Carry two matching eligible pieces of fabric. Only Bukijutsu may use Canvas, Leather or Kevlar. Usage: make backpack [name]")
         return
     recipe = data_crafting.BACKPACK_RECIPES[material]
     def available():
@@ -8586,22 +8657,41 @@ def _craft_backpack(session, args: List[str]) -> None:
         if len(items) < 2 or not valid_output():
             session.send("The selected fabric or backpack recipe is no longer available.")
             return
+        item_ref = recipe["name"]
+        if custom_name:
+            import crafted_identity, crafted_provenance
+            vnum = _allocate_crafted_item_vnum()
+            item_ref = crafted_identity.encode(custom_name, vnum)
+            proto = olc.default_object(vnum, custom_name)
+            proto.update(item_type="container", wear_loc="back", cost=recipe["price"],
+                         container_capacity=olc.OBJECT_TEMPLATES[recipe["vnum"]]["container_capacity"],
+                         description=f"A backpack sewn from {material.title()}.",
+                         craft_materials=[material, material], crafted_vnum_identity=True)
+            proto["keywords"].extend(["backpack", "bag", material])
+            crafted_provenance.stamp(proto, session)
         working = list(player.inventory)
         for item in items:
             working.remove(item)
-        fits, reason = inventory.add_item(working, recipe["name"])
+        fits, reason = inventory.add_item(working, item_ref)
         if not fits:
-            session.send(inventory.full_message(reason, recipe["name"]))
+            session.send(inventory.full_message(reason, custom_name or recipe["name"]))
             return
+        if custom_name:
+            import world_autosave
+            original = _legacy_name_owner(custom_name)
+            if original is not None:
+                original["legacy_name_owner"] = True
+            olc.OBJECT_TEMPLATES[vnum] = proto
+            world_autosave.mark_dirty()
         for item in items:
             inventory.remove_carried(player, item)
-        inventory.add_item(player.inventory, recipe["name"])
+        inventory.add_item(player.inventory, item_ref)
         combat.grow_skill_from_usage(player, skill, session=session)
         storage.save_player(player)
         capacity = olc.OBJECT_TEMPLATES[recipe["vnum"]]["container_capacity"]
-        session.send(f"&GYou craft {recipe['name']}! It holds up to {capacity} items. "
+        session.send(f"&GYou craft {custom_name or recipe['name']}! It holds up to {capacity} stacks. "
                      "Use PUT <item> IN BACKPACK and GET <item> FROM BACKPACK.&x")
-    session.send(f"You start sewing {recipe['name']} from two pieces of {material.title()}...")
+    session.send(f"You start sewing {custom_name or recipe['name']} from two pieces of {material.title()}...")
     session.start_timed_action("crafting", CRAFT_DELAY_SECONDS, resolve)
 
 
@@ -8810,15 +8900,7 @@ def cmd_craft(session, args: List[str]) -> None:
         import equipment_durability
         equipment_durability.initialise(proto)
 
-        # Mark the original name-only prototype when a second forged item
-        # shares its display name, so old saved inventories keep resolving
-        # to their original item instead of the new crafted copy.
-        exact_existing = [p for p in olc.OBJECT_TEMPLATES.values()
-                          if p.get("short_desc", "").casefold() == item_name.casefold()]
-        if len(exact_existing) == 1 and not exact_existing[0].get("crafted_vnum_identity"):
-            original = exact_existing[0]
-        else:
-            original = None
+        original = _legacy_name_owner(item_name)
         proto["crafted_vnum_identity"] = True
         item_ref = crafted_identity.encode(item_name, vnum)
         # Do not consume ingredients unless the resulting item fits.
@@ -8855,6 +8937,9 @@ def cmd_give(session, args: List[str]) -> None:
     that have no gathering job to produce them yet -- a player who has
     one can hand it to someone crafting a rod."""
     import currency_piles
+    if len(args) >= 2 and args[-1].lower() == "crew" and bridge_events.crew(session.player.room_vnum):
+        bridge_events.command(session, ["give", *args[:-1]])
+        return
     if currency_piles.is_give_command(args):
         currency_piles.give(session, args)
         return
@@ -9330,8 +9415,8 @@ def cmd_backpack(session, args: List[str]) -> None:
             session.send("You aren't carrying a backpack or container.")
             return
         session.send("Your containers:\n" + "\n".join(
-            f"  {name}: {len(_backpack_items(player,pos))}/"
-            f"{_find_object_prototype_by_name(name)['container_capacity']} items"
+            f"  {rarity_colored_name(name)}: {len(inventory.slot_counts(_backpack_items(player,pos)))}/"
+            f"{_find_object_prototype_by_name(name)['container_capacity']} slots"
             for pos, name in bags))
         return
     position, name = _find_backpack_position(player, " ".join(args).lower())
@@ -9340,8 +9425,9 @@ def cmd_backpack(session, args: List[str]) -> None:
         return
     contents = _backpack_items(player,position)
     capacity = _find_object_prototype_by_name(name)["container_capacity"]
-    lines = [f"{rarity_colored_name(name)} ({len(contents)}/{capacity} items):"]
-    lines += [f"  {rarity_colored_name(item)}" for item in contents] if contents else ["  (empty)"]
+    counts = inventory.slot_counts(contents)
+    lines = [f"{rarity_colored_name(name)} ({len(counts)}/{capacity} slots):"]
+    lines.extend("  " + line for line in (_stack_lines(session, counts) or ["(empty)"]))
     session.send("\n".join(lines))
 
 
@@ -9396,15 +9482,15 @@ def cmd_put(session, args: List[str]) -> None:
     proto = _find_object_prototype_by_name(backpack_name)
     capacity = proto.get("container_capacity", 0) if proto else 0
     contents = _backpack_items(player,position,create=True)
-    if len(contents) >= capacity:
-        session.send(f"{rarity_colored_name(backpack_name)} is full.")
+    ok, reason = inventory.add_item(contents, match, max_slots=capacity)
+    if not ok:
+        if reason == "stack_full":
+            session.send(f"That stack is full ({inventory.MAX_STACK_SIZE} items).")
+        else:
+            session.send(f"{rarity_colored_name(backpack_name)} is full.")
         return
-
+    # Reindexing preserves the contents list when the bag moves.
     inventory.remove_carried_at(player, item_position)
-    if position >= 0 and item_position < position:
-        position -= 1
-    contents = _backpack_items(player,position,create=True)
-    contents.append(match)
     session.send(f"You put {rarity_colored_name(match)} in {rarity_colored_name(backpack_name)}.")
 
 
@@ -9450,6 +9536,10 @@ def _item_matches(query: str, item_name: str) -> bool:
     """
     import crafted_identity
     item_lower = crafted_identity.display(item_name).lower()
+    if crafted_identity.marked(item_name):
+        linked = crafted_identity.resolve(item_name)
+        if linked and linked[1].get("item_type") == "container":
+            item_lower += " backpack bag " + linked[1]["craft_materials"][0]
     item_words = item_lower.split()
     return all((word in item_words if word == "axe" else word in item_lower)
                for word in query.lower().split())
@@ -11164,6 +11254,9 @@ def cmd_territory(session, args: List[str]) -> None:
     see 'rset flags CapturePoint'), its owner and garrison, the
     current war window status, and your own village's treasury."""
     import territory
+    if not config.TERRITORY_WAR_ENABLED:
+        session.send(territory.DORMANT_MESSAGE)
+        return
     import world
 
     player = session.player
@@ -11212,6 +11305,9 @@ def cmd_garrison(session, args: List[str]) -> None:
     see 'help setkage') and standing at a point your own village
     currently owns."""
     import territory
+    if not config.TERRITORY_WAR_ENABLED:
+        session.send(territory.DORMANT_MESSAGE)
+        return
 
     player = session.player
     if not player.is_kage:
@@ -11268,6 +11364,9 @@ def cmd_trap(session, args: List[str]) -> None:
     within 1-2 rooms of a capture point your own village currently
     owns -- traps guard the approach, not the point itself."""
     import territory
+    if not config.TERRITORY_WAR_ENABLED:
+        session.send(territory.DORMANT_MESSAGE)
+        return
 
     player = session.player
     if not player.is_kage:
@@ -11683,6 +11782,7 @@ COMMANDS = {
     "smelt": cmd_smelt,
     "pullweeds": cmd_pullweeds,
     "deliver": cmd_deliver,
+    "bridge": bridge_events.command,
     "chop": cmd_chop,
     "cook": cmd_cook,
     "farm": cmd_farm,

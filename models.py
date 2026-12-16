@@ -670,6 +670,7 @@ class Player:
     # mission_points itself, which IS spent on Kage perks. Both feed
     # leaderboards.py ("most earned" vs "most held").
     mission_points_earned_total: int = 0
+    bridge_receipt: str = ""
     # Job leveling (jobs.py) -- a RuneScape-style progression track
     # entirely separate from ninja level/experience. Generic across any
     # job name so future jobs (mining, smithing, gem refining, etc.)

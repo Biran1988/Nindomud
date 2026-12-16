@@ -48,15 +48,6 @@ def _valid_attacker(mob, room):
     return True
 
 
-def _clone_target_and_owner(clone):
-    import session as session_module
-    for session in list(session_module.ACTIVE_SESSIONS):
-        if (session.player and getattr(session, "controlled_clone", None) is clone and
-                session.player.name.casefold() == clone.shadow_clone_owner.casefold()):
-            return session
-    return None
-
-
 def process_aggression(now=None):
     """One server pulse: select valid enemy players, then damage live scouts.
 

@@ -77,6 +77,9 @@ EFFECT_DEFS = {
         "message": "Blinding pain disrupts {target}!",
         "accuracy_penalty": 25,
     },
+    "jubaku_bind": {"display_name": "Bound by Jubaku Satsu", "duration": 90,
+                    "message": "{target} is bound by Jubaku Satsu and cannot act!",
+                    "blocks_action": True, "sustained": True},
     "stunned": {
         "display_name": "Stunned",
         "duration": 1,
@@ -182,6 +185,7 @@ RECIPIENT_MESSAGES = {
     "reinforced_barrier": "A layered chakra barrier surrounds you.",
     "fortress_barrier": "A dense fortress of chakra surrounds you.",
     "blinded": "Blinding pain disrupts you!",
+    "jubaku_bind": "Jubaku Satsu binds you! Use KAI to break free.",
     "stunned": "You are stunned and can't act!",
     "bleeding": "You are bleeding.",
     "poisoned": "You are poisoned.",
@@ -268,7 +272,8 @@ def break_genjutsu_effects(effects: Dict[str, dict], player) -> list:
     """
     broken = []
     for name, state in list(effects.items()):
-        if state.get("genjutsu") and willpower_breaks(player):
+        if (state.get("genjutsu") and not EFFECT_DEFS.get(name, {}).get("sustained")
+                and willpower_breaks(player)):
             effects.pop(name, None)
             broken.append(name)
     return broken
@@ -310,6 +315,9 @@ def apply_effect(effects: Dict[str, dict], name: str, source: str = "",
     duration = (1 if defn.get("room_bound") else
                 duration_override if duration_override is not None else defn["duration"])
     previous = effects.get(name, {})
+    if (genjutsu and previous.get("genjutsu") and defn.get("blocks_action")
+            and not defn.get("sustained") and previous["duration"] > duration):
+        return
     if genjutsu and is_stackable_genjutsu(name):
         stacks = []
         if previous.get("genjutsu") and previous.get("duration", 0) > 0:
@@ -344,11 +352,34 @@ def reduce_incoming_damage(effects: Dict[str, dict], amount: int, penetration: i
     return max(1, amount * (100 - reduction) // 100)
 
 
+def disabling_illusion(effects):
+    return any(state.get("genjutsu") and EFFECT_DEFS.get(name, {}).get("blocks_action")
+               for name, state in effects.items())
+
+
+def accuracy_illusion(effects):
+    return any(state.get("genjutsu") and EFFECT_DEFS.get(name, {}).get("accuracy_penalty")
+               and is_stackable_genjutsu(name) for name, state in effects.items())
+
+
+def illusion_penalty(effects):
+    """Stack fear and weakness additively. Mixing both rewards a control rotation."""
+    penalties = [EFFECT_DEFS[name]["damage_penalty_pct"] * effect_stack_count(effects[name])
+                 for name in ("frightened", "weakened") if effects.get(name, {}).get("genjutsu")]
+    combo = 0
+    if len(penalties) == 2:
+        combo = 30 + (25 if accuracy_illusion(effects) else 0)
+    return min(90, sum(penalties) + combo)
+
+
 def reduce_outgoing_damage(effects: Dict[str, dict], amount: int) -> int:
     if amount <= 0:
         return amount
+    if "weakened" not in effects and "frightened" not in effects:
+        return amount
+    amount = max(1, amount * (100 - illusion_penalty(effects)) // 100)
     for name in ("weakened", "frightened"):
-        if name in effects:
+        if name in effects and not effects[name].get("genjutsu"):
             for _ in range(effect_stack_count(effects[name])):
                 amount = max(1, amount * (100 - EFFECT_DEFS[name]["damage_penalty_pct"]) // 100)
     return amount

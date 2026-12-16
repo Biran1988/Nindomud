@@ -553,7 +553,8 @@ def is_immortal_mob(mob: Mob) -> bool:
     t = MOB_TEMPLATES.get(mob.template_vnum)
     if not t:
         return False
-    return any(flag in t.get("act_flags", []) for flag in ("Immortal", "SummonElder", "Trainer"))
+    flags = t.get("act_flags", ())
+    return "Immortal" in flags or "SummonElder" in flags or "Trainer" in flags
 
 
 def is_wandering(mob: Mob) -> bool:
@@ -578,7 +579,14 @@ def engaged_mobs(session):
 
 
 def is_engaged(session, mob):
-    return any(enemy is mob for enemy in engaged_mobs(session))
+    # Membership needs neither a copied list nor an ordered focus target.
+    primary = getattr(session, "combat_target", None)
+    if primary is not None and primary is mob:
+        return True
+    for enemy in getattr(session, "combat_enemies", ()):
+        if enemy is mob:
+            return True
+    return False
 
 
 def add_enemy(session, mob, *, focus=False):
@@ -675,20 +683,24 @@ def process_wander() -> None:
     now = time.time()
     seen = set()
     mobs = []
-    for room_mobs in list(MOBS_BY_ROOM.values()):
-        for mob in list(room_mobs):
+    import bridge_events
+    # Finish the snapshot before moving anyone or firing entry programs.
+    for room_mobs in MOBS_BY_ROOM.values():
+        for mob in room_mobs:
             if mob.instance_id not in seen:
                 seen.add(mob.instance_id)
                 mobs.append(mob)
 
     moved_from_rooms = set()
     for mob in mobs:
-        if mob.health <= 0 or mob.tailed_beast_key or not is_wandering(mob):
+        if mob.health <= 0 or mob.tailed_beast_key or _is_action_blocked(mob):
+            continue
+        if mob.next_wander_at > 0 and now < mob.next_wander_at:
+            continue
+        if not is_wandering(mob):
             continue
         if mob.next_wander_at <= 0.0:
             _schedule_next_wander(mob, now, initial=True)
-            continue
-        if now < mob.next_wander_at:
             continue
 
         # Older code/save or builder commands may leave two due dates
@@ -706,7 +718,7 @@ def process_wander() -> None:
             continue
         candidates = [
             (direction, dest) for direction, dest in room.exits.items()
-            if world.WORLD.get(dest) and world.WORLD.get(dest).enabled
+            if not bridge_events.blocked(dest) and world.WORLD.get(dest) and world.WORLD.get(dest).enabled
             and not world.WORLD.get(dest).apartment
             and "no_wander" not in world.WORLD.get(dest).flags
             and (not MOB_TEMPLATES.get(mob.template_vnum, {}).get("roadside_patrol_vnums")
@@ -887,7 +899,9 @@ def _mob_attack_damage(mob: Mob) -> int:
     base = dice.roll(mob.damage_dice)
     strength_bonus = derived_stats.damage_roll(mob)
     equipment_bonus = commands_module.equipped_weapon_damroll_bonus(mob) + commands_module.equipped_weapon_type_damage_bonus(mob)
-    return status_effects.reduce_outgoing_damage(mob.active_status_effects, max(0, base + strength_bonus + equipment_bonus))
+    damage = max(0, base + strength_bonus + equipment_bonus)
+    damage *= getattr(mob, "exam_damage_multiplier", 1)
+    return status_effects.reduce_outgoing_damage(mob.active_status_effects, damage)
 
 
 def start_attack(session, mob: Mob, *, focus=True) -> None:
@@ -902,8 +916,6 @@ def start_attack(session, mob: Mob, *, focus=True) -> None:
     import infiltration_missions
     infiltration_missions.fail(session, "combat exposed you")
     general_skills.break_camouflage(session)
-    import healing_channel
-    healing_channel.finish(session, interrupted=True)
     add_enemy(session, mob, focus=focus)
     session.player.recently_defeated_timer = 0.0
     import groups
@@ -1420,7 +1432,7 @@ def tick_pending_casts(*, realtime=False) -> None:
                 continue
         if cast.jutsu_key == "hidden mist jutsu":
             import hidden_mist
-            if hidden_mist.cast(session):
+            if hidden_mist.cast(session, quiet=getattr(cast, "battle_preparation", False)):
                 grow_skill_from_usage(player, "Handsigns", session=session)
             continue
         if (cast.jutsu_key in ("amaterasu", "tsukuyomi", "izanami", "kamui limb removal")
@@ -1430,7 +1442,8 @@ def tick_pending_casts(*, realtime=False) -> None:
             continue
         if data_jutsu.JUTSU.get(cast.jutsu_key, {}).get("jutsu_type") in ("disguise", "item_illusion", "item_decoy", "chisei", "room_sleep"):
             import genjutsu
-            genjutsu.resolve_cast(session, cast.jutsu_key, cast.target)
+            genjutsu.resolve_cast(session, cast.jutsu_key, cast.target,
+                                  quiet=getattr(cast, "battle_preparation", False))
             grow_skill_from_usage(player, "Handsigns", session=session)
             continue
         if cast.jutsu_key == "illusion walk":
@@ -1504,6 +1517,7 @@ def tick_effects_pulse(session) -> None:
     if player.reaper_seal_id:
         return
     import genjutsu
+    genjutsu.tick_bind(player, recipient=session)
     genjutsu.tick_player(session)
     import general_skills
     general_skills.upkeep(session)
@@ -1583,6 +1597,13 @@ def tick_all_mob_effects(sessions=None) -> None:
             # dead-mob cleanup must not erase it on the next pulse.
             if mob.tailed_beast_key and mob.tailed_beast_downed_until:
                 continue
+            # Full, unaffected NPCs have no timers or regeneration to process.
+            # Keep death cleanup, over-cap clamping and immortal rules intact.
+            if (mob.health > 0 and not mob.active_status_effects
+                    and not mob.mangekyo_amaterasu_caster
+                    and mob.chakra == mob.maximum_chakra
+                    and mob.stamina == mob.maximum_stamina):
+                continue
             if mob.health <= 0 and mob.mangekyo_amaterasu_caster:
                 mob.mangekyo_amaterasu_caster = None
             if mob.health > 0 and mob.mangekyo_amaterasu_caster:
@@ -1621,6 +1642,9 @@ def tick_all_mob_effects(sessions=None) -> None:
                                       and not is_training_dummy(mob) and not is_engaged(owner, mob)):
                                     start_attack(owner, mob, focus=False)
                                 break
+            if "jubaku_bind" in mob.active_status_effects:
+                import genjutsu
+                genjutsu.tick_bind(mob, sessions)
             status_effects.tick_effects(mob.active_status_effects)
             # A mob's casting Chakra/Stamina slowly regenerate between
             # fights, so old wandering NPCs don't become permanent
@@ -2034,10 +2058,25 @@ def follow_owner_summon(player, from_room: int, to_room: int) -> None:
     MOBS_BY_ROOM.setdefault(to_room, []).append(summon)
 
 
+def tick_summon_round(session) -> None:
+    """Resolve one world lookup for ordinary summons and absent summons."""
+    summon = active_summon(session.player)
+    if summon is None:
+        return
+    if _apply_summon_upkeep(session, summon):
+        # Trap upkeep can dismiss or replace the summon during combat.
+        tick_ordered_summon(session)
+    else:
+        _apply_summon_order(session, summon)
+
+
 def tick_ordered_summon(session) -> None:
     """An ATTACK order works even while its summoner is not attacking."""
+    _apply_summon_order(session, active_summon(session.player))
+
+
+def _apply_summon_order(session, summon):
     player = session.player
-    summon = active_summon(player)
     if (not summon or summon.health <= 0 or summon.room_vnum != player.room_vnum
             or summon.summon_order != "attack" or session.combat_target):
         return
@@ -2055,14 +2094,23 @@ def tick_ordered_summon(session) -> None:
 
 def tick_summon_upkeep(session) -> None:
     """Toad stomach barriers persist for paid chakra, never a timer."""
-    player = session.player
-    summon = active_summon(player)
-    if not summon:
-        return
+    summon = active_summon(session.player)
+    if summon:
+        _apply_summon_upkeep(session, summon)
+
+
+def _apply_summon_upkeep(session, summon):
+    """Return True if upkeep could have changed the active summon."""
     import data_summons
     tier = data_summons.tier_by_key(summon.summon_tier_key)
     if not tier or tier.get("mechanic") != "trap":
-        return
+        return False
+    _tick_trap_upkeep(session, summon)
+    return True
+
+
+def _tick_trap_upkeep(session, summon):
+    player = session.player
     upkeep = max(6, player.level // 12)
     if player.chakra < upkeep:
         dismiss_summon(player)
@@ -2693,6 +2741,8 @@ def _player_attack_mob_once(session, player, mob, guaranteed_hit=False, signatur
     weapon_skill = data_weapons.skill_for_item(player.equipment.get("wielded", ""))
     if weapon_skill:
         grow_skill_from_usage(player, weapon_skill, session=session)
+    if guaranteed_hit and status_effects.accuracy_illusion(player.active_status_effects):
+        guaranteed_hit = False
     if not guaranteed_hit and random.randint(1, 100) > to_hit:
         session.send(f"You {attack_verb} at {mob.name} but miss!")
         import room_actions
@@ -2715,6 +2765,9 @@ def _player_attack_mob_once(session, player, mob, guaranteed_hit=False, signatur
     dmg = ninja_arts.weapon_hit(player, mob, dmg, session=session)
     if signature_skill:
         dmg = signature_moves.amount(player, {"display_name": signature_skill}, dmg)
+    if (dmg > 0 and getattr(mob, "special_exam_owner", None)
+            and samurai_sabre_progression.damage_bonus_percent(player) > 0):
+        special_jounin_exam.record_hit(session, mob, "Samurai Sabre")
     mob.health -= dmg
     sword_styles.successful_strike(player, session)
     if is_crit:
@@ -3612,8 +3665,8 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
                     else status_effects.EFFECT_DEFS[jutsu["effect"]]["duration"])
         duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
             player, jutsu, duration, effect=jutsu["effect"]))
-        status_effects.apply_effect(mob.active_status_effects, jutsu["effect"], source=jutsu_key,
-                                    duration_override=duration, genjutsu=jutsu["class_requirement"] == "genjutsu")
+        import genjutsu
+        genjutsu.apply_attack(player, mob, jutsu, jutsu_key, duration)
         jutsu_colors.send(session, status_effects.effect_message(jutsu["effect"], mob.name))
     for effect in sevenfold_effects:
         duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
@@ -3641,7 +3694,9 @@ def use_jutsu(session, jutsu_key: str, mob: Mob, fan_direction: str = None) -> N
                 effect = jutsu["effect"]
                 duration = status_effects.genjutsu_duration(effect) if jutsu["class_requirement"]=="genjutsu" else status_effects.EFFECT_DEFS[effect]["duration"]
                 duration = signature_moves.duration(player,jutsu,jutsu_balance.boosted_duration(player,jutsu,duration,effect=effect))
-                status_effects.apply_effect(other.active_status_effects,effect,source=jutsu_key,duration_override=duration,genjutsu=jutsu["class_requirement"]=="genjutsu")
+                import genjutsu
+                genjutsu.apply_attack(player, other, jutsu, jutsu_key, duration)
+                jutsu_colors.send(session, status_effects.effect_message(effect, other.name))
             if other.health <= 0:
                 handle_mob_defeat(session, other)
 
@@ -3927,8 +3982,8 @@ def use_jutsu_on_player(session, jutsu_key: str, target_session, damage_multipli
                 effect_duration = general_skills.focused_duration(target, effect_duration)
             effect_duration = signature_moves.duration(player, jutsu, jutsu_balance.boosted_duration(
                 player, jutsu, effect_duration, is_pvp=True, effect=jutsu["effect"]))
-            status_effects.apply_effect(target.active_status_effects, jutsu["effect"], source=jutsu_key,
-                                             duration_override=effect_duration, genjutsu=jutsu["class_requirement"] == "genjutsu")
+            import genjutsu
+            genjutsu.apply_attack(player, target, jutsu, jutsu_key, effect_duration)
             jutsu_colors.send(target_session, status_effects.effect_message(jutsu["effect"]))
             jutsu_colors.send(session, status_effects.effect_message(jutsu["effect"], target.name))
     for effect in sevenfold_effects:
@@ -4392,9 +4447,6 @@ def start_pvp_attack(session, target_session) -> None:
     if getattr(session,"pvp_target",None) is not target_session and getattr(target_session,"pvp_target",None) is not session:
         session._crime_initiator = target_session
         target_session._crime_initiator = None
-    import healing_channel
-    healing_channel.finish(session, interrupted=True)
-    healing_channel.finish(target_session, interrupted=True)
     session.pvp_target = target_session
     target_session.pvp_target = session
     return True
@@ -4478,6 +4530,8 @@ def _player_attack_target_once(session, player, target_session, target, guarante
     weapon_skill = data_weapons.skill_for_item(attacker_wielded)
     if weapon_skill:
         grow_skill_from_usage(player, weapon_skill, session=session)
+    if guaranteed_hit and status_effects.accuracy_illusion(player.active_status_effects):
+        guaranteed_hit = False
     if not guaranteed_hit and random.randint(1, 100) > to_hit:
         session.send(f"You {attack_verb} at {target.name} but miss!")
         target_session.send(f"&C{player.name} attacks you but misses!&x")

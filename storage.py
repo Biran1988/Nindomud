@@ -577,6 +577,7 @@ def load_player(name: str) -> Optional[Player]:
     player.celestial_byakugan_active = False
     player.tenseigan_active = False
     import genjutsu
+    player.active_status_effects.pop("jubaku_bind", None)
     chisei_orphaned = player.chisei_chakra_bonus and "chisei" not in player.active_status_effects
     if chisei_orphaned:
         genjutsu.clear_chisei(player)

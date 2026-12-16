@@ -200,7 +200,7 @@ def handle_promotion_request(player: Player) -> str:
         )
 
     if player.village_rank == "chunin":
-        return ("Special Jounin requires level 65, 75 completed missions and a 150% combat Signature Jutsu. "
+        return ("Special Jounin requires level 65, 75 completed missions and a 150% signature from your class or a qualifying combat technique. "
                 "Ask your village Kage about the Special Jounin Exam to begin.")
 
     if player.village_rank == "special jonin":

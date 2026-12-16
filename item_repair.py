@@ -48,6 +48,10 @@ def ingredients(item, proto):
     return result
 
 def command(session, args):
+    if args and args[0].casefold() == "bridge":
+        import bridge_events
+        bridge_events.command(session, ["give", *(args[1:] or ["wood"])])
+        return
     import commands
     import jobs
     import inventory

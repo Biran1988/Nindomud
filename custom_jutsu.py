@@ -250,12 +250,15 @@ def after_hit(session,target,jutsu,damage):
     for attr, effect in [('dot','burning'),('deep_wound','bleeding'),('pressure_point','off_balance'),('disorientation','disoriented'),('phantom_pain','burning'),('nightmare','burning'),('chakra_suppression','drained'),('sensory_disruption','confused'),('tactical_disruption','confused'),('mind_imprisonment','genjutsu_locked')]:
         if a.get(attr): effects.append(effect)
     if a.get('sensory_disruption'): effects.append('weakened')
-    # Use the standard resistance and duration rules, with a hard CC ceiling.
+    # Custom mental control follows the same recast minimum as stock Genjutsu.
     gen=jutsu['class_requirement']=='genjutsu'
     for effect in set(effects):
         if gen and hasattr(target,'willpower') and status_effects.willpower_resists(target): continue
         if effect=='genjutsu_locked' and random.randint(1,100)>25: continue
         duration=min(4 if effect=='genjutsu_locked' else 15,status_effects.EFFECT_DEFS[effect]['duration']+2*a.get('duration',0)+(3 if a.get('nightmare') and effect=='burning' else 0))
+        if gen and effect in status_effects.GENJUTSU_DURATIONS:
+            import genjutsu
+            duration = genjutsu.effect_duration(jutsu, duration)
         status_effects.apply_effect(target.active_status_effects,effect,source=KEY,duration_override=duration,genjutsu=gen)
     for attr,effect,fields in [('false_opening','personal_vulnerable',{'dodge':10}),('tactical_disruption','personal_vulnerable',{'dodge':10}),('disarming_strike','personal_disarmed',{}),('elemental_weakness','personal_elemental_weakness',{'element':jutsu['element']}),('elemental_suppression','personal_elemental_suppression',{})]:
         if a.get(attr): target.active_status_effects[effect]={'duration':min(15,5+2*a.get('duration',0)),'strength':1,'source':KEY,**fields}
